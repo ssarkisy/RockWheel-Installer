@@ -99,10 +99,18 @@ I18N.add("eo", {
   "windows": "Windows petas vian permeson unu fojon, por kontroli la diskon de la iPod.",
   "linux": "La sistemo petas vian pasvorton por malfermi la diskon de la iPod."
  },
- "cancelledNote": "Nuligite. Nenio ŝanĝiĝis.",
+ "cancelledNote": {
+  "mac": "Nuligite. Nenio ŝanĝiĝis.",
+  "windows": "Nuligite. Nenio ŝanĝiĝis.",
+  "linux": "Nuligite. Nenio ŝanĝiĝis. Se vi ankoraŭ ne agordis pasvorton por ĉi tiu konto, kiel ĉe nova Steam Deck, malfermu Konsole kaj tajpu passwd."
+ },
  "resultHead": "Rezultoj de la kontrolo",
  "resultRaw": "La plena raporto",
- "cancelled": "La kontrolo estis nuligita. Nenio estis legita.",
+ "cancelled": {
+  "mac": "La kontrolo estis nuligita. Nenio estis legita.",
+  "windows": "La kontrolo estis nuligita. Nenio estis legita.",
+  "linux": "La kontrolo estis nuligita. Nenio estis legita. Se vi ankoraŭ ne agordis pasvorton por ĉi tiu konto, kiel ĉe nova Steam Deck, malfermu Konsole kaj tajpu passwd."
+ },
  "failed": "La kontrolo malsukcesis: {error}",
  "rows": {
   "model": "Modelo",
@@ -318,7 +326,11 @@ I18N.add("eo", {
   },
   "not_allowed": {
    "head": "La pasvorto ne estis akceptita",
-   "text": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis."
+   "text": {
+    "mac": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis.",
+    "windows": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis.",
+    "linux": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis. Se vi ankoraŭ ne agordis pasvorton por ĉi tiu konto, kiel ĉe nova Steam Deck, malfermu Konsole kaj tajpu passwd."
+   }
   },
   "no_password": {
    "head": "La sistemo ne povis peti vian pasvorton",

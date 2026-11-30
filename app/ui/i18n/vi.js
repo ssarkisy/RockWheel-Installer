@@ -99,10 +99,18 @@ I18N.add("vi", {
   "windows": "Windows sẽ hỏi quyền của bạn một lần, để kiểm tra ổ đĩa của iPod.",
   "linux": "Hệ thống sẽ hỏi mật khẩu của bạn để mở ổ đĩa của iPod."
  },
- "cancelledNote": "Đã hủy. Không có gì thay đổi.",
+ "cancelledNote": {
+  "mac": "Đã hủy. Không có gì thay đổi.",
+  "windows": "Đã hủy. Không có gì thay đổi.",
+  "linux": "Đã hủy. Không có gì thay đổi. Nếu bạn chưa đặt mật khẩu cho tài khoản này, như trên một Steam Deck mới, hãy mở Konsole rồi gõ passwd."
+ },
  "resultHead": "Kết quả kiểm tra",
  "resultRaw": "Báo cáo đầy đủ",
- "cancelled": "Đã hủy kiểm tra. Không đọc gì cả.",
+ "cancelled": {
+  "mac": "Đã hủy kiểm tra. Không đọc gì cả.",
+  "windows": "Đã hủy kiểm tra. Không đọc gì cả.",
+  "linux": "Đã hủy kiểm tra. Không đọc gì cả. Nếu bạn chưa đặt mật khẩu cho tài khoản này, như trên một Steam Deck mới, hãy mở Konsole rồi gõ passwd."
+ },
  "failed": "Kiểm tra không thành công: {error}",
  "rows": {
   "model": "Kiểu máy",
@@ -318,7 +326,11 @@ I18N.add("vi", {
   },
   "not_allowed": {
    "head": "Mật khẩu không được chấp nhận",
-   "text": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi."
+   "text": {
+    "mac": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi.",
+    "windows": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi.",
+    "linux": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi. Nếu bạn chưa đặt mật khẩu cho tài khoản này, như trên một Steam Deck mới, hãy mở Konsole rồi gõ passwd."
+   }
   },
   "no_password": {
    "head": "Hệ thống không thể hỏi mật khẩu của bạn",

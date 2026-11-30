@@ -99,10 +99,18 @@ I18N.add("et", {
   "windows": "Windows küsib iPodi ketta kontrollimiseks ühe korra sinu luba.",
   "linux": "Süsteem küsib iPodi ketta avamiseks sinu parooli."
  },
- "cancelledNote": "Tühistatud. Midagi ei muudetud.",
+ "cancelledNote": {
+  "mac": "Tühistatud. Midagi ei muudetud.",
+  "windows": "Tühistatud. Midagi ei muudetud.",
+  "linux": "Tühistatud. Midagi ei muudetud. Kui sa pole sellele kontole veel parooli määranud, nagu uues Steam Deckis, ava Konsole ja sisesta passwd."
+ },
  "resultHead": "Kontrolli tulemused",
  "resultRaw": "Täielik aruanne",
- "cancelled": "Kontroll tühistati. Midagi ei loetud.",
+ "cancelled": {
+  "mac": "Kontroll tühistati. Midagi ei loetud.",
+  "windows": "Kontroll tühistati. Midagi ei loetud.",
+  "linux": "Kontroll tühistati. Midagi ei loetud. Kui sa pole sellele kontole veel parooli määranud, nagu uues Steam Deckis, ava Konsole ja sisesta passwd."
+ },
  "failed": "Kontroll nurjus: {error}",
  "rows": {
   "model": "Mudel",
@@ -318,7 +326,11 @@ I18N.add("et", {
   },
   "not_allowed": {
    "head": "Parooli ei aktsepteeritud",
-   "text": "iPodi ketta lugemiseks ja ettevalmistamiseks on vaja administraatori parooli. Midagi ei muudetud."
+   "text": {
+    "mac": "iPodi ketta lugemiseks ja ettevalmistamiseks on vaja administraatori parooli. Midagi ei muudetud.",
+    "windows": "iPodi ketta lugemiseks ja ettevalmistamiseks on vaja administraatori parooli. Midagi ei muudetud.",
+    "linux": "iPodi ketta lugemiseks ja ettevalmistamiseks on vaja administraatori parooli. Midagi ei muudetud. Kui sa pole sellele kontole veel parooli määranud, nagu uues Steam Deckis, ava Konsole ja sisesta passwd."
+   }
   },
   "no_password": {
    "head": "Süsteem ei saanud sinu parooli küsida",

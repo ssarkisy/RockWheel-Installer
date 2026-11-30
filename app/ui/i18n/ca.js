@@ -99,10 +99,18 @@ I18N.add("ca", {
   "windows": "El Windows demana permís una vegada, per comprovar el disc de l’iPod.",
   "linux": "El sistema demana la contrasenya per obrir el disc de l’iPod."
  },
- "cancelledNote": "Cancel·lat. No s’ha canviat res.",
+ "cancelledNote": {
+  "mac": "Cancel·lat. No s’ha canviat res.",
+  "windows": "Cancel·lat. No s’ha canviat res.",
+  "linux": "Cancel·lat. No s’ha canviat res. Si encara no heu posat cap contrasenya a aquest compte, com en una Steam Deck nova, obriu Konsole i escriviu passwd."
+ },
  "resultHead": "Resultats de la comprovació",
  "resultRaw": "L’informe complet",
- "cancelled": "S’ha cancel·lat la comprovació. No s’ha llegit res.",
+ "cancelled": {
+  "mac": "S’ha cancel·lat la comprovació. No s’ha llegit res.",
+  "windows": "S’ha cancel·lat la comprovació. No s’ha llegit res.",
+  "linux": "S’ha cancel·lat la comprovació. No s’ha llegit res. Si encara no heu posat cap contrasenya a aquest compte, com en una Steam Deck nova, obriu Konsole i escriviu passwd."
+ },
  "failed": "La comprovació ha fallat: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("ca", {
   },
   "not_allowed": {
    "head": "No s’ha acceptat la contrasenya",
-   "text": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res."
+   "text": {
+    "mac": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res.",
+    "windows": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res.",
+    "linux": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res. Si encara no heu posat cap contrasenya a aquest compte, com en una Steam Deck nova, obriu Konsole i escriviu passwd."
+   }
   },
   "no_password": {
    "head": "El sistema no ha pogut demanar la contrasenya",

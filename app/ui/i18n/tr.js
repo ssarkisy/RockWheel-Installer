@@ -99,10 +99,18 @@ I18N.add("tr", {
   "windows": "Windows, iPod'un diskini denetlemek için izninizi bir kez ister.",
   "linux": "Sistem, iPod'un diskini açmak için parolanızı ister."
  },
- "cancelledNote": "İptal edildi. Hiçbir şey değişmedi.",
+ "cancelledNote": {
+  "mac": "İptal edildi. Hiçbir şey değişmedi.",
+  "windows": "İptal edildi. Hiçbir şey değişmedi.",
+  "linux": "İptal edildi. Hiçbir şey değişmedi. Bu hesaba henüz parola belirlemediyseniz (yeni bir Steam Deck'te olduğu gibi), Konsole'u açıp passwd yazın."
+ },
  "resultHead": "Denetim sonuçları",
  "resultRaw": "Tam rapor",
- "cancelled": "Denetim iptal edildi. Hiçbir şey okunmadı.",
+ "cancelled": {
+  "mac": "Denetim iptal edildi. Hiçbir şey okunmadı.",
+  "windows": "Denetim iptal edildi. Hiçbir şey okunmadı.",
+  "linux": "Denetim iptal edildi. Hiçbir şey okunmadı. Bu hesaba henüz parola belirlemediyseniz (yeni bir Steam Deck'te olduğu gibi), Konsole'u açıp passwd yazın."
+ },
  "failed": "Denetim başarısız oldu: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("tr", {
   },
   "not_allowed": {
    "head": "Parola kabul edilmedi",
-   "text": "iPod'un diskini okumak ve hazırlamak için bir yöneticinin parolası gerekir. Hiçbir şey değişmedi."
+   "text": {
+    "mac": "iPod'un diskini okumak ve hazırlamak için bir yöneticinin parolası gerekir. Hiçbir şey değişmedi.",
+    "windows": "iPod'un diskini okumak ve hazırlamak için bir yöneticinin parolası gerekir. Hiçbir şey değişmedi.",
+    "linux": "iPod'un diskini okumak ve hazırlamak için bir yöneticinin parolası gerekir. Hiçbir şey değişmedi. Bu hesaba henüz parola belirlemediyseniz (yeni bir Steam Deck'te olduğu gibi), Konsole'u açıp passwd yazın."
+   }
   },
   "no_password": {
    "head": "Sistem parolanızı isteyemedi",

@@ -438,7 +438,7 @@ function render(v) {
   const refused = ejectNote && st.ipod && ejectNote.key === ipodKey(st) ? ejectNote.text : "";
   const noteEl = $("note");
   noteEl.classList.toggle("warn", !!refused || (st.kind === "one" && ["unreadable", "unfinished"].includes(st.installed.kind)));
-  noteEl.textContent = refused || (note && S[note]) || text;
+  noteEl.textContent = refused || (note && per(S[note])) || text;
   // a change the next run makes: games added, or games there taken off
   const pending = gamesChoice();
   const change = pending === "add" ? S.options.games.pendingOn : pending === "remove" && gamesOnIpod() ? S.options.games.pendingOff : "";
@@ -602,7 +602,8 @@ function showResult(res) {
   setText("result-raw-label", S.resultRaw);
   const r = S.rows;
   if (res.kind === "cancelled") {
-    row(dl, "", S.cancelled);
+    // Linux adds how to set a password (a new Steam Deck's account has none)
+    row(dl, "", per(S.cancelled));
     show("result-details", false);
   } else if (res.kind === "failed") {
     row(dl, "", S.failed(res.error), true);

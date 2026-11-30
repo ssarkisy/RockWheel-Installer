@@ -99,10 +99,18 @@ I18N.add("lt", {
   "windows": "„Windows“ vieną kartą paprašys jūsų leidimo, kad patikrintų iPod diską.",
   "linux": "Sistema paprašys jūsų slaptažodžio, kad atvertų iPod diską."
  },
- "cancelledNote": "Atšaukta. Niekas nepakeista.",
+ "cancelledNote": {
+  "mac": "Atšaukta. Niekas nepakeista.",
+  "windows": "Atšaukta. Niekas nepakeista.",
+  "linux": "Atšaukta. Niekas nepakeista. Jei šiai paskyrai dar nenustatėte slaptažodžio, kaip naujame „Steam Deck“, atverkite „Konsole“ ir įveskite passwd."
+ },
  "resultHead": "Tikrinimo rezultatai",
  "resultRaw": "Visa ataskaita",
- "cancelled": "Tikrinimas atšauktas. Niekas nenuskaityta.",
+ "cancelled": {
+  "mac": "Tikrinimas atšauktas. Niekas nenuskaityta.",
+  "windows": "Tikrinimas atšauktas. Niekas nenuskaityta.",
+  "linux": "Tikrinimas atšauktas. Niekas nenuskaityta. Jei šiai paskyrai dar nenustatėte slaptažodžio, kaip naujame „Steam Deck“, atverkite „Konsole“ ir įveskite passwd."
+ },
  "failed": "Tikrinimas nepavyko: {error}",
  "rows": {
   "model": "Modelis",
@@ -318,7 +326,11 @@ I18N.add("lt", {
   },
   "not_allowed": {
    "head": "Slaptažodis nepriimtas",
-   "text": "iPod diskui nuskaityti ir paruošti reikia administratoriaus slaptažodžio. Niekas nepakeista."
+   "text": {
+    "mac": "iPod diskui nuskaityti ir paruošti reikia administratoriaus slaptažodžio. Niekas nepakeista.",
+    "windows": "iPod diskui nuskaityti ir paruošti reikia administratoriaus slaptažodžio. Niekas nepakeista.",
+    "linux": "iPod diskui nuskaityti ir paruošti reikia administratoriaus slaptažodžio. Niekas nepakeista. Jei šiai paskyrai dar nenustatėte slaptažodžio, kaip naujame „Steam Deck“, atverkite „Konsole“ ir įveskite passwd."
+   }
   },
   "no_password": {
    "head": "Sistema negalėjo paprašyti jūsų slaptažodžio",

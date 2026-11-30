@@ -99,10 +99,18 @@ I18N.add("ro", {
   "windows": "Windows îți cere permisiunea o dată, pentru a verifica discul iPodului.",
   "linux": "Sistemul îți cere parola pentru a deschide discul iPodului."
  },
- "cancelledNote": "Anulat. Nu s-a schimbat nimic.",
+ "cancelledNote": {
+  "mac": "Anulat. Nu s-a schimbat nimic.",
+  "windows": "Anulat. Nu s-a schimbat nimic.",
+  "linux": "Anulat. Nu s-a schimbat nimic. Dacă nu ai setat încă o parolă pentru acest cont, ca pe un Steam Deck nou, deschide Konsole și tastează passwd."
+ },
  "resultHead": "Rezultatele verificării",
  "resultRaw": "Raportul complet",
- "cancelled": "Verificarea a fost anulată. Nu s-a citit nimic.",
+ "cancelled": {
+  "mac": "Verificarea a fost anulată. Nu s-a citit nimic.",
+  "windows": "Verificarea a fost anulată. Nu s-a citit nimic.",
+  "linux": "Verificarea a fost anulată. Nu s-a citit nimic. Dacă nu ai setat încă o parolă pentru acest cont, ca pe un Steam Deck nou, deschide Konsole și tastează passwd."
+ },
  "failed": "Verificarea a eșuat: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("ro", {
   },
   "not_allowed": {
    "head": "Parola nu a fost acceptată",
-   "text": "Pentru a citi și pregăti discul iPodului e nevoie de parola unui administrator. Nu s-a schimbat nimic."
+   "text": {
+    "mac": "Pentru a citi și pregăti discul iPodului e nevoie de parola unui administrator. Nu s-a schimbat nimic.",
+    "windows": "Pentru a citi și pregăti discul iPodului e nevoie de parola unui administrator. Nu s-a schimbat nimic.",
+    "linux": "Pentru a citi și pregăti discul iPodului e nevoie de parola unui administrator. Nu s-a schimbat nimic. Dacă nu ai setat încă o parolă pentru acest cont, ca pe un Steam Deck nou, deschide Konsole și tastează passwd."
+   }
   },
   "no_password": {
    "head": "Sistemul nu a putut să-ți ceară parola",

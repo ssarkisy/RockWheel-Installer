@@ -99,10 +99,18 @@ I18N.add("nn", {
   "windows": "Windows ber om løyve éin gong, for å sjekke disken til iPod-en.",
   "linux": "Systemet ber om passordet ditt for å opne disken til iPod-en."
  },
- "cancelledNote": "Avbrote. Ingenting vart endra.",
+ "cancelledNote": {
+  "mac": "Avbrote. Ingenting vart endra.",
+  "windows": "Avbrote. Ingenting vart endra.",
+  "linux": "Avbrote. Ingenting vart endra. Om du ikkje har sett eit passord for denne kontoen enno, som på ein ny Steam Deck, opne Konsole og skriv passwd."
+ },
  "resultHead": "Resultat av sjekken",
  "resultRaw": "Den fullstendige rapporten",
- "cancelled": "Sjekken vart avbroten. Ingenting vart lese.",
+ "cancelled": {
+  "mac": "Sjekken vart avbroten. Ingenting vart lese.",
+  "windows": "Sjekken vart avbroten. Ingenting vart lese.",
+  "linux": "Sjekken vart avbroten. Ingenting vart lese. Om du ikkje har sett eit passord for denne kontoen enno, som på ein ny Steam Deck, opne Konsole og skriv passwd."
+ },
  "failed": "Sjekken mislukkast: {error}",
  "rows": {
   "model": "Modell",
@@ -318,7 +326,11 @@ I18N.add("nn", {
   },
   "not_allowed": {
    "head": "Passordet vart ikkje godteke",
-   "text": "Det trengst passordet til ein administrator for å lese og klargjere disken til iPod-en. Ingenting vart endra."
+   "text": {
+    "mac": "Det trengst passordet til ein administrator for å lese og klargjere disken til iPod-en. Ingenting vart endra.",
+    "windows": "Det trengst passordet til ein administrator for å lese og klargjere disken til iPod-en. Ingenting vart endra.",
+    "linux": "Det trengst passordet til ein administrator for å lese og klargjere disken til iPod-en. Ingenting vart endra. Om du ikkje har sett eit passord for denne kontoen enno, som på ein ny Steam Deck, opne Konsole og skriv passwd."
+   }
   },
   "no_password": {
    "head": "Systemet kunne ikkje be om passordet ditt",

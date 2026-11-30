@@ -99,10 +99,18 @@ I18N.add("de", {
   "windows": "Windows fragt einmal nach Ihrer Erlaubnis, um die Festplatte des iPod zu prüfen.",
   "linux": "Das System fragt nach Ihrem Passwort, um die Festplatte des iPod zu öffnen."
  },
- "cancelledNote": "Abgebrochen. Nichts wurde geändert.",
+ "cancelledNote": {
+  "mac": "Abgebrochen. Nichts wurde geändert.",
+  "windows": "Abgebrochen. Nichts wurde geändert.",
+  "linux": "Abgebrochen. Nichts wurde geändert. Falls Sie für dieses Konto noch kein Passwort festgelegt haben, wie auf einem neuen Steam Deck, öffnen Sie Konsole und geben Sie passwd ein."
+ },
  "resultHead": "Prüfergebnisse",
  "resultRaw": "Der vollständige Bericht",
- "cancelled": "Die Prüfung wurde abgebrochen. Nichts wurde gelesen.",
+ "cancelled": {
+  "mac": "Die Prüfung wurde abgebrochen. Nichts wurde gelesen.",
+  "windows": "Die Prüfung wurde abgebrochen. Nichts wurde gelesen.",
+  "linux": "Die Prüfung wurde abgebrochen. Nichts wurde gelesen. Falls Sie für dieses Konto noch kein Passwort festgelegt haben, wie auf einem neuen Steam Deck, öffnen Sie Konsole und geben Sie passwd ein."
+ },
  "failed": "Die Prüfung ist fehlgeschlagen: {error}",
  "rows": {
   "model": "Modell",
@@ -318,7 +326,11 @@ I18N.add("de", {
   },
   "not_allowed": {
    "head": "Das Passwort wurde nicht akzeptiert",
-   "text": "Zum Lesen und Vorbereiten der Festplatte des iPod ist ein Administratorpasswort nötig. Nichts wurde geändert."
+   "text": {
+    "mac": "Zum Lesen und Vorbereiten der Festplatte des iPod ist ein Administratorpasswort nötig. Nichts wurde geändert.",
+    "windows": "Zum Lesen und Vorbereiten der Festplatte des iPod ist ein Administratorpasswort nötig. Nichts wurde geändert.",
+    "linux": "Zum Lesen und Vorbereiten der Festplatte des iPod ist ein Administratorpasswort nötig. Nichts wurde geändert. Falls Sie für dieses Konto noch kein Passwort festgelegt haben, wie auf einem neuen Steam Deck, öffnen Sie Konsole und geben Sie passwd ein."
+   }
   },
   "no_password": {
    "head": "Das System konnte nicht nach Ihrem Passwort fragen",

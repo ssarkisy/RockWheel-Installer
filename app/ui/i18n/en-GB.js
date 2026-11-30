@@ -99,10 +99,18 @@ I18N.add("en-GB", {
   "windows": "Windows asks for permission once, to check the iPod’s disk.",
   "linux": "The system asks for your password to open the iPod’s disk."
  },
- "cancelledNote": "Cancelled. Nothing was changed.",
+ "cancelledNote": {
+  "mac": "Cancelled. Nothing was changed.",
+  "windows": "Cancelled. Nothing was changed.",
+  "linux": "Cancelled. Nothing was changed. If you haven’t set a password for this account yet, as on a new Steam Deck, open Konsole and type passwd."
+ },
  "resultHead": "Check results",
  "resultRaw": "The full report",
- "cancelled": "Checking was cancelled. Nothing was read.",
+ "cancelled": {
+  "mac": "Checking was cancelled. Nothing was read.",
+  "windows": "Checking was cancelled. Nothing was read.",
+  "linux": "Checking was cancelled. Nothing was read. If you haven’t set a password for this account yet, as on a new Steam Deck, open Konsole and type passwd."
+ },
  "failed": "Checking failed: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("en-GB", {
   },
   "not_allowed": {
    "head": "The password wasn’t accepted",
-   "text": "An administrator’s password is needed to read and prepare the iPod’s disk. Nothing was changed."
+   "text": {
+    "mac": "An administrator’s password is needed to read and prepare the iPod’s disk. Nothing was changed.",
+    "windows": "An administrator’s password is needed to read and prepare the iPod’s disk. Nothing was changed.",
+    "linux": "An administrator’s password is needed to read and prepare the iPod’s disk. Nothing was changed. If you haven’t set a password for this account yet, as on a new Steam Deck, open Konsole and type passwd."
+   }
   },
   "no_password": {
    "head": "The system couldn’t ask for your password",

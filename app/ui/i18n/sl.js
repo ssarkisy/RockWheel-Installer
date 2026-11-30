@@ -99,10 +99,18 @@ I18N.add("sl", {
   "windows": "Windows enkrat zahteva vaše dovoljenje, da preveri disk iPoda.",
   "linux": "Sistem zahteva vaše geslo, da odpre disk iPoda."
  },
- "cancelledNote": "Preklicano. Nič ni bilo spremenjeno.",
+ "cancelledNote": {
+  "mac": "Preklicano. Nič ni bilo spremenjeno.",
+  "windows": "Preklicano. Nič ni bilo spremenjeno.",
+  "linux": "Preklicano. Nič ni bilo spremenjeno. Če za ta račun še niste nastavili gesla, kot na novem Steam Decku, odprite Konsole in vpišite passwd."
+ },
  "resultHead": "Rezultati preverjanja",
  "resultRaw": "Celotno poročilo",
- "cancelled": "Preverjanje je bilo preklicano. Nič ni bilo prebrano.",
+ "cancelled": {
+  "mac": "Preverjanje je bilo preklicano. Nič ni bilo prebrano.",
+  "windows": "Preverjanje je bilo preklicano. Nič ni bilo prebrano.",
+  "linux": "Preverjanje je bilo preklicano. Nič ni bilo prebrano. Če za ta račun še niste nastavili gesla, kot na novem Steam Decku, odprite Konsole in vpišite passwd."
+ },
  "failed": "Preverjanje ni uspelo: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("sl", {
   },
   "not_allowed": {
    "head": "Geslo ni bilo sprejeto",
-   "text": "Za branje in pripravo diska iPoda je potrebno geslo skrbnika. Nič ni bilo spremenjeno."
+   "text": {
+    "mac": "Za branje in pripravo diska iPoda je potrebno geslo skrbnika. Nič ni bilo spremenjeno.",
+    "windows": "Za branje in pripravo diska iPoda je potrebno geslo skrbnika. Nič ni bilo spremenjeno.",
+    "linux": "Za branje in pripravo diska iPoda je potrebno geslo skrbnika. Nič ni bilo spremenjeno. Če za ta račun še niste nastavili gesla, kot na novem Steam Decku, odprite Konsole in vpišite passwd."
+   }
   },
   "no_password": {
    "head": "Sistem ni mogel zahtevati vašega gesla",

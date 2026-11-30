@@ -99,10 +99,18 @@ I18N.add("it", {
   "windows": "Windows ti chiede il permesso una volta, per controllare il disco dell’iPod.",
   "linux": "Il sistema chiede la tua password per aprire il disco dell’iPod."
  },
- "cancelledNote": "Annullato. Non è stato modificato nulla.",
+ "cancelledNote": {
+  "mac": "Annullato. Non è stato modificato nulla.",
+  "windows": "Annullato. Non è stato modificato nulla.",
+  "linux": "Annullato. Non è stato modificato nulla. Se non hai ancora impostato una password per questo account, come su uno Steam Deck nuovo, apri Konsole e digita passwd."
+ },
  "resultHead": "Risultati del controllo",
  "resultRaw": "Il rapporto completo",
- "cancelled": "Il controllo è stato annullato. Non è stato letto nulla.",
+ "cancelled": {
+  "mac": "Il controllo è stato annullato. Non è stato letto nulla.",
+  "windows": "Il controllo è stato annullato. Non è stato letto nulla.",
+  "linux": "Il controllo è stato annullato. Non è stato letto nulla. Se non hai ancora impostato una password per questo account, come su uno Steam Deck nuovo, apri Konsole e digita passwd."
+ },
  "failed": "Il controllo non è riuscito: {error}",
  "rows": {
   "model": "Modello",
@@ -318,7 +326,11 @@ I18N.add("it", {
   },
   "not_allowed": {
    "head": "La password non è stata accettata",
-   "text": "Per leggere e preparare il disco dell’iPod serve la password di un amministratore. Non è stato modificato nulla."
+   "text": {
+    "mac": "Per leggere e preparare il disco dell’iPod serve la password di un amministratore. Non è stato modificato nulla.",
+    "windows": "Per leggere e preparare il disco dell’iPod serve la password di un amministratore. Non è stato modificato nulla.",
+    "linux": "Per leggere e preparare il disco dell’iPod serve la password di un amministratore. Non è stato modificato nulla. Se non hai ancora impostato una password per questo account, come su uno Steam Deck nuovo, apri Konsole e digita passwd."
+   }
   },
   "no_password": {
    "head": "Il sistema non è riuscito a chiedere la tua password",

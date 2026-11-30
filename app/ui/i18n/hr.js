@@ -99,10 +99,18 @@ I18N.add("hr", {
   "windows": "Windows jednom traži vaše dopuštenje kako bi provjerio disk iPoda.",
   "linux": "Sustav traži vašu lozinku kako bi otvorio disk iPoda."
  },
- "cancelledNote": "Otkazano. Ništa nije promijenjeno.",
+ "cancelledNote": {
+  "mac": "Otkazano. Ništa nije promijenjeno.",
+  "windows": "Otkazano. Ništa nije promijenjeno.",
+  "linux": "Otkazano. Ništa nije promijenjeno. Ako za ovaj račun još niste postavili lozinku, kao na novom Steam Decku, otvorite Konsole i upišite passwd."
+ },
  "resultHead": "Rezultati provjere",
  "resultRaw": "Cijelo izvješće",
- "cancelled": "Provjera je otkazana. Ništa nije pročitano.",
+ "cancelled": {
+  "mac": "Provjera je otkazana. Ništa nije pročitano.",
+  "windows": "Provjera je otkazana. Ništa nije pročitano.",
+  "linux": "Provjera je otkazana. Ništa nije pročitano. Ako za ovaj račun još niste postavili lozinku, kao na novom Steam Decku, otvorite Konsole i upišite passwd."
+ },
  "failed": "Provjera nije uspjela: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("hr", {
   },
   "not_allowed": {
    "head": "Lozinka nije prihvaćena",
-   "text": "Za čitanje i pripremu diska iPoda potrebna je lozinka administratora. Ništa nije promijenjeno."
+   "text": {
+    "mac": "Za čitanje i pripremu diska iPoda potrebna je lozinka administratora. Ništa nije promijenjeno.",
+    "windows": "Za čitanje i pripremu diska iPoda potrebna je lozinka administratora. Ništa nije promijenjeno.",
+    "linux": "Za čitanje i pripremu diska iPoda potrebna je lozinka administratora. Ništa nije promijenjeno. Ako za ovaj račun još niste postavili lozinku, kao na novom Steam Decku, otvorite Konsole i upišite passwd."
+   }
   },
   "no_password": {
    "head": "Sustav nije mogao zatražiti vašu lozinku",

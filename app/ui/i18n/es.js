@@ -99,10 +99,18 @@ I18N.add("es", {
   "windows": "Windows te pide permiso una vez, para comprobar el disco del iPod.",
   "linux": "El sistema te pide la contraseña para abrir el disco del iPod."
  },
- "cancelledNote": "Cancelado. No se ha cambiado nada.",
+ "cancelledNote": {
+  "mac": "Cancelado. No se ha cambiado nada.",
+  "windows": "Cancelado. No se ha cambiado nada.",
+  "linux": "Cancelado. No se ha cambiado nada. Si aún no has puesto contraseña a esta cuenta, como en una Steam Deck nueva, abre Konsole y escribe passwd."
+ },
  "resultHead": "Resultados de la comprobación",
  "resultRaw": "El informe completo",
- "cancelled": "Se canceló la comprobación. No se ha leído nada.",
+ "cancelled": {
+  "mac": "Se canceló la comprobación. No se ha leído nada.",
+  "windows": "Se canceló la comprobación. No se ha leído nada.",
+  "linux": "Se canceló la comprobación. No se ha leído nada. Si aún no has puesto contraseña a esta cuenta, como en una Steam Deck nueva, abre Konsole y escribe passwd."
+ },
  "failed": "La comprobación ha fallado: {error}",
  "rows": {
   "model": "Modelo",
@@ -318,7 +326,11 @@ I18N.add("es", {
   },
   "not_allowed": {
    "head": "No se aceptó la contraseña",
-   "text": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada."
+   "text": {
+    "mac": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada.",
+    "windows": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada.",
+    "linux": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada. Si aún no has puesto contraseña a esta cuenta, como en una Steam Deck nueva, abre Konsole y escribe passwd."
+   }
   },
   "no_password": {
    "head": "El sistema no ha podido pedirte la contraseña",

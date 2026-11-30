@@ -99,10 +99,18 @@ I18N.add("fi", {
   "windows": "Windows kysyy lupaa kerran tarkistaakseen iPodin levyn.",
   "linux": "Järjestelmä kysyy salasanaasi avatakseen iPodin levyn."
  },
- "cancelledNote": "Peruttu. Mitään ei muutettu.",
+ "cancelledNote": {
+  "mac": "Peruttu. Mitään ei muutettu.",
+  "windows": "Peruttu. Mitään ei muutettu.",
+  "linux": "Peruttu. Mitään ei muutettu. Jos et ole vielä asettanut tälle tilille salasanaa, kuten uudessa Steam Deckissä, avaa Konsole ja kirjoita passwd."
+ },
  "resultHead": "Tarkistuksen tulokset",
  "resultRaw": "Koko raportti",
- "cancelled": "Tarkistus peruttiin. Mitään ei luettu.",
+ "cancelled": {
+  "mac": "Tarkistus peruttiin. Mitään ei luettu.",
+  "windows": "Tarkistus peruttiin. Mitään ei luettu.",
+  "linux": "Tarkistus peruttiin. Mitään ei luettu. Jos et ole vielä asettanut tälle tilille salasanaa, kuten uudessa Steam Deckissä, avaa Konsole ja kirjoita passwd."
+ },
  "failed": "Tarkistus epäonnistui: {error}",
  "rows": {
   "model": "Malli",
@@ -318,7 +326,11 @@ I18N.add("fi", {
   },
   "not_allowed": {
    "head": "Salasanaa ei hyväksytty",
-   "text": "iPodin levyn lukemiseen ja valmisteluun tarvitaan ylläpitäjän salasana. Mitään ei muutettu."
+   "text": {
+    "mac": "iPodin levyn lukemiseen ja valmisteluun tarvitaan ylläpitäjän salasana. Mitään ei muutettu.",
+    "windows": "iPodin levyn lukemiseen ja valmisteluun tarvitaan ylläpitäjän salasana. Mitään ei muutettu.",
+    "linux": "iPodin levyn lukemiseen ja valmisteluun tarvitaan ylläpitäjän salasana. Mitään ei muutettu. Jos et ole vielä asettanut tälle tilille salasanaa, kuten uudessa Steam Deckissä, avaa Konsole ja kirjoita passwd."
+   }
   },
   "no_password": {
    "head": "Järjestelmä ei voinut kysyä salasanaasi",

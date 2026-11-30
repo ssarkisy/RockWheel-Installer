@@ -99,10 +99,18 @@ I18N.add("pl", {
   "windows": "Windows raz poprosi o pozwolenie, aby sprawdzić dysk iPoda.",
   "linux": "System poprosi o hasło, aby otworzyć dysk iPoda."
  },
- "cancelledNote": "Anulowano. Nic nie zostało zmienione.",
+ "cancelledNote": {
+  "mac": "Anulowano. Nic nie zostało zmienione.",
+  "windows": "Anulowano. Nic nie zostało zmienione.",
+  "linux": "Anulowano. Nic nie zostało zmienione. Jeśli to konto nie ma jeszcze hasła, jak na nowym Steam Decku, otwórz Konsole i wpisz passwd."
+ },
  "resultHead": "Wyniki sprawdzenia",
  "resultRaw": "Pełny raport",
- "cancelled": "Sprawdzanie zostało anulowane. Nic nie zostało odczytane.",
+ "cancelled": {
+  "mac": "Sprawdzanie zostało anulowane. Nic nie zostało odczytane.",
+  "windows": "Sprawdzanie zostało anulowane. Nic nie zostało odczytane.",
+  "linux": "Sprawdzanie zostało anulowane. Nic nie zostało odczytane. Jeśli to konto nie ma jeszcze hasła, jak na nowym Steam Decku, otwórz Konsole i wpisz passwd."
+ },
  "failed": "Sprawdzanie nie powiodło się: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("pl", {
   },
   "not_allowed": {
    "head": "Hasło nie zostało przyjęte",
-   "text": "Do odczytu i przygotowania dysku iPoda potrzebne jest hasło administratora. Nic nie zostało zmienione."
+   "text": {
+    "mac": "Do odczytu i przygotowania dysku iPoda potrzebne jest hasło administratora. Nic nie zostało zmienione.",
+    "windows": "Do odczytu i przygotowania dysku iPoda potrzebne jest hasło administratora. Nic nie zostało zmienione.",
+    "linux": "Do odczytu i przygotowania dysku iPoda potrzebne jest hasło administratora. Nic nie zostało zmienione. Jeśli to konto nie ma jeszcze hasła, jak na nowym Steam Decku, otwórz Konsole i wpisz passwd."
+   }
   },
   "no_password": {
    "head": "System nie mógł poprosić o hasło",

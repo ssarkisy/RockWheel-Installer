@@ -99,10 +99,18 @@ I18N.add("eu", {
   "windows": "Windows-ek behin eskatzen dizu baimena, iPodaren diskoa egiaztatzeko.",
   "linux": "Sistemak pasahitza eskatzen dizu iPodaren diskoa irekitzeko."
  },
- "cancelledNote": "Bertan behera utzi da. Ez da ezer aldatu.",
+ "cancelledNote": {
+  "mac": "Bertan behera utzi da. Ez da ezer aldatu.",
+  "windows": "Bertan behera utzi da. Ez da ezer aldatu.",
+  "linux": "Bertan behera utzi da. Ez da ezer aldatu. Kontu honi oraindik pasahitzik jarri ez badiozu, Steam Deck berri batean bezala, ireki Konsole eta idatzi passwd."
+ },
  "resultHead": "Egiaztapenaren emaitzak",
  "resultRaw": "Txosten osoa",
- "cancelled": "Egiaztapena bertan behera utzi da. Ez da ezer irakurri.",
+ "cancelled": {
+  "mac": "Egiaztapena bertan behera utzi da. Ez da ezer irakurri.",
+  "windows": "Egiaztapena bertan behera utzi da. Ez da ezer irakurri.",
+  "linux": "Egiaztapena bertan behera utzi da. Ez da ezer irakurri. Kontu honi oraindik pasahitzik jarri ez badiozu, Steam Deck berri batean bezala, ireki Konsole eta idatzi passwd."
+ },
  "failed": "Egiaztapenak huts egin du: {error}",
  "rows": {
   "model": "Modeloa",
@@ -318,7 +326,11 @@ I18N.add("eu", {
   },
   "not_allowed": {
    "head": "Pasahitza ez da onartu",
-   "text": "Administratzaile baten pasahitza behar da iPodaren diskoa irakurri eta prestatzeko. Ez da ezer aldatu."
+   "text": {
+    "mac": "Administratzaile baten pasahitza behar da iPodaren diskoa irakurri eta prestatzeko. Ez da ezer aldatu.",
+    "windows": "Administratzaile baten pasahitza behar da iPodaren diskoa irakurri eta prestatzeko. Ez da ezer aldatu.",
+    "linux": "Administratzaile baten pasahitza behar da iPodaren diskoa irakurri eta prestatzeko. Ez da ezer aldatu. Kontu honi oraindik pasahitzik jarri ez badiozu, Steam Deck berri batean bezala, ireki Konsole eta idatzi passwd."
+   }
   },
   "no_password": {
    "head": "Sistemak ezin izan dizu pasahitza eskatu",

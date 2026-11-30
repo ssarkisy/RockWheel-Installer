@@ -99,10 +99,18 @@ I18N.add("nl", {
   "windows": "Windows vraagt één keer om je toestemming, om de schijf van de iPod te controleren.",
   "linux": "Het systeem vraagt om je wachtwoord om de schijf van de iPod te openen."
  },
- "cancelledNote": "Geannuleerd. Er is niets gewijzigd.",
+ "cancelledNote": {
+  "mac": "Geannuleerd. Er is niets gewijzigd.",
+  "windows": "Geannuleerd. Er is niets gewijzigd.",
+  "linux": "Geannuleerd. Er is niets gewijzigd. Heb je voor dit account nog geen wachtwoord ingesteld, zoals op een nieuwe Steam Deck, open dan Konsole en typ passwd."
+ },
  "resultHead": "Resultaten van de controle",
  "resultRaw": "Het volledige rapport",
- "cancelled": "De controle is geannuleerd. Er is niets gelezen.",
+ "cancelled": {
+  "mac": "De controle is geannuleerd. Er is niets gelezen.",
+  "windows": "De controle is geannuleerd. Er is niets gelezen.",
+  "linux": "De controle is geannuleerd. Er is niets gelezen. Heb je voor dit account nog geen wachtwoord ingesteld, zoals op een nieuwe Steam Deck, open dan Konsole en typ passwd."
+ },
  "failed": "De controle is mislukt: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("nl", {
   },
   "not_allowed": {
    "head": "Het wachtwoord is niet geaccepteerd",
-   "text": "Om de schijf van de iPod te lezen en voor te bereiden is het wachtwoord van een beheerder nodig. Er is niets gewijzigd."
+   "text": {
+    "mac": "Om de schijf van de iPod te lezen en voor te bereiden is het wachtwoord van een beheerder nodig. Er is niets gewijzigd.",
+    "windows": "Om de schijf van de iPod te lezen en voor te bereiden is het wachtwoord van een beheerder nodig. Er is niets gewijzigd.",
+    "linux": "Om de schijf van de iPod te lezen en voor te bereiden is het wachtwoord van een beheerder nodig. Er is niets gewijzigd. Heb je voor dit account nog geen wachtwoord ingesteld, zoals op een nieuwe Steam Deck, open dan Konsole en typ passwd."
+   }
   },
   "no_password": {
    "head": "Het systeem kon niet om je wachtwoord vragen",

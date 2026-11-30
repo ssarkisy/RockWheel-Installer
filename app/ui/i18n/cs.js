@@ -99,10 +99,18 @@ I18N.add("cs", {
   "windows": "Windows se jednou zeptají na povolení, aby mohly zkontrolovat disk iPodu.",
   "linux": "Systém se zeptá na vaše heslo, aby otevřel disk iPodu."
  },
- "cancelledNote": "Zrušeno. Nic se nezměnilo.",
+ "cancelledNote": {
+  "mac": "Zrušeno. Nic se nezměnilo.",
+  "windows": "Zrušeno. Nic se nezměnilo.",
+  "linux": "Zrušeno. Nic se nezměnilo. Pokud jste pro tento účet ještě nenastavili heslo, jako na novém Steam Decku, otevřete Konsole a napište passwd."
+ },
  "resultHead": "Výsledky kontroly",
  "resultRaw": "Úplná zpráva",
- "cancelled": "Kontrola byla zrušena. Nic se nečetlo.",
+ "cancelled": {
+  "mac": "Kontrola byla zrušena. Nic se nečetlo.",
+  "windows": "Kontrola byla zrušena. Nic se nečetlo.",
+  "linux": "Kontrola byla zrušena. Nic se nečetlo. Pokud jste pro tento účet ještě nenastavili heslo, jako na novém Steam Decku, otevřete Konsole a napište passwd."
+ },
  "failed": "Kontrola selhala: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("cs", {
   },
   "not_allowed": {
    "head": "Heslo nebylo přijato",
-   "text": "Ke čtení a přípravě disku iPodu je potřeba heslo administrátora. Nic se nezměnilo."
+   "text": {
+    "mac": "Ke čtení a přípravě disku iPodu je potřeba heslo administrátora. Nic se nezměnilo.",
+    "windows": "Ke čtení a přípravě disku iPodu je potřeba heslo administrátora. Nic se nezměnilo.",
+    "linux": "Ke čtení a přípravě disku iPodu je potřeba heslo administrátora. Nic se nezměnilo. Pokud jste pro tento účet ještě nenastavili heslo, jako na novém Steam Decku, otevřete Konsole a napište passwd."
+   }
   },
   "no_password": {
    "head": "Systém se nemohl zeptat na vaše heslo",

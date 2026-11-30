@@ -99,10 +99,18 @@ I18N.add("zh-Hans", {
   "windows": "Windows 会请求一次你的许可，以检查 iPod 的磁盘。",
   "linux": "系统会询问你的密码，以打开 iPod 的磁盘。"
  },
- "cancelledNote": "已取消。没有更改任何内容。",
+ "cancelledNote": {
+  "mac": "已取消。没有更改任何内容。",
+  "windows": "已取消。没有更改任何内容。",
+  "linux": "已取消。没有更改任何内容。如果你还没有为这个账户设置密码（比如新的 Steam Deck），请打开 Konsole 并输入 passwd。"
+ },
  "resultHead": "检查结果",
  "resultRaw": "完整报告",
- "cancelled": "检查已取消。没有读取任何内容。",
+ "cancelled": {
+  "mac": "检查已取消。没有读取任何内容。",
+  "windows": "检查已取消。没有读取任何内容。",
+  "linux": "检查已取消。没有读取任何内容。如果你还没有为这个账户设置密码（比如新的 Steam Deck），请打开 Konsole 并输入 passwd。"
+ },
  "failed": "检查失败：{error}",
  "rows": {
   "model": "型号",
@@ -318,7 +326,11 @@ I18N.add("zh-Hans", {
   },
   "not_allowed": {
    "head": "密码未被接受",
-   "text": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。"
+   "text": {
+    "mac": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。",
+    "windows": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。",
+    "linux": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。如果你还没有为这个账户设置密码（比如新的 Steam Deck），请打开 Konsole 并输入 passwd。"
+   }
   },
   "no_password": {
    "head": "系统无法询问你的密码",

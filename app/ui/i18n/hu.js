@@ -99,10 +99,18 @@ I18N.add("hu", {
   "windows": "A Windows egyszer kér engedélyt az iPod lemezének ellenőrzéséhez.",
   "linux": "A rendszer a jelszavát kéri az iPod lemezének megnyitásához."
  },
- "cancelledNote": "Megszakítva. Semmi sem változott.",
+ "cancelledNote": {
+  "mac": "Megszakítva. Semmi sem változott.",
+  "windows": "Megszakítva. Semmi sem változott.",
+  "linux": "Megszakítva. Semmi sem változott. Ha ehhez a fiókhoz még nem állított be jelszót, mint egy új Steam Decken, nyissa meg a Konsole-t, és írja be: passwd."
+ },
  "resultHead": "Az ellenőrzés eredménye",
  "resultRaw": "A teljes jelentés",
- "cancelled": "Az ellenőrzés megszakadt. Semmit sem olvasott.",
+ "cancelled": {
+  "mac": "Az ellenőrzés megszakadt. Semmit sem olvasott.",
+  "windows": "Az ellenőrzés megszakadt. Semmit sem olvasott.",
+  "linux": "Az ellenőrzés megszakadt. Semmit sem olvasott. Ha ehhez a fiókhoz még nem állított be jelszót, mint egy új Steam Decken, nyissa meg a Konsole-t, és írja be: passwd."
+ },
  "failed": "Az ellenőrzés sikertelen: {error}",
  "rows": {
   "model": "Modell",
@@ -318,7 +326,11 @@ I18N.add("hu", {
   },
   "not_allowed": {
    "head": "A jelszót nem fogadta el",
-   "text": "Az iPod lemezének olvasásához és előkészítéséhez rendszergazdai jelszó kell. Semmi sem változott."
+   "text": {
+    "mac": "Az iPod lemezének olvasásához és előkészítéséhez rendszergazdai jelszó kell. Semmi sem változott.",
+    "windows": "Az iPod lemezének olvasásához és előkészítéséhez rendszergazdai jelszó kell. Semmi sem változott.",
+    "linux": "Az iPod lemezének olvasásához és előkészítéséhez rendszergazdai jelszó kell. Semmi sem változott. Ha ehhez a fiókhoz még nem állított be jelszót, mint egy új Steam Decken, nyissa meg a Konsole-t, és írja be: passwd."
+   }
   },
   "no_password": {
    "head": "A rendszer nem tudta elkérni a jelszavát",

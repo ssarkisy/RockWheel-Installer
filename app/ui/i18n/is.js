@@ -99,10 +99,18 @@ I18N.add("is", {
   "windows": "Windows biður einu sinni um leyfi, til að athuga disk iPodsins.",
   "linux": "Kerfið biður um lykilorðið þitt til að opna disk iPodsins."
  },
- "cancelledNote": "Hætt við. Engu var breytt.",
+ "cancelledNote": {
+  "mac": "Hætt við. Engu var breytt.",
+  "windows": "Hætt við. Engu var breytt.",
+  "linux": "Hætt við. Engu var breytt. Ef þú hefur ekki enn sett lykilorð fyrir þennan aðgang, eins og á nýjum Steam Deck, opnaðu Konsole og sláðu inn passwd."
+ },
  "resultHead": "Niðurstöður athugunar",
  "resultRaw": "Öll skýrslan",
- "cancelled": "Hætt var við athugunina. Ekkert var lesið.",
+ "cancelled": {
+  "mac": "Hætt var við athugunina. Ekkert var lesið.",
+  "windows": "Hætt var við athugunina. Ekkert var lesið.",
+  "linux": "Hætt var við athugunina. Ekkert var lesið. Ef þú hefur ekki enn sett lykilorð fyrir þennan aðgang, eins og á nýjum Steam Deck, opnaðu Konsole og sláðu inn passwd."
+ },
  "failed": "Athugun mistókst: {error}",
  "rows": {
   "model": "Gerð",
@@ -318,7 +326,11 @@ I18N.add("is", {
   },
   "not_allowed": {
    "head": "Aðgangsorðið var ekki samþykkt",
-   "text": "Aðgangsorð kerfisstjóra þarf til að lesa og undirbúa disk iPodsins. Engu var breytt."
+   "text": {
+    "mac": "Aðgangsorð kerfisstjóra þarf til að lesa og undirbúa disk iPodsins. Engu var breytt.",
+    "windows": "Aðgangsorð kerfisstjóra þarf til að lesa og undirbúa disk iPodsins. Engu var breytt.",
+    "linux": "Aðgangsorð kerfisstjóra þarf til að lesa og undirbúa disk iPodsins. Engu var breytt. Ef þú hefur ekki enn sett lykilorð fyrir þennan aðgang, eins og á nýjum Steam Deck, opnaðu Konsole og sláðu inn passwd."
+   }
   },
   "no_password": {
    "head": "Kerfið gat ekki beðið um lykilorðið þitt",

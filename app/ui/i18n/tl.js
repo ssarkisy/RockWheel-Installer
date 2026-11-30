@@ -99,10 +99,18 @@ I18N.add("tl", {
   "windows": "Hihingi ng pahintulot ang Windows nang isang beses, para masuri ang disk ng iPod.",
   "linux": "Hihingi ang system ng password mo para mabuksan ang disk ng iPod."
  },
- "cancelledNote": "Kinansela. Walang binago.",
+ "cancelledNote": {
+  "mac": "Kinansela. Walang binago.",
+  "windows": "Kinansela. Walang binago.",
+  "linux": "Kinansela. Walang binago. Kung wala ka pang naitakdang password para sa account na ito, gaya sa bagong Steam Deck, buksan ang Konsole at i-type ang passwd."
+ },
  "resultHead": "Resulta ng pagsuri",
  "resultRaw": "Ang buong ulat",
- "cancelled": "Kinansela ang pagsuri. Walang binasa.",
+ "cancelled": {
+  "mac": "Kinansela ang pagsuri. Walang binasa.",
+  "windows": "Kinansela ang pagsuri. Walang binasa.",
+  "linux": "Kinansela ang pagsuri. Walang binasa. Kung wala ka pang naitakdang password para sa account na ito, gaya sa bagong Steam Deck, buksan ang Konsole at i-type ang passwd."
+ },
  "failed": "Nabigo ang pagsuri: {error}",
  "rows": {
   "model": "Modelo",
@@ -318,7 +326,11 @@ I18N.add("tl", {
   },
   "not_allowed": {
    "head": "Hindi tinanggap ang password",
-   "text": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago."
+   "text": {
+    "mac": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago.",
+    "windows": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago.",
+    "linux": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago. Kung wala ka pang naitakdang password para sa account na ito, gaya sa bagong Steam Deck, buksan ang Konsole at i-type ang passwd."
+   }
   },
   "no_password": {
    "head": "Hindi nakahingi ang system ng password mo",

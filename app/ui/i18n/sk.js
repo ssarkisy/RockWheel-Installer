@@ -99,10 +99,18 @@ I18N.add("sk", {
   "windows": "Windows si raz vypýta vaše povolenie, aby skontroloval disk iPodu.",
   "linux": "Systém si vypýta vaše heslo, aby otvoril disk iPodu."
  },
- "cancelledNote": "Zrušené. Nič sa nezmenilo.",
+ "cancelledNote": {
+  "mac": "Zrušené. Nič sa nezmenilo.",
+  "windows": "Zrušené. Nič sa nezmenilo.",
+  "linux": "Zrušené. Nič sa nezmenilo. Ak ste pre tento účet ešte nenastavili heslo, ako na novom Steam Decku, otvorte Konsole a napíšte passwd."
+ },
  "resultHead": "Výsledky kontroly",
  "resultRaw": "Úplná správa",
- "cancelled": "Kontrola sa zrušila. Nič sa neprečítalo.",
+ "cancelled": {
+  "mac": "Kontrola sa zrušila. Nič sa neprečítalo.",
+  "windows": "Kontrola sa zrušila. Nič sa neprečítalo.",
+  "linux": "Kontrola sa zrušila. Nič sa neprečítalo. Ak ste pre tento účet ešte nenastavili heslo, ako na novom Steam Decku, otvorte Konsole a napíšte passwd."
+ },
  "failed": "Kontrola zlyhala: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("sk", {
   },
   "not_allowed": {
    "head": "Heslo nebolo prijaté",
-   "text": "Na čítanie a prípravu disku iPodu treba heslo správcu. Nič sa nezmenilo."
+   "text": {
+    "mac": "Na čítanie a prípravu disku iPodu treba heslo správcu. Nič sa nezmenilo.",
+    "windows": "Na čítanie a prípravu disku iPodu treba heslo správcu. Nič sa nezmenilo.",
+    "linux": "Na čítanie a prípravu disku iPodu treba heslo správcu. Nič sa nezmenilo. Ak ste pre tento účet ešte nenastavili heslo, ako na novom Steam Decku, otvorte Konsole a napíšte passwd."
+   }
   },
   "no_password": {
    "head": "Systém si nemohol vypýtať vaše heslo",

@@ -99,10 +99,18 @@ I18N.add("lv", {
   "windows": "Windows vienreiz prasa jūsu atļauju, lai pārbaudītu iPod disku.",
   "linux": "Sistēma prasa jūsu paroli, lai atvērtu iPod disku."
  },
- "cancelledNote": "Atcelts. Nekas netika mainīts.",
+ "cancelledNote": {
+  "mac": "Atcelts. Nekas netika mainīts.",
+  "windows": "Atcelts. Nekas netika mainīts.",
+  "linux": "Atcelts. Nekas netika mainīts. Ja šim kontam vēl neesat iestatījis paroli, kā jaunā Steam Deck, atveriet Konsole un ierakstiet passwd."
+ },
  "resultHead": "Pārbaudes rezultāti",
  "resultRaw": "Pilnais pārskats",
- "cancelled": "Pārbaude tika atcelta. Nekas netika nolasīts.",
+ "cancelled": {
+  "mac": "Pārbaude tika atcelta. Nekas netika nolasīts.",
+  "windows": "Pārbaude tika atcelta. Nekas netika nolasīts.",
+  "linux": "Pārbaude tika atcelta. Nekas netika nolasīts. Ja šim kontam vēl neesat iestatījis paroli, kā jaunā Steam Deck, atveriet Konsole un ierakstiet passwd."
+ },
  "failed": "Pārbaude neizdevās: {error}",
  "rows": {
   "model": "Modelis",
@@ -318,7 +326,11 @@ I18N.add("lv", {
   },
   "not_allowed": {
    "head": "Parole netika pieņemta",
-   "text": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts."
+   "text": {
+    "mac": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts.",
+    "windows": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts.",
+    "linux": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts. Ja šim kontam vēl neesat iestatījis paroli, kā jaunā Steam Deck, atveriet Konsole un ierakstiet passwd."
+   }
   },
   "no_password": {
    "head": "Sistēma nevarēja pajautāt jūsu paroli",

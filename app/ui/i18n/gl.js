@@ -99,10 +99,18 @@ I18N.add("gl", {
   "windows": "Windows pídeche permiso unha vez, para comprobar o disco do iPod.",
   "linux": "O sistema pídeche o contrasinal para abrir o disco do iPod."
  },
- "cancelledNote": "Cancelado. Non se cambiou nada.",
+ "cancelledNote": {
+  "mac": "Cancelado. Non se cambiou nada.",
+  "windows": "Cancelado. Non se cambiou nada.",
+  "linux": "Cancelado. Non se cambiou nada. Se aínda non lle puxeches contrasinal a esta conta, como nunha Steam Deck nova, abre Konsole e escribe passwd."
+ },
  "resultHead": "Resultados da comprobación",
  "resultRaw": "O informe completo",
- "cancelled": "Cancelouse a comprobación. Non se leu nada.",
+ "cancelled": {
+  "mac": "Cancelouse a comprobación. Non se leu nada.",
+  "windows": "Cancelouse a comprobación. Non se leu nada.",
+  "linux": "Cancelouse a comprobación. Non se leu nada. Se aínda non lle puxeches contrasinal a esta conta, como nunha Steam Deck nova, abre Konsole e escribe passwd."
+ },
  "failed": "A comprobación fallou: {error}",
  "rows": {
   "model": "Modelo",
@@ -318,7 +326,11 @@ I18N.add("gl", {
   },
   "not_allowed": {
    "head": "Non se aceptou o contrasinal",
-   "text": "Fai falta o contrasinal dun administrador para ler e preparar o disco do iPod. Non se cambiou nada."
+   "text": {
+    "mac": "Fai falta o contrasinal dun administrador para ler e preparar o disco do iPod. Non se cambiou nada.",
+    "windows": "Fai falta o contrasinal dun administrador para ler e preparar o disco do iPod. Non se cambiou nada.",
+    "linux": "Fai falta o contrasinal dun administrador para ler e preparar o disco do iPod. Non se cambiou nada. Se aínda non lle puxeches contrasinal a esta conta, como nunha Steam Deck nova, abre Konsole e escribe passwd."
+   }
   },
   "no_password": {
    "head": "O sistema non puido pedirche o contrasinal",

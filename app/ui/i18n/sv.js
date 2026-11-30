@@ -99,10 +99,18 @@ I18N.add("sv", {
   "windows": "Windows ber om tillåtelse en gång, för att kontrollera iPodens disk.",
   "linux": "Systemet frågar efter ditt lösenord för att öppna iPodens disk."
  },
- "cancelledNote": "Avbrutet. Ingenting ändrades.",
+ "cancelledNote": {
+  "mac": "Avbrutet. Ingenting ändrades.",
+  "windows": "Avbrutet. Ingenting ändrades.",
+  "linux": "Avbrutet. Ingenting ändrades. Om du inte har angett något lösenord för det här kontot ännu, som på en ny Steam Deck, öppna Konsole och skriv passwd."
+ },
  "resultHead": "Resultat av kontrollen",
  "resultRaw": "Hela rapporten",
- "cancelled": "Kontrollen avbröts. Ingenting lästes.",
+ "cancelled": {
+  "mac": "Kontrollen avbröts. Ingenting lästes.",
+  "windows": "Kontrollen avbröts. Ingenting lästes.",
+  "linux": "Kontrollen avbröts. Ingenting lästes. Om du inte har angett något lösenord för det här kontot ännu, som på en ny Steam Deck, öppna Konsole och skriv passwd."
+ },
  "failed": "Kontrollen misslyckades: {error}",
  "rows": {
   "model": "Modell",
@@ -318,7 +326,11 @@ I18N.add("sv", {
   },
   "not_allowed": {
    "head": "Lösenordet godtogs inte",
-   "text": "En administratörs lösenord behövs för att läsa och förbereda iPodens skiva. Ingenting ändrades."
+   "text": {
+    "mac": "En administratörs lösenord behövs för att läsa och förbereda iPodens skiva. Ingenting ändrades.",
+    "windows": "En administratörs lösenord behövs för att läsa och förbereda iPodens skiva. Ingenting ändrades.",
+    "linux": "En administratörs lösenord behövs för att läsa och förbereda iPodens skiva. Ingenting ändrades. Om du inte har angett något lösenord för det här kontot ännu, som på en ny Steam Deck, öppna Konsole och skriv passwd."
+   }
   },
   "no_password": {
    "head": "Systemet kunde inte fråga efter ditt lösenord",

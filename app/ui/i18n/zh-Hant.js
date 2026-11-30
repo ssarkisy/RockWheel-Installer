@@ -99,10 +99,18 @@ I18N.add("zh-Hant", {
   "windows": "Windows 會要求一次你的許可，以檢查 iPod 的磁碟。",
   "linux": "系統會要求輸入你的密碼，以打開 iPod 的磁碟。"
  },
- "cancelledNote": "已取消。未更改任何內容。",
+ "cancelledNote": {
+  "mac": "已取消。未更改任何內容。",
+  "windows": "已取消。未更改任何內容。",
+  "linux": "已取消。未更改任何內容。如果你還沒有為這個帳號設定密碼（例如新的 Steam Deck），請打開 Konsole 並輸入 passwd。"
+ },
  "resultHead": "檢查結果",
  "resultRaw": "完整報告",
- "cancelled": "檢查已取消。未讀取任何內容。",
+ "cancelled": {
+  "mac": "檢查已取消。未讀取任何內容。",
+  "windows": "檢查已取消。未讀取任何內容。",
+  "linux": "檢查已取消。未讀取任何內容。如果你還沒有為這個帳號設定密碼（例如新的 Steam Deck），請打開 Konsole 並輸入 passwd。"
+ },
  "failed": "檢查失敗：{error}",
  "rows": {
   "model": "機型",
@@ -318,7 +326,11 @@ I18N.add("zh-Hant", {
   },
   "not_allowed": {
    "head": "密碼未被接受",
-   "text": "讀取和準備 iPod 的磁碟需要管理者密碼。未更改任何內容。"
+   "text": {
+    "mac": "讀取和準備 iPod 的磁碟需要管理者密碼。未更改任何內容。",
+    "windows": "讀取和準備 iPod 的磁碟需要管理者密碼。未更改任何內容。",
+    "linux": "讀取和準備 iPod 的磁碟需要管理者密碼。未更改任何內容。如果你還沒有為這個帳號設定密碼（例如新的 Steam Deck），請打開 Konsole 並輸入 passwd。"
+   }
   },
   "no_password": {
    "head": "系統無法要求輸入你的密碼",

@@ -99,10 +99,18 @@ I18N.add("fr", {
   "windows": "Windows demande votre autorisation une fois, pour vérifier le disque de l’iPod.",
   "linux": "Le système demande votre mot de passe pour ouvrir le disque de l’iPod."
  },
- "cancelledNote": "Annulé. Rien n’a été modifié.",
+ "cancelledNote": {
+  "mac": "Annulé. Rien n’a été modifié.",
+  "windows": "Annulé. Rien n’a été modifié.",
+  "linux": "Annulé. Rien n’a été modifié. Si vous n’avez pas encore défini de mot de passe pour ce compte, comme sur un Steam Deck neuf, ouvrez Konsole et tapez passwd."
+ },
  "resultHead": "Résultats de la vérification",
  "resultRaw": "Le rapport complet",
- "cancelled": "La vérification a été annulée. Rien n’a été lu.",
+ "cancelled": {
+  "mac": "La vérification a été annulée. Rien n’a été lu.",
+  "windows": "La vérification a été annulée. Rien n’a été lu.",
+  "linux": "La vérification a été annulée. Rien n’a été lu. Si vous n’avez pas encore défini de mot de passe pour ce compte, comme sur un Steam Deck neuf, ouvrez Konsole et tapez passwd."
+ },
  "failed": "La vérification a échoué : {error}",
  "rows": {
   "model": "Modèle",
@@ -318,7 +326,11 @@ I18N.add("fr", {
   },
   "not_allowed": {
    "head": "Le mot de passe n’a pas été accepté",
-   "text": "Le mot de passe d’un administrateur est nécessaire pour lire et préparer le disque de l’iPod. Rien n’a été modifié."
+   "text": {
+    "mac": "Le mot de passe d’un administrateur est nécessaire pour lire et préparer le disque de l’iPod. Rien n’a été modifié.",
+    "windows": "Le mot de passe d’un administrateur est nécessaire pour lire et préparer le disque de l’iPod. Rien n’a été modifié.",
+    "linux": "Le mot de passe d’un administrateur est nécessaire pour lire et préparer le disque de l’iPod. Rien n’a été modifié. Si vous n’avez pas encore défini de mot de passe pour ce compte, comme sur un Steam Deck neuf, ouvrez Konsole et tapez passwd."
+   }
   },
   "no_password": {
    "head": "Le système n’a pas pu demander votre mot de passe",

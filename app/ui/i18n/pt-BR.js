@@ -99,10 +99,18 @@ I18N.add("pt-BR", {
   "windows": "O Windows pede sua permissão uma vez, para verificar o disco do iPod.",
   "linux": "O sistema pede sua senha para abrir o disco do iPod."
  },
- "cancelledNote": "Cancelado. Nada foi alterado.",
+ "cancelledNote": {
+  "mac": "Cancelado. Nada foi alterado.",
+  "windows": "Cancelado. Nada foi alterado.",
+  "linux": "Cancelado. Nada foi alterado. Se você ainda não definiu uma senha para esta conta, como num Steam Deck novo, abra o Konsole e digite passwd."
+ },
  "resultHead": "Resultados da verificação",
  "resultRaw": "O relatório completo",
- "cancelled": "A verificação foi cancelada. Nada foi lido.",
+ "cancelled": {
+  "mac": "A verificação foi cancelada. Nada foi lido.",
+  "windows": "A verificação foi cancelada. Nada foi lido.",
+  "linux": "A verificação foi cancelada. Nada foi lido. Se você ainda não definiu uma senha para esta conta, como num Steam Deck novo, abra o Konsole e digite passwd."
+ },
  "failed": "A verificação falhou: {error}",
  "rows": {
   "model": "Modelo",
@@ -318,7 +326,11 @@ I18N.add("pt-BR", {
   },
   "not_allowed": {
    "head": "A senha não foi aceita",
-   "text": "É necessária a senha de um administrador para ler e preparar o disco do iPod. Nada foi alterado."
+   "text": {
+    "mac": "É necessária a senha de um administrador para ler e preparar o disco do iPod. Nada foi alterado.",
+    "windows": "É necessária a senha de um administrador para ler e preparar o disco do iPod. Nada foi alterado.",
+    "linux": "É necessária a senha de um administrador para ler e preparar o disco do iPod. Nada foi alterado. Se você ainda não definiu uma senha para esta conta, como num Steam Deck novo, abra o Konsole e digite passwd."
+   }
   },
   "no_password": {
    "head": "O sistema não conseguiu pedir sua senha",

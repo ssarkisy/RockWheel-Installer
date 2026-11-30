@@ -99,10 +99,18 @@ I18N.add("da", {
   "windows": "Windows beder om din tilladelse én gang for at tjekke iPod'ens disk.",
   "linux": "Systemet beder om din adgangskode for at åbne iPod'ens disk."
  },
- "cancelledNote": "Annulleret. Intet blev ændret.",
+ "cancelledNote": {
+  "mac": "Annulleret. Intet blev ændret.",
+  "windows": "Annulleret. Intet blev ændret.",
+  "linux": "Annulleret. Intet blev ændret. Hvis du endnu ikke har angivet en adgangskode til denne konto, som på en ny Steam Deck, så åbn Konsole, og skriv passwd."
+ },
  "resultHead": "Resultater af tjekket",
  "resultRaw": "Den fulde rapport",
- "cancelled": "Tjekket blev annulleret. Intet blev læst.",
+ "cancelled": {
+  "mac": "Tjekket blev annulleret. Intet blev læst.",
+  "windows": "Tjekket blev annulleret. Intet blev læst.",
+  "linux": "Tjekket blev annulleret. Intet blev læst. Hvis du endnu ikke har angivet en adgangskode til denne konto, som på en ny Steam Deck, så åbn Konsole, og skriv passwd."
+ },
  "failed": "Tjekket mislykkedes: {error}",
  "rows": {
   "model": "Model",
@@ -318,7 +326,11 @@ I18N.add("da", {
   },
   "not_allowed": {
    "head": "Adgangskoden blev ikke godkendt",
-   "text": "Der skal en administrators adgangskode til for at læse og forberede iPod'ens disk. Intet blev ændret."
+   "text": {
+    "mac": "Der skal en administrators adgangskode til for at læse og forberede iPod'ens disk. Intet blev ændret.",
+    "windows": "Der skal en administrators adgangskode til for at læse og forberede iPod'ens disk. Intet blev ændret.",
+    "linux": "Der skal en administrators adgangskode til for at læse og forberede iPod'ens disk. Intet blev ændret. Hvis du endnu ikke har angivet en adgangskode til denne konto, som på en ny Steam Deck, så åbn Konsole, og skriv passwd."
+   }
   },
   "no_password": {
    "head": "Systemet kunne ikke bede om din adgangskode",
