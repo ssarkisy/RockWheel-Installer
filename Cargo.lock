@@ -3115,7 +3115,7 @@ dependencies = [
 
 [[package]]
 name = "rockwheel-installer"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "core-foundation",
  "core-foundation-sys",
@@ -3176,7 +3176,7 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "rw-core"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "crc32fast",
  "fatfs",
@@ -3198,7 +3198,7 @@ dependencies = [
 
 [[package]]
 name = "rw-helper"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "embed-resource",
  "libc",
@@ -3209,7 +3209,7 @@ dependencies = [
 
 [[package]]
 name = "rw-lastfm"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "dirs",
  "jiff",
@@ -3225,7 +3225,7 @@ dependencies = [
 
 [[package]]
 name = "rw-lastfm-agent"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "block2",
  "jiff",
@@ -5344,7 +5344,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "serde_json",
  "sha2",
