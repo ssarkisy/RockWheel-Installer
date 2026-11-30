@@ -435,7 +435,7 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
                 CheckResult::Done { summary: Box::new(summary), report }
             }
             Err(CheckError::Open(OpenError::Cancelled)) => CheckResult::Cancelled,
-            // no polkit agent, or a Steam Deck without a password yet
+            // no polkit agent in the session to ask for the password
             Err(CheckError::Open(OpenError::NoAgent { .. })) => CheckResult::Refused { code: "no_password" },
             Err(CheckError::Open(OpenError::NotAllowed)) => CheckResult::Refused { code: "not_allowed" },
             Err(CheckError::Open(OpenError::NoUdisks)) => CheckResult::Refused { code: "no_udisks" },

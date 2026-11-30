@@ -403,3 +403,27 @@ fn list(patcher: &str, dev: &str) -> String {
     let out = Command::new(patcher).args([dev, "--list"]).output().unwrap();
     String::from_utf8_lossy(&out.stdout).lines().filter(|l| !l.contains(dev) && !l.contains("/dev/")).collect::<Vec<_>>().join("\n")
 }
+
+/// The iPod unplugged during the bootloader's write: mounting its volume
+/// again doesn't wait out its 15 s for a disk that is gone (here a loop
+/// device taken down: udisks keeps its object, with no size; a USB disk's
+/// object goes)
+#[test]
+#[ignore = "root in a Linux VM: RW_LINUX_ROOT_TESTS=1"]
+fn linux_root_no_wait_for_a_disk_gone() {
+    if !wanted() {
+        return;
+    }
+    let dir = scratch("gone");
+    let img = dir.join("fat.img");
+    std::fs::File::create(&img).unwrap().set_len(16 << 20).unwrap();
+    let lo = Loop::new(&img, 512, false);
+    let name = lo.name().to_string();
+    drop(lo);
+    let _ = Command::new("udevadm").arg("settle").status();
+    let t = std::time::Instant::now();
+    let r = crate::linux_disk::mount_music(&name, std::time::Duration::from_secs(15));
+    assert!(r.is_err(), "{r:?}");
+    assert!(t.elapsed() < std::time::Duration::from_secs(2), "waited {:?}", t.elapsed());
+    std::fs::remove_dir_all(&dir).unwrap();
+}

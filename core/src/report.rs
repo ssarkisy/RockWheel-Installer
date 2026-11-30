@@ -63,8 +63,9 @@ pub fn system() -> String {
     }
 }
 
-/// os-release's PRETTY_NAME (else NAME and VERSION_ID): the distribution,
-/// nothing about the machine
+/// os-release's PRETTY_NAME (else NAME): the distribution, nothing about
+/// the machine. A name without a version (SteamOS's PRETTY_NAME is just
+/// "SteamOS") gets VERSION_ID and BUILD_ID after it.
 pub fn os_name(os_release: &str) -> Option<String> {
     let get = |k: &str| {
         os_release.lines().find_map(|l| {
@@ -73,7 +74,16 @@ pub fn os_name(os_release: &str) -> Option<String> {
             (!v.is_empty()).then(|| v.chars().filter(|c| !c.is_control()).take(80).collect::<String>())
         })
     };
-    get("PRETTY_NAME").or_else(|| Some(format!("{} {}", get("NAME")?, get("VERSION_ID").unwrap_or_default()).trim().to_string()))
+    let mut name = get("PRETTY_NAME").or_else(|| get("NAME"))?;
+    if !name.chars().any(|c| c.is_ascii_digit()) {
+        if let Some(v) = get("VERSION_ID") {
+            name = format!("{name} {v}");
+        }
+        if let Some(b) = get("BUILD_ID") {
+            name = format!("{name}, build {b}");
+        }
+    }
+    Some(name)
 }
 
 /// "SteamOS (Linux 6.5.0-valve22-1-neptune, x86_64)"
@@ -162,10 +172,16 @@ mod tests {
     fn linux_names_without_the_machine() {
         let ubuntu = "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\n";
         assert_eq!(os_name(ubuntu).as_deref(), Some("Ubuntu 24.04.1 LTS"));
-        let steamos = "NAME=\"SteamOS\"\nVERSION_ID=3.6.19\nID=steamos\n";
-        assert_eq!(os_name(steamos).as_deref(), Some("SteamOS 3.6.19"));
+        // the owner's Steam Deck (the Linux probe's log, 2026-11-30)
+        let steamos = "PRETTY_NAME=\"SteamOS\"\nID=steamos\nVERSION_ID=3.9.5\nBUILD_ID=20261023.100\nVARIANT_ID=steamdeck\n";
+        assert_eq!(os_name(steamos).as_deref(), Some("SteamOS 3.9.5, build 20261023.100"));
+        assert_eq!(os_name("NAME=\"Arch Linux\"\nPRETTY_NAME=\"Arch Linux\"\nBUILD_ID=rolling\n").as_deref(), Some("Arch Linux, build rolling"));
+        assert_eq!(os_name("NAME=Foo\nVERSION_ID=2\n").as_deref(), Some("Foo 2"));
         assert_eq!(os_name("ID=arch\n"), None);
-        assert_eq!(linux_system("SteamOS 3.6.19", "6.5.0-valve22-1-neptune\n", "x86_64"), "SteamOS 3.6.19 (Linux 6.5.0-valve22-1-neptune, x86_64)");
+        assert_eq!(
+            linux_system("SteamOS 3.9.5, build 20261023.100", "7.2.7-valve2-2-neptune-72-g31504582a073\n", "x86_64"),
+            "SteamOS 3.9.5, build 20261023.100 (Linux 7.2.7-valve2-2-neptune-72-g31504582a073, x86_64)"
+        );
         assert_eq!(linux_system("Linux", "", "aarch64"), "Linux (Linux, aarch64)");
         #[cfg(target_os = "linux")]
         assert!(system().contains("(Linux "), "{}", system());

@@ -38,8 +38,9 @@
 //! password dialog, read in the app's process; for a first install, the
 //! bootloader by rw_core::bootwrite as on a Mac: plan, backup on this
 //! computer, the volumes unmounted through udisks2, `OpenDevice("rw")` with
-//! O_EXCL on the same bus connection (polkit's kept password usually covers
-//! it), the identity check, the write with read-back, the volume mounted
+//! O_EXCL (polkit keeps the password for the app's process a few minutes,
+//! so it is usually not asked again), the identity check, the write with
+//! read-back, the volume mounted
 //! again. A cut write's backup is settled first, as on a Mac. A
 //! Mac-formatted iPod isn't converted on Linux: the window refuses it with
 //! what to do.
@@ -1151,9 +1152,8 @@ mod linux {
             }
         }
 
-        /// polkit's answers: Cancel changes nothing; no agent (a Deck
-        /// without a password) and a refused password are told apart; a
-        /// busy disk offers Continue
+        /// polkit's answers: Cancel changes nothing; no agent and a refused
+        /// password are told apart; a busy disk offers Continue
         #[test]
         fn what_the_run_says_for_udisks_refusals() {
             assert!(matches!(open_stop("ipod")(OpenError::Cancelled), Stop::Cancelled));

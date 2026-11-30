@@ -108,7 +108,7 @@ impl CallError {
         self.is("NotAuthorizedDismissed")
     }
     /// polkit could have asked, and nothing could: no authentication agent
-    /// in the session, or (a Steam Deck) no password set for the user
+    /// in the session, or interaction not allowed
     pub fn no_agent(&self) -> bool {
         self.is("NotAuthorizedCanObtain")
     }
@@ -148,9 +148,11 @@ mod bus {
 
     const ROOT: &str = "/org/freedesktop/UDisks2";
 
-    /// The system bus, and udisks2 on it. Calls made through one Bus are one
-    /// D-Bus client to polkit: a password it keeps for a few minutes
-    /// (auth_admin_keep) covers this Bus's later calls, not another's.
+    /// The system bus, and udisks2 on it. polkit keeps an administrator's
+    /// password for the calling process for a few minutes (auth_admin_keep):
+    /// within that time later calls from this process, through this Bus or
+    /// another, aren't asked again (a Deck's three opens: 11 s with the
+    /// dialog, then none).
     pub struct Bus {
         conn: Connection,
     }

@@ -7,8 +7,8 @@
 //!   opens the device and hands the descriptor over the bus;
 //! - `Block.OpenDevice("rw")` with O_EXCL for the bootloader's write, after
 //!   the disk's volumes are unmounted (O_EXCL fails while one is mounted).
-//!   It goes through the same bus connection, so polkit's kept password
-//!   (auth_admin_keep, a few minutes) usually covers it.
+//!   polkit keeps the password for the app's process for a few minutes
+//!   (auth_admin_keep), so within that time it isn't asked again.
 //!
 //! Both ask for O_DIRECT: reads and the write's read-back come from the
 //! iPod, not the computer's cache; a udisks that refuses the flag is asked
@@ -48,8 +48,10 @@ pub enum OpenError {
     NotThere,
     /// The password dialog was cancelled
     Cancelled,
-    /// polkit couldn't ask: no authentication agent, or (a Steam Deck) no
-    /// password set for the user
+    /// polkit couldn't ask: no authentication agent in the session. (A user
+    /// without a password, as on a new Steam Deck, gets the dialog, and then
+    /// NotAllowed or Cancelled: the window's Linux texts for those say how
+    /// to set one.)
     NoAgent { detail: String },
     /// The password was refused, or the user may not open disks at all
     NotAllowed,
@@ -448,16 +450,21 @@ pub fn unmount_disk(disk: &str) -> Result<(), UnmountError> {
 
 /// The disk's FAT volume mounted again through udisks2, once its partition
 /// is there (the kernel reads the table again after a write): where it is
-/// mounted, or why not. Waits up to `wait` for the partition.
+/// mounted, or why not. Waits up to `wait` for the partition; a disk that
+/// is gone itself (the iPod unplugged) isn't waited for.
 pub fn mount_music(disk: &str, wait: Duration) -> Result<PathBuf, String> {
     let start = Instant::now();
     loop {
         let (bus, objs) = objects()?;
-        let fat = udisks::block_of(&objs, disk).and_then(|b| {
-            udisks::partitions(&objs, &b).into_iter().find(|p| {
-                udisks::iface(&objs, p, udisks::BLOCK).and_then(|x| udisks::text(x, "IdType")).as_deref() == Some("vfat")
-                    && udisks::iface(&objs, p, udisks::FILESYSTEM).is_some()
-            })
+        // a table read again keeps the whole disk and its size; unplugging
+        // removes it (a detached loop device stays, with no size)
+        let size = |b: &String| udisks::iface(&objs, b, udisks::BLOCK).and_then(|x| udisks::number(x, "Size")).unwrap_or(0);
+        let Some(whole) = udisks::block_of(&objs, disk).filter(|b| size(b) > 0) else {
+            return Err(format!("{disk} isn't there"));
+        };
+        let fat = udisks::partitions(&objs, &whole).into_iter().find(|p| {
+            udisks::iface(&objs, p, udisks::BLOCK).and_then(|x| udisks::text(x, "IdType")).as_deref() == Some("vfat")
+                && udisks::iface(&objs, p, udisks::FILESYSTEM).is_some()
         });
         if let Some(part) = fat {
             if let Some(m) = udisks::mount_points(&objs, &part).into_iter().next() {
