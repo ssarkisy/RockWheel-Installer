@@ -15,6 +15,7 @@
 pub mod folder;
 pub mod inbox;
 pub mod pictures;
+pub mod state;
 pub mod tags;
 
 use pictures::Screen;
@@ -343,7 +344,11 @@ const COUNT_MAX: usize = 1 << 20;
 /// covers_load()'s covers_sum: the sum of covers.dat's entries (version 3,
 /// 32 bytes each after a header of 32), 0 for none or a file not taken
 fn covers_sum(root: &Path) -> u32 {
-    let Ok(d) = std::fs::read(root.join(".rockbox").join("covers.dat")) else { return 0 };
+    std::fs::read(root.join(".rockbox").join("covers.dat")).map_or(0, |d| covers_sum_of(&d))
+}
+
+/// covers_sum() of the file's bytes
+fn covers_sum_of(d: &[u8]) -> u32 {
     if d.len() < 32 {
         return 0;
     }

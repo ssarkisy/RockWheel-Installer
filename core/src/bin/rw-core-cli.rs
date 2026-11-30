@@ -35,6 +35,9 @@
 //!                                  the folder's .rockbox/covers_inbox.dat
 //!                                  (--dry-run: made and reported only;
 //!                                  --free: the free space taken for the disk's)
+//!   rw-core-cli covers-state --volume <folder>
+//!                                  what Options' Covers card says of the
+//!                                  folder's iPod, read as the app reads it
 //!   rw-core-cli covers-tags <file>...
 //!                                  where each song's own picture is, as the
 //!                                  firmware's parsers place it, one line each
@@ -61,7 +64,8 @@ fn usage() -> ExitCode {
          parse-list <file> | read-image <file> [<sector size>] | fetch <tag> [--cache <dir>] | \
          (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove] | \
          mark <folder> | folders <answer file> [--hex] [--volume <folder>] | \
-         covers --volume <folder> [--dry-run] [--free <bytes>] | covers-tags <file>..."
+         covers --volume <folder> [--dry-run] [--free <bytes>] | covers-state --volume <folder> | \
+         covers-tags <file>..."
     );
     ExitCode::from(2)
 }
@@ -112,6 +116,11 @@ fn main() -> ExitCode {
             }
             Ok(())
         }
+        ["covers-state", "--volume", folder] => folder_only(Path::new(folder)).and_then(|()| {
+            rw_core::covers::state::read(Path::new(folder), &AtomicBool::new(false))
+                .map(|s| print_json(&s))
+                .map_err(|e| format!("reading the iPod: {e}"))
+        }),
         ["covers", rest @ ..] => match covers_opts(rest) {
             Some((volume, dry_run, free)) => covers(&volume, dry_run, free),
             None => return usage(),
