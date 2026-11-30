@@ -7,11 +7,17 @@
 # bundler leaves the AppDir linuxdeploy filled (the app, WebKitGTK, GTK and
 # the libraries they take from Ubuntu); this script
 #
-#   1. writes the notices of the bundled libraries into the AppDir
+#   1. takes OpenSSL (libssl.so.3, libcrypto.so.3) out of the AppDir: TLS is
+#      the system's, as on a Mac and Windows, so its security fixes come with
+#      the system's updates. Every system the AppImage runs on (glibc 2.35
+#      and later: Ubuntu 22.04, Debian 12, Fedora, Arch, SteamOS) has
+#      OpenSSL 3, whose ABI is stable; its CA certificates were the system's
+#      already;
+#   2. writes the notices of the bundled libraries into the AppDir
 #      (usr/share/doc/rockwheel/): each library's Ubuntu package, its
 #      version and source package, its copyright file, and the licence texts
 #      (LGPL and GPL among them), with where their exact sources are;
-#   2. packs the AppDir again with appimagetool 1.9.1 and the type2 runtime
+#   3. packs the AppDir again with appimagetool 1.9.1 and the type2 runtime
 #      of the 20251108 release, both checked by SHA-256, instead of the
 #      runtime appimagetool would download from `continuous`. The type2
 #      runtime is static: the AppImage needs no libfuse2, only fusermount3.
@@ -50,7 +56,14 @@ fetch() { # url sha256 file
 fetch "$RUNTIME_URL" "$RUNTIME_SHA256" runtime-x86_64
 fetch "$TOOL_URL" "$TOOL_SHA256" appimagetool-x86_64.AppImage
 
-# --- 1. the bundled libraries' notices
+# --- 1. the system's OpenSSL, not a copy
+rm -f "$appdir"/usr/lib/libssl.so* "$appdir"/usr/lib/libcrypto.so*
+if find "$appdir" -name 'libssl.so*' -o -name 'libcrypto.so*' | grep -q .; then
+  echo "appimage.sh: OpenSSL is still in the AppDir" >&2
+  exit 1
+fi
+
+# --- 2. the bundled libraries' notices
 doc=$appdir/usr/share/doc/rockwheel
 rm -rf "$doc"
 mkdir -p "$doc/copyright" "$doc/licenses"
@@ -97,7 +110,7 @@ for l in LGPL-2 LGPL-2.1 LGPL-3 GPL-2 GPL-3 Apache-2.0 BSD MPL-2.0; do
 done
 echo "appimage.sh: ${#pkgs[@]} Ubuntu packages' libraries listed in $doc/bundled-libraries.txt"
 
-# --- 2. packed with the pinned runtime
+# --- 3. packed with the pinned runtime
 tool=$tools/appimagetool
 if [ ! -x "$tool/AppRun" ]; then
   rm -rf "$tool" "$tools/x"

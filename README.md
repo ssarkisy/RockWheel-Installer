@@ -43,7 +43,7 @@ This README is for developers.
 | `core/src/source.rs`, `archive.rs`, `bootloaders.rs` | The files: a release by exact tag with SHA256SUMS and SHA256SUMS-games checked and a cache by tag, or a folder (install.sh's `--from`); rockbox.zip's entries, checked before anything is written; the bootloaders the app knows, by hash. |
 | `core/src/install.rs`, `volume.rs` | The copy and its check: the room formula, another Rockbox moved aside, the `.install-incomplete` mark, temporary name and rename per file, rockbox.ipod last, the CRC32 check read past the computer's cache, one rewrite on a mismatch. Tests run on folders, on FAT32 image files (the `fatfs` crate, in-process) and through injected faults (`testvol.rs`). |
 | `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Every system: what the disk says (model, bootloader by hash), and the eject. |
-| `core/src/udisks.rs`, `discover/linux.rs`, `linux_disk.rs` | Linux (rw-core's `udisks` feature, zbus): udisks2's objects as plain data (tests build them from saved answers), the USB drive that says iPod and its FAT32 volume, its USB product ID from sysfs; the whole disk opened by `Block.OpenDevice` behind one `Opener` interface (a pkexec helper could replace udisks there): read-only for the check, read-write with O_EXCL for the bootloader after the volumes are unmounted through udisks, both with O_DIRECT through an aligned buffer, on one bus connection so that polkit's kept password covers both; the volume mounted again after. The copy's check reads with O_DIRECT (`volume.rs`); the eject unmounts through udisks, then powers the drive off (`Drive.PowerOff`, else `Eject`) and names a process of the user's that holds the volume. A debug build takes `RW_DEV_DISK=/dev/loopN` as an iPod, for a Linux VM. |
+| `core/src/udisks.rs`, `discover/linux.rs`, `linux_disk.rs` | Linux (rw-core's `udisks` feature, zbus): udisks2's objects as plain data (tests build them from saved answers), the USB drive that says iPod and its FAT32 volume, its USB product ID from sysfs; the whole disk opened by `Block.OpenDevice` behind one `Opener` interface (a pkexec helper could replace udisks there): read-only for the check, read-write with O_EXCL for the bootloader after the volumes are unmounted through udisks, both with O_DIRECT through an aligned buffer; polkit keeps the password for the app's process a few minutes, so the second usually isn't asked; the volume mounted again after. The copy's check reads with O_DIRECT (`volume.rs`); the eject unmounts through udisks, then powers the drive off (`Drive.PowerOff`, else `Eject`) and names a process of the user's that holds the volume. A debug build takes `RW_DEV_DISK=/dev/loopN` as an iPod, for a Linux VM. |
 | `core/src/linux_root.rs` | Linux tests that need root (ignored; `RW_LINUX_ROOT_TESTS=1`, "Linux tests as root" below): O_DIRECT on a FAT32 loop device sees what a cached read doesn't, an update cut by a device-mapper error target and then finished, and the bootloader through udisks on synthetic Video images byte for byte as ipodpatcher for Linux writes it. |
 | `core/src/model.rs` | The two iPods: the Video (`ipodvideo`, model 0xb0) and the photo (`ipodcolor`, 0x60): their `.ipod` headers, the release's file names for each, and which one a volume says it is (its firmware's target, SysInfoExtended, SysInfo). |
 | `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video and the photo, its image moving included (the photo's AUPD follows its firmware directly, so every write there moves it), with a backup on the computer first (the moved bytes too: up to 16 MB as hex in its JSON, more in a binary `moved.bin` beside it, checked chunk by chunk, after a check that the computer has room, and removed once the write is settled), an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. Two ignored tests do the same on dumps of a real photo's firmware partition (`RW_PHOTO_DUMPS`, `RW_PHOTO_V40`; read only), one of them against what ipodpatcher did on that iPod. |
@@ -168,7 +168,9 @@ On Ubuntu 22.04 x86_64 (a VM or container on a Mac works; GitHub Actions'
 
 `cargo xtask build` makes Tauri's AppImage and its AppDir (linuxdeploy puts
 WebKitGTK, GTK and the libraries they need from Ubuntu into it). The script
-then writes the notices of those libraries into the AppDir
+then takes OpenSSL out of the AppDir (TLS is the system's: every system
+the AppImage runs on has OpenSSL 3, `libssl.so.3`, and its CA
+certificates), writes the notices of the other libraries into the AppDir
 (`usr/share/doc/rockwheel/`: each one's Ubuntu package and source package
 with their versions, its copyright file, the licence texts), and packs it
 again with appimagetool 1.9.1 and the type2 runtime of its 20251108 release,
@@ -179,7 +181,7 @@ libfuse2. The result is
 
 The AppImage takes a few libraries from the system, as linuxdeploy leaves
 them out: EGL and GLES, Wayland's client libraries, HarfBuzz and FriBidi,
-which every desktop has.
+which every desktop has; and OpenSSL 3, which the script leaves out.
 
 ## Linux tests as root
 
