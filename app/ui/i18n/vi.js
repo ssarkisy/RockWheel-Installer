@@ -12,7 +12,8 @@ I18N.add("vi", {
  "connectHead": "Kết nối iPod của bạn",
  "connectText": {
   "mac": "Kết nối iPod bằng cáp của nó. Với firmware gốc, iPod sẽ xuất hiện trong Finder; nếu không, trước tiên hãy bật dùng làm ổ đĩa cho iPod trong Finder.",
-  "windows": "Kết nối iPod bằng cáp của nó. Với firmware gốc, iPod sẽ xuất hiện trong Trình khám phá Tệp; nếu không, trước tiên hãy bật “Cho phép sử dụng ổ đĩa” cho iPod trong iTunes."
+  "windows": "Kết nối iPod bằng cáp của nó. Với firmware gốc, iPod sẽ xuất hiện trong Trình khám phá Tệp; nếu không, trước tiên hãy bật “Cho phép sử dụng ổ đĩa” cho iPod trong iTunes.",
+  "linux": "Kết nối bằng cáp của nó. Với firmware gốc, iPod sẽ hiện trong trình quản lý tệp; nếu không, trước hết hãy bật chế độ dùng làm ổ đĩa trong Finder trên máy Mac hoặc iTunes trên PC."
  },
  "moreHead": "Có nhiều hơn một iPod được kết nối",
  "moreText": "{n, plural, other {Có # iPod được kết nối. Chỉ giữ lại iPod bạn muốn cài đặt.}}",
@@ -22,7 +23,8 @@ I18N.add("vi", {
  },
  "macText": {
   "mac": "RockWheel cần định dạng Windows (FAT32). Việc đổi sẽ xóa mọi thứ trên iPod; khi RockWheel đã được cài, đồng bộ với Finder sẽ mang nhạc của bạn trở lại.",
-  "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Hãy đồng bộ trước, sau đó cài đặt RockWheel."
+  "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Hãy đồng bộ trước, sau đó cài đặt RockWheel.",
+  "linux": "RockWheel cần định dạng Windows (FAT32), và trên Linux ứng dụng này chưa đổi được định dạng. Hãy khôi phục iPod trong iTunes trên PC chạy Windows (việc này định dạng nó thành FAT32 và xóa nó), hoặc đổi định dạng bằng RockWheel trên máy Mac. Sau đó cài RockWheel."
  },
  "eraseHint": "Không có gì bị xóa cho đến khi bạn gõ ERASE ở màn hình tiếp theo.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("vi", {
  "noVolumeHead": "Không thấy ổ nhạc của iPod",
  "noVolumeText": {
   "mac": "Mac thấy iPod nhưng chưa gắn ổ nhạc của nó. Hãy chờ một chút, hoặc rút ra rồi kết nối lại. Nếu vẫn không thấy, chẳng hạn sau một lần xóa chưa xong, hãy khôi phục iPod trong Finder: chọn iPod rồi bấm Khôi phục iPod.",
-  "windows": "Windows thấy iPod nhưng chưa gán ký tự ổ đĩa. Có thể iPod được định dạng cho Mac: “Kiểm tra iPod” sẽ cho biết."
+  "windows": "Windows thấy iPod nhưng chưa gán ký tự ổ đĩa. Có thể iPod được định dạng cho Mac: “Kiểm tra iPod” sẽ cho biết.",
+  "linux": "Linux thấy iPod nhưng chưa gắn ổ nhạc của nó. Hãy mở iPod trong trình quản lý tệp, hoặc rút ra rồi kết nối lại."
  },
  "cantReadText": {
   "mac": "RockWheel không được phép đọc iPod. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tệp và thư mục › Ổ đĩa di động.",
-  "windows": "RockWheel không đọc được ổ đĩa của iPod."
+  "windows": "RockWheel không đọc được ổ đĩa của iPod.",
+  "linux": "RockWheel không đọc được ổ đĩa của iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · trống {free}}}",
@@ -87,11 +91,13 @@ I18N.add("vi", {
  },
  "passwordNote": {
   "mac": "macOS sẽ hỏi mật khẩu của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả.",
-  "windows": "Windows sẽ hỏi quyền của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả."
+  "windows": "Windows sẽ hỏi quyền của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả.",
+  "linux": "Hệ thống sẽ hỏi mật khẩu của bạn để mở ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả."
  },
  "goNote": {
   "mac": "macOS sẽ hỏi mật khẩu của bạn một lần, để kiểm tra ổ đĩa của iPod.",
-  "windows": "Windows sẽ hỏi quyền của bạn một lần, để kiểm tra ổ đĩa của iPod."
+  "windows": "Windows sẽ hỏi quyền của bạn một lần, để kiểm tra ổ đĩa của iPod.",
+  "linux": "Hệ thống sẽ hỏi mật khẩu của bạn để mở ổ đĩa của iPod."
  },
  "cancelledNote": "Đã hủy. Không có gì thay đổi.",
  "resultHead": "Kết quả kiểm tra",
@@ -143,7 +149,8 @@ I18N.add("vi", {
    "now": "Đang kiểm tra iPod",
    "nowNote": {
     "mac": "macOS đang hỏi mật khẩu của bạn",
-    "windows": "Windows đang hỏi quyền"
+    "windows": "Windows đang hỏi quyền",
+    "linux": "Hệ thống đang hỏi mật khẩu của bạn"
    },
    "done": "Đã kiểm tra iPod",
    "doneNote": "{model, select, photo {iPod photo, sẵn sàng để cập nhật} other {iPod Video, sẵn sàng để cập nhật}}",
@@ -192,6 +199,11 @@ I18N.add("vi", {
     "Rút iPod ra. Nếu iPod không tự khởi động lại, hãy giữ Menu và nút giữa cho đến khi nó khởi động lại.",
     "Kết nối lại. iPod xuất hiện trong iTunes như một iPod: hãy đồng bộ nhạc từ đó. Đừng chọn Khôi phục trong iTunes: việc đó xóa iPod và gỡ RockWheel.",
     "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
+   ],
+   "linux": [
+    "Rút iPod ra. Nếu iPod không tự khởi động lại, hãy giữ Menu và nút giữa cho đến khi nó khởi động lại.",
+    "Kết nối lại. Đồng bộ nhạc bằng Finder trên máy Mac hoặc iTunes trên PC, hoặc chép bài hát vào iPod trong trình quản lý tệp: iPod sẽ thêm chúng vào thư viện. Đừng khôi phục nó: việc đó xóa iPod và gỡ RockWheel.",
+    "Rút iPod ra. Thư viện được nạp trong khi thanh tiến trình chạy."
    ]
   },
   "convertedStep": "Kết nối lại. iPod xuất hiện trong Finder như một iPod: hãy đồng bộ ở đó, và nhạc của bạn sẽ trở lại từ máy Mac. Đừng chọn Khôi phục trong Finder: việc đó xóa iPod và gỡ RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("vi", {
    "head": "iPod cần thêm {short_mb} MB dung lượng trống",
    "text": {
     "mac": "Hãy giải phóng một ít dung lượng (gỡ vài album trong Finder) rồi thử lại. Không có gì thay đổi trên iPod.",
-    "windows": "Hãy giải phóng một ít dung lượng (gỡ vài album trong iTunes) rồi thử lại. Không có gì thay đổi trên iPod."
+    "windows": "Hãy giải phóng một ít dung lượng (gỡ vài album trong iTunes) rồi thử lại. Không có gì thay đổi trên iPod.",
+    "linux": "Hãy giải phóng bớt dung lượng (xóa bớt nhạc khỏi iPod) rồi thử lại. Không có gì thay đổi trên iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("vi", {
    },
    "text": {
     "mac": "RockWheel cần định dạng Windows (FAT32). Hãy quay lại và chọn Xóa và cài RockWheel… để đổi. Không có gì thay đổi.",
-    "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Không có gì thay đổi."
+    "windows": "RockWheel cần định dạng Windows (FAT32). Hãy khôi phục iPod trong iTunes trên PC này: iPod sẽ có FAT32 và bị xóa. Không có gì thay đổi.",
+    "linux": "RockWheel cần định dạng Windows (FAT32), và trên Linux ứng dụng này chưa đổi được định dạng. Hãy khôi phục iPod trong iTunes trên PC chạy Windows, hoặc đổi định dạng bằng RockWheel trên máy Mac. Không có gì thay đổi."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("vi", {
    "head": "iPod này không được hỗ trợ",
    "text": {
     "mac": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu nó là một trong số đó, hãy khôi phục nó trong Finder (việc này xóa nó), rồi cài đặt RockWheel. Không có gì thay đổi.",
-    "windows": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu nó là một trong số đó, hãy khôi phục nó trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel. Không có gì thay đổi."
+    "windows": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu nó là một trong số đó, hãy khôi phục nó trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel. Không có gì thay đổi.",
+    "linux": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo, còn ổ đĩa của iPod này không được sắp xếp như của chúng. Nếu đây là một trong số đó, hãy khôi phục nó trong Finder trên máy Mac hoặc iTunes trên PC (việc này xóa nó), rồi cài RockWheel. Không có gì thay đổi."
    }
   },
   "old_firmware": {
    "head": "iPod này cần phần mềm mới nhất của Apple trước",
    "text": {
     "mac": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong Finder rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi.",
-    "windows": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong iTunes rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi."
+    "windows": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong iTunes rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi.",
+    "linux": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong Finder trên máy Mac hoặc iTunes trên PC rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("vi", {
   "not_allowed": {
    "head": "Mật khẩu không được chấp nhận",
    "text": "Cần mật khẩu quản trị viên để đọc và chuẩn bị ổ đĩa của iPod. Không có gì thay đổi."
+  },
+  "no_password": {
+   "head": "Hệ thống không thể hỏi mật khẩu của bạn",
+   "text": "Mở ổ đĩa của iPod cần mật khẩu của bạn. Trên Steam Deck, hãy đặt mật khẩu trước: mở Konsole rồi gõ passwd. Sau đó thử lại. Không có gì thay đổi."
+  },
+  "no_udisks": {
+   "head": "RockWheel cần udisks2",
+   "text": "RockWheel tìm và mở iPod qua udisks2, nhưng udisks2 không chạy trên máy tính này. Hãy cài gói udisks2 của hệ thống, hoặc cài RockWheel bằng tập lệnh trong terminal."
   },
   "no_bootloader_file": {
    "head": "Các tệp này không thể chuẩn bị iPod mới",
@@ -316,14 +340,16 @@ I18N.add("vi", {
    "head": "Không thể cài RockWheel lên firmware của iPod này",
    "text": {
     "mac": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong Finder sẽ sắp xếp lại: chọn iPod và bấm Khôi phục iPod. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel.",
-    "windows": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong iTunes hoặc Apple Devices sẽ sắp xếp lại. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel."
+    "windows": "Phân vùng firmware của nó được sắp xếp theo cách mà trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong iTunes hoặc Apple Devices sẽ sắp xếp lại. Việc này xóa iPod và gỡ những thay đổi mà các ứng dụng khác đã làm với phần mềm của Apple trên đó; sau đó hãy đồng bộ lại nhạc. Rồi cài đặt RockWheel.",
+    "linux": "Phân vùng firmware của nó được sắp xếp theo cách trình cài đặt không thể thay đổi an toàn, nên không có gì thay đổi. Khôi phục iPod trong Finder trên máy Mac hoặc iTunes trên PC sẽ sắp xếp lại. Việc đó xóa iPod và gỡ các thay đổi mà ứng dụng khác đã làm với phần mềm Apple trên đó; sau đó hãy chép nhạc lại. Rồi cài RockWheel."
    }
   },
   "cut_short": {
    "head": "Lần cài đặt trước đã bị ngắt giữa chừng",
    "text": {
     "mac": "Bản sao trên máy tính này của những gì lần cài đặt đó đã thay đổi bị hỏng hoặc không còn, nên RockWheel không thể hoàn tất hay hoàn tác nó. Firmware của iPod có thể chỉ mới thay đổi một nửa: hãy khôi phục iPod trong Finder (chọn iPod và bấm Khôi phục iPod; việc này xóa nó), rồi cài đặt RockWheel.",
-    "windows": "Bản sao trên máy tính này của những gì lần cài đặt đó đã thay đổi bị hỏng hoặc không còn, nên RockWheel không thể hoàn tất hay hoàn tác nó. Firmware của iPod có thể chỉ mới thay đổi một nửa: hãy khôi phục iPod trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel."
+    "windows": "Bản sao trên máy tính này của những gì lần cài đặt đó đã thay đổi bị hỏng hoặc không còn, nên RockWheel không thể hoàn tất hay hoàn tác nó. Firmware của iPod có thể chỉ mới thay đổi một nửa: hãy khôi phục iPod trong iTunes hoặc Apple Devices (việc này xóa nó), rồi cài đặt RockWheel.",
+    "linux": "Bản sao trên máy tính này về những gì lần cài đặt đó đã thay đổi bị hỏng hoặc bị mất, nên RockWheel không thể hoàn tất hay hoàn tác. Firmware của iPod có thể đã bị đổi dở dang: hãy khôi phục iPod trong Finder trên máy Mac hoặc iTunes trên PC (việc này xóa nó), rồi cài RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("vi", {
    "title": "Ảnh bìa cho bài hát thêm vào mà không đồng bộ",
    "text": {
     "mac": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy Mac này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
-    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
+    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
+    "linux": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
    },
    "hint": "Hình được lấy từ chính bài hát, hoặc từ cover.jpg hay folder.jpg nằm cạnh bài hát.",
    "go": "Tạo ảnh bìa",

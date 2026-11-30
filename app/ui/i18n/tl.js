@@ -12,7 +12,8 @@ I18N.add("tl", {
  "connectHead": "Ikonekta ang iyong iPod",
  "connectText": {
   "mac": "Ikonekta ito gamit ang cable nito. Sa orihinal na firmware, dapat itong lumabas sa Finder; kung hindi, i-on muna ang paggamit dito bilang disk sa Finder.",
-  "windows": "Ikonekta ito gamit ang cable nito. Sa orihinal na firmware, dapat itong lumabas sa File Explorer; kung hindi, i-on muna para dito ang “Enable disk use” sa iTunes."
+  "windows": "Ikonekta ito gamit ang cable nito. Sa orihinal na firmware, dapat itong lumabas sa File Explorer; kung hindi, i-on muna para dito ang “Enable disk use” sa iTunes.",
+  "linux": "Ikonekta ito gamit ang kable nito. Sa orihinal na firmware, dapat itong lumabas sa file manager mo; kung hindi, i-on muna ang paggamit nito bilang disk sa Finder sa Mac o sa iTunes sa PC."
  },
  "moreHead": "Higit sa isang iPod ang nakakonekta",
  "moreText": "{n, plural, one {# iPod ang nakakonekta. Iwan lang ang iPod na gagamitin sa pag-install.} other {# iPod ang nakakonekta. Iwan lang ang iPod na gagamitin sa pag-install.}}",
@@ -22,7 +23,8 @@ I18N.add("tl", {
  },
  "macText": {
   "mac": "Kailangan ng RockWheel ang format ng Windows (FAT32). Binubura ng pagpapalit ang lahat sa iPod; kapag naka-install na ang RockWheel, ibabalik ng sync sa Finder ang musika mo.",
-  "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. I-sync muna ito, saka i-install ang RockWheel."
+  "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. I-sync muna ito, saka i-install ang RockWheel.",
+  "linux": "Kailangan ng RockWheel ang format ng Windows (FAT32), at sa Linux hindi pa kayang palitan ng app na ito ang format. I-restore ang iPod sa iTunes sa isang Windows PC (ipo-format nito sa FAT32 at buburahin), o palitan ang format gamit ang RockWheel sa Mac. Pagkatapos, i-install ang RockWheel."
  },
  "eraseHint": "Walang mabubura hangga't hindi mo tina-type ang ERASE sa susunod na screen.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("tl", {
  "noVolumeHead": "Wala ang music volume ng iPod",
  "noVolumeText": {
   "mac": "Nakikita ng Mac ang iPod pero hindi pa nito na-mount ang music volume. Maghintay sandali, o tanggalin ito at ikonekta ulit. Kung hindi pa rin ito lumalabas, halimbawa pagkatapos ng pagbura na hindi natapos, i-restore ang iPod sa Finder: piliin ito at i-click ang Restore iPod.",
-  "windows": "Nakikita ng Windows ang iPod pero wala itong ibinigay na drive letter. Baka naka-format ito para sa Mac: sasabihin ng Suriin ang iPod."
+  "windows": "Nakikita ng Windows ang iPod pero wala itong ibinigay na drive letter. Baka naka-format ito para sa Mac: sasabihin ng Suriin ang iPod.",
+  "linux": "Nakikita ng Linux ang iPod pero hindi pa nito na-mount ang volume ng musika. Buksan ang iPod sa file manager mo, o tanggalin ito at ikonekta ulit."
  },
  "cantReadText": {
   "mac": "Hindi pinayagan ang RockWheel na basahin ang iPod. Payagan ito sa System Settings › Privacy & Security › Files and Folders › Removable Volumes.",
-  "windows": "Hindi mabasa ng RockWheel ang drive ng iPod."
+  "windows": "Hindi mabasa ng RockWheel ang drive ng iPod.",
+  "linux": "Hindi mabasa ng RockWheel ang drive ng iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} bakante}}",
@@ -87,11 +91,13 @@ I18N.add("tl", {
  },
  "passwordNote": {
   "mac": "Hihingin ng macOS ang iyong password para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod.",
-  "windows": "Hihingi ng pahintulot ang Windows para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod."
+  "windows": "Hihingi ng pahintulot ang Windows para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod.",
+  "linux": "Hihingi ang system ng password mo para mabuksan ang disk ng iPod. Walang isinusulat ang Suriin ang iPod."
  },
  "goNote": {
   "mac": "Hihingin ng macOS ang iyong password nang isang beses, para masuri ang disk ng iPod.",
-  "windows": "Hihingi ng pahintulot ang Windows nang isang beses, para masuri ang disk ng iPod."
+  "windows": "Hihingi ng pahintulot ang Windows nang isang beses, para masuri ang disk ng iPod.",
+  "linux": "Hihingi ang system ng password mo para mabuksan ang disk ng iPod."
  },
  "cancelledNote": "Kinansela. Walang binago.",
  "resultHead": "Resulta ng pagsuri",
@@ -143,7 +149,8 @@ I18N.add("tl", {
    "now": "Sinusuri ang iPod",
    "nowNote": {
     "mac": "Hinihingi ng macOS ang iyong password",
-    "windows": "Humihingi ng pahintulot ang Windows"
+    "windows": "Humihingi ng pahintulot ang Windows",
+    "linux": "Humihingi ang system ng password mo"
    },
    "done": "Nasuri ang iPod",
    "doneNote": "{model, select, photo {iPod photo, handa na sa update} other {iPod Video, handa na sa update}}",
@@ -192,6 +199,11 @@ I18N.add("tl", {
     "Tanggalin ang iPod. Kung hindi ito kusang mag-restart, pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart.",
     "Ikonekta ito ulit. Lalabas ito sa iTunes bilang iPod: doon i-sync ang iyong musika. Huwag piliin ang Restore sa iTunes: binubura nito ang iPod at tinatanggal ang RockWheel.",
     "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
+   ],
+   "linux": [
+    "Tanggalin ang iPod. Kung hindi ito kusang mag-restart, pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart.",
+    "Ikonekta ito ulit. I-sync ang musika mo gamit ang Finder sa Mac o iTunes sa PC, o kopyahin ang mga kanta rito sa file manager mo: idaragdag ito ng iPod sa library nito. Huwag itong i-restore: binubura nito ang iPod at tinatanggal ang RockWheel.",
+    "Tanggalin ito. Naglo-load ang aklatan habang tumatakbo ang progress bar."
    ]
   },
   "convertedStep": "Ikonekta ito ulit. Lalabas ito sa Finder bilang iPod: doon ito i-sync, at babalik ang musika mo mula sa Mac. Huwag piliin ang Restore sa Finder: binubura nito ang iPod at tinatanggal ang RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("tl", {
    "head": "Kailangan pa ng iPod ng {short_mb} MB na bakanteng espasyo",
    "text": {
     "mac": "Magbakante ng kaunti (magtanggal ng ilang album sa Finder) at subukan ulit. Walang binago sa iPod.",
-    "windows": "Magbakante ng kaunti (magtanggal ng ilang album sa iTunes) at subukan ulit. Walang binago sa iPod."
+    "windows": "Magbakante ng kaunti (magtanggal ng ilang album sa iTunes) at subukan ulit. Walang binago sa iPod.",
+    "linux": "Magbakante ng espasyo (magtanggal ng kaunting musika sa iPod) at subukan ulit. Walang binago sa iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("tl", {
    },
    "text": {
     "mac": "Kailangan ng RockWheel ang format ng Windows (FAT32). Bumalik at piliin ang Burahin at I-install ang RockWheel… para palitan ito. Walang binago.",
-    "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. Walang binago."
+    "windows": "Kailangan ng RockWheel ang Windows format (FAT32). I-restore ang iPod sa iTunes sa PC na ito: magiging FAT32 ito, pero mabubura. Walang binago.",
+    "linux": "Kailangan ng RockWheel ang format ng Windows (FAT32), at sa Linux hindi pa kayang palitan ng app na ito ang format. I-restore ang iPod sa iTunes sa isang Windows PC, o palitan ang format gamit ang RockWheel sa Mac. Walang binago."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("tl", {
    "head": "Hindi suportado ang iPod na ito",
    "text": {
     "mac": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito tulad ng sa kanila. Kung isa ito sa kanila, i-restore ito sa Finder (buburahin nito ito), saka i-install ang RockWheel. Walang binago.",
-    "windows": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito tulad ng sa kanila. Kung isa ito sa kanila, i-restore ito sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel. Walang binago."
+    "windows": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito tulad ng sa kanila. Kung isa ito sa kanila, i-restore ito sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel. Walang binago.",
+    "linux": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo, at hindi nakaayos ang disk ng iPod na ito gaya ng sa kanila. Kung isa ito sa kanila, i-restore ito sa Finder sa Mac o sa iTunes sa PC (binubura nito ito), pagkatapos ay i-install ang RockWheel. Walang binago."
    }
   },
   "old_firmware": {
    "head": "Kailangan muna ng iPod na ito ang pinakabagong software ng Apple",
    "text": {
     "mac": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa Finder at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago.",
-    "windows": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa iTunes at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago."
+    "windows": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa iTunes at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago.",
+    "linux": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa Finder sa Mac o sa iTunes sa PC at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("tl", {
   "not_allowed": {
    "head": "Hindi tinanggap ang password",
    "text": "Kailangan ang password ng administrator para mabasa at maihanda ang disk ng iPod. Walang binago."
+  },
+  "no_password": {
+   "head": "Hindi nakahingi ang system ng password mo",
+   "text": "Kailangan ng password mo para mabuksan ang disk ng iPod. Sa Steam Deck, magtakda muna ng isa: buksan ang Konsole at i-type ang passwd. Pagkatapos, subukan ulit. Walang binago."
+  },
+  "no_udisks": {
+   "head": "Kailangan ng RockWheel ang udisks2",
+   "text": "Hinahanap at binubuksan nito ang iPod sa pamamagitan ng udisks2, na hindi tumatakbo sa computer na ito. I-install ang udisks2 package ng system mo, o i-install ang RockWheel gamit ang script sa terminal."
   },
   "no_bootloader_file": {
    "head": "Hindi kayang ihanda ng mga file na ito ang bagong iPod",
@@ -316,14 +340,16 @@ I18N.add("tl", {
    "head": "Hindi ma-install ang RockWheel sa firmware ng iPod na ito",
    "text": {
     "mac": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa Finder ay muling nag-aayos nito: piliin ito at i-click ang Restore iPod. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel.",
-    "windows": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa iTunes o Apple Devices ay muling nag-aayos nito. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel."
+    "windows": "Ang partition ng firmware nito ay nakaayos sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Ang pag-restore ng iPod sa iTunes o Apple Devices ay muling nag-aayos nito. Binubura nito ang iPod at inaalis ang mga pagbabagong ginawa ng ibang app sa software ng Apple nito; pagkatapos, i-sync muli ang iyong musika. Saka i-install ang RockWheel.",
+    "linux": "Nakaayos ang firmware partition nito sa paraang hindi ligtas na mababago ng installer, kaya walang binago. Inaayos itong muli ng pag-restore ng iPod sa Finder sa Mac o sa iTunes sa PC. Binubura nito ang iPod at tinatanggal ang mga binago ng ibang app sa software ng Apple dito; ibalik ang musika mo pagkatapos. Saka i-install ang RockWheel."
    }
   },
   "cut_short": {
    "head": "Naputol ang huling pag-install",
    "text": {
     "mac": "Sira o nawawala ang kopya sa computer na ito ng binago ng pag-install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahati lang ang nabago sa firmware ng iPod: i-restore ang iPod sa Finder (piliin ito at i-click ang Restore iPod; buburahin nito ito), saka i-install ang RockWheel.",
-    "windows": "Sira o nawawala ang kopya sa computer na ito ng binago ng pag-install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahati lang ang nabago sa firmware ng iPod: i-restore ang iPod sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel."
+    "windows": "Sira o nawawala ang kopya sa computer na ito ng binago ng pag-install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahati lang ang nabago sa firmware ng iPod: i-restore ang iPod sa iTunes o Apple Devices (buburahin nito ito), saka i-install ang RockWheel.",
+    "linux": "Sira o wala ang kopya sa computer na ito ng binago ng install na iyon, kaya hindi ito matatapos o maibabalik ng RockWheel. Maaaring kalahating nabago ang firmware ng iPod: i-restore ang iPod sa Finder sa Mac o sa iTunes sa PC (binubura nito ito), pagkatapos ay i-install ang RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("tl", {
    "title": "Mga pabalat para sa mga kantang idinagdag nang walang sync",
    "text": {
     "mac": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng Mac na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
-    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
+    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
+    "linux": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
    },
    "hint": "Galing ang mga larawan sa mga kanta mismo, o sa cover.jpg o folder.jpg na katabi nila.",
    "go": "Gumawa ng pabalat",

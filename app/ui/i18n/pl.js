@@ -12,7 +12,8 @@ I18N.add("pl", {
  "connectHead": "Podłącz iPoda",
  "connectText": {
   "mac": "Podłącz go kablem. Z oryginalnym oprogramowaniem powinien pojawić się w Finderze; jeśli się nie pojawia, najpierw włącz w Finderze używanie go jako dysku.",
-  "windows": "Podłącz go kablem. Z oryginalnym oprogramowaniem powinien pojawić się w Eksploratorze plików; jeśli się nie pojawia, najpierw włącz dla niego w iTunes opcję „Włącz używanie dysku”."
+  "windows": "Podłącz go kablem. Z oryginalnym oprogramowaniem powinien pojawić się w Eksploratorze plików; jeśli się nie pojawia, najpierw włącz dla niego w iTunes opcję „Włącz używanie dysku”.",
+  "linux": "Podłącz go kablem. Z oryginalnym oprogramowaniem powinien pojawić się w menedżerze plików; jeśli się nie pojawia, najpierw włącz używanie go jako dysku w Finderze na Macu lub w iTunes na PC."
  },
  "moreHead": "Podłączono więcej niż jednego iPoda",
  "moreText": "{n, plural, one {Podłączony jest # iPod. Zostaw tylko ten, na którym instalujesz.} few {Podłączone są # iPody. Zostaw tylko ten, na którym instalujesz.} many {Podłączonych jest # iPodów. Zostaw tylko ten, na którym instalujesz.} other {Podłączone jest # iPoda. Zostaw tylko ten, na którym instalujesz.}}",
@@ -22,7 +23,8 @@ I18N.add("pl", {
  },
  "macText": {
   "mac": "RockWheel potrzebuje formatu Windows (FAT32). Zmiana wymazuje wszystko z iPoda; gdy RockWheel będzie zainstalowany, synchronizacja z Finderem przywróci muzykę.",
-  "windows": "RockWheel potrzebuje formatu Windows (FAT32). Odtwórz iPoda w iTunes na tym komputerze: zostanie sformatowany w FAT32 i wymazany. Najpierw go zsynchronizuj, potem zainstaluj RockWheel."
+  "windows": "RockWheel potrzebuje formatu Windows (FAT32). Odtwórz iPoda w iTunes na tym komputerze: zostanie sformatowany w FAT32 i wymazany. Najpierw go zsynchronizuj, potem zainstaluj RockWheel.",
+  "linux": "RockWheel potrzebuje formatu Windows (FAT32), a na Linuksie ta aplikacja nie umie jeszcze zmienić formatu. Odtwórz iPoda w iTunes na komputerze z Windows (to formatuje go jako FAT32 i wymazuje), albo zmień format w RockWheel na Macu. Potem zainstaluj RockWheel."
  },
  "eraseHint": "Nic nie zostanie wymazane, dopóki nie wpiszesz ERASE na następnym ekranie.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("pl", {
  "noVolumeHead": "Brakuje woluminu muzyki iPoda",
  "noVolumeText": {
   "mac": "Mac widzi iPoda, ale nie zamontował jego woluminu muzyki. Poczekaj chwilę albo odłącz go i podłącz ponownie. Jeśli nadal się nie pojawia, na przykład po niedokończonym wymazywaniu, odtwórz iPoda w Finderze: zaznacz go i kliknij Odtwórz iPoda.",
-  "windows": "Windows widzi iPoda, ale nie nadał mu litery dysku. Może jest sformatowany dla Maca: „Sprawdź iPoda” to pokaże."
+  "windows": "Windows widzi iPoda, ale nie nadał mu litery dysku. Może jest sformatowany dla Maca: „Sprawdź iPoda” to pokaże.",
+  "linux": "Linux widzi iPoda, ale nie zamontował jego woluminu z muzyką. Otwórz iPoda w menedżerze plików albo odłącz go i podłącz ponownie."
  },
  "cantReadText": {
   "mac": "RockWheel nie ma pozwolenia na odczyt iPoda. Pozwól na to w Ustawieniach systemowych › Prywatność i ochrona › Pliki i foldery › Woluminy wymienne.",
-  "windows": "RockWheel nie mógł odczytać dysku iPoda."
+  "windows": "RockWheel nie mógł odczytać dysku iPoda.",
+  "linux": "RockWheel nie mógł odczytać dysku iPoda."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · wolne {free}}}",
@@ -87,11 +91,13 @@ I18N.add("pl", {
  },
  "passwordNote": {
   "mac": "macOS poprosi o hasło, aby odczytać dysk iPoda. „Sprawdź iPoda” niczego nie zapisuje.",
-  "windows": "Windows poprosi o pozwolenie, aby odczytać dysk iPoda. „Sprawdź iPoda” niczego nie zapisuje."
+  "windows": "Windows poprosi o pozwolenie, aby odczytać dysk iPoda. „Sprawdź iPoda” niczego nie zapisuje.",
+  "linux": "System poprosi o hasło, aby otworzyć dysk iPoda. „Sprawdź iPoda” niczego nie zapisuje."
  },
  "goNote": {
   "mac": "macOS raz poprosi o hasło, aby sprawdzić dysk iPoda.",
-  "windows": "Windows raz poprosi o pozwolenie, aby sprawdzić dysk iPoda."
+  "windows": "Windows raz poprosi o pozwolenie, aby sprawdzić dysk iPoda.",
+  "linux": "System poprosi o hasło, aby otworzyć dysk iPoda."
  },
  "cancelledNote": "Anulowano. Nic nie zostało zmienione.",
  "resultHead": "Wyniki sprawdzenia",
@@ -143,7 +149,8 @@ I18N.add("pl", {
    "now": "Sprawdzanie iPoda",
    "nowNote": {
     "mac": "macOS prosi o hasło",
-    "windows": "Windows prosi o pozwolenie"
+    "windows": "Windows prosi o pozwolenie",
+    "linux": "System prosi o hasło"
    },
    "done": "iPod sprawdzony",
    "doneNote": "{model, select, photo {iPod photo, gotowy do aktualizacji} other {iPod Video, gotowy do aktualizacji}}",
@@ -192,6 +199,11 @@ I18N.add("pl", {
     "Odłącz iPoda. Jeśli nie uruchomi się ponownie sam, przytrzymaj Menu i środkowy przycisk, aż to zrobi.",
     "Podłącz go ponownie. Pojawi się w iTunes jako iPod: synchronizuj z niego muzykę. Nie wybieraj w iTunes opcji Odtwórz: wymazuje ona iPoda i usuwa RockWheel.",
     "Odłącz go. Biblioteka wczytuje się, gdy przesuwa się pasek postępu."
+   ],
+   "linux": [
+    "Odłącz iPoda. Jeśli nie uruchomi się ponownie sam, przytrzymaj Menu i środkowy przycisk, aż to zrobi.",
+    "Podłącz go ponownie. Synchronizuj muzykę Finderem na Macu lub iTunes na PC albo skopiuj na niego utwory w menedżerze plików: iPod doda je do swojej biblioteki. Nie odtwarzaj go: to wymazuje iPoda i usuwa RockWheel.",
+    "Odłącz go. Biblioteka wczytuje się, gdy przesuwa się pasek postępu."
    ]
   },
   "convertedStep": "Podłącz go ponownie. Pojawi się w Finderze jako iPod: zsynchronizuj go tam, a muzyka wróci z Maca. Nie wybieraj w Finderze opcji Odtwórz: wymazuje ona iPoda i usuwa RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("pl", {
    "head": "iPod potrzebuje jeszcze {short_mb} MB wolnego miejsca",
    "text": {
     "mac": "Zwolnij trochę miejsca (usuń kilka albumów w Finderze) i spróbuj ponownie. Na iPodzie nic nie zostało zmienione.",
-    "windows": "Zwolnij trochę miejsca (usuń kilka albumów w iTunes) i spróbuj ponownie. Na iPodzie nic nie zostało zmienione."
+    "windows": "Zwolnij trochę miejsca (usuń kilka albumów w iTunes) i spróbuj ponownie. Na iPodzie nic nie zostało zmienione.",
+    "linux": "Zwolnij trochę miejsca (usuń część muzyki z iPoda) i spróbuj ponownie. Na iPodzie nic nie zostało zmienione."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("pl", {
    },
    "text": {
     "mac": "RockWheel potrzebuje formatu Windows (FAT32). Wróć i wybierz Wymaż i zainstaluj RockWheel…, aby go zmienić. Nic nie zostało zmienione.",
-    "windows": "RockWheel potrzebuje formatu Windows (FAT32). Odtwórz iPoda w iTunes na tym komputerze: zostanie sformatowany w FAT32 i wymazany. Nic nie zostało zmienione."
+    "windows": "RockWheel potrzebuje formatu Windows (FAT32). Odtwórz iPoda w iTunes na tym komputerze: zostanie sformatowany w FAT32 i wymazany. Nic nie zostało zmienione.",
+    "linux": "RockWheel potrzebuje formatu Windows (FAT32), a na Linuksie ta aplikacja nie umie jeszcze zmienić formatu. Odtwórz iPoda w iTunes na komputerze z Windows albo zmień format w RockWheel na Macu. Nic nie zostało zmienione."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("pl", {
    "head": "Ten iPod nie jest obsługiwany",
    "text": {
     "mac": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo, a dysk tego iPoda nie jest ułożony tak jak ich. Jeśli to jeden z nich, odtwórz go w Finderze (to go wymaże), a potem zainstaluj RockWheel. Nic nie zostało zmienione.",
-    "windows": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo, a dysk tego iPoda nie jest ułożony tak jak ich. Jeśli to jeden z nich, odtwórz go w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel. Nic nie zostało zmienione."
+    "windows": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo, a dysk tego iPoda nie jest ułożony tak jak ich. Jeśli to jeden z nich, odtwórz go w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel. Nic nie zostało zmienione.",
+    "linux": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i iPodzie photo, a dysk tego iPoda nie jest ułożony jak ich. Jeśli to jeden z nich, odtwórz go w Finderze na Macu lub w iTunes na PC (to go wymaże), potem zainstaluj RockWheel. Nic nie zostało zmienione."
    }
   },
   "old_firmware": {
    "head": "Ten iPod potrzebuje najpierw najnowszego oprogramowania Apple",
    "text": {
     "mac": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w Finderze i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione.",
-    "windows": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w iTunes i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione."
+    "windows": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w iTunes i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione.",
+    "linux": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w Finderze na Macu lub w iTunes na PC i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("pl", {
   "not_allowed": {
    "head": "Hasło nie zostało przyjęte",
    "text": "Do odczytu i przygotowania dysku iPoda potrzebne jest hasło administratora. Nic nie zostało zmienione."
+  },
+  "no_password": {
+   "head": "System nie mógł poprosić o hasło",
+   "text": "Otwarcie dysku iPoda wymaga hasła. Na Steam Decku najpierw je ustaw: otwórz Konsole i wpisz passwd. Potem spróbuj ponownie. Nic nie zostało zmienione."
+  },
+  "no_udisks": {
+   "head": "RockWheel potrzebuje udisks2",
+   "text": "Znajduje i otwiera iPoda przez udisks2, który nie działa na tym komputerze. Zainstaluj pakiet udisks2 swojego systemu albo zainstaluj RockWheel skryptem w terminalu."
   },
   "no_bootloader_file": {
    "head": "Te pliki nie mogą przygotować nowego iPoda",
@@ -316,14 +340,16 @@ I18N.add("pl", {
    "head": "RockWheel nie może się zainstalować w oprogramowaniu tego iPoda",
    "text": {
     "mac": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w Finderze układa ją od nowa: zaznacz go i kliknij Odtwórz iPoda. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel.",
-    "windows": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w iTunes lub Apple Devices układa ją od nowa. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel."
+    "windows": "Jego partycja oprogramowania jest ułożona tak, że instalator nie może jej bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w iTunes lub Apple Devices układa ją od nowa. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w jego oprogramowaniu Apple; potem ponownie zsynchronizuj muzykę. Następnie zainstaluj RockWheel.",
+    "linux": "Jego partycja oprogramowania jest ułożona w sposób, którego instalator nie może bezpiecznie zmienić, więc nic nie zostało zmienione. Odtworzenie iPoda w Finderze na Macu lub w iTunes na PC układa ją na nowo. To wymazuje iPoda i usuwa zmiany, które inne aplikacje wprowadziły w oprogramowaniu Apple; potem wgraj muzykę z powrotem. Następnie zainstaluj RockWheel."
    }
   },
   "cut_short": {
    "head": "Ostatnia instalacja została przerwana",
    "text": {
     "mac": "Kopia na tym komputerze tego, co ta instalacja zmieniła, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione tylko w połowie: odtwórz iPoda w Finderze (zaznacz go i kliknij Odtwórz iPoda; to go wymaże), a potem zainstaluj RockWheel.",
-    "windows": "Kopia na tym komputerze tego, co ta instalacja zmieniła, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione tylko w połowie: odtwórz iPoda w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel."
+    "windows": "Kopia na tym komputerze tego, co ta instalacja zmieniła, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione tylko w połowie: odtwórz iPoda w iTunes lub Apple Devices (to go wymaże), a potem zainstaluj RockWheel.",
+    "linux": "Kopia na tym komputerze tego, co zmieniła tamta instalacja, jest uszkodzona lub jej brak, więc RockWheel nie może jej dokończyć ani cofnąć. Oprogramowanie iPoda może być zmienione w połowie: odtwórz iPoda w Finderze na Macu lub w iTunes na PC (to go wymaże), potem zainstaluj RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("pl", {
    "title": "Okładki utworów dodanych bez synchronizacji",
    "text": {
     "mac": "Dla utworów skopiowanych na iPoda samodzielnie. Ten Mac robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
-    "windows": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje."
+    "windows": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
+    "linux": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje."
    },
    "hint": "Obrazy pochodzą z samych utworów albo z plików cover.jpg lub folder.jpg obok nich.",
    "go": "Zrób okładki",

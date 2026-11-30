@@ -14,10 +14,12 @@ pub trait SessionStore {
     fn clear(&self) -> Result<(), String>;
 }
 
+#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
 fn to_blob(s: &Session) -> Vec<u8> {
     serde_json::to_vec(s).expect("a session serialises")
 }
 
+#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
 fn from_blob(b: &[u8]) -> Result<Session, String> {
     serde_json::from_slice(b).map_err(|_| "the stored Last.fm session is unreadable".to_string())
 }

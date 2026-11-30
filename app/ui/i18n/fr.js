@@ -12,7 +12,8 @@ I18N.add("fr", {
  "connectHead": "Connectez votre iPod",
  "connectText": {
   "mac": "Connectez-le avec son câble. Avec le logiciel d’origine, il devrait apparaître dans le Finder ; sinon, activez d’abord son utilisation comme disque dans le Finder.",
-  "windows": "Connectez-le avec son câble. Avec le logiciel d’origine, il devrait apparaître dans l’Explorateur de fichiers ; sinon, activez d’abord « Activer l’utilisation comme disque » pour lui dans iTunes."
+  "windows": "Connectez-le avec son câble. Avec le logiciel d’origine, il devrait apparaître dans l’Explorateur de fichiers ; sinon, activez d’abord « Activer l’utilisation comme disque » pour lui dans iTunes.",
+  "linux": "Connectez-le avec son câble. Avec le logiciel d’origine, il devrait apparaître dans le gestionnaire de fichiers ; sinon, activez d’abord son utilisation comme disque dans le Finder d’un Mac ou dans iTunes sur un PC."
  },
  "moreHead": "Plusieurs iPod sont connectés",
  "moreText": "{n, plural, one {# iPod est connecté. Ne laissez que celui sur lequel installer.} many {# de iPod sont connectés. Ne laissez que celui sur lequel installer.} other {# iPod sont connectés. Ne laissez que celui sur lequel installer.}}",
@@ -22,7 +23,8 @@ I18N.add("fr", {
  },
  "macText": {
   "mac": "RockWheel a besoin du format Windows (FAT32). Ce changement efface tout sur l’iPod ; une fois RockWheel installé, une synchronisation avec le Finder ramène votre musique.",
-  "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Synchronisez-le d’abord, puis installez RockWheel."
+  "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Synchronisez-le d’abord, puis installez RockWheel.",
+  "linux": "RockWheel a besoin du format Windows (FAT32), et sous Linux cette app ne peut pas encore changer le format. Restaurez l’iPod dans iTunes sur un PC Windows (cela le formate en FAT32 et l’efface), ou changez-le avec RockWheel sur un Mac. Puis installez RockWheel."
  },
  "eraseHint": "Rien n’est effacé tant que vous n’avez pas tapé ERASE sur l’écran suivant.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("fr", {
  "noVolumeHead": "Le volume de musique de l’iPod est absent",
  "noVolumeText": {
   "mac": "Le Mac voit l’iPod, mais n’a pas monté son volume de musique. Patientez un instant, ou débranchez-le et reconnectez-le. S’il n’apparaît toujours pas, par exemple après un effacement inachevé, restaurez l’iPod dans le Finder : sélectionnez-le et cliquez sur Restaurer l’iPod.",
-  "windows": "Windows voit l’iPod, mais ne lui a donné aucune lettre de lecteur. Il est peut-être formaté pour Mac : « Vérifier l’iPod » vous le dira."
+  "windows": "Windows voit l’iPod, mais ne lui a donné aucune lettre de lecteur. Il est peut-être formaté pour Mac : « Vérifier l’iPod » vous le dira.",
+  "linux": "Linux voit l’iPod mais n’a pas monté son volume de musique. Ouvrez l’iPod dans le gestionnaire de fichiers, ou débranchez-le puis rebranchez-le."
  },
  "cantReadText": {
   "mac": "RockWheel n’a pas été autorisé à lire l’iPod. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers › Volumes amovibles.",
-  "windows": "RockWheel n’a pas pu lire le lecteur de l’iPod."
+  "windows": "RockWheel n’a pas pu lire le lecteur de l’iPod.",
+  "linux": "RockWheel n’a pas pu lire le lecteur de l’iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} disponibles}}",
@@ -87,11 +91,13 @@ I18N.add("fr", {
  },
  "passwordNote": {
   "mac": "macOS demande votre mot de passe pour lire le disque de l’iPod. « Vérifier l’iPod » n’écrit rien.",
-  "windows": "Windows demande votre autorisation pour lire le disque de l’iPod. « Vérifier l’iPod » n’écrit rien."
+  "windows": "Windows demande votre autorisation pour lire le disque de l’iPod. « Vérifier l’iPod » n’écrit rien.",
+  "linux": "Le système demande votre mot de passe pour ouvrir le disque de l’iPod. « Vérifier l’iPod » n’écrit rien."
  },
  "goNote": {
   "mac": "macOS demande votre mot de passe une fois, pour vérifier le disque de l’iPod.",
-  "windows": "Windows demande votre autorisation une fois, pour vérifier le disque de l’iPod."
+  "windows": "Windows demande votre autorisation une fois, pour vérifier le disque de l’iPod.",
+  "linux": "Le système demande votre mot de passe pour ouvrir le disque de l’iPod."
  },
  "cancelledNote": "Annulé. Rien n’a été modifié.",
  "resultHead": "Résultats de la vérification",
@@ -143,7 +149,8 @@ I18N.add("fr", {
    "now": "Vérification de l’iPod",
    "nowNote": {
     "mac": "macOS demande votre mot de passe",
-    "windows": "Windows demande votre autorisation"
+    "windows": "Windows demande votre autorisation",
+    "linux": "Le système demande votre mot de passe"
    },
    "done": "iPod vérifié",
    "doneNote": "{model, select, photo {iPod photo, prêt pour la mise à jour} other {iPod Video, prêt pour la mise à jour}}",
@@ -192,6 +199,11 @@ I18N.add("fr", {
     "Débranchez l’iPod. S’il ne redémarre pas de lui-même, maintenez Menu et le bouton central jusqu’à ce qu’il le fasse.",
     "Reconnectez-le. Il apparaît dans iTunes comme un iPod : synchronisez votre musique depuis là. Ne choisissez pas Restaurer dans iTunes : cela efface l’iPod et retire RockWheel.",
     "Débranchez-le. La bibliothèque se charge pendant la barre de progression."
+   ],
+   "linux": [
+    "Débranchez l’iPod. S’il ne redémarre pas de lui-même, maintenez Menu et le bouton central jusqu’à ce qu’il le fasse.",
+    "Reconnectez-le. Synchronisez votre musique avec le Finder d’un Mac ou iTunes sur un PC, ou copiez des morceaux dessus dans le gestionnaire de fichiers : l’iPod les ajoute à sa bibliothèque. Ne le restaurez pas : cela efface l’iPod et retire RockWheel.",
+    "Débranchez-le. La bibliothèque se charge pendant la barre de progression."
    ]
   },
   "convertedStep": "Reconnectez-le. Il apparaît dans le Finder comme un iPod : synchronisez-le là, et votre musique revient depuis votre Mac. Ne choisissez pas Restaurer dans le Finder : cela efface l’iPod et retire RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("fr", {
    "head": "L’iPod a besoin de {short_mb} Mo d’espace libre en plus",
    "text": {
     "mac": "Libérez de la place (retirez quelques albums dans le Finder) et réessayez. Rien n’a été modifié sur l’iPod.",
-    "windows": "Libérez de la place (retirez quelques albums dans iTunes) et réessayez. Rien n’a été modifié sur l’iPod."
+    "windows": "Libérez de la place (retirez quelques albums dans iTunes) et réessayez. Rien n’a été modifié sur l’iPod.",
+    "linux": "Libérez de l’espace (retirez de la musique de l’iPod) et réessayez. Rien n’a été modifié sur l’iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("fr", {
    },
    "text": {
     "mac": "RockWheel a besoin du format Windows (FAT32). Revenez en arrière et choisissez Effacer et installer RockWheel… pour le changer. Rien n’a été modifié.",
-    "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Rien n’a été modifié."
+    "windows": "RockWheel a besoin du format Windows (FAT32). Restaurez l’iPod dans iTunes sur ce PC : il sera formaté en FAT32, et effacé. Rien n’a été modifié.",
+    "linux": "RockWheel a besoin du format Windows (FAT32), et sous Linux cette app ne peut pas encore changer le format. Restaurez l’iPod dans iTunes sur un PC Windows, ou changez-le avec RockWheel sur un Mac. Rien n’a été modifié."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("fr", {
    "head": "Cet iPod n’est pas pris en charge",
    "text": {
     "mac": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans le Finder (cela l’efface), puis installez RockWheel. Rien n’a été modifié.",
-    "windows": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans iTunes ou Apple Devices (cela l’efface), puis installez RockWheel. Rien n’a été modifié."
+    "windows": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et sur l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans iTunes ou Apple Devices (cela l’efface), puis installez RockWheel. Rien n’a été modifié.",
+    "linux": "RockWheel fonctionne sur l’iPod Video (5ᵉ et 5,5ᵉ génération) et l’iPod photo, et le disque de cet iPod n’est pas organisé comme le leur. Si c’est l’un d’eux, restaurez-le dans le Finder d’un Mac ou dans iTunes sur un PC (cela l’efface), puis installez RockWheel. Rien n’a été modifié."
    }
   },
   "old_firmware": {
    "head": "Cet iPod a d’abord besoin du logiciel le plus récent d’Apple",
    "text": {
     "mac": "Il a le logiciel {has} d’Apple, et RockWheel a besoin du {needs}. Sélectionnez l’iPod dans le Finder et cliquez sur Mettre à jour, pas sur Restaurer : la mise à jour garde votre musique. Puis relancez RockWheel. Rien n’a été modifié.",
-    "windows": "Il a le logiciel {has} d’Apple, et RockWheel a besoin du {needs}. Sélectionnez l’iPod dans iTunes et cliquez sur Mettre à jour, pas sur Restaurer : la mise à jour garde votre musique. Puis relancez RockWheel. Rien n’a été modifié."
+    "windows": "Il a le logiciel {has} d’Apple, et RockWheel a besoin du {needs}. Sélectionnez l’iPod dans iTunes et cliquez sur Mettre à jour, pas sur Restaurer : la mise à jour garde votre musique. Puis relancez RockWheel. Rien n’a été modifié.",
+    "linux": "Il a le logiciel {has} d’Apple, et RockWheel a besoin du {needs}. Sélectionnez l’iPod dans le Finder d’un Mac ou dans iTunes sur un PC et cliquez sur Mettre à jour, pas sur Restaurer : la mise à jour garde votre musique. Puis relancez RockWheel. Rien n’a été modifié."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("fr", {
   "not_allowed": {
    "head": "Le mot de passe n’a pas été accepté",
    "text": "Le mot de passe d’un administrateur est nécessaire pour lire et préparer le disque de l’iPod. Rien n’a été modifié."
+  },
+  "no_password": {
+   "head": "Le système n’a pas pu demander votre mot de passe",
+   "text": "Ouvrir le disque de l’iPod demande votre mot de passe. Sur un Steam Deck, définissez-en un d’abord : ouvrez Konsole et tapez passwd. Puis réessayez. Rien n’a été modifié."
+  },
+  "no_udisks": {
+   "head": "RockWheel a besoin d’udisks2",
+   "text": "Il trouve et ouvre l’iPod par udisks2, qui ne tourne pas sur cet ordinateur. Installez le paquet udisks2 de votre système, ou installez RockWheel avec le script dans un terminal."
   },
   "no_bootloader_file": {
    "head": "Ces fichiers ne peuvent pas préparer un nouvel iPod",
@@ -316,14 +340,16 @@ I18N.add("fr", {
    "head": "RockWheel ne peut pas s’installer sur le logiciel de cet iPod",
    "text": {
     "mac": "Sa partition du logiciel est organisée d’une façon que l’installateur ne peut pas modifier sans risque, donc rien n’a été modifié. Restaurer l’iPod dans le Finder la réorganise : sélectionnez-le et cliquez sur Restaurer l’iPod. Cela efface l’iPod et supprime les modifications que d’autres apps ont apportées au logiciel d’Apple qui s’y trouve ; resynchronisez ensuite votre musique. Puis installez RockWheel.",
-    "windows": "Sa partition du logiciel est organisée d’une façon que l’installateur ne peut pas modifier sans risque, donc rien n’a été modifié. Restaurer l’iPod dans iTunes ou Apple Devices la réorganise. Cela efface l’iPod et supprime les modifications que d’autres apps ont apportées au logiciel d’Apple qui s’y trouve ; resynchronisez ensuite votre musique. Puis installez RockWheel."
+    "windows": "Sa partition du logiciel est organisée d’une façon que l’installateur ne peut pas modifier sans risque, donc rien n’a été modifié. Restaurer l’iPod dans iTunes ou Apple Devices la réorganise. Cela efface l’iPod et supprime les modifications que d’autres apps ont apportées au logiciel d’Apple qui s’y trouve ; resynchronisez ensuite votre musique. Puis installez RockWheel.",
+    "linux": "Sa partition de logiciel interne est organisée d’une façon que l’installateur ne peut pas changer sans risque, donc rien n’a été modifié. Restaurer l’iPod dans le Finder d’un Mac ou dans iTunes sur un PC la réorganise. Cela efface l’iPod et retire les modifications que d’autres apps ont faites au logiciel d’Apple ; remettez ensuite votre musique. Puis installez RockWheel."
    }
   },
   "cut_short": {
    "head": "La dernière installation a été interrompue",
    "text": {
     "mac": "La copie, sur cet ordinateur, de ce que cette installation a modifié est abîmée ou manquante : RockWheel ne peut ni la terminer ni l’annuler. Le logiciel de l’iPod est peut-être à moitié modifié : restaurez l’iPod dans le Finder (sélectionnez-le et cliquez sur Restaurer l’iPod ; cela l’efface), puis installez RockWheel.",
-    "windows": "La copie, sur cet ordinateur, de ce que cette installation a modifié est abîmée ou manquante : RockWheel ne peut ni la terminer ni l’annuler. Le logiciel de l’iPod est peut-être à moitié modifié : restaurez l’iPod dans iTunes ou Apple Devices (cela l’efface), puis installez RockWheel."
+    "windows": "La copie, sur cet ordinateur, de ce que cette installation a modifié est abîmée ou manquante : RockWheel ne peut ni la terminer ni l’annuler. Le logiciel de l’iPod est peut-être à moitié modifié : restaurez l’iPod dans iTunes ou Apple Devices (cela l’efface), puis installez RockWheel.",
+    "linux": "La copie sur cet ordinateur de ce que cette installation a modifié est endommagée ou manquante, donc RockWheel ne peut ni la terminer ni l’annuler. Le logiciel interne de l’iPod est peut-être à moitié modifié : restaurez l’iPod dans le Finder d’un Mac ou dans iTunes sur un PC (cela l’efface), puis installez RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("fr", {
    "title": "Pochettes des morceaux ajoutés sans synchronisation",
    "text": {
     "mac": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce Mac fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
-    "windows": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul."
+    "windows": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
+    "linux": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul."
    },
    "hint": "Les images viennent des morceaux eux-mêmes, ou de cover.jpg ou folder.jpg à côté d’eux.",
    "go": "Faire les pochettes",

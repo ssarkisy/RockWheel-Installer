@@ -22,6 +22,11 @@ pub struct SigningIn(pub Mutex<Option<Child>>);
 /// (Contents/Library/LoginItems), beside RockWheel.exe on Windows, and
 /// beside the window's program in a development build
 pub fn agent_exe() -> Option<PathBuf> {
+    // the Linux helper comes later (plan stage 4): none is used meanwhile,
+    // not even one a workspace build left beside the window
+    if cfg!(target_os = "linux") {
+        return None;
+    }
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
     #[cfg(target_os = "macos")]

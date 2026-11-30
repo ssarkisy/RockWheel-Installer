@@ -12,7 +12,8 @@ I18N.add("es", {
  "connectHead": "Conecta tu iPod",
  "connectText": {
   "mac": "Conéctalo con su cable. Con el firmware original debería aparecer en el Finder; si no aparece, activa primero su uso como disco en el Finder.",
-  "windows": "Conéctalo con su cable. Con el firmware original debería aparecer en el Explorador de archivos; si no aparece, activa primero «Activar uso como disco» para él en iTunes."
+  "windows": "Conéctalo con su cable. Con el firmware original debería aparecer en el Explorador de archivos; si no aparece, activa primero «Activar uso como disco» para él en iTunes.",
+  "linux": "Conéctalo con su cable. Con el firmware original debería aparecer en el gestor de archivos; si no aparece, activa antes su uso como disco en el Finder de un Mac o en iTunes de un PC."
  },
  "moreHead": "Hay más de un iPod conectado",
  "moreText": "{n, plural, one {Hay # iPod conectado. Deja conectado solo aquel en el que vas a instalar.} many {Hay # de iPods conectados. Deja conectado solo aquel en el que vas a instalar.} other {Hay # iPods conectados. Deja conectado solo aquel en el que vas a instalar.}}",
@@ -22,7 +23,8 @@ I18N.add("es", {
  },
  "macText": {
   "mac": "RockWheel necesita el formato de Windows (FAT32). El cambio borra todo lo que hay en el iPod; cuando RockWheel esté instalado, una sincronización con el Finder te devolverá la música.",
-  "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. Sincronízalo primero y luego instala RockWheel."
+  "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. Sincronízalo primero y luego instala RockWheel.",
+  "linux": "RockWheel necesita el formato de Windows (FAT32), y en Linux esta app aún no puede cambiar el formato. Restaura el iPod en iTunes en un PC con Windows (eso lo formatea como FAT32 y lo borra), o cámbialo con RockWheel en un Mac. Después instala RockWheel."
  },
  "eraseHint": "No se borra nada hasta que escribas ERASE en la siguiente pantalla.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("es", {
  "noVolumeHead": "No está el volumen de música del iPod",
  "noVolumeText": {
   "mac": "El Mac ve el iPod, pero no ha montado su volumen de música. Espera un momento, o desconéctalo y vuelve a conectarlo. Si sigue sin aparecer, por ejemplo tras un borrado que no terminó, restaura el iPod en el Finder: selecciónalo y haz clic en Restaurar iPod.",
-  "windows": "Windows ve el iPod, pero no le ha dado letra de unidad. Puede que esté formateado para Mac: «Comprobar iPod» lo dirá."
+  "windows": "Windows ve el iPod, pero no le ha dado letra de unidad. Puede que esté formateado para Mac: «Comprobar iPod» lo dirá.",
+  "linux": "Linux ve el iPod, pero no ha montado su volumen de música. Abre el iPod en el gestor de archivos, o desconéctalo y vuelve a conectarlo."
  },
  "cantReadText": {
   "mac": "RockWheel no tiene permiso para leer el iPod. Permítelo en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas › Volúmenes extraíbles.",
-  "windows": "RockWheel no ha podido leer la unidad del iPod."
+  "windows": "RockWheel no ha podido leer la unidad del iPod.",
+  "linux": "RockWheel no ha podido leer la unidad del iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libres}}",
@@ -87,11 +91,13 @@ I18N.add("es", {
  },
  "passwordNote": {
   "mac": "macOS te pide la contraseña para leer el disco del iPod. «Comprobar iPod» no escribe nada.",
-  "windows": "Windows te pide permiso para leer el disco del iPod. «Comprobar iPod» no escribe nada."
+  "windows": "Windows te pide permiso para leer el disco del iPod. «Comprobar iPod» no escribe nada.",
+  "linux": "El sistema te pide la contraseña para abrir el disco del iPod. «Comprobar iPod» no escribe nada."
  },
  "goNote": {
   "mac": "macOS te pide la contraseña una vez, para comprobar el disco del iPod.",
-  "windows": "Windows te pide permiso una vez, para comprobar el disco del iPod."
+  "windows": "Windows te pide permiso una vez, para comprobar el disco del iPod.",
+  "linux": "El sistema te pide la contraseña para abrir el disco del iPod."
  },
  "cancelledNote": "Cancelado. No se ha cambiado nada.",
  "resultHead": "Resultados de la comprobación",
@@ -143,7 +149,8 @@ I18N.add("es", {
    "now": "Comprobando el iPod",
    "nowNote": {
     "mac": "macOS te pide la contraseña",
-    "windows": "Windows te pide permiso"
+    "windows": "Windows te pide permiso",
+    "linux": "El sistema te pide la contraseña"
    },
    "done": "iPod comprobado",
    "doneNote": "{model, select, photo {iPod photo, listo para la actualización} other {iPod Video, listo para la actualización}}",
@@ -192,6 +199,11 @@ I18N.add("es", {
     "Desconecta el iPod. Si no se reinicia solo, mantén pulsados Menu y el botón central hasta que lo haga.",
     "Vuelve a conectarlo. Aparece en iTunes como un iPod: sincroniza tu música desde ahí. No elijas Restaurar en iTunes: borra el iPod y quita RockWheel.",
     "Desconéctalo. La biblioteca se carga mientras avanza la barra de progreso."
+   ],
+   "linux": [
+    "Desconecta el iPod. Si no se reinicia solo, mantén pulsados Menu y el botón central hasta que lo haga.",
+    "Vuelve a conectarlo. Sincroniza tu música con el Finder de un Mac o iTunes de un PC, o copia canciones en él desde el gestor de archivos: el iPod las añade a su biblioteca. No lo restaures: eso borra el iPod y quita RockWheel.",
+    "Desconéctalo. La biblioteca se carga mientras avanza la barra de progreso."
    ]
   },
   "convertedStep": "Vuelve a conectarlo. Aparece en el Finder como un iPod: sincronízalo ahí y tu música vuelve desde tu Mac. No elijas Restaurar en el Finder: borra el iPod y quita RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("es", {
    "head": "El iPod necesita {short_mb} MB más de espacio libre",
    "text": {
     "mac": "Libera algo de espacio (quita unos álbumes en el Finder) y vuelve a intentarlo. No se ha cambiado nada en el iPod.",
-    "windows": "Libera algo de espacio (quita unos álbumes en iTunes) y vuelve a intentarlo. No se ha cambiado nada en el iPod."
+    "windows": "Libera algo de espacio (quita unos álbumes en iTunes) y vuelve a intentarlo. No se ha cambiado nada en el iPod.",
+    "linux": "Libera algo de espacio (quita algo de música del iPod) e inténtalo de nuevo. No se ha cambiado nada en el iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("es", {
    },
    "text": {
     "mac": "RockWheel necesita el formato de Windows (FAT32). Vuelve atrás y elige Borrar e instalar RockWheel… para cambiarlo. No se ha cambiado nada.",
-    "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. No se ha cambiado nada."
+    "windows": "RockWheel necesita el formato de Windows (FAT32). Restaura el iPod en iTunes en este PC: así queda en FAT32, pero se borra. No se ha cambiado nada.",
+    "linux": "RockWheel necesita el formato de Windows (FAT32), y en Linux esta app aún no puede cambiar el formato. Restaura el iPod en iTunes en un PC con Windows, o cámbialo con RockWheel en un Mac. No se ha cambiado nada."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("es", {
    "head": "Este iPod no es compatible",
    "text": {
     "mac": "RockWheel funciona en el iPod Video (5.ª y 5.5.ª generación) y en el iPod photo, y el disco de este iPod no está organizado como el suyo. Si es uno de ellos, restáuralo en el Finder (eso lo borra) y después instala RockWheel. No se ha cambiado nada.",
-    "windows": "RockWheel funciona en el iPod Video (5.ª y 5.5.ª generación) y en el iPod photo, y el disco de este iPod no está organizado como el suyo. Si es uno de ellos, restáuralo en iTunes o en Apple Devices (eso lo borra) y después instala RockWheel. No se ha cambiado nada."
+    "windows": "RockWheel funciona en el iPod Video (5.ª y 5.5.ª generación) y en el iPod photo, y el disco de este iPod no está organizado como el suyo. Si es uno de ellos, restáuralo en iTunes o en Apple Devices (eso lo borra) y después instala RockWheel. No se ha cambiado nada.",
+    "linux": "RockWheel funciona en el iPod Video (5.ª y 5.5.ª generación) y el iPod photo, y el disco de este iPod no está organizado como el suyo. Si es uno de ellos, restáuralo en el Finder de un Mac o en iTunes de un PC (eso lo borra) y después instala RockWheel. No se ha cambiado nada."
    }
   },
   "old_firmware": {
    "head": "Este iPod necesita primero el software más reciente de Apple",
    "text": {
     "mac": "Tiene el software {has} de Apple, y RockWheel necesita el {needs}. Selecciona el iPod en el Finder y haz clic en Actualizar, no en Restaurar: actualizar conserva tu música. Después vuelve a abrir RockWheel. No se ha cambiado nada.",
-    "windows": "Tiene el software {has} de Apple, y RockWheel necesita el {needs}. Selecciona el iPod en iTunes y haz clic en Actualizar, no en Restaurar: actualizar conserva tu música. Después vuelve a abrir RockWheel. No se ha cambiado nada."
+    "windows": "Tiene el software {has} de Apple, y RockWheel necesita el {needs}. Selecciona el iPod en iTunes y haz clic en Actualizar, no en Restaurar: actualizar conserva tu música. Después vuelve a abrir RockWheel. No se ha cambiado nada.",
+    "linux": "Tiene el software {has} de Apple, y RockWheel necesita el {needs}. Selecciona el iPod en el Finder de un Mac o en iTunes de un PC y haz clic en Actualizar, no en Restaurar: actualizar conserva tu música. Después vuelve a abrir RockWheel. No se ha cambiado nada."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("es", {
   "not_allowed": {
    "head": "No se aceptó la contraseña",
    "text": "Hace falta la contraseña de un administrador para leer y preparar el disco del iPod. No se ha cambiado nada."
+  },
+  "no_password": {
+   "head": "El sistema no ha podido pedirte la contraseña",
+   "text": "Para abrir el disco del iPod hace falta tu contraseña. En una Steam Deck, pon una primero: abre Konsole y escribe passwd. Después inténtalo de nuevo. No se ha cambiado nada."
+  },
+  "no_udisks": {
+   "head": "RockWheel necesita udisks2",
+   "text": "Encuentra y abre el iPod a través de udisks2, que no se está ejecutando en este ordenador. Instala el paquete udisks2 de tu sistema, o instala RockWheel con el script en un terminal."
   },
   "no_bootloader_file": {
    "head": "Estos archivos no pueden preparar un iPod nuevo",
@@ -316,14 +340,16 @@ I18N.add("es", {
    "head": "RockWheel no se puede instalar en el firmware de este iPod",
    "text": {
     "mac": "Su partición del firmware está organizada de un modo que el instalador no puede cambiar con seguridad, así que no se ha cambiado nada. Restaurar el iPod en el Finder la vuelve a organizar: selecciónalo y haz clic en Restaurar iPod. Eso borra el iPod y quita los cambios que otras apps hicieron en su software de Apple; después vuelve a sincronizar tu música. Luego instala RockWheel.",
-    "windows": "Su partición del firmware está organizada de un modo que el instalador no puede cambiar con seguridad, así que no se ha cambiado nada. Restaurar el iPod en iTunes o en Apple Devices la vuelve a organizar. Eso borra el iPod y quita los cambios que otras apps hicieron en su software de Apple; después vuelve a sincronizar tu música. Luego instala RockWheel."
+    "windows": "Su partición del firmware está organizada de un modo que el instalador no puede cambiar con seguridad, así que no se ha cambiado nada. Restaurar el iPod en iTunes o en Apple Devices la vuelve a organizar. Eso borra el iPod y quita los cambios que otras apps hicieron en su software de Apple; después vuelve a sincronizar tu música. Luego instala RockWheel.",
+    "linux": "Su partición de firmware está organizada de una forma que el instalador no puede cambiar con seguridad, así que no se ha cambiado nada. Restaurar el iPod en el Finder de un Mac o en iTunes de un PC la vuelve a organizar. Eso borra el iPod y quita los cambios que otras apps hicieron en el software de Apple; después vuelve a poner tu música. Luego instala RockWheel."
    }
   },
   "cut_short": {
    "head": "La última instalación se interrumpió",
    "text": {
     "mac": "La copia de este ordenador de lo que cambió esa instalación está dañada o falta, así que RockWheel no puede terminarla ni deshacerla. El firmware del iPod puede haber quedado a medio cambiar: restaura el iPod en el Finder (selecciónalo y haz clic en Restaurar iPod; eso lo borra) y después instala RockWheel.",
-    "windows": "La copia de este ordenador de lo que cambió esa instalación está dañada o falta, así que RockWheel no puede terminarla ni deshacerla. El firmware del iPod puede haber quedado a medio cambiar: restaura el iPod en iTunes o en Apple Devices (eso lo borra) y después instala RockWheel."
+    "windows": "La copia de este ordenador de lo que cambió esa instalación está dañada o falta, así que RockWheel no puede terminarla ni deshacerla. El firmware del iPod puede haber quedado a medio cambiar: restaura el iPod en iTunes o en Apple Devices (eso lo borra) y después instala RockWheel.",
+    "linux": "La copia de este ordenador de lo que cambió esa instalación está dañada o falta, así que RockWheel no puede terminarla ni deshacerla. El firmware del iPod puede haber quedado a medio cambiar: restaura el iPod en el Finder de un Mac o en iTunes de un PC (eso lo borra) y después instala RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("es", {
    "title": "Portadas para canciones añadidas sin sincronizar",
    "text": {
     "mac": "Para las canciones que copiaste tú al iPod. Este Mac hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
-    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
+    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
+    "linux": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
    },
    "hint": "Las imágenes salen de las propias canciones, o de cover.jpg o folder.jpg junto a ellas.",
    "go": "Hacer portadas",

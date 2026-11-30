@@ -8,9 +8,12 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod covers;
+#[cfg(not(target_os = "linux"))]
 mod elevate;
 mod flow;
 mod lastfm;
+#[cfg(any(target_os = "linux", test))]
+mod linux;
 #[cfg(target_os = "macos")]
 mod menu;
 mod prepare;
@@ -102,6 +105,9 @@ fn same_disks(a: &[IpodDisk], b: &[IpodDisk]) -> bool {
 }
 
 fn platform_name() -> &'static str {
+    if cfg!(target_os = "linux") {
+        return "linux";
+    }
     match Platform::current() {
         Platform::Mac => "mac",
         Platform::Windows => "windows",
@@ -373,8 +379,9 @@ pub(crate) fn window_handle(_: &AppHandle) -> isize {
     0
 }
 
-/// The disk check. On a Mac: authopen, read in this process. On Windows:
-/// the helper with UAC, as in stage 0.
+/// The disk check. On a Mac: authopen, read in this process. On Linux:
+/// udisks2's OpenDevice, read in this process. On Windows: the helper with
+/// UAC, as in stage 0.
 pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, after_fda: bool) -> CheckResult {
     #[cfg(target_os = "macos")]
     {
@@ -408,7 +415,37 @@ pub(crate) fn check_disk(base: &std::path::Path, hwnd: isize, ipod: &IpodDisk, a
             Err(e) => CheckResult::Failed { error: e.to_string() },
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        let _ = (base, hwnd, after_fda);
+        use rw_core::linux_disk::{inspect, CheckError, OpenError};
+        match inspect(&ipod.disk, ipod.disk_bytes) {
+            Ok((info, via)) => {
+                let mut summary = Summary::from_disk_info(&ipod.disk, &info, via);
+                if rw_core::diskinfo::readiness(&info) == rw_core::diskinfo::Readiness::Unusual {
+                    summary.direct_error = Some("the firmware directory isn't laid out as ipodpatcher expects".into());
+                }
+                let report = serde_json::to_string_pretty(&serde_json::json!({
+                    "method": via,
+                    "disk": ipod.disk,
+                    "info": info,
+                    "readiness": rw_core::diskinfo::readiness(&info),
+                }))
+                .unwrap_or_default();
+                CheckResult::Done { summary: Box::new(summary), report }
+            }
+            Err(CheckError::Open(OpenError::Cancelled)) => CheckResult::Cancelled,
+            // no polkit agent, or a Steam Deck without a password yet
+            Err(CheckError::Open(OpenError::NoAgent { .. })) => CheckResult::Refused { code: "no_password" },
+            Err(CheckError::Open(OpenError::NotAllowed)) => CheckResult::Refused { code: "not_allowed" },
+            Err(CheckError::Open(OpenError::NoUdisks)) => CheckResult::Refused { code: "no_udisks" },
+            Err(CheckError::NotAnIpods { .. }) => {
+                CheckResult::Refused { code: said(ipod.usb_product, ipod.mount_point.as_deref()).odd_layout_code() }
+            }
+            Err(e) => CheckResult::Failed { error: e.to_string() },
+        }
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
         let _ = after_fda;
         use rw_core::inspect::{summarize, RESULT_FILE};
@@ -626,7 +663,11 @@ fn open_url(url: &str) -> Result<(), String> {
             .map(|_| ())
             .map_err(|e| e.to_string())
     }
-    #[cfg(not(any(target_os = "macos", windows)))]
+    #[cfg(target_os = "linux")]
+    {
+        linux::open_url(url)
+    }
+    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     {
         let _ = url;
         Err("not on this system".into())
@@ -741,14 +782,19 @@ fn set_texts(app: AppHandle, texts: std::collections::HashMap<String, String>) {
 struct About {
     version: &'static str,
     system: String,
+    /// As StateView's: the window needs it before the first poll answers
+    platform: &'static str,
 }
 
 #[tauri::command]
 fn about() -> About {
-    About { version: env!("CARGO_PKG_VERSION"), system: rw_core::report::system() }
+    About { version: env!("CARGO_PKG_VERSION"), system: rw_core::report::system(), platform: platform_name() }
 }
 
 fn main() {
+    // WebKitGTK on NVIDIA's driver, before GTK starts (linux.rs)
+    #[cfg(target_os = "linux")]
+    linux::graphics_quirks();
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())

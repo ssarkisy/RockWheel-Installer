@@ -9,12 +9,15 @@
 # only root of its graph, so the app's dependencies don't count here.
 
 [graph]
-# Only what is built: the two Mac architectures and Windows
+# Only what is built: the two Mac architectures, Windows and Linux
 targets = [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
     "x86_64-pc-windows-msvc",
     "x86_64-pc-windows-gnu",
+    # the AppImage, and the workspace's tests on ARM Linux
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
 ]
 
 [licenses]
@@ -36,8 +39,26 @@ allow = [
     "MPL-2.0",
 ]
 confidence-threshold = 0.9
+# Linux only: the system's TLS there is OpenSSL, through native-tls (the
+# owner's decision, 2026-11-30), and the openssl crate is under Apache-2.0
+# alone. The Linux builds of rw-core with `net` and of rw-lastfm are
+# therefore distributed under GPLv3, like the app; their source stays
+# GPL-2.0-or-later, and the Mac's and Windows' builds have no OpenSSL.
+exceptions = [
+    { crate = "openssl", allow = ["Apache-2.0"] },
+]
 # The workspace's own crates are publish = false and GPL-2.0-or-later
 private = { ignore = true }
+
+[advisories]
+ignore = [
+    # Linux only: zbus 5's own crates (rw-core's udisks2 calls), merged into
+    # zbus 6, which needs Rust 1.89 and has no blocking API; unmaintained,
+    # not vulnerable
+    { id = "RUSTSEC-2026-0370", reason = "zvariant, part of zbus 5; zbus 6 needs Rust 1.89 and an async rewrite of udisks.rs" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names, part of zbus 5; as above" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, part of zbus 5; as above" },
+]
 
 [bans]
 multiple-versions = "allow"

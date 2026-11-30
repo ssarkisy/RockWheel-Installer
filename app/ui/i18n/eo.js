@@ -12,7 +12,8 @@ I18N.add("eo", {
  "connectHead": "Konektu vian iPod-on",
  "connectText": {
   "mac": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi aperu en Finder; se ne, unue ŝaltu ĝian uzon kiel disko en Finder.",
-  "windows": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi aperu en la Dosieresplorilo; se ne, unue ŝaltu por ĝi «Ebligi uzon kiel disko» en iTunes."
+  "windows": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi aperu en la Dosieresplorilo; se ne, unue ŝaltu por ĝi «Ebligi uzon kiel disko» en iTunes.",
+  "linux": "Konektu ĝin per ĝia kablo. Kun la originala mikroprogramo ĝi devus aperi en via dosieradministrilo; se ne, unue ŝaltu ĝian uzon kiel disko en Finder ĉe Mac aŭ en iTunes ĉe komputilo."
  },
  "moreHead": "Pli ol unu iPod estas konektita",
  "moreText": "{n, plural, one {# iPod estas konektita. Lasu nur tiun, sur kiun vi instalos.} other {# iPod-oj estas konektitaj. Lasu nur tiun, sur kiun vi instalos.}}",
@@ -22,7 +23,8 @@ I18N.add("eo", {
  },
  "macText": {
   "mac": "RockWheel bezonas la formaton de Windows (FAT32). La ŝanĝo forviŝas ĉion en la iPod; kiam RockWheel estos instalita, sinkronigo kun Finder redonos vian muzikon.",
-  "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Unue sinkronigu ĝin, poste instalu RockWheel."
+  "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Unue sinkronigu ĝin, poste instalu RockWheel.",
+  "linux": "RockWheel bezonas la Windows-formaton (FAT32), kaj ĉe Linux ĉi tiu aplikaĵo ankoraŭ ne povas ŝanĝi la formaton. Restarigu la iPod-on en iTunes ĉe Windows-komputilo (tio formatas ĝin kiel FAT32 kaj viŝas ĝin), aŭ ŝanĝu la formaton per RockWheel ĉe Mac. Poste instalu RockWheel."
  },
  "eraseHint": "Nenio estas forviŝita, ĝis vi tajpos ERASE en la sekva ekrano.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("eo", {
  "noVolumeHead": "La muzika volumo de la iPod mankas",
  "noVolumeText": {
   "mac": "La Mac vidas la iPod-on, sed ne surmetis ĝian muzikan volumon. Atendu momenton, aŭ malkonektu ĝin kaj rekonektu. Se ĝi ankoraŭ ne aperas, ekzemple post nefinita forviŝo, restarigu la iPod en Finder: elektu ĝin kaj alklaku Restarigi iPod.",
-  "windows": "Windows vidas la iPod-on, sed donis al ĝi neniun diskliteron. Eble ĝi estas formatita por Mac: «Kontroli iPod-on» diros."
+  "windows": "Windows vidas la iPod-on, sed donis al ĝi neniun diskliteron. Eble ĝi estas formatita por Mac: «Kontroli iPod-on» diros.",
+  "linux": "Linux vidas la iPod-on sed ne surmetis ĝian muzikan volumon. Malfermu la iPod-on en via dosieradministrilo, aŭ malkonektu kaj rekonektu ĝin."
  },
  "cantReadText": {
   "mac": "RockWheel ne rajtis legi la iPod-on. Permesu tion en Sistemaj agordoj › Privateco kaj sekureco › Dosieroj kaj dosierujoj › Demeteblaj volumoj.",
-  "windows": "RockWheel ne povis legi la diskon de la iPod."
+  "windows": "RockWheel ne povis legi la diskon de la iPod.",
+  "linux": "RockWheel ne povis legi la diskon de la iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} liberaj}}",
@@ -87,11 +91,13 @@ I18N.add("eo", {
  },
  "passwordNote": {
   "mac": "macOS petas vian pasvorton por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion.",
-  "windows": "Windows petas vian permeson por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion."
+  "windows": "Windows petas vian permeson por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion.",
+  "linux": "La sistemo petas vian pasvorton por malfermi la diskon de la iPod. «Kontroli iPod-on» skribas nenion."
  },
  "goNote": {
   "mac": "macOS petas vian pasvorton unu fojon, por kontroli la diskon de la iPod.",
-  "windows": "Windows petas vian permeson unu fojon, por kontroli la diskon de la iPod."
+  "windows": "Windows petas vian permeson unu fojon, por kontroli la diskon de la iPod.",
+  "linux": "La sistemo petas vian pasvorton por malfermi la diskon de la iPod."
  },
  "cancelledNote": "Nuligite. Nenio ŝanĝiĝis.",
  "resultHead": "Rezultoj de la kontrolo",
@@ -143,7 +149,8 @@ I18N.add("eo", {
    "now": "Kontrolante la iPod-on",
    "nowNote": {
     "mac": "macOS petas vian pasvorton",
-    "windows": "Windows petas vian permeson"
+    "windows": "Windows petas vian permeson",
+    "linux": "La sistemo petas vian pasvorton"
    },
    "done": "iPod kontrolita",
    "doneNote": "{model, select, photo {iPod photo, preta por la ĝisdatigo} other {iPod Video, preta por la ĝisdatigo}}",
@@ -192,6 +199,11 @@ I18N.add("eo", {
     "Malkonektu la iPod-on. Se ĝi ne restartas mem, tenu Menu kaj la mezan butonon, ĝis ĝi restartos.",
     "Rekonektu ĝin. Ĝi aperas en iTunes kiel iPod: sinkronigu vian muzikon de tie. Ne elektu Restarigi en iTunes: tio viŝas la iPod-on kaj forigas RockWheel.",
     "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
+   ],
+   "linux": [
+    "Malkonektu la iPod-on. Se ĝi ne restartas mem, tenu Menu kaj la mezan butonon, ĝis ĝi restartos.",
+    "Rekonektu ĝin. Sinkronigu vian muzikon per Finder ĉe Mac aŭ iTunes ĉe komputilo, aŭ kopiu kantojn al ĝi en via dosieradministrilo: la iPod aldonas ilin al sia biblioteko. Ne restarigu ĝin: tio viŝas la iPod-on kaj forigas RockWheel.",
+    "Malkonektu ĝin. La biblioteko ŝargiĝas, dum la progresbreto moviĝas."
    ]
   },
   "convertedStep": "Rekonektu ĝin. Ĝi aperas en Finder kiel iPod: sinkronigu ĝin tie, kaj via muziko revenas el via Mac. Ne elektu Restarigi en Finder: tio viŝas la iPod-on kaj forigas RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("eo", {
    "head": "La iPod bezonas {short_mb} MB pli da libera spaco",
    "text": {
     "mac": "Liberigu iom da spaco (forigu kelkajn albumojn en Finder) kaj reprovu. Nenio ŝanĝiĝis sur la iPod.",
-    "windows": "Liberigu iom da spaco (forigu kelkajn albumojn en iTunes) kaj reprovu. Nenio ŝanĝiĝis sur la iPod."
+    "windows": "Liberigu iom da spaco (forigu kelkajn albumojn en iTunes) kaj reprovu. Nenio ŝanĝiĝis sur la iPod.",
+    "linux": "Liberigu iom (forigu iom da muziko el la iPod) kaj reprovu. Nenio ŝanĝiĝis en la iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("eo", {
    },
    "text": {
     "mac": "RockWheel bezonas la formaton de Windows (FAT32). Reiru kaj elektu Forviŝi kaj instali RockWheel… por ŝanĝi ĝin. Nenio estis ŝanĝita.",
-    "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Nenio ŝanĝiĝis."
+    "windows": "RockWheel bezonas la formaton de Windows (FAT32). Restarigu la iPod-on en iTunes ĉe ĉi tiu komputilo: tio formatas ĝin kiel FAT32 kaj viŝas ĝin. Nenio ŝanĝiĝis.",
+    "linux": "RockWheel bezonas la Windows-formaton (FAT32), kaj ĉe Linux ĉi tiu aplikaĵo ankoraŭ ne povas ŝanĝi la formaton. Restarigu la iPod-on en iTunes ĉe Windows-komputilo, aŭ ŝanĝu la formaton per RockWheel ĉe Mac. Nenio ŝanĝiĝis."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("eo", {
    "head": "Ĉi tiu iPod ne estas subtenata",
    "text": {
     "mac": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel ilia. Se ĝi estas unu el ili, restarigu ĝin en Finder (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis.",
-    "windows": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel ilia. Se ĝi estas unu el ili, restarigu ĝin en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis."
+    "windows": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel ilia. Se ĝi estas unu el ili, restarigu ĝin en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis.",
+    "linux": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj iPod photo, kaj la disko de ĉi tiu iPod ne estas aranĝita kiel la ilia. Se ĝi estas unu el ili, restarigu ĝin en Finder ĉe Mac aŭ iTunes ĉe komputilo (tio viŝas ĝin), poste instalu RockWheel. Nenio ŝanĝiĝis."
    }
   },
   "old_firmware": {
    "head": "Ĉi tiu iPod unue bezonas la plej novan programaron de Apple",
    "text": {
     "mac": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en Finder kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis.",
-    "windows": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en iTunes kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis."
+    "windows": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en iTunes kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis.",
+    "linux": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en Finder ĉe Mac aŭ iTunes ĉe komputilo kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("eo", {
   "not_allowed": {
    "head": "La pasvorto ne estis akceptita",
    "text": "La pasvorto de administranto necesas por legi kaj prepari la diskon de la iPod. Nenio ŝanĝiĝis."
+  },
+  "no_password": {
+   "head": "La sistemo ne povis peti vian pasvorton",
+   "text": "Malfermi la diskon de la iPod bezonas vian pasvorton. Ĉe Steam Deck unue agordu iun: malfermu Konsole kaj tajpu passwd. Poste reprovu. Nenio ŝanĝiĝis."
+  },
+  "no_udisks": {
+   "head": "RockWheel bezonas udisks2",
+   "text": "Ĝi trovas kaj malfermas la iPod-on per udisks2, kiu ne funkcias en ĉi tiu komputilo. Instalu la pakon udisks2 de via sistemo, aŭ instalu RockWheel per la skripto en terminalo."
   },
   "no_bootloader_file": {
    "head": "Ĉi tiuj dosieroj ne povas prepari novan iPod-on",
@@ -316,14 +340,16 @@ I18N.add("eo", {
    "head": "RockWheel ne povas instaliĝi sur la mikroprogramo de ĉi tiu iPod",
    "text": {
     "mac": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en Finder aranĝas ĝin denove: elektu ĝin kaj alklaku Restarigi iPod. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel.",
-    "windows": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en iTunes aŭ Apple Devices aranĝas ĝin denove. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel."
+    "windows": "Ĝia subdisko de la mikroprogramo estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en iTunes aŭ Apple Devices aranĝas ĝin denove. Tio viŝas la iPod kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste denove sinkronigu vian muzikon. Tiam instalu RockWheel.",
+    "linux": "Ĝia mikroprograma subdisko estas aranĝita tiel, ke la instalilo ne povas sekure ŝanĝi ĝin, do nenio ŝanĝiĝis. Restarigo de la iPod en Finder ĉe Mac aŭ iTunes ĉe komputilo aranĝas ĝin denove. Tio viŝas la iPod-on kaj forigas ŝanĝojn, kiujn aliaj aplikaĵoj faris al la programaro de Apple en ĝi; poste remetu vian muzikon. Poste instalu RockWheel."
    }
   },
   "cut_short": {
    "head": "La lasta instalado estis interrompita",
    "text": {
     "mac": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel ne povas fini aŭ malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod en Finder (elektu ĝin kaj alklaku Restarigi iPod; tio viŝas ĝin), poste instalu RockWheel.",
-    "windows": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel ne povas fini aŭ malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel."
+    "windows": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel ne povas fini aŭ malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod en iTunes aŭ Apple Devices (tio viŝas ĝin), poste instalu RockWheel.",
+    "linux": "La kopio en ĉi tiu komputilo de tio, kion tiu instalado ŝanĝis, estas difektita aŭ mankas, do RockWheel povas nek fini nek malfari ĝin. La mikroprogramo de la iPod eble estas duone ŝanĝita: restarigu la iPod-on en Finder ĉe Mac aŭ iTunes ĉe komputilo (tio viŝas ĝin), poste instalu RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("eo", {
    "title": "Kovriloj por kantoj aldonitaj sen sinkronigo",
    "text": {
     "mac": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu Mac faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
-    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
+    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
+    "linux": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
    },
    "hint": "La bildoj venas el la kantoj mem, aŭ el cover.jpg aŭ folder.jpg apud ili.",
    "go": "Fari kovrilojn",

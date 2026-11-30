@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "cargo xtask prepare"
+  },
+  "bundle": {
+    "targets": ["appimage"],
+    "shortDescription": "Installs and updates RockWheel on an iPod Video or iPod photo",
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+# Linux builds (plan-linux §4.1): ipodpatcher for Linux as static musl
+# binaries for x86_64 and aarch64, from RockWheel's tree at a given ref, and
+# the app's AppImage (x86_64, on Ubuntu 22.04: the AppImage's glibc
+# baseline; README, "The Linux AppImage"). Run by hand; nothing here signs or
+# publishes: the updater's signature is made on the owner's Mac. The
+# release's ipodpatcher files and the AppImage are checked by their SHA-256
+# in this log before anything goes into a release.
+name: Linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      rockwheel_ref:
+        description: "RockWheel's ref for ipodpatcher's source (a release tag, a branch or a commit)"
+        required: true
+        default: main
+      appversion:
+        description: "ipodpatcher's version string (RockWheel-2.2.0 for the release)"
+        required: true
+        default: RockWheel-linux-test
+      bootloader_tag:
+        description: "The RockWheel release whose bootloaders vendor/bootloader/SHA256SUMS records"
+        required: true
+        default: v2.1.1
+
+permissions:
+  contents: read
+
+jobs:
+  ipodpatcher:
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: RockWheel's ipodpatcher source
+        uses: actions/checkout@v4
+        with:
+          repository: ssarkisy/RockWheel
+          ref: ${{ inputs.rockwheel_ref }}
+          sparse-checkout: |
+            utils/ipodpatcher
+            utils/libtools.make
+          sparse-checkout-cone-mode: false
+          path: rockwheel
+      - name: musl
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+      - name: Build
+        env:
+          APPVERSION: ${{ inputs.appversion }}
+        run: |
+          # Ubuntu's musl-gcc searches musl's headers only; ipodio-posix.c
+          # also needs the kernel's uapi headers (linux/hdreg.h)
+          kh=$RUNNER_TEMP/kernel-headers
+          mkdir -p "$kh"
+          ln -s /usr/include/linux "$kh/linux"
+          ln -s /usr/include/asm-generic "$kh/asm-generic"
+          ln -s "/usr/include/$(gcc -dumpmachine)/asm" "$kh/asm"
+          cd rockwheel/utils/ipodpatcher
+          make CC="musl-gcc -isystem $kh" LDFLAGS=-static APPVERSION="$APPVERSION" BUILD_DIR="$RUNNER_TEMP/obj"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp ipodpatcher "$GITHUB_WORKSPACE/out/ipodpatcher-linux-${{ matrix.arch }}"
+          strip "$GITHUB_WORKSPACE/out/ipodpatcher-linux-${{ matrix.arch }}"
+      - name: Check
+        run: |
+          f=out/ipodpatcher-linux-${{ matrix.arch }}
+          file "$f"
+          file "$f" | grep -q 'statically linked'
+          "$f" --help | head -1
+          "$f" --help | head -1 | grep -qF "${{ inputs.appversion }}"
+          sha256sum "$f"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipodpatcher-linux-${{ matrix.arch }}
+          path: out/ipodpatcher-linux-${{ matrix.arch }}
+          if-no-files-found: error
+
+  sums:
+    needs: ipodpatcher
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ipodpatcher-linux-*
+          merge-multiple: true
+          path: out
+      - name: SHA256SUMS-linux
+        run: |
+          cd out
+          sha256sum ipodpatcher-linux-x86_64 ipodpatcher-linux-aarch64 > SHA256SUMS-linux
+          cat SHA256SUMS-linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHA256SUMS-linux
+          path: out/SHA256SUMS-linux
+          if-no-files-found: error
+
+  appimage:
+    runs-on: ubuntu-22.04
+    env:
+      TAURI_CLI: 2.12.4
+      # cargo-tauri-x86_64-unknown-linux-gnu.tgz of tauri-cli 2.12.4
+      TAURI_CLI_SHA256: 820ae3c7580ca637cad15f65638960ee2a96e5a491e224691c86d6f25e6c9e8a
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tauri's Linux prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
+            file xvfb xauth x11-utils
+      - name: Tauri CLI
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/cargo-tauri.tgz" \
+            "https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v$TAURI_CLI/cargo-tauri-x86_64-unknown-linux-gnu.tgz"
+          echo "$TAURI_CLI_SHA256  $RUNNER_TEMP/cargo-tauri.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/cargo-tauri.tgz" -C "$HOME/.cargo/bin"
+          cargo tauri --version
+      - name: The bootloaders the app builds in
+        run: |
+          for f in bootloader-ipodvideo.ipod bootloader-ipodcolor.ipod; do
+            curl -sSfL -o "vendor/bootloader/$f" "https://github.com/ssarkisy/RockWheel/releases/download/${{ inputs.bootloader_tag }}/$f"
+          done
+          # cargo xtask prepare refuses files that aren't the recorded ones
+          (cd vendor/bootloader && sha256sum -c SHA256SUMS)
+      - name: Tests
+        run: cargo test --workspace
+      - name: Build the AppImage
+        run: |
+          cargo xtask build --bundles appimage
+          scripts/appimage.sh
+      - name: Check
+        run: |
+          a=target/release/bundle/appimage/RockWheel-linux-x86_64.AppImage
+          file "$a"
+          sha256sum "$a"
+          # the window opens (no iPod; no FUSE needed when extracted)
+          cp "$a" "$RUNNER_TEMP/RockWheel.AppImage"
+          cd "$RUNNER_TEMP"
+          APPIMAGE_EXTRACT_AND_RUN=1 timeout -s KILL 90 xvfb-run -a bash -c \
+            './RockWheel.AppImage & sleep 45; xwininfo -root -tree | tee tree.txt; kill %1' || true
+          grep -q '"RockWheel"' tree.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rockwheel-linux-x86_64-appimage
+          path: target/release/bundle/appimage/RockWheel-linux-x86_64.AppImage
+          if-no-files-found: error

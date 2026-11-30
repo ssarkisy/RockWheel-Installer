@@ -107,6 +107,7 @@ struct Failure {
 pub(crate) enum Stop {
     Failed { step: &'static str, code: String, detail: String, can_continue: bool, check_only: bool, short_mb: Option<u64>, by: Option<String> },
     Cancelled,
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
     NeedsFda(String),
     Stopped { step: &'static str, unfinished: bool },
     /// The disk check found the other model than the files are for, before

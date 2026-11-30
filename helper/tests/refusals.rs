@@ -59,8 +59,12 @@ fn outside_a_launch_folder_exit_3() {
     // anything at all in the launch folder: a planted link, say
     #[cfg(unix)]
     {
+        use std::os::unix::fs::PermissionsExt;
         let planted = dir.join("rw-run-00000000000000bb");
         std::fs::create_dir_all(&planted).unwrap();
+        // not writable by others whatever the umask (Ubuntu's is 002), so
+        // that only what is in it is refused
+        std::fs::set_permissions(&planted, std::fs::Permissions::from_mode(0o755)).unwrap();
         std::os::unix::fs::symlink("/etc/hosts", planted.join("backup.json.tmp")).unwrap();
         let (code, err) = helper(&["add-bootloader", disk, "0a1b2c3d"], &planted);
         assert_eq!(code, 3, "{err}");

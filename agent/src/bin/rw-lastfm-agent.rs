@@ -209,6 +209,7 @@ pub enum Action {
 /// The window, started from the helper: the app that contains it on a Mac,
 /// RockWheel.exe beside it on Windows
 pub fn open_window() {
+    #[cfg_attr(not(any(target_os = "macos", windows)), allow(unused_variables))]
     let Ok(exe) = std::env::current_exe() else { return };
     #[cfg(target_os = "macos")]
     {

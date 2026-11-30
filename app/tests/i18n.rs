@@ -268,10 +268,10 @@ fn args_name_existing_messages_and_their_arguments() {
     let cat = &catalogs()[SOURCE];
     let source = leaves(cat);
     for (path, names) in &args {
-        // a message, or a {mac, windows} pair of them
+        // a message, or a {mac, windows, linux} set of them
         let targets: Vec<&Value> = match source.get(path) {
             Some(v) => vec![v],
-            None => ["mac", "windows"].iter().filter_map(|p| source.get(&format!("{path}.{p}")).copied()).collect(),
+            None => ["mac", "windows", "linux"].iter().filter_map(|p| source.get(&format!("{path}.{p}")).copied()).collect(),
         };
         assert!(!targets.is_empty(), "args.js names {path}, which isn't a message");
         for v in targets {
@@ -290,7 +290,7 @@ fn args_name_existing_messages_and_their_arguments() {
         for s in strings_of(v) {
             let mut sh = Shape::default();
             parse(s, &mut sh).unwrap();
-            let base = path.strip_suffix(".mac").or_else(|| path.strip_suffix(".windows")).unwrap_or(path);
+            let base = path.strip_suffix(".mac").or_else(|| path.strip_suffix(".windows")).or_else(|| path.strip_suffix(".linux")).unwrap_or(path);
             assert!(sh.args.is_empty() || args.contains_key(base), "{path} has arguments {:?} but args.js doesn't list it", sh.args);
         }
     }

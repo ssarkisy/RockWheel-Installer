@@ -12,7 +12,8 @@ I18N.add("lv", {
  "connectHead": "Pievienojiet savu iPod",
  "connectText": {
   "mac": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam jāparādās programmā Finder; ja tas neparādās, vispirms programmā Finder ieslēdziet tā lietošanu kā disku.",
-  "windows": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam jāparādās failu pārlūkā; ja tas neparādās, vispirms programmā iTunes ieslēdziet tam opciju “Iespējot diska lietošanu”."
+  "windows": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam jāparādās failu pārlūkā; ja tas neparādās, vispirms programmā iTunes ieslēdziet tam opciju “Iespējot diska lietošanu”.",
+  "linux": "Pievienojiet to ar tā kabeli. Ar oriģinālo programmaparatūru tam vajadzētu parādīties failu pārvaldniekā; ja neparādās, vispirms ieslēdziet tā lietošanu kā disku Mac datora Finder vai datora iTunes."
  },
  "moreHead": "Pievienots vairāk nekā viens iPod",
  "moreText": "{n, plural, zero {Pievienoti # iPod. Atstājiet pievienotu tikai to, kurā instalējat.} one {Pievienots # iPod. Atstājiet pievienotu tikai to, kurā instalējat.} other {Pievienoti # iPod. Atstājiet pievienotu tikai to, kurā instalējat.}}",
@@ -22,7 +23,8 @@ I18N.add("lv", {
  },
  "macText": {
   "mac": "RockWheel vajag Windows formātu (FAT32). Maiņa izdzēš visu iPod ierīcē; kad RockWheel būs instalēts, sinhronizācija ar Finder atgriezīs jūsu mūziku.",
-  "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Vispirms to sinhronizējiet, tad instalējiet RockWheel."
+  "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Vispirms to sinhronizējiet, tad instalējiet RockWheel.",
+  "linux": "RockWheel vajag Windows formātu (FAT32), bet Linux vidē šī lietotne vēl nevar mainīt formātu. Atjaunojiet iPod programmā iTunes Windows datorā (tas to formatē kā FAT32 un izdzēš) vai mainiet formātu ar RockWheel Mac datorā. Pēc tam instalējiet RockWheel."
  },
  "eraseHint": "Nekas netiek izdzēsts, kamēr nākamajā ekrānā neievadāt ERASE.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("lv", {
  "noVolumeHead": "Nav iPod mūzikas sējuma",
  "noVolumeText": {
   "mac": "Mac redz iPod, bet nav pievienojis tā mūzikas sējumu. Pagaidiet mirkli vai atvienojiet to un pievienojiet vēlreiz. Ja tas joprojām neparādās, piemēram, pēc nepabeigtas dzēšanas, atjaunojiet iPod programmā Finder: atlasiet to un noklikšķiniet uz Atjaunot iPod.",
-  "windows": "Windows redz iPod, bet nav piešķīris tam diska burtu. Varbūt tas ir formatēts Mac datoram: “Pārbaudīt iPod” to parādīs."
+  "windows": "Windows redz iPod, bet nav piešķīris tam diska burtu. Varbūt tas ir formatēts Mac datoram: “Pārbaudīt iPod” to parādīs.",
+  "linux": "Linux redz iPod, bet nav piemontējis tā mūzikas sējumu. Atveriet iPod failu pārvaldniekā vai atvienojiet un pievienojiet to vēlreiz."
  },
  "cantReadText": {
   "mac": "RockWheel nav atļauts lasīt iPod. Atļaujiet to sadaļā Sistēmas iestatījumi › Privātums un drošība › Faili un mapes › Noņemamie sējumi.",
-  "windows": "RockWheel nevarēja nolasīt iPod disku."
+  "windows": "RockWheel nevarēja nolasīt iPod disku.",
+  "linux": "RockWheel nevarēja nolasīt iPod disku."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · brīvi {free}}}",
@@ -87,11 +91,13 @@ I18N.add("lv", {
  },
  "passwordNote": {
   "mac": "macOS prasa jūsu paroli, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta.",
-  "windows": "Windows prasa jūsu atļauju, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta."
+  "windows": "Windows prasa jūsu atļauju, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta.",
+  "linux": "Sistēma prasa jūsu paroli, lai atvērtu iPod disku. “Pārbaudīt iPod” neko neraksta."
  },
  "goNote": {
   "mac": "macOS vienreiz prasa jūsu paroli, lai pārbaudītu iPod disku.",
-  "windows": "Windows vienreiz prasa jūsu atļauju, lai pārbaudītu iPod disku."
+  "windows": "Windows vienreiz prasa jūsu atļauju, lai pārbaudītu iPod disku.",
+  "linux": "Sistēma prasa jūsu paroli, lai atvērtu iPod disku."
  },
  "cancelledNote": "Atcelts. Nekas netika mainīts.",
  "resultHead": "Pārbaudes rezultāti",
@@ -143,7 +149,8 @@ I18N.add("lv", {
    "now": "Pārbauda iPod",
    "nowNote": {
     "mac": "macOS prasa jūsu paroli",
-    "windows": "Windows prasa atļauju"
+    "windows": "Windows prasa atļauju",
+    "linux": "Sistēma prasa jūsu paroli"
    },
    "done": "iPod pārbaudīts",
    "doneNote": "{model, select, photo {iPod photo, gatavs atjaunināšanai} other {iPod Video, gatavs atjaunināšanai}}",
@@ -192,6 +199,11 @@ I18N.add("lv", {
     "Atvienojiet iPod. Ja tas pats nerestartējas, turiet nospiestu Menu un vidējo pogu, līdz tas restartējas.",
     "Pievienojiet to vēlreiz. Programmā iTunes tas parādās kā iPod: sinhronizējiet mūziku no turienes. Neizvēlieties programmā iTunes Atjaunot: tas izdzēš iPod un noņem RockWheel.",
     "Atvienojiet to. Bibliotēka ielādējas, kamēr virzās progresa josla."
+   ],
+   "linux": [
+    "Atvienojiet iPod. Ja tas pats nerestartējas, turiet nospiestu Menu un vidējo pogu, līdz tas restartējas.",
+    "Pievienojiet to vēlreiz. Sinhronizējiet mūziku ar Finder Mac datorā vai iTunes datorā, vai iekopējiet tajā dziesmas failu pārvaldniekā: iPod tās pievieno savai bibliotēkai. Neatjaunojiet to: tas izdzēš iPod un noņem RockWheel.",
+    "Atvienojiet to. Bibliotēka ielādējas, kamēr virzās progresa josla."
    ]
   },
   "convertedStep": "Pievienojiet to vēlreiz. Programmā Finder tas parādās kā iPod: sinhronizējiet to tur, un mūzika atgriezīsies no Mac datora. Neizvēlieties programmā Finder Atjaunot: tas izdzēš iPod un noņem RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("lv", {
    "head": "iPod vajag vēl {short_mb} MB brīvas vietas",
    "text": {
     "mac": "Atbrīvojiet nedaudz vietas (noņemiet dažus albumus programmā Finder) un mēģiniet vēlreiz. iPod nekas netika mainīts.",
-    "windows": "Atbrīvojiet nedaudz vietas (noņemiet dažus albumus programmā iTunes) un mēģiniet vēlreiz. iPod nekas netika mainīts."
+    "windows": "Atbrīvojiet nedaudz vietas (noņemiet dažus albumus programmā iTunes) un mēģiniet vēlreiz. iPod nekas netika mainīts.",
+    "linux": "Atbrīvojiet vietu (izdzēsiet no iPod daļu mūzikas) un mēģiniet vēlreiz. iPod nekas netika mainīts."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("lv", {
    },
    "text": {
     "mac": "RockWheel vajag Windows formātu (FAT32). Atgriezieties un izvēlieties Dzēst un instalēt RockWheel…, lai to mainītu. Nekas netika mainīts.",
-    "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Nekas netika mainīts."
+    "windows": "RockWheel ir vajadzīgs Windows formāts (FAT32). Atjaunojiet iPod programmā iTunes šajā datorā: tā tas iegūst FAT32 un tiek izdzēsts. Nekas netika mainīts.",
+    "linux": "RockWheel vajag Windows formātu (FAT32), bet Linux vidē šī lietotne vēl nevar mainīt formātu. Atjaunojiet iPod programmā iTunes Windows datorā vai mainiet formātu ar RockWheel Mac datorā. Nekas netika mainīts."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("lv", {
    "head": "Šis iPod netiek atbalstīts",
    "text": {
     "mac": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, un šī iPod disks nav sakārtots kā to. Ja tas ir viens no tiem, atjaunojiet to programmā Finder (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts.",
-    "windows": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, un šī iPod disks nav sakārtots kā to. Ja tas ir viens no tiem, atjaunojiet to programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts."
+    "windows": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, un šī iPod disks nav sakārtots kā to. Ja tas ir viens no tiem, atjaunojiet to programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts.",
+    "linux": "RockWheel darbojas iPod Video (5. un 5,5. paaudze) un iPod photo, bet šī iPod disks nav sakārtots kā to diski. Ja tas ir viens no tiem, atjaunojiet to Finder Mac datorā vai iTunes datorā (tas to izdzēš), pēc tam instalējiet RockWheel. Nekas netika mainīts."
    }
   },
   "old_firmware": {
    "head": "Šim iPod vispirms vajadzīga Apple jaunākā programmatūra",
    "text": {
     "mac": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod programmā Finder un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts.",
-    "windows": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod programmā iTunes un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts."
+    "windows": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod programmā iTunes un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts.",
+    "linux": "Tajā ir Apple programmatūra {has}, bet RockWheel vajag {needs}. Atlasiet iPod Finder Mac datorā vai iTunes datorā un noklikšķiniet uz Atjaunināt, nevis Atjaunot: atjaunināšana saglabā jūsu mūziku. Pēc tam vēlreiz palaidiet RockWheel. Nekas netika mainīts."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("lv", {
   "not_allowed": {
    "head": "Parole netika pieņemta",
    "text": "Lai nolasītu un sagatavotu iPod disku, vajadzīga administratora parole. Nekas netika mainīts."
+  },
+  "no_password": {
+   "head": "Sistēma nevarēja pajautāt jūsu paroli",
+   "text": "Lai atvērtu iPod disku, vajag jūsu paroli. Steam Deck ierīcē vispirms to iestatiet: atveriet Konsole un ierakstiet passwd. Pēc tam mēģiniet vēlreiz. Nekas netika mainīts."
+  },
+  "no_udisks": {
+   "head": "RockWheel vajag udisks2",
+   "text": "Tas atrod un atver iPod ar udisks2 palīdzību, bet tas šajā datorā nedarbojas. Instalējiet savas sistēmas pakotni udisks2 vai instalējiet RockWheel ar skriptu terminālī."
   },
   "no_bootloader_file": {
    "head": "Ar šiem failiem nevar sagatavot jaunu iPod",
@@ -316,14 +340,16 @@ I18N.add("lv", {
    "head": "RockWheel nevar instalēt šī iPod programmaparatūrā",
    "text": {
     "mac": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā Finder, tas tiek sakārtots no jauna: atlasiet to un noklikšķiniet uz Atjaunot iPod. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel.",
-    "windows": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā iTunes vai Apple Devices, tas tiek sakārtots no jauna. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel."
+    "windows": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. Atjaunojot iPod programmā iTunes vai Apple Devices, tas tiek sakārtots no jauna. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam vēlreiz sinhronizējiet mūziku. Tad instalējiet RockWheel.",
+    "linux": "Tā programmaparatūras nodalījums ir sakārtots tā, ka instalētājs to nevar droši mainīt, tāpēc nekas netika mainīts. iPod atjaunošana Finder Mac datorā vai iTunes datorā to sakārto no jauna. Tas izdzēš iPod un noņem izmaiņas, ko citas lietotnes veikušas tajā esošajā Apple programmatūrā; pēc tam ielieciet mūziku atpakaļ. Tad instalējiet RockWheel."
    }
   },
   "cut_short": {
    "head": "Pēdējā instalēšana tika pārtraukta",
    "text": {
     "mac": "Šī datora kopija tam, ko šī instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt mainīta tikai daļēji: atjaunojiet iPod programmā Finder (atlasiet to un noklikšķiniet uz Atjaunot iPod; tas to izdzēš), pēc tam instalējiet RockWheel.",
-    "windows": "Šī datora kopija tam, ko šī instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt mainīta tikai daļēji: atjaunojiet iPod programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel."
+    "windows": "Šī datora kopija tam, ko šī instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt mainīta tikai daļēji: atjaunojiet iPod programmā iTunes vai Apple Devices (tas to izdzēš), pēc tam instalējiet RockWheel.",
+    "linux": "Šī datora kopija ar to, ko tā instalēšana mainīja, ir bojāta vai trūkst, tāpēc RockWheel to nevar ne pabeigt, ne atsaukt. iPod programmaparatūra var būt pa pusei mainīta: atjaunojiet iPod Finder Mac datorā vai iTunes datorā (tas to izdzēš), pēc tam instalējiet RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("lv", {
    "title": "Vāki dziesmām, kas pievienotas bez sinhronizācijas",
    "text": {
     "mac": "Dziesmām, ko pats nokopējāt uz iPod. Šis Mac dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
-    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
+    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
+    "linux": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
    },
    "hint": "Attēli tiek ņemti no pašām dziesmām vai no blakus esošajiem cover.jpg vai folder.jpg.",
    "go": "Izveidot vākus",

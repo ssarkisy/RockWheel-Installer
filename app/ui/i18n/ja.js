@@ -12,7 +12,8 @@ I18N.add("ja", {
  "connectHead": "iPodを接続してください",
  "connectText": {
   "mac": "ケーブルで接続してください。純正ファームウェアならFinderに表示されます。表示されない場合は、先にFinderでディスクとして使用を有効にしてください。",
-  "windows": "ケーブルで接続してください。純正ファームウェアならエクスプローラーに表示されます。表示されない場合は、先にiTunesで「ディスクとして使用する」をオンにしてください。"
+  "windows": "ケーブルで接続してください。純正ファームウェアならエクスプローラーに表示されます。表示されない場合は、先にiTunesで「ディスクとして使用する」をオンにしてください。",
+  "linux": "ケーブルで接続してください。純正ファームウェアならファイルマネージャに表示されるはずです。表示されない場合は、先にMacのFinderかPCのiTunesで、ディスクとして使用する設定をオンにしてください。"
  },
  "moreHead": "複数のiPodが接続されています",
  "moreText": "{n, plural, other {#台のiPodが接続されています。インストール先の1台だけを残してください。}}",
@@ -22,7 +23,8 @@ I18N.add("ja", {
  },
  "macText": {
   "mac": "RockWheelにはWindowsフォーマット（FAT32）が必要です。変更するとiPodの中身はすべて消去されます。RockWheelのインストール後にFinderと同期すれば、音楽は戻ります。",
-  "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。先に同期してから、RockWheelをインストールしてください。"
+  "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。先に同期してから、RockWheelをインストールしてください。",
+  "linux": "RockWheelにはWindowsのフォーマット（FAT32）が必要ですが、Linux版のこのアプリはまだフォーマットを変更できません。WindowsパソコンのiTunesでiPodを復元するか（FAT32でフォーマットされ、消去されます）、MacのRockWheelで変更してください。そのあとRockWheelをインストールしてください。"
  },
  "eraseHint": "次の画面でERASEと入力するまで、何も消去されません。",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("ja", {
  "noVolumeHead": "iPodのミュージックボリュームが見つかりません",
  "noVolumeText": {
   "mac": "MacはiPodを認識していますが、ミュージックボリュームをマウントしていません。少し待つか、取り外してもう一度接続してください。それでも表示されない場合（途中で止まった消去のあとなど）は、FinderでiPodを復元してください。iPodを選択して「iPodを復元」をクリックします。",
-  "windows": "WindowsはiPodを認識していますが、ドライブ文字を割り当てていません。Mac用にフォーマットされている可能性があります。「iPodを確認」で分かります。"
+  "windows": "WindowsはiPodを認識していますが、ドライブ文字を割り当てていません。Mac用にフォーマットされている可能性があります。「iPodを確認」で分かります。",
+  "linux": "LinuxはiPodを認識していますが、ミュージックのボリュームをマウントしていません。ファイルマネージャでiPodを開くか、いったん外してもう一度接続してください。"
  },
  "cantReadText": {
   "mac": "RockWheelはiPodの読み取りを許可されていません。システム設定 › プライバシーとセキュリティ › ファイルとフォルダ › リムーバブルボリュームで許可してください。",
-  "windows": "RockWheelはiPodのドライブを読み取れませんでした。"
+  "windows": "RockWheelはiPodのドライブを読み取れませんでした。",
+  "linux": "RockWheelはiPodのドライブを読み取れませんでした。"
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size}・空き {free}}}",
@@ -87,11 +91,13 @@ I18N.add("ja", {
  },
  "passwordNote": {
   "mac": "iPodのディスクを読むため、macOSがパスワードを求めます。「iPodを確認」は何も書き込みません。",
-  "windows": "iPodのディスクを読むため、Windowsが許可を求めます。「iPodを確認」は何も書き込みません。"
+  "windows": "iPodのディスクを読むため、Windowsが許可を求めます。「iPodを確認」は何も書き込みません。",
+  "linux": "iPodのディスクを開くため、システムがパスワードを求めます。「iPodを確認」は何も書き込みません。"
  },
  "goNote": {
   "mac": "iPodのディスクを確認するため、macOSがパスワードを1回求めます。",
-  "windows": "iPodのディスクを確認するため、Windowsが許可を1回求めます。"
+  "windows": "iPodのディスクを確認するため、Windowsが許可を1回求めます。",
+  "linux": "iPodのディスクを開くため、システムがパスワードを求めます。"
  },
  "cancelledNote": "キャンセルしました。何も変更されていません。",
  "resultHead": "確認結果",
@@ -143,7 +149,8 @@ I18N.add("ja", {
    "now": "iPodを確認中",
    "nowNote": {
     "mac": "macOSがパスワードを求めます",
-    "windows": "Windowsが許可を求めます"
+    "windows": "Windowsが許可を求めます",
+    "linux": "システムがパスワードを求めます"
    },
    "done": "iPodを確認しました",
    "doneNote": "{model, select, photo {iPod photo、アップデートの準備ができています} other {iPod Video、アップデートの準備ができています}}",
@@ -192,6 +199,11 @@ I18N.add("ja", {
     "iPodを外してください。自動で再起動しない場合は、再起動するまでMenuと中央ボタンを押し続けてください。",
     "もう一度接続してください。iTunesにiPodとして表示されます。そこから音楽を同期してください。iTunesで「復元」を選ばないでください。iPodが消去され、RockWheelも削除されます。",
     "外してください。進行状況バーが表示されている間にライブラリが読み込まれます。"
+   ],
+   "linux": [
+    "iPodを外してください。自動で再起動しない場合は、再起動するまでMenuと中央ボタンを押し続けてください。",
+    "もう一度接続してください。MacのFinderかPCのiTunesで音楽を同期するか、ファイルマネージャで曲をコピーしてください。iPodがライブラリに追加します。復元はしないでください。iPodが消去され、RockWheelも削除されます。",
+    "外してください。進行状況バーが表示されている間にライブラリが読み込まれます。"
    ]
   },
   "convertedStep": "もう一度接続してください。FinderにiPodとして表示されます。そこで同期すると、音楽がMacから戻ります。Finderで「復元」を選ばないでください。iPodが消去され、RockWheelも削除されます。",
@@ -205,7 +217,8 @@ I18N.add("ja", {
    "head": "iPodの空き容量があと{short_mb} MB必要です",
    "text": {
     "mac": "空き容量を作って（Finderでいくつかアルバムを削除して）もう一度お試しください。iPodは何も変更されていません。",
-    "windows": "空き容量を作って（iTunesでいくつかアルバムを削除して）もう一度お試しください。iPodは何も変更されていません。"
+    "windows": "空き容量を作って（iTunesでいくつかアルバムを削除して）もう一度お試しください。iPodは何も変更されていません。",
+    "linux": "空き容量を増やして（iPodから音楽を少し削除して）、もう一度試してください。iPodでは何も変更されていません。"
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("ja", {
    },
    "text": {
     "mac": "RockWheelにはWindowsフォーマット（FAT32）が必要です。戻って「消去してRockWheelをインストール…」を選ぶと変更できます。何も変更されていません。",
-    "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。何も変更されていません。"
+    "windows": "RockWheelにはWindows形式（FAT32）が必要です。このPCのiTunesでiPodを復元してください。FAT32でフォーマットされ、内容は消去されます。何も変更されていません。",
+    "linux": "RockWheelにはWindowsのフォーマット（FAT32）が必要ですが、Linux版のこのアプリはまだフォーマットを変更できません。WindowsパソコンのiTunesでiPodを復元するか、MacのRockWheelで変更してください。何も変更されていません。"
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("ja", {
    "head": "このiPodはサポートされていません",
    "text": {
     "mac": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作しますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかである場合は、Finderで復元してから（iPodは消去されます）、RockWheelをインストールしてください。何も変更されていません。",
-    "windows": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作しますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかである場合は、iTunesまたはApple Devicesで復元してから（iPodは消去されます）、RockWheelをインストールしてください。何も変更されていません。"
+    "windows": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作しますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかである場合は、iTunesまたはApple Devicesで復元してから（iPodは消去されます）、RockWheelをインストールしてください。何も変更されていません。",
+    "linux": "RockWheelはiPod Video（第5世代と第5.5世代）とiPod photoで動きますが、このiPodのディスクはそれらと同じ構成ではありません。そのどちらかであれば、MacのFinderかPCのiTunesで復元してから（消去されます）、RockWheelをインストールしてください。何も変更されていません。"
    }
   },
   "old_firmware": {
    "head": "このiPodには先にAppleの最新ソフトウェアが必要です",
    "text": {
     "mac": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。FinderでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。",
-    "windows": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。iTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。"
+    "windows": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。iTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。",
+    "linux": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。MacのFinderかPCのiTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。"
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("ja", {
   "not_allowed": {
    "head": "パスワードが受け付けられませんでした",
    "text": "iPodのディスクを読んで準備するには管理者のパスワードが必要です。何も変更されていません。"
+  },
+  "no_password": {
+   "head": "システムがパスワードを求められませんでした",
+   "text": "iPodのディスクを開くにはパスワードが必要です。Steam Deckでは先に設定してください。Konsoleを開いてpasswdと入力します。そのあともう一度試してください。何も変更されていません。"
+  },
+  "no_udisks": {
+   "head": "RockWheelにはudisks2が必要です",
+   "text": "RockWheelはudisks2を通じてiPodを見つけて開きますが、このコンピュータではudisks2が動いていません。システムのudisks2パッケージをインストールするか、ターミナルでスクリプトを使ってRockWheelをインストールしてください。"
   },
   "no_bootloader_file": {
    "head": "これらのファイルでは新しいiPodを準備できません",
@@ -316,14 +340,16 @@ I18N.add("ja", {
    "head": "このiPodのファームウェアにはRockWheelをインストールできません",
    "text": {
     "mac": "このiPodのファームウェアパーティションは、インストーラが安全に変更できない構成になっているため、何も変更していません。FinderでiPodを復元すると構成し直されます。iPodを選択して「iPodを復元」をクリックしてください。iPodは消去され、ほかのアプリがAppleのソフトウェアに加えた変更もなくなります。そのあとで音楽をもう一度同期してください。それからRockWheelをインストールしてください。",
-    "windows": "このiPodのファームウェアパーティションは、インストーラが安全に変更できない構成になっているため、何も変更していません。iTunesまたはApple DevicesでiPodを復元すると構成し直されます。iPodは消去され、ほかのアプリがAppleのソフトウェアに加えた変更もなくなります。そのあとで音楽をもう一度同期してください。それからRockWheelをインストールしてください。"
+    "windows": "このiPodのファームウェアパーティションは、インストーラが安全に変更できない構成になっているため、何も変更していません。iTunesまたはApple DevicesでiPodを復元すると構成し直されます。iPodは消去され、ほかのアプリがAppleのソフトウェアに加えた変更もなくなります。そのあとで音楽をもう一度同期してください。それからRockWheelをインストールしてください。",
+    "linux": "ファームウェアのパーティションが、インストーラが安全に変更できない構成になっているため、何も変更していません。MacのFinderかPCのiTunesでiPodを復元すると構成し直されます。iPodは消去され、ほかのアプリがAppleソフトウェアに加えた変更もなくなります。あとで音楽を入れ直してください。そのあとRockWheelをインストールしてください。"
    }
   },
   "cut_short": {
    "head": "前回のインストールは途中で中断されました",
    "text": {
     "mac": "そのインストールで変更した内容のコピーがこのコンピュータで壊れているか見つからないため、RockWheelは完了することも元に戻すこともできません。iPodのファームウェアは途中まで変更されているかもしれません。FinderでiPodを復元してから（iPodを選択して「iPodを復元」をクリック。iPodは消去されます）、RockWheelをインストールしてください。",
-    "windows": "そのインストールで変更した内容のコピーがこのコンピュータで壊れているか見つからないため、RockWheelは完了することも元に戻すこともできません。iPodのファームウェアは途中まで変更されているかもしれません。iTunesまたはApple DevicesでiPodを復元してから（iPodは消去されます）、RockWheelをインストールしてください。"
+    "windows": "そのインストールで変更した内容のコピーがこのコンピュータで壊れているか見つからないため、RockWheelは完了することも元に戻すこともできません。iPodのファームウェアは途中まで変更されているかもしれません。iTunesまたはApple DevicesでiPodを復元してから（iPodは消去されます）、RockWheelをインストールしてください。",
+    "linux": "そのインストールで変更した内容のこのコンピュータ上のコピーが壊れているか見つからないため、RockWheelは完了も取り消しもできません。iPodのファームウェアが途中まで変更されている可能性があります。MacのFinderかPCのiTunesでiPodを復元してから（消去されます）、RockWheelをインストールしてください。"
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("ja", {
    "title": "同期せずに追加した曲のアートワーク",
    "text": {
     "mac": "自分でiPodにコピーした曲のためのものです。iPodがしなくて済むよう、このMacがアートワークを作ります。iPodだけでは表示できないPNGやプログレッシブJPEGからも作れます。",
-    "windows": "自分でiPodにコピーした曲のためのものです。iPodがしなくて済むよう、このPCがアートワークを作ります。iPodだけでは表示できないPNGやプログレッシブJPEGからも作れます。"
+    "windows": "自分でiPodにコピーした曲のためのものです。iPodがしなくて済むよう、このPCがアートワークを作ります。iPodだけでは表示できないPNGやプログレッシブJPEGからも作れます。",
+    "linux": "自分でiPodにコピーした曲のためのものです。iPodがしなくて済むよう、このPCがアートワークを作ります。iPodだけでは表示できないPNGやプログレッシブJPEGからも作れます。"
    },
    "hint": "画像は曲そのもの、または曲の横のcover.jpgやfolder.jpgから取られます。",
    "go": "アートワークを作成",

@@ -12,7 +12,8 @@ I18N.add("ca", {
  "connectHead": "Connecteu l’iPod",
  "connectText": {
   "mac": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer al Finder; si no hi és, activeu primer l’ús com a disc al Finder.",
-  "windows": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer a l’Explorador de fitxers; si no hi és, activeu primer «Activa l’ús com a disc» a l’iTunes."
+  "windows": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer a l’Explorador de fitxers; si no hi és, activeu primer «Activa l’ús com a disc» a l’iTunes.",
+  "linux": "Connecteu-lo amb el cable. Amb el microprogramari original hauria d’aparèixer al gestor de fitxers; si no hi apareix, activeu-ne primer l’ús com a disc al Finder d’un Mac o a l’iTunes d’un PC."
  },
  "moreHead": "Hi ha més d’un iPod connectat",
  "moreText": "{n, plural, one {Hi ha # iPod connectat. Deixeu connectat només aquell on voleu instal·lar.} many {Hi ha # d’iPods connectats. Deixeu connectat només aquell on voleu instal·lar.} other {Hi ha # iPods connectats. Deixeu connectat només aquell on voleu instal·lar.}}",
@@ -22,7 +23,8 @@ I18N.add("ca", {
  },
  "macText": {
   "mac": "El RockWheel necessita el format de Windows (FAT32). El canvi esborra tot el que hi ha a l’iPod; quan el RockWheel estigui instal·lat, una sincronització amb el Finder us retornarà la música.",
-  "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. Sincronitzeu-lo primer i després instal·leu RockWheel."
+  "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. Sincronitzeu-lo primer i després instal·leu RockWheel.",
+  "linux": "RockWheel necessita el format del Windows (FAT32), i en Linux aquesta aplicació encara no pot canviar el format. Restaureu l’iPod a l’iTunes d’un PC amb Windows (això el formata com a FAT32 i l’esborra), o canvieu-lo amb RockWheel en un Mac. Després instal·leu RockWheel."
  },
  "eraseHint": "No s’esborra res fins que no escriviu ERASE a la pantalla següent.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("ca", {
  "noVolumeHead": "No hi ha el volum de música de l’iPod",
  "noVolumeText": {
   "mac": "El Mac veu l’iPod, però no n’ha muntat el volum de música. Espereu un moment, o desconnecteu-lo i torneu-lo a connectar. Si encara no apareix, per exemple després d’un esborrat que no ha acabat, restaureu l’iPod al Finder: seleccioneu-lo i feu clic a Restaura l’iPod.",
-  "windows": "El Windows veu l’iPod, però no li ha donat cap lletra d’unitat. Potser té format per a Mac: «Comprova l’iPod» ho dirà."
+  "windows": "El Windows veu l’iPod, però no li ha donat cap lletra d’unitat. Potser té format per a Mac: «Comprova l’iPod» ho dirà.",
+  "linux": "El Linux veu l’iPod però no n’ha muntat el volum de música. Obriu l’iPod al gestor de fitxers, o desconnecteu-lo i torneu-lo a connectar."
  },
  "cantReadText": {
   "mac": "RockWheel no té permís per llegir l’iPod. Permeteu-ho a Configuració del Sistema › Privadesa i seguretat › Fitxers i carpetes › Volums extraïbles.",
-  "windows": "RockWheel no ha pogut llegir la unitat de l’iPod."
+  "windows": "RockWheel no ha pogut llegir la unitat de l’iPod.",
+  "linux": "RockWheel no ha pogut llegir la unitat de l’iPod."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} lliures}}",
@@ -87,11 +91,13 @@ I18N.add("ca", {
  },
  "passwordNote": {
   "mac": "El macOS demana la contrasenya per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res.",
-  "windows": "El Windows demana permís per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res."
+  "windows": "El Windows demana permís per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res.",
+  "linux": "El sistema demana la contrasenya per obrir el disc de l’iPod. «Comprova l’iPod» no hi escriu res."
  },
  "goNote": {
   "mac": "El macOS demana la contrasenya una vegada, per comprovar el disc de l’iPod.",
-  "windows": "El Windows demana permís una vegada, per comprovar el disc de l’iPod."
+  "windows": "El Windows demana permís una vegada, per comprovar el disc de l’iPod.",
+  "linux": "El sistema demana la contrasenya per obrir el disc de l’iPod."
  },
  "cancelledNote": "Cancel·lat. No s’ha canviat res.",
  "resultHead": "Resultats de la comprovació",
@@ -143,7 +149,8 @@ I18N.add("ca", {
    "now": "S’està comprovant l’iPod",
    "nowNote": {
     "mac": "El macOS demana la contrasenya",
-    "windows": "El Windows demana permís"
+    "windows": "El Windows demana permís",
+    "linux": "El sistema demana la contrasenya"
    },
    "done": "iPod comprovat",
    "doneNote": "{model, select, photo {iPod photo, a punt per a l’actualització} other {iPod Video, a punt per a l’actualització}}",
@@ -192,6 +199,11 @@ I18N.add("ca", {
     "Desconnecteu l’iPod. Si no es reinicia sol, mantingueu premuts Menu i el botó central fins que ho faci.",
     "Torneu-lo a connectar. Apareix a l’iTunes com un iPod: sincronitzeu-hi la música des d’allà. No trieu Restaura a l’iTunes: esborra l’iPod i treu RockWheel.",
     "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
+   ],
+   "linux": [
+    "Desconnecteu l’iPod. Si no es reinicia sol, mantingueu premuts Menu i el botó central fins que ho faci.",
+    "Torneu-lo a connectar. Sincronitzeu-hi la música amb el Finder d’un Mac o l’iTunes d’un PC, o copieu-hi cançons des del gestor de fitxers: l’iPod les afegeix a la biblioteca. No el restaureu: esborra l’iPod i treu RockWheel.",
+    "Desconnecteu-lo. La biblioteca es carrega mentre avança la barra de progrés."
    ]
   },
   "convertedStep": "Torneu-lo a connectar. Apareix al Finder com un iPod: sincronitzeu-lo allà i la música torna des del Mac. No trieu Restaura al Finder: esborra l’iPod i treu RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("ca", {
    "head": "L’iPod necessita {short_mb} MB més d’espai lliure",
    "text": {
     "mac": "Allibereu una mica d’espai (traieu uns quants àlbums al Finder) i torneu-ho a provar. No s’ha canviat res a l’iPod.",
-    "windows": "Allibereu una mica d’espai (traieu uns quants àlbums a l’iTunes) i torneu-ho a provar. No s’ha canviat res a l’iPod."
+    "windows": "Allibereu una mica d’espai (traieu uns quants àlbums a l’iTunes) i torneu-ho a provar. No s’ha canviat res a l’iPod.",
+    "linux": "Allibereu-ne una mica (traieu música de l’iPod) i torneu-ho a provar. No s’ha canviat res a l’iPod."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("ca", {
    },
    "text": {
     "mac": "El RockWheel necessita el format de Windows (FAT32). Torneu enrere i trieu Esborra i instal·la el RockWheel… per canviar-lo. No s’ha canviat res.",
-    "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. No s’ha canviat res."
+    "windows": "RockWheel necessita el format de Windows (FAT32). Restaureu l’iPod a l’iTunes en aquest PC: així queda en FAT32, però s’esborra. No s’ha canviat res.",
+    "linux": "RockWheel necessita el format del Windows (FAT32), i en Linux aquesta aplicació encara no pot canviar el format. Restaureu l’iPod a l’iTunes d’un PC amb Windows, o canvieu-lo amb RockWheel en un Mac. No s’ha canviat res."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("ca", {
    "head": "Aquest iPod no és compatible",
    "text": {
     "mac": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo al Finder (això l’esborra) i després instal·leu el RockWheel. No s’ha canviat res.",
-    "windows": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel. No s’ha canviat res."
+    "windows": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel. No s’ha canviat res.",
+    "linux": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo, i el disc d’aquest iPod no està organitzat com el seu. Si és un d’ells, restaureu-lo al Finder d’un Mac o a l’iTunes d’un PC (l’esborra) i després instal·leu RockWheel. No s’ha canviat res."
    }
   },
   "old_firmware": {
    "head": "Primer aquest iPod necessita el programari més recent d’Apple",
    "text": {
     "mac": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod al Finder i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res.",
-    "windows": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod a l’iTunes i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res."
+    "windows": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod a l’iTunes i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res.",
+    "linux": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod al Finder d’un Mac o a l’iTunes d’un PC i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("ca", {
   "not_allowed": {
    "head": "No s’ha acceptat la contrasenya",
    "text": "Cal la contrasenya d’un administrador per llegir i preparar el disc de l’iPod. No s’ha canviat res."
+  },
+  "no_password": {
+   "head": "El sistema no ha pogut demanar la contrasenya",
+   "text": "Per obrir el disc de l’iPod cal la vostra contrasenya. En una Steam Deck, primer poseu-ne una: obriu Konsole i escriviu passwd. Després torneu-ho a provar. No s’ha canviat res."
+  },
+  "no_udisks": {
+   "head": "RockWheel necessita udisks2",
+   "text": "Troba i obre l’iPod mitjançant udisks2, que no s’està executant en aquest ordinador. Instal·leu el paquet udisks2 del vostre sistema, o instal·leu RockWheel amb l’script en un terminal."
   },
   "no_bootloader_file": {
    "head": "Aquests fitxers no poden preparar un iPod nou",
@@ -316,14 +340,16 @@ I18N.add("ca", {
    "head": "El RockWheel no es pot instal·lar al microprogramari d’aquest iPod",
    "text": {
     "mac": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod al Finder la torna a organitzar: seleccioneu-lo i feu clic a Restaura l’iPod. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel.",
-    "windows": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod a l’iTunes o a Apple Devices la torna a organitzar. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel."
+    "windows": "La partició del microprogramari està organitzada de manera que l’instal·lador no la pot canviar amb seguretat, i per això no s’ha canviat res. Restaurar l’iPod a l’iTunes o a Apple Devices la torna a organitzar. Això esborra l’iPod i elimina els canvis que altres aplicacions han fet al programari d’Apple que té; després torneu a sincronitzar la música. Llavors instal·leu el RockWheel.",
+    "linux": "La partició del microprogramari està organitzada d’una manera que l’instal·lador no pot canviar amb seguretat, així que no s’ha canviat res. Restaurar l’iPod al Finder d’un Mac o a l’iTunes d’un PC el torna a organitzar. Això esborra l’iPod i treu els canvis que altres aplicacions hagin fet al programari d’Apple; després hi heu de tornar a posar la música. Llavors instal·leu RockWheel."
    }
   },
   "cut_short": {
    "head": "La darrera instal·lació es va interrompre",
    "text": {
     "mac": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, i el RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod al Finder (seleccioneu-lo i feu clic a Restaura l’iPod; això l’esborra) i després instal·leu el RockWheel.",
-    "windows": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, i el RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel."
+    "windows": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, i el RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod a l’iTunes o a Apple Devices (això l’esborra) i després instal·leu el RockWheel.",
+    "linux": "La còpia d’aquest ordinador del que va canviar aquella instal·lació està malmesa o falta, així que RockWheel no la pot acabar ni desfer. El microprogramari de l’iPod pot haver quedat mig canviat: restaureu l’iPod al Finder d’un Mac o a l’iTunes d’un PC (l’esborra) i després instal·leu RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("ca", {
    "title": "Caràtules per a cançons afegides sense sincronitzar",
    "text": {
     "mac": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest Mac en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
-    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
+    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
+    "linux": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
    },
    "hint": "Les imatges surten de les mateixes cançons, o de cover.jpg o folder.jpg al seu costat.",
    "go": "Fes les caràtules",

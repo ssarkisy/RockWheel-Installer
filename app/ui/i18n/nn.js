@@ -12,7 +12,8 @@ I18N.add("nn", {
  "connectHead": "Kople til iPod-en",
  "connectText": {
   "mac": "Kople han til med kabelen. Med den originale fastvara skal han visast i Finder; viss ikkje, slå først på bruk som disk for han i Finder.",
-  "windows": "Kople han til med kabelen. Med den originale fastvara skal han visast i Filutforskar; viss ikkje, slå først på «Aktiver bruk som disk» for han i iTunes."
+  "windows": "Kople han til med kabelen. Med den originale fastvara skal han visast i Filutforskar; viss ikkje, slå først på «Aktiver bruk som disk» for han i iTunes.",
+  "linux": "Kople han til med kabelen. Med den opphavlege fastvara skal han dukke opp i filhandsamaren; gjer han ikkje det, slå først på bruk som disk for han i Finder på ein Mac eller iTunes på ein PC."
  },
  "moreHead": "Meir enn éin iPod er kopla til",
  "moreText": "{n, plural, one {# iPod er kopla til. La berre den du skal installere på, vere tilkopla.} other {# iPod-ar er kopla til. La berre den du skal installere på, vere tilkopla.}}",
@@ -22,7 +23,8 @@ I18N.add("nn", {
  },
  "macText": {
   "mac": "RockWheel treng Windows-formatet (FAT32). Bytet slettar alt på iPod-en; når RockWheel er installert, får du musikken tilbake med ei synkronisering i Finder.",
-  "windows": "RockWheel treng Windows-formatet (FAT32). Gjenopprett iPod-en i iTunes på denne PC-en: då får han FAT32 og blir sletta. Synkroniser han først, og installer deretter RockWheel."
+  "windows": "RockWheel treng Windows-formatet (FAT32). Gjenopprett iPod-en i iTunes på denne PC-en: då får han FAT32 og blir sletta. Synkroniser han først, og installer deretter RockWheel.",
+  "linux": "RockWheel treng Windows-formatet (FAT32), og på Linux kan denne appen enno ikkje endre formatet. Gjenopprett iPod-en i iTunes på ein Windows-PC (det formaterer han som FAT32 og slettar han), eller endre formatet med RockWheel på ein Mac. Installer så RockWheel."
  },
  "eraseHint": "Ingenting vert sletta før du skriv ERASE på neste skjerm.",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("nn", {
  "noVolumeHead": "Musikkvolumet til iPod-en manglar",
  "noVolumeText": {
   "mac": "Macen ser iPod-en, men har ikkje montert musikkvolumet. Vent litt, eller kople han frå og til att. Viss han framleis ikkje dukkar opp, til dømes etter ei sletting som ikkje vart ferdig, gjenoppretter du iPod-en i Finder: Vel han og klikk på Gjenopprett iPod.",
-  "windows": "Windows ser iPod-en, men har ikkje gitt han ein stasjonsbokstav. Kanskje han er formatert for Mac: «Sjekk iPod» viser det."
+  "windows": "Windows ser iPod-en, men har ikkje gitt han ein stasjonsbokstav. Kanskje han er formatert for Mac: «Sjekk iPod» viser det.",
+  "linux": "Linux ser iPod-en, men har ikkje montert musikkvolumet. Opne iPod-en i filhandsamaren, eller kople han frå og til att."
  },
  "cantReadText": {
   "mac": "RockWheel fekk ikkje lov til å lese iPod-en. Tillat det i Systeminnstillingar › Personvern og tryggleik › Filer og mapper › Flyttbare volum.",
-  "windows": "RockWheel kunne ikkje lese stasjonen til iPod-en."
+  "windows": "RockWheel kunne ikkje lese stasjonen til iPod-en.",
+  "linux": "RockWheel kunne ikkje lese stasjonen til iPod-en."
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} ledig}}",
@@ -87,11 +91,13 @@ I18N.add("nn", {
  },
  "passwordNote": {
   "mac": "macOS ber om passordet ditt for å lese disken til iPod-en. «Sjekk iPod» skriv ingenting.",
-  "windows": "Windows ber om løyve for å lese disken til iPod-en. «Sjekk iPod» skriv ingenting."
+  "windows": "Windows ber om løyve for å lese disken til iPod-en. «Sjekk iPod» skriv ingenting.",
+  "linux": "Systemet ber om passordet ditt for å opne disken til iPod-en. «Sjekk iPod» skriv ingenting."
  },
  "goNote": {
   "mac": "macOS ber om passordet ditt éin gong, for å sjekke disken til iPod-en.",
-  "windows": "Windows ber om løyve éin gong, for å sjekke disken til iPod-en."
+  "windows": "Windows ber om løyve éin gong, for å sjekke disken til iPod-en.",
+  "linux": "Systemet ber om passordet ditt for å opne disken til iPod-en."
  },
  "cancelledNote": "Avbrote. Ingenting vart endra.",
  "resultHead": "Resultat av sjekken",
@@ -143,7 +149,8 @@ I18N.add("nn", {
    "now": "Sjekkar iPod-en",
    "nowNote": {
     "mac": "macOS ber om passordet ditt",
-    "windows": "Windows ber om løyve"
+    "windows": "Windows ber om løyve",
+    "linux": "Systemet ber om passordet ditt"
    },
    "done": "iPod sjekka",
    "doneNote": "{model, select, photo {iPod photo, klar for oppdateringa} other {iPod Video, klar for oppdateringa}}",
@@ -192,6 +199,11 @@ I18N.add("nn", {
     "Kople frå iPod-en. Viss han ikkje startar på nytt av seg sjølv, hald inne Menu og midtknappen til han gjer det.",
     "Kople han til att. Han blir vist i iTunes som ein iPod: synkroniser musikken din derifrå. Ikkje vel Gjenopprett i iTunes: det slettar iPod-en og fjernar RockWheel.",
     "Kople han frå. Biblioteket blir lasta inn medan framdriftslinja går."
+   ],
+   "linux": [
+    "Kople frå iPod-en. Viss han ikkje startar på nytt av seg sjølv, hald inne Menu og midtknappen til han gjer det.",
+    "Kople han til att. Synkroniser musikken med Finder på ein Mac eller iTunes på ein PC, eller kopier songar over på han i filhandsamaren: iPod-en legg dei til i biblioteket. Ikkje gjenopprett han: det slettar iPod-en og fjernar RockWheel.",
+    "Kople han frå. Biblioteket blir lasta inn medan framdriftslinja går."
    ]
   },
   "convertedStep": "Kople han til att. Han blir vist i Finder som ein iPod: Synkroniser han der, så kjem musikken tilbake frå Macen. Ikkje vel Gjenopprett i Finder: det slettar iPod-en og fjernar RockWheel.",
@@ -205,7 +217,8 @@ I18N.add("nn", {
    "head": "iPod-en treng {short_mb} MB meir ledig plass",
    "text": {
     "mac": "Frigjer litt plass (fjern nokre album i Finder), og prøv igjen. Ingenting er endra på iPod-en.",
-    "windows": "Frigjer litt plass (fjern nokre album i iTunes), og prøv igjen. Ingenting er endra på iPod-en."
+    "windows": "Frigjer litt plass (fjern nokre album i iTunes), og prøv igjen. Ingenting er endra på iPod-en.",
+    "linux": "Frigjer litt plass (fjern litt musikk frå iPod-en) og prøv igjen. Ingenting er endra på iPod-en."
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("nn", {
    },
    "text": {
     "mac": "RockWheel treng Windows-formatet (FAT32). Gå tilbake og vel Slett og installer RockWheel … for å byta det. Ingenting vart endra.",
-    "windows": "RockWheel treng Windows-formatet (FAT32). Gjenopprett iPod-en i iTunes på denne PC-en: då får han FAT32 og blir sletta. Ingenting vart endra."
+    "windows": "RockWheel treng Windows-formatet (FAT32). Gjenopprett iPod-en i iTunes på denne PC-en: då får han FAT32 og blir sletta. Ingenting vart endra.",
+    "linux": "RockWheel treng Windows-formatet (FAT32), og på Linux kan denne appen enno ikkje endre formatet. Gjenopprett iPod-en i iTunes på ein Windows-PC, eller endre formatet med RockWheel på ein Mac. Ingenting vart endra."
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("nn", {
    "head": "Denne iPod-en er ikkje støtta",
    "text": {
     "mac": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken på denne iPod-en er ikkje ordna som deira. Viss han er ein av dei, gjenopprettar du han i Finder (det slettar han) og installerer deretter RockWheel. Ingenting vart endra.",
-    "windows": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken på denne iPod-en er ikkje ordna som deira. Viss han er ein av dei, gjenopprettar du han i iTunes eller Apple Devices (det slettar han) og installerer deretter RockWheel. Ingenting vart endra."
+    "windows": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken på denne iPod-en er ikkje ordna som deira. Viss han er ein av dei, gjenopprettar du han i iTunes eller Apple Devices (det slettar han) og installerer deretter RockWheel. Ingenting vart endra.",
+    "linux": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo, og disken til denne iPod-en er ikkje ordna som deira. Om det er ein av dei, gjenopprett han i Finder på ein Mac eller iTunes på ein PC (det slettar han), og installer så RockWheel. Ingenting vart endra."
    }
   },
   "old_firmware": {
    "head": "Denne iPod-en treng først den nyaste programvara frå Apple",
    "text": {
     "mac": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i Finder og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra.",
-    "windows": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i iTunes og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra."
+    "windows": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i iTunes og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra.",
+    "linux": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i Finder på ein Mac eller iTunes på ein PC og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra."
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("nn", {
   "not_allowed": {
    "head": "Passordet vart ikkje godteke",
    "text": "Det trengst passordet til ein administrator for å lese og klargjere disken til iPod-en. Ingenting vart endra."
+  },
+  "no_password": {
+   "head": "Systemet kunne ikkje be om passordet ditt",
+   "text": "Å opne disken til iPod-en krev passordet ditt. På ein Steam Deck må du først setje eitt: opne Konsole og skriv passwd. Prøv så igjen. Ingenting vart endra."
+  },
+  "no_udisks": {
+   "head": "RockWheel treng udisks2",
+   "text": "Han finn og opnar iPod-en gjennom udisks2, som ikkje køyrer på denne datamaskina. Installer udisks2-pakka til systemet, eller installer RockWheel med skriptet i ein terminal."
   },
   "no_bootloader_file": {
    "head": "Desse filene kan ikkje klargjere ein ny iPod",
@@ -316,14 +340,16 @@ I18N.add("nn", {
    "head": "RockWheel kan ikkje installerast på fastvara til denne iPod-en",
    "text": {
     "mac": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Når du gjenopprettar iPod-en i Finder, blir han ordna på nytt: Vel han og klikk på Gjenopprett iPod. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara til Apple på han; synkroniser musikken din på nytt etterpå. Installer så RockWheel.",
-    "windows": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Når du gjenopprettar iPod-en i iTunes eller Apple Devices, blir han ordna på nytt. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara til Apple på han; synkroniser musikken din på nytt etterpå. Installer så RockWheel."
+    "windows": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Når du gjenopprettar iPod-en i iTunes eller Apple Devices, blir han ordna på nytt. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara til Apple på han; synkroniser musikken din på nytt etterpå. Installer så RockWheel.",
+    "linux": "Fastvarepartisjonen er ordna på ein måte installasjonsprogrammet ikkje trygt kan endre, så ingenting vart endra. Gjenoppretting av iPod-en i Finder på ein Mac eller iTunes på ein PC ordnar han på nytt. Det slettar iPod-en og fjernar endringar andre appar har gjort i programvara frå Apple på han; legg musikken tilbake etterpå. Installer så RockWheel."
    }
   },
   "cut_short": {
    "head": "Den siste installeringa vart avbroten",
    "text": {
     "mac": "Kopien på denne datamaskina av det installeringa endra, er skadd eller manglar, så RockWheel kan verken fullføre eller angre ho. Fastvara på iPod-en kan vere halvvegs endra: Gjenopprett iPod-en i Finder (vel han og klikk på Gjenopprett iPod; det slettar han), og installer deretter RockWheel.",
-    "windows": "Kopien på denne datamaskina av det installeringa endra, er skadd eller manglar, så RockWheel kan verken fullføre eller angre ho. Fastvara på iPod-en kan vere halvvegs endra: Gjenopprett iPod-en i iTunes eller Apple Devices (det slettar han), og installer deretter RockWheel."
+    "windows": "Kopien på denne datamaskina av det installeringa endra, er skadd eller manglar, så RockWheel kan verken fullføre eller angre ho. Fastvara på iPod-en kan vere halvvegs endra: Gjenopprett iPod-en i iTunes eller Apple Devices (det slettar han), og installer deretter RockWheel.",
+    "linux": "Kopien på denne datamaskina av det den installasjonen endra, er skadd eller manglar, så RockWheel kan verken fullføre eller angre han. Fastvara på iPod-en kan vere halvvegs endra: gjenopprett iPod-en i Finder på ein Mac eller iTunes på ein PC (det slettar han), og installer så RockWheel."
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("nn", {
    "title": "Omslag for songar lagde til utan synkronisering",
    "text": {
     "mac": "For songar du har kopiert til iPod-en sjølv. Denne Macen lagar omslaga deira så iPod-en slepp, også frå PNG og progressiv JPEG som iPod-en ikkje viser sjølv.",
-    "windows": "For songar du har kopiert til iPod-en sjølv. Denne PC-en lagar omslaga deira så iPod-en slepp, også frå PNG og progressiv JPEG som iPod-en ikkje viser sjølv."
+    "windows": "For songar du har kopiert til iPod-en sjølv. Denne PC-en lagar omslaga deira så iPod-en slepp, også frå PNG og progressiv JPEG som iPod-en ikkje viser sjølv.",
+    "linux": "For songar du har kopiert til iPod-en sjølv. Denne PC-en lagar omslaga deira så iPod-en slepp, også frå PNG og progressiv JPEG som iPod-en ikkje viser sjølv."
    },
    "hint": "Bileta blir henta frå sjølve songane, eller frå cover.jpg eller folder.jpg ved sida av dei.",
    "go": "Lag omslag",

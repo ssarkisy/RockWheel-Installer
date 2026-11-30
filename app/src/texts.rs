@@ -107,8 +107,70 @@ pub fn system_languages() -> Vec<String> {
     }
     #[cfg(not(any(target_os = "macos", windows)))]
     {
-        Vec::new()
+        let var = |k: &str| std::env::var(k).ok();
+        locale_tags(var("LANGUAGE").as_deref(), var("LC_ALL").as_deref(), var("LC_MESSAGES").as_deref(), var("LANG").as_deref())
     }
+}
+
+/// Linux's languages, as gettext reads them for messages: the locale is
+/// LC_ALL, else LC_MESSAGES, else LANG; LANGUAGE, a list by preference
+/// (`ru:en_GB`), goes before it unless the locale is C or POSIX, where
+/// gettext ignores it. Each becomes a BCP 47 tag: `ru_RU.UTF-8` is `ru-RU`,
+/// `sr_RS@latin` `sr-Latn-RS`; C and POSIX are no language.
+#[cfg_attr(any(target_os = "macos", windows), allow(dead_code))]
+pub fn locale_tags(language: Option<&str>, lc_all: Option<&str>, lc_messages: Option<&str>, lang: Option<&str>) -> Vec<String> {
+    fn set(v: Option<&str>) -> Option<&str> {
+        v.map(str::trim).filter(|v| !v.is_empty())
+    }
+    let locale = set(lc_all).or(set(lc_messages)).or(set(lang));
+    let plain = |l: &str| {
+        let base = l.split(['.', '@']).next().unwrap_or("");
+        base == "C" || base == "POSIX"
+    };
+    let mut out: Vec<String> = Vec::new();
+    let mut add = |l: &str| {
+        if let Some(t) = locale_tag(l) {
+            if !out.contains(&t) {
+                out.push(t);
+            }
+        }
+    };
+    if let Some(loc) = locale.filter(|l| !plain(l)) {
+        for l in set(language).unwrap_or("").split(':') {
+            add(l);
+        }
+        add(loc);
+    }
+    out
+}
+
+/// One POSIX locale name (`language[_territory][.codeset][@modifier]`) as a tag
+#[cfg_attr(any(target_os = "macos", windows), allow(dead_code))]
+fn locale_tag(l: &str) -> Option<String> {
+    let (rest, modifier) = match l.split_once('@') {
+        Some((r, m)) => (r, Some(m)),
+        None => (l, None),
+    };
+    let name = rest.split('.').next().unwrap_or("");
+    let (lang, region) = match name.split_once('_') {
+        Some((a, b)) => (a, Some(b)),
+        None => (name, None),
+    };
+    let ok = |s: &str, n: std::ops::RangeInclusive<usize>| n.contains(&s.len()) && s.bytes().all(|b| b.is_ascii_alphanumeric());
+    if !ok(lang, 2..=3) || lang == "C" || region.is_some_and(|r| !ok(r, 2..=3)) {
+        return None;
+    }
+    let mut tag = lang.to_ascii_lowercase();
+    match modifier {
+        Some("latin") => tag.push_str("-Latn"),
+        Some("cyrillic") => tag.push_str("-Cyrl"),
+        _ => {}
+    }
+    if let Some(r) = region {
+        tag.push('-');
+        tag.push_str(&r.to_ascii_uppercase());
+    }
+    Some(tag)
 }
 
 #[cfg(test)]
@@ -133,6 +195,26 @@ mod tests {
         set(m);
         assert_eq!(text("menu_quit", "Quit RockWheel"), "RockWheel beenden", "a menu text");
         set(HashMap::new());
+    }
+
+    #[test]
+    fn linux_languages_as_gettext_reads_them() {
+        let t = |language, all, msgs, lang| locale_tags(language, all, msgs, lang);
+        assert_eq!(t(None, None, None, Some("ru_RU.UTF-8")), ["ru-RU"]);
+        assert_eq!(t(Some("de:en_GB"), None, None, Some("de_DE.UTF-8")), ["de", "en-GB", "de-DE"]);
+        // LC_ALL before LC_MESSAGES before LANG
+        assert_eq!(t(None, Some("fr_FR.UTF-8"), Some("es_ES.UTF-8"), Some("it_IT.UTF-8")), ["fr-FR"]);
+        assert_eq!(t(None, Some(""), Some("es_ES.UTF-8"), Some("it_IT.UTF-8")), ["es-ES"]);
+        // the C locale: LANGUAGE ignored, no language at all
+        assert!(t(Some("ru"), None, None, Some("C.UTF-8")).is_empty());
+        assert!(t(Some("ru"), Some("POSIX"), None, Some("ru_RU.UTF-8")).is_empty());
+        assert!(t(Some("ru"), None, None, None).is_empty());
+        // scripts, Chinese regions, odd entries skipped
+        assert_eq!(t(None, None, None, Some("sr_RS@latin")), ["sr-Latn-RS"]);
+        assert_eq!(t(None, None, None, Some("zh_TW.UTF-8")), ["zh-TW"]);
+        assert_eq!(t(Some("pt_BR::x_y_z:nb"), None, None, Some("pt_BR.UTF-8")), ["pt-BR", "nb"]);
+        assert_eq!(t(None, None, None, Some("ca_ES.UTF-8@valencia")), ["ca-ES"]);
+        assert!(t(None, None, None, Some("../../etc")).is_empty());
     }
 
     #[test]

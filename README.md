@@ -1,7 +1,8 @@
 # RockWheel, the app
 
 The RockWheel app (this repository, RockWheel-Installer) is a window that installs and updates [RockWheel](https://github.com/ssarkisy/RockWheel)
-on an iPod Video or, since 2.0, an iPod photo, for macOS and Windows. It finds the iPod, shows the installed
+on an iPod Video or, since 2.0, an iPod photo, for macOS, Windows and, since
+1.1, Linux (an AppImage for x86_64). It finds the iPod, shows the installed
 and the latest version, checks the iPod's disk, and updates RockWheel on an
 iPod that already starts it: the release by its exact tag (or a folder), the
 room check, the copy, a check of the copy read back from the iPod, and the
@@ -15,7 +16,17 @@ iTunes, as their `--folders` does, and makes the covers of songs added
 without syncing for the iPod to take at its next Updating Library. On a Mac
 it converts a Mac-formatted iPod to FAT32 after the person types ERASE, as
 install.sh does, then installs; on Windows such an iPod is refused with what
-to do (restore it in iTunes on that PC).
+to do (restore it in iTunes on that PC), and on Linux too (restore it in
+iTunes on a PC, or convert it with the app on a Mac). Linux has no Last.fm
+helper yet and no playlist folders (no Music or iTunes to read): Options
+doesn't show them there.
+
+On Linux the app needs no helper with administrator rights and no
+ipodpatcher: udisks2, the system's disk service, finds the iPod, and opens
+its disk for the app's own process after polkit asks for an administrator's
+password (`Block.OpenDevice`), as authopen does on a Mac. The window says
+beforehand that the system will ask, since the dialog's words are udisks'
+own.
 
 The app is called RockWheel wherever a person sees it. Its bundle identifier
 stays `io.github.ssarkisy.rockwheel-installer`, so its data folder, the
@@ -31,7 +42,9 @@ This README is for developers.
 | `core/` | `rw-core`: the engine, no window code. Finding the iPod (`discover/`), the main screen's rules (`state.rs`), versions (`version.rs`), the latest release with its one-hour cache (`release.rs`), parsers for `ipodpatcher --list` (`patcher.rs`) and for the partition table and image directory (`fwpart.rs`), the helper's arguments and report (`inspect.rs`). |
 | `core/src/source.rs`, `archive.rs`, `bootloaders.rs` | The files: a release by exact tag with SHA256SUMS and SHA256SUMS-games checked and a cache by tag, or a folder (install.sh's `--from`); rockbox.zip's entries, checked before anything is written; the bootloaders the app knows, by hash. |
 | `core/src/install.rs`, `volume.rs` | The copy and its check: the room formula, another Rockbox moved aside, the `.install-incomplete` mark, temporary name and rename per file, rockbox.ipod last, the CRC32 check read past the computer's cache, one rewrite on a mismatch. Tests run on folders, on FAT32 image files (the `fatfs` crate, in-process) and through injected faults (`testvol.rs`). |
-| `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Both systems: what the disk says (model, bootloader by hash), and the eject. |
+| `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Every system: what the disk says (model, bootloader by hash), and the eject. |
+| `core/src/udisks.rs`, `discover/linux.rs`, `linux_disk.rs` | Linux (rw-core's `udisks` feature, zbus): udisks2's objects as plain data (tests build them from saved answers), the USB drive that says iPod and its FAT32 volume, its USB product ID from sysfs; the whole disk opened by `Block.OpenDevice` behind one `Opener` interface (a pkexec helper could replace udisks there): read-only for the check, read-write with O_EXCL for the bootloader after the volumes are unmounted through udisks, both with O_DIRECT through an aligned buffer, on one bus connection so that polkit's kept password covers both; the volume mounted again after. The copy's check reads with O_DIRECT (`volume.rs`); the eject unmounts through udisks, then powers the drive off (`Drive.PowerOff`, else `Eject`) and names a process of the user's that holds the volume. A debug build takes `RW_DEV_DISK=/dev/loopN` as an iPod, for a Linux VM. |
+| `core/src/linux_root.rs` | Linux tests that need root (ignored; `RW_LINUX_ROOT_TESTS=1`, "Linux tests as root" below): O_DIRECT on a FAT32 loop device sees what a cached read doesn't, an update cut by a device-mapper error target and then finished, and the bootloader through udisks on synthetic Video images byte for byte as ipodpatcher for Linux writes it. |
 | `core/src/model.rs` | The two iPods: the Video (`ipodvideo`, model 0xb0) and the photo (`ipodcolor`, 0x60): their `.ipod` headers, the release's file names for each, and which one a volume says it is (its firmware's target, SysInfoExtended, SysInfo). |
 | `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video and the photo, its image moving included (the photo's AUPD follows its firmware directly, so every write there moves it), with a backup on the computer first (the moved bytes too: up to 16 MB as hex in its JSON, more in a binary `moved.bin` beside it, checked chunk by chunk, after a check that the computer has room, and removed once the write is settled), an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. Two ignored tests do the same on dumps of a real photo's firmware partition (`RW_PHOTO_DUMPS`, `RW_PHOTO_V40`; read only), one of them against what ipodpatcher did on that iPod. |
 | `core/src/convert.rs`, `core/oracle/convert.c`, `core/oracle/newfs-shim.c` | A Mac-formatted iPod to FAT32: ipodpatcher's `--convert` partition table (the MBR in sector 0, the Apple map's sectors zeroed) and the music partition's FAT32 exactly as Apple's `newfs_msdos` writes it with install.sh's options (32 KB clusters, the first FAT and the clusters on 4 MiB, wipefs's zeros), on the whole-disk descriptor; only a map it knows (the map itself, free space, one firmware partition, one HFS+ partition after it), only when the bootloader's write would follow, the identity checked right before, the table read back and put back, the format read back. One oracle test compiles ipodpatcher.c's `write_dos_partition_table` against the file-backed I/O layer and requires the same table; an ignored one (macOS) runs Apple's own `newfs_msdos` on image files (a copied, ad-hoc signed x86_64 slice under Rosetta, with a shim that answers the disk ioctls for one file and refuses any device) and requires the same sectors; another (`RW_MACPOD_HEAD`) reads the head of the owner's Video from before its conversion. |
@@ -46,6 +59,8 @@ This README is for developers.
 | `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
 | `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the run of the covers for songs added without syncing (`covers.rs`: no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
+| `app/tauri.linux.conf.json`, `scripts/appimage.sh`, `.github/workflows/linux.yml` | Linux: the AppImage bundle (no sidecars; `cargo xtask prepare` only checks the bootloaders), then the script that writes the bundled libraries' notices into it and packs it with a pinned runtime ("The Linux AppImage" below); the GitHub Actions workflow that builds it and ipodpatcher for Linux, run by hand. |
+| `app/src/linux.rs` | Linux: WebKitGTK's NVIDIA quirk (`WEBKIT_DISABLE_DMABUF_RENDERER`, and on Wayland `__NV_DISABLE_EXPLICIT_SYNC`, unless set already) and links opened with `xdg-open` without the AppImage's library variables. The system's languages come from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` (`texts.rs`). |
 | `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
 | `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon), `build` (the release build), `updater-archive`, `updater-sign` and `latest-json` ("Updates"). |
 | `app/icons/`, `scripts/make-icons.py` | The app's icons and their SVG sources: the 1024 px master on macOS's icon grid, a Windows master, and the 16 and 32 px icons drawn on their own pixel grid. The script makes `icon.icns`, `icon.ico` and Tauri's PNGs from them (rsvg-convert, and iconutil on a Mac). |
@@ -60,6 +75,7 @@ This README is for developers.
 - Mac: Xcode's Command Line Tools; for a universal build, `rustup target add x86_64-apple-darwin`.
 - Windows: Rust with the MSVC toolchain (Visual Studio Build Tools, "Desktop development with C++"). WebView2 is part of Windows 11; the setup installs it on Windows 10 when it's missing.
 - Windows setup made on a Mac (experimental in Tauri): `rustup target add x86_64-pc-windows-gnu`, and `brew install mingw-w64 nsis`.
+- Linux (Ubuntu 22.04, the AppImage's oldest system): `libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev`, and `file` and `curl` for the AppImage. The app needs udisks2 when it runs; the tests don't.
 
 Node isn't needed: the window is static files.
 
@@ -141,6 +157,42 @@ building:
 `cargo xtask prepare` passes it to cargo as `--config` for the helper and never
 reads it itself. Without it the build works, and Options › Last.fm says this
 build can't send.
+
+## The Linux AppImage
+
+On Ubuntu 22.04 x86_64 (a VM or container on a Mac works; GitHub Actions'
+`.github/workflows/linux.yml` does the same), with the bootloaders recorded:
+
+    cargo xtask build --bundles appimage
+    scripts/appimage.sh
+
+`cargo xtask build` makes Tauri's AppImage and its AppDir (linuxdeploy puts
+WebKitGTK, GTK and the libraries they need from Ubuntu into it). The script
+then writes the notices of those libraries into the AppDir
+(`usr/share/doc/rockwheel/`: each one's Ubuntu package and source package
+with their versions, its copyright file, the licence texts), and packs it
+again with appimagetool 1.9.1 and the type2 runtime of its 20251108 release,
+both checked by SHA-256, instead of the runtime appimagetool downloads from
+`continuous`. The runtime is static: the AppImage needs `fusermount3`, not
+libfuse2. The result is
+`target/release/bundle/appimage/RockWheel-linux-x86_64.AppImage`.
+
+The AppImage takes a few libraries from the system, as linuxdeploy leaves
+them out: EGL and GLES, Wayland's client libraries, HarfBuzz and FriBidi,
+which every desktop has.
+
+## Linux tests as root
+
+`core/src/linux_root.rs` runs on real block devices in a Linux VM, as root,
+each test on its own loop device from an image file:
+
+    cargo test -p rw-core --lib --no-run
+    sudo RW_LINUX_ROOT_TESTS=1 RW_IPODPATCHER=<ipodpatcher-linux-…> RW_TEST_IMAGES=<folder> <the test binary> linux_root -- --ignored --test-threads=1
+
+`RW_TEST_IMAGES` holds `video-2048-stock.img` and `video-512-stock.img`, the
+synthetic disks `cargo test -p rw-core dump_test_images -- --ignored` writes
+into `RW_DUMP_TEST_IMAGES`. They need losetup, mkfs.fat, mount, dmsetup and
+udisks2, and the bootloaders built in.
 
 ## A test build with a local release
 
@@ -229,7 +281,8 @@ tauri.conf.json's `plugins.updater.pubkey`, installs it and starts the app
 again: on a Mac the new RockWheel.app takes the old one's place (macOS asks for
 an administrator's password where the folder can't be written; a copy on a
 disk image or one macOS runs from a read-only place is asked to move to
-Applications first), on Windows the setup runs, with UAC. Nothing installs
+Applications first), on Windows the setup runs, with UAC, and on Linux the
+new AppImage replaces the file the app runs from (`$APPIMAGE`). Nothing installs
 while an install, the covers, playlist folders or an eject has the iPod.
 Offline, or any failure of the check, says nothing.
 
@@ -242,19 +295,22 @@ this one; with `RW-UPDATER-PUBKEY-PLACEHOLDER` there, `cargo xtask build`
 refuses a release.
 
 The app's releases are RockWheel's releases. Every firmware release carries
-the app's four files, none of them in a SHA256SUMS: `RockWheel-mac.dmg` and
-`RockWheel-windows-setup.exe`, which install it, and for the updater:
+the app's five files, none of them in a SHA256SUMS: `RockWheel-mac.dmg`,
+`RockWheel-windows-setup.exe` and `RockWheel-linux-x86_64.AppImage`, which
+install it (the AppImage is also Linux's update), and for the updater:
 
 - `RockWheel-mac.app.tar.gz`: the notarized and stapled app, made and signed
   by `scripts/sign-mac.sh` (`cargo xtask updater-archive`);
 - `latest.json`, written by
 
-      cargo xtask latest-json --tag <the release's tag> --mac RockWheel-mac.app.tar.gz --windows RockWheel-windows-setup.exe
+      cargo xtask latest-json --tag <the release's tag> --mac RockWheel-mac.app.tar.gz --windows RockWheel-windows-setup.exe --linux-x86_64 RockWheel-linux-x86_64.AppImage
 
-  from the two files and their `.sig` (the Windows setup's signed with
-  `cargo xtask updater-sign RockWheel-windows-setup.exe`), with the workspace's version.
+  from the three files and their `.sig` (the Windows setup's and the
+  AppImage's signed with `cargo xtask updater-sign <file>` on the owner's
+  Mac; the AppImage comes from CI), with the workspace's version. The
+  AppImage's key is `linux-x86_64`: there is no ARM Linux build of the app.
 
-An update of the app alone replaces those four files on the current latest
+An update of the app alone replaces those five files on the current latest
 release: `latest-json --tag` names that release's tag, and the version is the
 app's own. The tag and the firmware's files stay as they are. Upload
 `latest.json` last, after the files it names: an app that reads the new one
@@ -295,7 +351,7 @@ identifies the computer, the iPod or the person, and then that release's
 with its ETag. An update downloads that release's files by their exact tag
 (`releases/download/<tag>/…`) and keeps them in the app's cache folder; the
 app's own update downloads only when the person chooses Update. TLS is
-the system's (Security.framework, SChannel).
+the system's (Security.framework, SChannel, and OpenSSL on Linux).
 
 With "Send my plays to Last.fm" on, the Last.fm helper talks to
 `ws.audioscrobbler.com` when a RockWheel iPod is connected: before each batch
@@ -310,7 +366,7 @@ uninstall, and the ledger and the log copies after signing out, until removed.
 The source code is under the GNU General Public License, version 2 or (at
 your option) any later version: see LICENSE.
 
-The built app (RockWheel.app, the Windows setup) is distributed
+The built app (RockWheel.app, the Windows setup, the Linux AppImage) is distributed
 under the GNU General Public License, version 3 or later: see LICENSE-GPL-3.0.
 It links Tauri's window library `tao`, which is under the Apache License 2.0
 only (and `dpi`, under "Apache-2.0 AND MIT"). Apache-2.0 is compatible with
@@ -319,7 +375,17 @@ version 3. The app bundle carries both licence texts.
 
 The engine (`core/`), the helper (`helper/`) and the Last.fm crate
 (`lastfm/`) contain nothing under Apache-2.0 alone and stay usable under
-GPLv2: `deny-gplv2.toml` checks each of them on its own. The covers' engine
+GPLv2: `deny-gplv2.toml` checks each of them on its own. One exception, on
+Linux only: TLS there is the system's OpenSSL, through native-tls, and the
+`openssl` crate is under Apache-2.0 alone, so the Linux builds of the engine
+with its network and of the Last.fm crate are distributed under GPLv3 too;
+their source stays GPL-2.0-or-later.
+
+The Linux AppImage carries libraries from Ubuntu 22.04, WebKitGTK, GTK, GLib
+and libsoup among them, under the GNU Lesser General Public License and
+others: `scripts/appimage.sh` lists each one's package and source version,
+with its copyright file and the licence texts, in the AppImage's
+`usr/share/doc/rockwheel/`. The covers' engine
 (`core/src/covers/`) follows RockWheel's firmware (Rockbox, GPL-2.0-or-later)
 in its tag parsers, folder search, sizes, rounding and colour, and decodes
 pictures with `image`, `zune-jpeg` and `png`, each also under MIT, Zlib or

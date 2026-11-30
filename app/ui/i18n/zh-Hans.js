@@ -12,7 +12,8 @@ I18N.add("zh-Hans", {
  "connectHead": "连接你的 iPod",
  "connectText": {
   "mac": "用数据线连接它。使用原厂固件时，它应出现在“访达”中；如果没有，请先在“访达”中为它启用磁盘使用。",
-  "windows": "用数据线连接它。使用原厂固件时，它应出现在文件资源管理器中；如果没有，请先在 iTunes 中为它打开“启用磁盘使用”。"
+  "windows": "用数据线连接它。使用原厂固件时，它应出现在文件资源管理器中；如果没有，请先在 iTunes 中为它打开“启用磁盘使用”。",
+  "linux": "用数据线连接它。使用原装固件时，它应出现在文件管理器中；如果没有，请先在 Mac 的“访达”或 PC 的 iTunes 中为它启用磁盘使用。"
  },
  "moreHead": "连接了不止一台 iPod",
  "moreText": "{n, plural, other {连接了 # 台 iPod。请只保留要安装的那一台。}}",
@@ -22,7 +23,8 @@ I18N.add("zh-Hans", {
  },
  "macText": {
   "mac": "RockWheel 需要 Windows 格式（FAT32）。更换格式会抹掉 iPod 上的所有内容；RockWheel 安装好后，与“访达”同步即可找回音乐。",
-  "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。请先同步它，然后安装 RockWheel。"
+  "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。请先同步它，然后安装 RockWheel。",
+  "linux": "RockWheel 需要 Windows 格式（FAT32），而 Linux 版的这个应用暂时无法更改格式。请在 Windows 电脑的 iTunes 中恢复 iPod（这会将它格式化为 FAT32 并抹掉它），或在 Mac 上用 RockWheel 更改格式。然后安装 RockWheel。"
  },
  "eraseHint": "在下一屏输入 ERASE 之前，不会抹掉任何内容。",
  "erase": {
@@ -41,11 +43,13 @@ I18N.add("zh-Hans", {
  "noVolumeHead": "找不到 iPod 的音乐宗卷",
  "noVolumeText": {
   "mac": "Mac 能看到 iPod，但没有装载它的音乐宗卷。请稍等片刻，或拔下后重新连接。如果仍然没有出现（例如抹掉未完成之后），请在“访达”中恢复 iPod：选择它并点按“恢复 iPod”。",
-  "windows": "Windows 能看到 iPod，但没有给它分配驱动器号。它可能是 Mac 格式：“检查 iPod”会告诉你。"
+  "windows": "Windows 能看到 iPod，但没有给它分配驱动器号。它可能是 Mac 格式：“检查 iPod”会告诉你。",
+  "linux": "Linux 看到了 iPod，但没有装载它的音乐卷宗。请在文件管理器中打开 iPod，或拔下后重新连接。"
  },
  "cantReadText": {
   "mac": "RockWheel 未获准读取 iPod。请在“系统设置” › “隐私与安全性” › “文件和文件夹” › “可移除的宗卷”中允许。",
-  "windows": "RockWheel 无法读取 iPod 的驱动器。"
+  "windows": "RockWheel 无法读取 iPod 的驱动器。",
+  "linux": "RockWheel 无法读取 iPod 的驱动器。"
  },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · 可用 {free}}}",
@@ -87,11 +91,13 @@ I18N.add("zh-Hans", {
  },
  "passwordNote": {
   "mac": "macOS 会要求输入你的密码以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。",
-  "windows": "Windows 会请求你的许可以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。"
+  "windows": "Windows 会请求你的许可以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。",
+  "linux": "系统会询问你的密码，以打开 iPod 的磁盘。“检查 iPod”不会写入任何内容。"
  },
  "goNote": {
   "mac": "macOS 会要求输入一次你的密码，以检查 iPod 的磁盘。",
-  "windows": "Windows 会请求一次你的许可，以检查 iPod 的磁盘。"
+  "windows": "Windows 会请求一次你的许可，以检查 iPod 的磁盘。",
+  "linux": "系统会询问你的密码，以打开 iPod 的磁盘。"
  },
  "cancelledNote": "已取消。没有更改任何内容。",
  "resultHead": "检查结果",
@@ -143,7 +149,8 @@ I18N.add("zh-Hans", {
    "now": "正在检查 iPod",
    "nowNote": {
     "mac": "macOS 正在要求输入你的密码",
-    "windows": "Windows 正在请求许可"
+    "windows": "Windows 正在请求许可",
+    "linux": "系统正在询问你的密码"
    },
    "done": "iPod 已检查",
    "doneNote": "{model, select, photo {iPod photo，已准备好更新} other {iPod Video，已准备好更新}}",
@@ -192,6 +199,11 @@ I18N.add("zh-Hans", {
     "拔下 iPod。如果它没有自动重新启动，请按住 Menu 和中央按钮，直到它重新启动。",
     "重新连接它。它会在 iTunes 中显示为 iPod：从那里同步你的音乐。不要在 iTunes 中选择“恢复”：那会抹掉 iPod 并移除 RockWheel。",
     "拔下它。进度条运行时会载入资料库。"
+   ],
+   "linux": [
+    "拔下 iPod。如果它没有自动重新启动，请按住 Menu 和中央按钮，直到它重新启动。",
+    "重新连接它。用 Mac 的“访达”或 PC 的 iTunes 同步音乐，或在文件管理器中把歌曲拷贝到它上面：iPod 会把它们加入资料库。不要恢复它：那会抹掉 iPod 并移除 RockWheel。",
+    "拔下它。进度条运行时会载入资料库。"
    ]
   },
   "convertedStep": "重新连接它。它会在“访达”中显示为 iPod：在那里同步，你的音乐就会从 Mac 回来。不要在“访达”中选择“恢复”：那会抹掉 iPod 并移除 RockWheel。",
@@ -205,7 +217,8 @@ I18N.add("zh-Hans", {
    "head": "iPod 还需要 {short_mb} MB 可用空间",
    "text": {
     "mac": "请释放一些空间（在“访达”中移除几张专辑），然后重试。iPod 上没有更改任何内容。",
-    "windows": "请释放一些空间（在 iTunes 中移除几张专辑），然后重试。iPod 上没有更改任何内容。"
+    "windows": "请释放一些空间（在 iTunes 中移除几张专辑），然后重试。iPod 上没有更改任何内容。",
+    "linux": "腾出一些空间（从 iPod 删除一些音乐）后再试。iPod 上没有更改任何内容。"
    }
   },
   "download": {
@@ -255,7 +268,8 @@ I18N.add("zh-Hans", {
    },
    "text": {
     "mac": "RockWheel 需要 Windows 格式（FAT32）。请返回并选择“抹掉并安装 RockWheel…”来更改。没有更改任何内容。",
-    "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。没有更改任何内容。"
+    "windows": "RockWheel 需要 Windows 格式（FAT32）。请在这台电脑的 iTunes 中恢复 iPod：这会将其格式化为 FAT32，并抹掉它。没有更改任何内容。",
+    "linux": "RockWheel 需要 Windows 格式（FAT32），而 Linux 版的这个应用暂时无法更改格式。请在 Windows 电脑的 iTunes 中恢复 iPod，或在 Mac 上用 RockWheel 更改格式。没有更改任何内容。"
    }
   },
   "erase_failed": {
@@ -286,14 +300,16 @@ I18N.add("zh-Hans", {
    "head": "不支持这台 iPod",
    "text": {
     "mac": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在“访达”中恢复它（这会将它抹掉），然后安装 RockWheel。没有更改任何内容。",
-    "windows": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在 iTunes 或 Apple Devices 中恢复它（这会将它抹掉），然后安装 RockWheel。没有更改任何内容。"
+    "windows": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上运行，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在 iTunes 或 Apple Devices 中恢复它（这会将它抹掉），然后安装 RockWheel。没有更改任何内容。",
+    "linux": "RockWheel 适用于 iPod Video（第 5 代和第 5.5 代）和 iPod photo，而这台 iPod 的磁盘布局与它们不同。如果它是其中之一，请在 Mac 的“访达”或 PC 的 iTunes 中恢复它（这会抹掉它），然后安装 RockWheel。没有更改任何内容。"
    }
   },
   "old_firmware": {
    "head": "这台 iPod 需要先装上 Apple 最新的软件",
    "text": {
     "mac": "它的 Apple 软件是 {has}，而 RockWheel 需要 {needs}。请在“访达”中选择 iPod 并点按“更新”，不要点“恢复”：更新会保留你的音乐。然后再次运行 RockWheel。没有更改任何内容。",
-    "windows": "它的 Apple 软件是 {has}，而 RockWheel 需要 {needs}。请在 iTunes 中选择 iPod 并点按“更新”，不要点“恢复”：更新会保留你的音乐。然后再次运行 RockWheel。没有更改任何内容。"
+    "windows": "它的 Apple 软件是 {has}，而 RockWheel 需要 {needs}。请在 iTunes 中选择 iPod 并点按“更新”，不要点“恢复”：更新会保留你的音乐。然后再次运行 RockWheel。没有更改任何内容。",
+    "linux": "它的 Apple 软件是 {has}，而 RockWheel 需要 {needs}。请在 Mac 的“访达”或 PC 的 iTunes 中选择 iPod 并点按“更新”，不要点“恢复”：更新会保留你的音乐。然后再次运行 RockWheel。没有更改任何内容。"
    }
   },
   "unreadable": {
@@ -303,6 +319,14 @@ I18N.add("zh-Hans", {
   "not_allowed": {
    "head": "密码未被接受",
    "text": "读取和准备 iPod 的磁盘需要管理员密码。没有更改任何内容。"
+  },
+  "no_password": {
+   "head": "系统无法询问你的密码",
+   "text": "打开 iPod 的磁盘需要你的密码。在 Steam Deck 上请先设置一个：打开 Konsole 并输入 passwd。然后再试一次。没有更改任何内容。"
+  },
+  "no_udisks": {
+   "head": "RockWheel 需要 udisks2",
+   "text": "它通过 udisks2 找到并打开 iPod，但这台电脑上没有运行 udisks2。请安装你系统的 udisks2 软件包，或在终端中用脚本安装 RockWheel。"
   },
   "no_bootloader_file": {
    "head": "这些文件无法准备新的 iPod",
@@ -316,14 +340,16 @@ I18N.add("zh-Hans", {
    "head": "RockWheel 无法安装到这台 iPod 的固件上",
    "text": {
     "mac": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在“访达”中恢复 iPod 会重新布局：选择它并点按“恢复 iPod”。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。",
-    "windows": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在 iTunes 或 Apple Devices 中恢复 iPod 会重新布局。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。"
+    "windows": "它的固件分区的布局方式无法被安装器安全地更改，因此没有更改任何内容。在 iTunes 或 Apple Devices 中恢复 iPod 会重新布局。这会抹掉 iPod，并移除其他 App 对它上面的 Apple 软件所做的更改；之后请重新同步你的音乐。然后安装 RockWheel。",
+    "linux": "它的固件分区布局方式让安装器无法安全更改，因此没有更改任何内容。在 Mac 的“访达”或 PC 的 iTunes 中恢复 iPod 会重新布局。这会抹掉 iPod，并移除其他应用对其上 Apple 软件所做的更改；之后请把音乐放回去。然后安装 RockWheel。"
    }
   },
   "cut_short": {
    "head": "上次安装被中断",
    "text": {
     "mac": "这台电脑上保留的那次安装所更改内容的拷贝已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只更改了一半：请在“访达”中恢复 iPod（选择它并点按“恢复 iPod”；这会将它抹掉），然后安装 RockWheel。",
-    "windows": "这台电脑上保留的那次安装所更改内容的拷贝已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只更改了一半：请在 iTunes 或 Apple Devices 中恢复 iPod（这会将它抹掉），然后安装 RockWheel。"
+    "windows": "这台电脑上保留的那次安装所更改内容的拷贝已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只更改了一半：请在 iTunes 或 Apple Devices 中恢复 iPod（这会将它抹掉），然后安装 RockWheel。",
+    "linux": "这台电脑上关于那次安装所做更改的副本已损坏或丢失，因此 RockWheel 无法完成或撤销它。iPod 的固件可能只改了一半：请在 Mac 的“访达”或 PC 的 iTunes 中恢复 iPod（这会抹掉它），然后安装 RockWheel。"
    }
   },
   "backup": {
@@ -499,7 +525,8 @@ I18N.add("zh-Hans", {
    "title": "未经同步添加的歌曲的封面",
    "text": {
     "mac": "用于你自己拷贝到 iPod 的歌曲。这台 Mac 为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。",
-    "windows": "用于你自己拷贝到 iPod 的歌曲。这台电脑为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。"
+    "windows": "用于你自己拷贝到 iPod 的歌曲。这台电脑为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。",
+    "linux": "用于你自己拷贝到 iPod 的歌曲。这台电脑为它们制作封面，这样 iPod 就不必自己做，也能用 iPod 自己无法显示的 PNG 和渐进式 JPEG 制作。"
    },
    "hint": "图片来自歌曲本身，或来自歌曲旁边的 cover.jpg 或 folder.jpg。",
    "go": "制作封面",

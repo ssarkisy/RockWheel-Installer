@@ -33,6 +33,17 @@
 //! on the next run and settled by rw_core::bootwrite::recovery's decision,
 //! before anything else.
 //!
+//! Linux: one udisks2 session (rw_core::linux_disk), as a Mac's authopen
+//! session: the disk check through `Block.OpenDevice("r")`, polkit's
+//! password dialog, read in the app's process; for a first install, the
+//! bootloader by rw_core::bootwrite as on a Mac: plan, backup on this
+//! computer, the volumes unmounted through udisks2, `OpenDevice("rw")` with
+//! O_EXCL on the same bus connection (polkit's kept password usually covers
+//! it), the identity check, the write with read-back, the volume mounted
+//! again. A cut write's backup is settled first, as on a Mac. A
+//! Mac-formatted iPod isn't converted on Linux: the window refuses it with
+//! what to do.
+//!
 //! A Mac-formatted iPod, on a Mac, after the person typed ERASE (`convert`):
 //! the same session asks for both rights from the start; the disk check,
 //! then rw_core::convert's plan and its check that the bootloader would
@@ -44,21 +55,24 @@
 //! after Full Disk Access, the helper's `convert`, tied to the plan's
 //! identity, then its `add-bootloader`.
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use crate::flow::one_ipod;
 use crate::flow::{fail, fail_continue, Ctx, Stop};
-use rw_core::bootwrite::{self, HelperOutcome, Plan};
-#[cfg(target_os = "macos")]
+use rw_core::bootwrite;
+#[cfg(not(target_os = "linux"))]
+use rw_core::bootwrite::{HelperOutcome, Plan};
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use rw_core::bootwrite::BootFile;
 use rw_core::diskinfo::Readiness;
+#[cfg(not(target_os = "linux"))]
 use rw_core::inspect::{Report, PENDING_DIR, RESULT_FILE};
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
 use rw_core::model::Model;
 use rw_core::source::Files;
 use rw_core::state::IpodDisk;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use std::time::{Duration, Instant};
 
 /// The backups' folder in the app's data folder (Application Support,
@@ -73,7 +87,7 @@ pub(crate) fn backups(data: &Path) -> PathBuf {
 /// them): the one built into the app, or else the release's file; either
 /// must be in the app's table for that model. Read once, into memory.
 /// (Windows: the helper writes the one built into it.)
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 fn boot_file(files: &Files) -> Result<BootFile, Stop> {
     if let Some(b) = rw_core::bootloaders::embedded(files.model) {
         return bootwrite::known_file(b).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()));
@@ -89,7 +103,7 @@ fn boot_file(files: &Files) -> Result<BootFile, Stop> {
 /// firmware partition without room, or laid out otherwise than ipodpatcher
 /// expects (another tool's, often), is told to be restored with Apple's
 /// software, which lays it out afresh.
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 fn plan_stop(e: bootwrite::BootError) -> Stop {
     use bootwrite::BootError as B;
     match e {
@@ -147,6 +161,7 @@ fn wait_for_volume(disk: &str) -> Result<IpodDisk, Stop> {
 /// moved.bin copied from the helper's folder `from` when its write may not
 /// have finished (only the record otherwise): `keep` reads it back, so a
 /// copy that didn't take is an error
+#[cfg(not(target_os = "linux"))]
 fn store(plan: &Plan, data: &Path, status: &str, from: &Path) -> Result<PathBuf, String> {
     let root = backups(data);
     let stamp = rw_core::install::stamp();
@@ -163,6 +178,7 @@ fn store(plan: &Plan, data: &Path, status: &str, from: &Path) -> Result<PathBuf,
 }
 
 /// The newest backup of this volume's whose write may not have finished
+#[cfg(not(target_os = "linux"))]
 #[cfg_attr(target_os = "macos", allow(dead_code))]
 fn pending_for(data: &Path, serial: Option<u32>) -> Option<PathBuf> {
     let serial = serial?;
@@ -176,6 +192,7 @@ fn pending_for(data: &Path, serial: Option<u32>) -> Option<PathBuf> {
 /// unmounted already. `pending`: a backup of this volume's whose write
 /// didn't finish, for the helper to settle first. True when the helper
 /// wrote a bootloader; false when the disk had one it keeps.
+#[cfg(not(target_os = "linux"))]
 fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Path, hwnd: isize, pending: Option<&Path>) -> Result<bool, Stop> {
     let helper = crate::elevate::helper_path().map_err(|e| fail("prepare", "prepare_failed", e))?;
     let run = crate::elevate::RunDir::create(cache).map_err(|e| fail("prepare", "prepare_failed", e.to_string()))?;
@@ -284,6 +301,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
     }
 }
 
+#[cfg(not(target_os = "linux"))]
 fn describe(o: &crate::elevate::Outcome) -> String {
     match o {
         crate::elevate::Outcome::Exited(c) => match crate::elevate::exit_words(*c) {
@@ -319,7 +337,16 @@ pub(crate) fn check_and_prepare(
         let _ = hwnd;
         mac::run(cx, ipod, want_write, after_fda, convert, files, data, cache, stop)
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        let _ = (want_write, after_fda, cache, hwnd);
+        // Linux converts nothing: the window refuses a Mac-formatted iPod
+        if convert {
+            return Err(fail("ipod", "mac_formatted", "a conversion asked for on Linux"));
+        }
+        linux::run(cx, ipod, files, data, stop)
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
         let _ = (want_write, stop);
         // Windows converts nothing: the window offers it on a Mac only
@@ -904,6 +931,237 @@ mod mac {
                 let (st, e) = helper_stop(outcome, "d".into()).unwrap_err();
                 assert_eq!((of(&st), e), ((code, cont), erased), "{outcome}");
             }
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+mod linux {
+    use super::*;
+    use rw_core::bootwrite::{Recovery, WriteError};
+    use rw_core::linux_disk::{inspect_with, mount_music, unmount_disk, CheckError, OpenError, Opened, Session};
+
+    /// udisks2's or polkit's refusal, as the run tells it
+    pub(super) fn open_stop(step: &'static str) -> impl Fn(OpenError) -> Stop {
+        move |e| match e {
+            OpenError::Cancelled => Stop::Cancelled,
+            OpenError::NotAllowed => fail(step, "not_allowed", "the password wasn't accepted"),
+            OpenError::NoAgent { detail } => fail(step, "no_password", detail),
+            OpenError::NoUdisks => fail(step, "no_udisks", "udisks2 isn't running"),
+            OpenError::Busy { detail } => fail_continue(step, "unmount", detail, false),
+            e => fail_continue(step, "check_failed", e.to_string(), false),
+        }
+    }
+
+    fn check_stop(said: &rw_core::model::Said) -> impl Fn(CheckError) -> Stop + '_ {
+        move |e| match e {
+            CheckError::Open(o) => open_stop("ipod")(o),
+            e @ CheckError::NotAnIpods { .. } => fail("ipod", said.odd_layout_code(), format!("{e} ({said:?})")),
+            e => fail_continue("ipod", "check_failed", e.to_string(), false),
+        }
+    }
+
+    fn unmount(disk: &str) -> Result<(), Stop> {
+        unmount_disk(disk).map_err(|e| {
+            let mut st = fail_continue("prepare", "unmount", e.to_string(), false);
+            if let Stop::Failed { by, .. } = &mut st {
+                *by = e.by.clone();
+            }
+            st
+        })
+    }
+
+    /// Unmounts the disk's volumes, runs `f` with a read-write descriptor,
+    /// closes it (the kernel reads the partitions again) and mounts the
+    /// music volume again, whatever happened
+    fn with_writer<T>(s: &mut Session, disk: &str, f: impl FnOnce(&mut Opened) -> T) -> Result<Result<T, OpenError>, Stop> {
+        unmount(disk)?;
+        let r = s.open(true).map(|mut w| f(&mut w));
+        let _ = mount_music(disk, Duration::from_secs(15));
+        Ok(r)
+    }
+
+    /// Waits for the iPod's music volume to be mounted again, mounting it
+    /// through udisks2 where nothing else does
+    fn wait_for_volume(disk: &str) -> Result<IpodDisk, Stop> {
+        let start = Instant::now();
+        let mut mounted = Instant::now() - Duration::from_secs(10);
+        loop {
+            if let Ok(i) = one_ipod() {
+                if i.disk == disk {
+                    return Ok(i);
+                }
+            }
+            if start.elapsed() > Duration::from_secs(30) {
+                return Err(fail_continue("prepare", "no_volume", "the iPod's volume didn't come back", false));
+            }
+            if mounted.elapsed() >= Duration::from_secs(3) {
+                let _ = mount_music(disk, Duration::ZERO);
+                mounted = Instant::now();
+            }
+            std::thread::sleep(Duration::from_millis(500));
+        }
+    }
+
+    fn settle(dir: &Path, status: &str) -> Result<(), Stop> {
+        bootwrite::set_status(dir, status).map_err(|e| fail("prepare", "backup", format!("couldn't set {}'s status to {status}: {e}", dir.display())))
+    }
+
+    /// Backups of this disk whose write may not have finished, settled as
+    /// rw_core::bootwrite::recovery decides (as on a Mac). True if the disk
+    /// changed.
+    fn recover(cx: &mut Ctx, s: &mut Session, rd: &mut Opened, disk: &str, data: &Path) -> Result<bool, Stop> {
+        let mut changed = false;
+        for dir in bootwrite::pending(&backups(data)) {
+            let Ok(plan) = bootwrite::load(&dir) else {
+                settle(&dir, "stale")?;
+                continue;
+            };
+            let bytes = rd.bytes;
+            match bootwrite::recovery(rd, &plan, bytes) {
+                Recovery::NotThisDisk => {}
+                Recovery::Stale { why } => {
+                    cx.details.push(("Recovery".into(), format!("{}: no longer applies ({why})", dir.display())));
+                    settle(&dir, "stale")?;
+                }
+                Recovery::Settle { status } => settle(&dir, &status)?,
+                Recovery::Damaged { why } => return Err(damaged_stop(&dir, &why)),
+                Recovery::Retry { why } => return Err(fail_continue("prepare", "check_failed", why, false)),
+                Recovery::PutBack => {
+                    cx.details.push(("Recovery".into(), format!("{} put back", dir.display())));
+                    cx.step("prepare", "now", None);
+                    let r = with_writer(s, disk, |w| {
+                        let bytes = w.bytes;
+                        bootwrite::restore(w, &plan, bytes)
+                    })?;
+                    match r {
+                        Ok(Ok(_)) => {
+                            settle(&dir, "restored")?;
+                            changed = true;
+                        }
+                        Ok(Err(e)) => return Err(fail_continue("prepare", "restore_failed", e, false)),
+                        Err(e) => return Err(open_stop("prepare")(e)),
+                    }
+                    wait_for_volume(disk)?;
+                }
+            }
+        }
+        Ok(changed)
+    }
+
+    pub(super) fn run(cx: &mut Ctx, ipod: &IpodDisk, files: &Files, data: &Path, stop: &AtomicBool) -> Result<bool, Stop> {
+        let _ = stop;
+        let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
+        let mut s = Session::begin(&ipod.disk).map_err(open_stop("ipod"))?;
+        let (mut info, mut rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(&said))?;
+        if recover(cx, &mut s, &mut rd, &ipod.disk, data)? {
+            (info, rd) = inspect_with(&mut s, ipod.disk_bytes).map_err(check_stop(&said))?;
+        }
+        cx.details.push((
+            "Disk check".into(),
+            format!("via {}{}: {:?} {:?} {:?}", rd.via, if rd.direct { " (O_DIRECT)" } else { "" }, info.scheme, info.model, info.bootloader),
+        ));
+        cx.details.push(("Firmware images".into(), rw_core::fwpart::images_text(&info.images)));
+        // the files must be for the disk's model before anything is written
+        if let Some(m) = info.model {
+            if m != files.model {
+                return Err(Stop::WrongModel(m));
+            }
+        }
+        match rw_core::diskinfo::readiness(&info) {
+            Readiness::Ready => {
+                cx.step("ipod", "done", None);
+                return Ok(false);
+            }
+            Readiness::NeedsBootloader => {}
+            other => return Err(readiness_stop(Some(other), None)),
+        }
+        cx.step("ipod", "done", None);
+        cx.step("prepare", "now", None);
+
+        // plan and backup, through the read-only descriptor
+        let boot = boot_file(files)?;
+        let (sector, bytes) = (rd.sector, rd.bytes);
+        let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::Replaceable).map_err(plan_stop)?;
+        let dir = backups(data).join(rw_core::install::stamp());
+        let kept = bootwrite::keep_from_disk(&plan, &dir, &mut rd).map_err(|e| keep_stop(e, bootwrite::room_needed(&plan)))?;
+        drop(rd);
+        cx.details.push(("Backup".into(), format!("{} ({})", kept.dir().display(), kept.sha256())));
+
+        let r = match with_writer(&mut s, &ipod.disk, |w| {
+            let bytes = w.bytes;
+            let r = bootwrite::write(w, &plan, bytes, &kept);
+            (r, w.flush_note.take(), w.direct)
+        }) {
+            Ok(Ok((r, note, direct))) => {
+                if let Some(n) = note {
+                    cx.details.push(("Cache flush".into(), n));
+                }
+                if !direct {
+                    cx.details.push(("Write".into(), "without O_DIRECT: cached pages dropped before each read".into()));
+                }
+                Ok(r)
+            }
+            Ok(Err(e)) => Err(e),
+            Err(stop) => {
+                // the disk couldn't be unmounted: nothing was written
+                let _ = bootwrite::set_status(&dir, "unused");
+                return Err(stop);
+            }
+        };
+        match r {
+            Ok(Ok(())) => {
+                let _ = bootwrite::set_status(&dir, "done");
+            }
+            Ok(Err(e)) => {
+                let detail = e.to_string();
+                return Err(match e {
+                    WriteError::NotTheSameDisk(_) | WriteError::Backup(_) => {
+                        let _ = bootwrite::set_status(&dir, "unused");
+                        let code = if matches!(e, WriteError::Backup(_)) { "backup" } else { "ipod_changed" };
+                        fail_continue("prepare", code, detail, false)
+                    }
+                    WriteError::RolledBack(_) => {
+                        let _ = bootwrite::set_status(&dir, "restored");
+                        fail_continue("prepare", "rolled_back", detail, false)
+                    }
+                    // the backup stays pending: the next run settles it
+                    WriteError::RestoreFailed { .. } => fail_continue("prepare", "restore_failed", detail, false),
+                });
+            }
+            Err(e) => {
+                // the read-write descriptor wasn't given: nothing was written
+                let _ = bootwrite::set_status(&dir, "unused");
+                return Err(open_stop("prepare")(e));
+            }
+        }
+        wait_for_volume(&ipod.disk)?;
+        cx.step("prepare", "done", None);
+        Ok(true)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        fn of(s: &Stop) -> Option<(&str, bool)> {
+            match s {
+                Stop::Failed { code, can_continue, .. } => Some((code.as_str(), *can_continue)),
+                _ => None,
+            }
+        }
+
+        /// polkit's answers: Cancel changes nothing; no agent (a Deck
+        /// without a password) and a refused password are told apart; a
+        /// busy disk offers Continue
+        #[test]
+        fn what_the_run_says_for_udisks_refusals() {
+            assert!(matches!(open_stop("ipod")(OpenError::Cancelled), Stop::Cancelled));
+            assert_eq!(of(&open_stop("ipod")(OpenError::NotAllowed)), Some(("not_allowed", false)));
+            assert_eq!(of(&open_stop("ipod")(OpenError::NoAgent { detail: "x".into() })), Some(("no_password", false)));
+            assert_eq!(of(&open_stop("prepare")(OpenError::Busy { detail: "x".into() })), Some(("unmount", true)));
+            assert_eq!(of(&open_stop("ipod")(OpenError::NoUdisks)), Some(("no_udisks", false)));
+            assert_eq!(of(&open_stop("ipod")(OpenError::Failed { detail: "x".into() })), Some(("check_failed", true)));
         }
     }
 }

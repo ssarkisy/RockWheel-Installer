@@ -11,12 +11,15 @@
 # their own: deny-gplv2.toml checks each of them without Apache-2.0.
 
 [graph]
-# Only what is built: the two Mac architectures and Windows
+# Only what is built: the two Mac architectures, Windows and Linux
 targets = [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
     "x86_64-pc-windows-msvc",
     "x86_64-pc-windows-gnu",
+    # the AppImage, and the workspace's tests on ARM Linux
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
 ]
 
 [licenses]
@@ -38,10 +41,27 @@ allow = [
     "MPL-2.0",
     # compatible with GPLv3, under which the built app is distributed
     "Apache-2.0",
+    # target-lexicon, a build-time dependency of the GTK bindings on Linux
+    # (system-deps, cfg-expr); compatible with GPLv3
+    "Apache-2.0 WITH LLVM-exception",
 ]
 confidence-threshold = 0.9
 # The workspace's own crates are publish = false and GPL-2.0-or-later
 private = { ignore = true }
+
+[advisories]
+ignore = [
+    # Linux only: proc-macro-error, a build-time macro helper of the GTK 3
+    # bindings (glib-macros, gtk3-macros) that Tauri 2's window uses; GTK 3's
+    # bindings have no newer release without it
+    { id = "RUSTSEC-2024-0370", reason = "GTK 3 bindings' build-time macro helper, Tauri 2's Linux window; no newer release" },
+    # Linux only: zbus 5's own crates (rw-core's udisks2 calls), merged into
+    # zbus 6, which needs Rust 1.89 and has no blocking API; unmaintained,
+    # not vulnerable
+    { id = "RUSTSEC-2026-0370", reason = "zvariant, part of zbus 5; zbus 6 needs Rust 1.89 and an async rewrite of udisks.rs" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names, part of zbus 5; as above" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, part of zbus 5; as above" },
+]
 
 [bans]
 multiple-versions = "allow"

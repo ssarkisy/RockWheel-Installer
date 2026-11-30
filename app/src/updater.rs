@@ -13,7 +13,8 @@
 //! RockWheel.app takes the old one's place (macOS asks for an
 //! administrator's password when the folder it is in can't be written by
 //! this user); on Windows the
-//! setup runs, with UAC, and the app ends. Nothing is installed while an
+//! setup runs, with UAC, and the app ends; on Linux the new AppImage takes
+//! the place of the one the app runs from (`$APPIMAGE`), in its folder. Nothing is installed while an
 //! install, the covers, playlist folders or an eject has the iPod: Update
 //! takes their slot. A failure leaves this app as it was.
 //!
@@ -252,7 +253,8 @@ mod tests {
   "platforms": {
     "darwin-aarch64": { "signature": "MAC", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-mac.app.tar.gz" },
     "darwin-x86_64": { "signature": "MAC", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-mac.app.tar.gz" },
-    "windows-x86_64": { "signature": "WIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-windows-setup.exe" }
+    "windows-x86_64": { "signature": "WIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-windows-setup.exe" },
+    "linux-x86_64": { "signature": "LIN", "url": "https://github.com/ssarkisy/RockWheel/releases/download/v2.0.2/RockWheel-linux-x86_64.AppImage" }
   }
 }"#;
         let r: tauri_plugin_updater::RemoteRelease = serde_json::from_str(json).unwrap();
@@ -262,7 +264,10 @@ mod tests {
             assert_eq!(r.signature(t).unwrap(), "MAC");
         }
         assert!(r.download_url("windows-x86_64").unwrap().as_str().ends_with("RockWheel-windows-setup.exe"));
-        assert!(r.download_url("linux-x86_64").is_err());
+        // the AppImage: its file and signature; no build for ARM Linux
+        assert!(r.download_url("linux-x86_64").unwrap().as_str().ends_with("/v2.0.2/RockWheel-linux-x86_64.AppImage"));
+        assert_eq!(r.signature("linux-x86_64").unwrap(), "LIN");
+        assert!(r.download_url("linux-aarch64").is_err());
         // newer than this app only when its version is
         let this: tauri_plugin_updater::RemoteRelease = serde_json::from_str(&json.replace("99.0.0", env!("CARGO_PKG_VERSION"))).unwrap();
         assert!(r.version > this.version);

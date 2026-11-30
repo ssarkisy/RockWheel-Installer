@@ -5,7 +5,8 @@
 //   with ICU-style arguments: {name}, {n, plural, one {…} other {…}} (CLDR
 //   categories, `#` for the number, =0 for an exact one) and
 //   {name, select, none {…} other {…}}; or {mac, windows} for a text per
-//   system; or a list of such strings. Nothing is put together from pieces.
+//   system, with a linux one where Linux needs its own words (else the
+//   Mac's); or a list of such strings. Nothing is put together from pieces.
 //   Apostrophes are literal: there is no ICU quoting, so no message can
 //   hold a literal {, } or plural #.
 // - i18n/args.js names the arguments of the messages app.js calls as
@@ -240,7 +241,7 @@ const I18N = (() => {
   // ---------------------------------------------------------------- the strings
 
   // The catalog for `tag`, with English (UK) behind any key it lacks, built
-  // into the shape app.js reads: strings, {mac, windows}, lists, and
+  // into the shape app.js reads: strings, {mac, windows, linux}, lists, and
   // functions for the messages args.js names
   function strings(tag) {
     const locale = tag;
@@ -253,8 +254,8 @@ const I18N = (() => {
         const o = {};
         for (const k of Object.keys(base)) {
           const sub = src && typeof src === "object" && !Array.isArray(src) ? src[k] : undefined;
-          // {mac, windows} take the arguments of the key that holds them
-          const isPlatform = k === "mac" || k === "windows";
+          // {mac, windows, linux} take the arguments of the key that holds them
+          const isPlatform = k === "mac" || k === "windows" || k === "linux";
           o[k] = build(sub, base[k], isPlatform ? path : path ? `${path}.${k}` : k);
         }
         return o;

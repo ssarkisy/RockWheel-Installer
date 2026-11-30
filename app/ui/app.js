@@ -47,6 +47,15 @@ let lastFailure = null;
 let fdaRun = null; // the run the Full Disk Access screen came from, for Try Again
 
 const per = (table) => (typeof table === "string" ? table : table[platform] || table.mac);
+// The system's: Linux has the Windows layout and switches, its own words
+// where the catalogs give them, and no Last.fm helper or playlist folders yet
+function setPlatform(p) {
+  if (!p || p === platform) return;
+  platform = p;
+  document.body.classList.toggle("windows", platform !== "mac");
+  document.body.classList.toggle("linux", platform === "linux");
+  renderOptions();
+}
 // a message, or a per-system one, with its arguments when it takes some
 const val = (x, arg) => {
   const v = typeof x === "function" ? x : per(x);
@@ -480,12 +489,13 @@ async function refresh(reread) {
       latest: (latest && latest.release && latest.release.version) || null,
       reread: !!reread,
     });
-    platform = v.platform;
-    document.body.classList.toggle("windows", platform === "windows");
+    setPlatform(v.platform);
     if (!run && !ejecting) render(v);
   } catch (e) {
     deviceCard(null);
-    message(S.searching, String(e));
+    // Linux without udisks2: the app can't find the iPod at all
+    if (String(e) === "no_udisks") message(S.errors.no_udisks.head, S.errors.no_udisks.text);
+    else message(S.searching, String(e));
   }
 }
 
@@ -601,7 +611,8 @@ function showResult(res) {
     const t = S.errors[res.code] || S.errors.generic;
     row(dl, "", t.head, true);
     // a disk not laid out as an iPod Video's or photo's: what to do about it
-    if (["not_supported", "not_supported_layout", "restore_ipod"].includes(res.code)) row(dl, "", per(t.text));
+    // Linux: polkit couldn't ask, refused the password, or udisks2 isn't there
+    if (["not_supported", "not_supported_layout", "restore_ipod", "no_password", "not_allowed", "no_udisks"].includes(res.code)) row(dl, "", per(t.text));
     show("result-details", false);
   } else if (res.kind === "needs_full_disk_access") {
     fdaScreen(null);
@@ -721,6 +732,10 @@ function renderOptions() {
   sw.setAttribute("aria-checked", st && gamesOn() ? "true" : "false");
   show("games-hint", !st || noGames);
   setText("games-hint", !st ? o.games.noIpod : noGames ? o.games.noGames : "");
+
+  // not on Linux: no Music or iTunes to read, no Last.fm helper yet
+  show("folders-opt", platform !== "linux");
+  show("lastfm-opt", platform !== "linux");
 
   const f = o.folders;
   setText("folders-title", f.title);
@@ -1399,6 +1414,7 @@ let lfBusy = false; // a switch is being applied
 let lfAside = false; // "Set Them Aside" runs
 
 async function refreshLastfm() {
+  if (platform === "linux") return;
   try {
     lf = await invoke("lastfm_state");
   } catch {
@@ -1697,7 +1713,7 @@ async function applyLanguage(choice) {
   invoke("set_texts", { texts: S.system }).catch(() => {});
   // the Last.fm helper's menu and notifications, in this language
   const raw = (I18N.catalogs[tag] && I18N.catalogs[tag].lastfm) || I18N.catalogs[I18N.SOURCE].lastfm;
-  invoke("lastfm_texts", { language: tag, texts: raw.agent }).catch(() => {});
+  if (platform !== "linux") invoke("lastfm_texts", { language: tag, texts: raw.agent }).catch(() => {});
   if (view && !run) render(view);
   else if (!view) message(S.searching, "");
   renderLatest();
@@ -1838,6 +1854,12 @@ screen("main");
     systemLangs = [];
   }
   if (!systemLangs.length && typeof navigator !== "undefined") systemLangs = navigator.languages || [navigator.language];
+  // the system first, so that the first screen has its words and options
+  try {
+    setPlatform((await invoke("about")).platform);
+  } catch {
+    // the first poll says
+  }
   try {
     await applyLanguage(savedLanguage());
   } finally {
