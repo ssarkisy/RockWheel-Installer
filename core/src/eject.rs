@@ -7,6 +7,10 @@
 //!   with its process number.
 //! - Windows: `CM_Request_Device_EjectW` on the iPod's USB device, as Safely
 //!   Remove Hardware does; a refusal names the holder in its veto.
+//! - Linux: udisks2's `Filesystem.Unmount` of each mounted volume, then
+//!   `Drive.PowerOff` (the iPod sees the computer let go, as after a Mac's
+//!   eject), or `Drive.Eject` where udisks can't power it off. A volume in
+//!   use is named by the process of this user's holding it, when found.
 //!
 //! Never run by the tests: they check the parsing only.
 
@@ -75,9 +79,41 @@ pub fn eject(disk: &str) -> EjectOutcome {
     }
 }
 
-#[cfg(not(any(target_os = "macos", windows)))]
+#[cfg(all(target_os = "linux", feature = "udisks"))]
+pub fn eject(disk: &str) -> EjectOutcome {
+    use crate::udisks::{self, Bus};
+    // every mounted volume first; a busy one names its holder when found
+    match crate::linux_disk::unmount_disk(disk) {
+        Ok(()) => {}
+        Err(e) if e.busy => return EjectOutcome::Busy { by: e.by, pid: e.pid },
+        Err(e) => return EjectOutcome::Failed { detail: e.detail },
+    }
+    let bus = match Bus::system() {
+        Ok(b) => b,
+        Err(e) => return EjectOutcome::Failed { detail: e.to_string() },
+    };
+    let objs = match bus.objects() {
+        Ok(o) => o,
+        Err(e) => return EjectOutcome::Failed { detail: e.to_string() },
+    };
+    let Some(block) = udisks::block_of(&objs, disk) else {
+        return EjectOutcome::Failed { detail: format!("{disk} isn't there") };
+    };
+    // a loop device (a debug build's test device) has no drive: unmounted is all
+    let Some((drive, can_power_off)) = crate::discover::linux::drive_of(&objs, &block) else {
+        return EjectOutcome::Ejected;
+    };
+    let r = if can_power_off { bus.power_off(&drive) } else { bus.eject(&drive) };
+    match r {
+        Ok(()) => EjectOutcome::Ejected,
+        Err(e) if e.busy() => EjectOutcome::Busy { by: None, pid: None },
+        Err(e) => EjectOutcome::Failed { detail: e.to_string() },
+    }
+}
+
+#[cfg(not(any(target_os = "macos", windows, all(target_os = "linux", feature = "udisks"))))]
 pub fn eject(_: &str) -> EjectOutcome {
-    EjectOutcome::Failed { detail: "only macOS and Windows are supported".into() }
+    EjectOutcome::Failed { detail: "only macOS, Windows and Linux (with udisks2) are supported".into() }
 }
 
 #[cfg(windows)]

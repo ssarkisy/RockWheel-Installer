@@ -1756,3 +1756,22 @@ fn a_damaged_backup_handed_over_without_its_moved_bin() {
     assert!(!pending(&dir).contains(&rec));
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// Not a check: writes the synthetic disks to the folder in
+/// RW_DUMP_TEST_IMAGES, for runs on a Linux loop device (ipodpatcher for
+/// Linux, the Linux probe). `cargo test -p rw-core dump_test_images --
+/// --ignored`; without the variable it writes nothing.
+#[test]
+#[ignore]
+fn dump_test_images() {
+    let Some(dir) = std::env::var_os("RW_DUMP_TEST_IMAGES") else { return };
+    let dir = Path::new(&dir);
+    std::fs::create_dir_all(dir).unwrap();
+    for (name, l) in [
+        ("video-2048-stock.img", Layout::owner(0x736000 - 1000, 0)),
+        ("video-512-stock.img", Layout::sector512(0x61b8f0, 0)),
+        ("photo-512-stock.img", Layout::photo_stock()),
+    ] {
+        std::fs::write(dir.join(name), build(&l, None, 7)).unwrap();
+    }
+}

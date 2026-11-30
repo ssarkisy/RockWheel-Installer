@@ -51,9 +51,38 @@ pub fn system() -> String {
         let v = macos_version().unwrap_or_else(|| "?".into());
         format!("macOS {v} ({})", std::env::consts::ARCH)
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        let os = std::fs::read_to_string("/etc/os-release").ok().and_then(|t| os_name(&t)).unwrap_or_else(|| "Linux".into());
+        let kernel = std::fs::read_to_string("/proc/sys/kernel/osrelease").map(|k| k.trim().to_string()).unwrap_or_default();
+        linux_system(&os, &kernel, std::env::consts::ARCH)
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
         format!("{} ({})", std::env::consts::OS, std::env::consts::ARCH)
+    }
+}
+
+/// os-release's PRETTY_NAME (else NAME and VERSION_ID): the distribution,
+/// nothing about the machine
+pub fn os_name(os_release: &str) -> Option<String> {
+    let get = |k: &str| {
+        os_release.lines().find_map(|l| {
+            let v = l.trim().strip_prefix(k)?.strip_prefix('=')?;
+            let v = v.trim().trim_matches('"').trim_matches('\'').trim();
+            (!v.is_empty()).then(|| v.chars().filter(|c| !c.is_control()).take(80).collect::<String>())
+        })
+    };
+    get("PRETTY_NAME").or_else(|| Some(format!("{} {}", get("NAME")?, get("VERSION_ID").unwrap_or_default()).trim().to_string()))
+}
+
+/// "SteamOS (Linux 6.5.0-valve22-1-neptune, x86_64)"
+pub fn linux_system(os: &str, kernel: &str, arch: &str) -> String {
+    let kernel: String = kernel.chars().filter(|c| !c.is_control()).take(60).collect();
+    if kernel.is_empty() {
+        format!("{os} (Linux, {arch})")
+    } else {
+        format!("{os} (Linux {kernel}, {arch})")
     }
 }
 
@@ -69,7 +98,8 @@ pub fn scrub(text: &str, home: Option<&Path>, private: &[String]) -> String {
     if let Some(h) = home.map(|h| h.to_string_lossy().into_owned()).filter(|h| h.len() > 1) {
         s = s.replace(&h, "~");
     }
-    for root in ["/Users/", "\\Users\\", "/home/"] {
+    // Linux mounts removable volumes under the user's name too
+    for root in ["/Users/", "\\Users\\", "/home/", "/run/media/", "/media/"] {
         s = mask_after(&s, root);
     }
     s
@@ -126,6 +156,22 @@ mod tests {
         assert!(macos_major().is_some_and(|m| m >= 11), "{:?}", macos_version());
         #[cfg(not(target_os = "macos"))]
         assert_eq!(macos_major(), None);
+    }
+
+    #[test]
+    fn linux_names_without_the_machine() {
+        let ubuntu = "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\n";
+        assert_eq!(os_name(ubuntu).as_deref(), Some("Ubuntu 24.04.1 LTS"));
+        let steamos = "NAME=\"SteamOS\"\nVERSION_ID=3.6.19\nID=steamos\n";
+        assert_eq!(os_name(steamos).as_deref(), Some("SteamOS 3.6.19"));
+        assert_eq!(os_name("ID=arch\n"), None);
+        assert_eq!(linux_system("SteamOS 3.6.19", "6.5.0-valve22-1-neptune\n", "x86_64"), "SteamOS 3.6.19 (Linux 6.5.0-valve22-1-neptune, x86_64)");
+        assert_eq!(linux_system("Linux", "", "aarch64"), "Linux (Linux, aarch64)");
+        #[cfg(target_os = "linux")]
+        assert!(system().contains("(Linux "), "{}", system());
+        // the user's name in a removable volume's path
+        let s = scrub("/run/media/deck/IPOD and /media/alex/IPOD2 and /home/deck/x", None, &[]);
+        assert_eq!(s, "/run/media/<user>/IPOD and /media/<user>/IPOD2 and /home/<user>/x");
     }
 
     #[test]

@@ -249,13 +249,37 @@ pub mod uncached {
         Ok(Box::new(Aligned::new(f)))
     }
 
-    #[cfg(not(any(target_os = "macos", windows)))]
+    /// Linux: O_DIRECT, which writes back the file's dirty pages and then
+    /// reads from the device, past the page cache (vfat has direct I/O);
+    /// whole sectors into aligned memory, as on Windows. A file system that
+    /// refuses O_DIRECT (EINVAL) is read through the cache once its pages
+    /// are written back and dropped.
+    #[cfg(target_os = "linux")]
+    pub fn open(path: &Path) -> io::Result<Box<dyn Read>> {
+        use std::os::unix::fs::OpenOptionsExt;
+        use std::os::unix::io::AsRawFd;
+        match OpenOptions::new().read(true).custom_flags(libc::O_DIRECT).open(path) {
+            Ok(f) => Ok(Box::new(Aligned::new(f))),
+            Err(e) if e.raw_os_error() == Some(libc::EINVAL) => {
+                let f = File::open(path)?;
+                // SAFETY: a valid descriptor; fsync and advice have no memory effects
+                unsafe {
+                    libc::fsync(f.as_raw_fd());
+                    libc::posix_fadvise(f.as_raw_fd(), 0, 0, libc::POSIX_FADV_DONTNEED);
+                }
+                Ok(Box::new(f))
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
     pub fn open(path: &Path) -> io::Result<Box<dyn Read>> {
         Ok(Box::new(File::open(path)?))
     }
 
     /// Whole aligned blocks from `inner`, handed out in any sizes
-    #[cfg_attr(not(windows), allow(dead_code))]
+    #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
     pub struct Aligned<R: Read> {
         inner: R,
         store: Vec<u8>,
@@ -268,7 +292,7 @@ pub mod uncached {
     const BLOCK: usize = 1 << 20;
     const ALIGN: usize = 4096;
 
-    #[cfg_attr(not(windows), allow(dead_code))]
+    #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
     impl<R: Read> Aligned<R> {
         pub fn new(inner: R) -> Self {
             let store = vec![0u8; BLOCK + ALIGN];

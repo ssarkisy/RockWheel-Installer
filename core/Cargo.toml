@@ -42,7 +42,7 @@ sha2 = "0.10"
 ureq = { version = "3", default-features = false, features = ["native-tls-no-default"], optional = true }
 
 [features]
-default = ["net", "authopen", "covers"]
+default = ["net", "authopen", "covers", "udisks"]
 # Covers for the songs added without syncing (covers/): the pictures'
 # decoders, which the privileged helper and the Last.fm helper go without
 covers = ["dep:image", "dep:zune-jpeg", "dep:zune-core"]
@@ -51,12 +51,21 @@ net = ["dep:ureq"]
 # macOS: the disk opened through /usr/libexec/authopen, with the system's
 # password dialog; the privileged helper is built without it
 authopen = ["dep:security-framework"]
+# Linux: finding, opening, unmounting and ejecting the iPod through udisks2
+# on the system bus (udisks.rs, linux_disk.rs); the Last.fm helper goes
+# without it
+udisks = ["dep:zbus"]
 # Test builds only: releases from a local folder served over http
 # (release::Origin::Local); never in a release
 test-release-source = []
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# udisks2's D-Bus interface: our own short calls, no udisks2 crate (LGPL);
+# its blocking API on its own small executor, no tokio
+zbus = { version = "5", optional = true, default-features = false, features = ["async-io", "blocking-api"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # AuthorizationCreate and its external form, for authopen -extauth
