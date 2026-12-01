@@ -725,5 +725,6 @@ I18N.add("ko", {
    "mac": "iPod을 추출할 수 없습니다: {error}",
    "windows": "iPod을 안전하게 제거할 수 없습니다: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

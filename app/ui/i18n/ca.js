@@ -725,5 +725,6 @@ I18N.add("ca", {
    "mac": "No s’ha pogut expulsar l’iPod: {error}",
    "windows": "No s’ha pogut treure l’iPod amb seguretat: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

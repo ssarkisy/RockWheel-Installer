@@ -725,5 +725,6 @@ I18N.add("en-GB", {
    "mac": "The iPod couldn’t be ejected: {error}",
    "windows": "The iPod couldn’t be safely removed: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

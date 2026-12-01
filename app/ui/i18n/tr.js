@@ -725,5 +725,6 @@ I18N.add("tr", {
    "mac": "iPod çıkarılamadı: {error}",
    "windows": "iPod güvenli şekilde kaldırılamadı: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

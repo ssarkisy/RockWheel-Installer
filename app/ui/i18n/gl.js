@@ -725,5 +725,6 @@ I18N.add("gl", {
    "mac": "Non se puido expulsar o iPod: {error}",
    "windows": "Non se puido quitar o iPod de forma segura: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

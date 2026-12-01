@@ -185,21 +185,38 @@ const I18N = (() => {
     return p;
   }
 
-  // A number in the language's digits, grouped by its own rule: Russian,
-  // Ukrainian and French keep four digits whole ("5677", "12 345"), as
-  // RockWheel's firmware writes its counts (CLDR's minimum grouping digits
-  // 2); the others group as Intl's CLDR data has them. Done here rather than
-  // with Intl's useGrouping "min2", which older WebKit doesn't take.
-  const WHOLE_FOUR = ["ru", "uk", "fr"];
+  // A number as RockWheel's firmware writes it in the language: its
+  // digits, decimals and sign from Intl, its grouping from the catalog's
+  // digitGroup, the firmware's LANG_DIGIT_GROUP ("1234 12 345": four digits
+  // whole, then that separator; "1,234 12,345": grouped from four), not from
+  // the system's ICU, which may not know the language (WebView2 and
+  // Esperanto, say) or groups it otherwise (CLDR groups four digits in
+  // Russian; the owner keeps them whole, as minimumGroupingDigits 2 would).
+  // A language without it groups as Intl does.
+  function grouping(locale) {
+    const c = catalogs[locale];
+    const m = c && typeof c.digitGroup === "string" ? /^\p{Nd}+(\P{Nd}*)\p{Nd}+ \p{Nd}+(\P{Nd}+)\p{Nd}+$/u.exec(c.digitGroup) : null;
+    return m ? { four: m[1] !== "", sep: m[2] } : null;
+  }
   function number(n, locale, options) {
+    const g = grouping(locale);
     const opts = { ...(options || {}) };
-    if (WHOLE_FOUR.includes(String(locale || "").split("-")[0]) && Math.abs(n) < 10000) opts.useGrouping = false;
+    if (g) opts.useGrouping = false;
+    let s;
     try {
-      return new Intl.NumberFormat(locale, opts).format(n);
+      s = new Intl.NumberFormat(locale, opts).format(n);
     } catch {
       // the number as it is, to the digits asked
-      return opts.maximumFractionDigits == null ? String(n) : n.toFixed(opts.maximumFractionDigits);
+      s = opts.maximumFractionDigits == null ? String(n) : n.toFixed(opts.maximumFractionDigits);
     }
+    if (!g) return s;
+    // the whole part: the first run of digits
+    return s.replace(/\p{Nd}+/u, (d) => {
+      if (d.length < (g.four ? 4 : 5)) return d;
+      let out = "";
+      for (let i = d.length; i > 0; i -= 3) out = d.slice(Math.max(0, i - 3), i) + (out ? g.sep + out : "");
+      return out;
+    });
   }
 
   function render(parts, values, locale, hash) {

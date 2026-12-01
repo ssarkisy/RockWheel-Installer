@@ -725,5 +725,6 @@ I18N.add("ro", {
    "mac": "iPodul nu a putut fi scos: {error}",
    "windows": "iPodul nu a putut fi eliminat în siguranță: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

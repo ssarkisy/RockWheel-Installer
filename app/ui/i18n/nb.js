@@ -725,5 +725,6 @@ I18N.add("nb", {
    "mac": "iPod-en kunne ikke mates ut: {error}",
    "windows": "iPod-en kunne ikke fjernes trygt: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

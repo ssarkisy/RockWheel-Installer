@@ -725,5 +725,6 @@ I18N.add("zh-Hans", {
    "mac": "无法推出 iPod：{error}",
    "windows": "无法安全删除 iPod：{error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

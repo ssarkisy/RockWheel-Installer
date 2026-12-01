@@ -725,5 +725,6 @@ I18N.add("de", {
    "mac": "Der iPod konnte nicht ausgeworfen werden: {error}",
    "windows": "Der iPod konnte nicht sicher entfernt werden: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

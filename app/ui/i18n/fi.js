@@ -725,5 +725,6 @@ I18N.add("fi", {
    "mac": "iPodia ei voitu poistaa: {error}",
    "windows": "iPodia ei voitu poistaa turvallisesti: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

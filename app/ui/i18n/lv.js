@@ -725,5 +725,6 @@ I18N.add("lv", {
    "mac": "iPod neizdevās izgrūst: {error}",
    "windows": "iPod neizdevās droši noņemt: {error}"
   }
- }
+ },
+ "digitGroup": "1234 12 345"
 });

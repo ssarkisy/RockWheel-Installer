@@ -725,5 +725,6 @@ I18N.add("cs", {
    "mac": "iPod se nepodařilo vysunout: {error}",
    "windows": "iPod se nepodařilo bezpečně odebrat: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

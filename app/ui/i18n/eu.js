@@ -725,5 +725,6 @@ I18N.add("eu", {
    "mac": "Ezin izan da iPoda egotzi: {error}",
    "windows": "Ezin izan da iPoda segurtasunez kendu: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

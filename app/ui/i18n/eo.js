@@ -725,5 +725,6 @@ I18N.add("eo", {
    "mac": "La iPod ne povis esti elĵetita: {error}",
    "windows": "La iPod ne povis esti sekure forigita: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

@@ -725,5 +725,6 @@ I18N.add("zh-Hant", {
    "mac": "無法退出 iPod：{error}",
    "windows": "無法安全移除 iPod：{error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

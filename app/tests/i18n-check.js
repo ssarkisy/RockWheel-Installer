@@ -94,17 +94,28 @@ const corner = [
   [f("{n, plural, one {# file} other {# files}}", { n: "$&" }), "$& files"],
 ];
 for (const [got, want] of corner) if (got !== want) bad(`format: ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
-// numbers grouped as the iPod's firmware writes them: four digits whole in
-// Russian, Ukrainian and French, CLDR's own rule elsewhere
+// numbers grouped as the iPod's firmware writes them (each catalog's
+// digitGroup), whatever the runtime's ICU knows of the language
 const nums = [
   ["ru", 5677, "5677"], ["ru", 12345, "12\u00a0345"], ["uk", 9999, "9999"], ["uk", 10000, "10\u00a0000"],
-  ["fr", 5677, "5677"], ["fr", 1234567, "1\u202f234\u202f567"], ["en-GB", 5677, "5,677"], ["de", 5677, "5.677"],
+  ["fr", 5677, "5677"], ["fr", 1234567, "1\u00a0234\u00a0567"], ["en-GB", 5677, "5,677"], ["de", 5677, "5.677"],
   ["pl", 5677, "5677"], ["pl", 12345, "12\u00a0345"], ["ru", 1.5, "1,5"], ["ru", -5677, "-5677"],
+  ["eo", 5677, "5\u00a0677"], ["eu", 5677, "5.677"], ["gl", 5677, "5.677"], ["is", 5677, "5.677"], ["nn", 5677, "5\u00a0677"],
+  ["es", 5677, "5677"], ["es", 12345, "12.345"], ["sv", 1234, "1\u00a0234"], ["ja", 999, "999"], ["zh-Hans", 13967, "13,967"],
 ];
 for (const [tag, n, want] of nums) if (I18N.number(n, tag) !== want) bad(`number ${tag} ${n}: ${JSON.stringify(I18N.number(n, tag))}, want ${JSON.stringify(want)}`);
+// every catalog's digitGroup reads, and says the same of 1234 and 12345 as
+// it formats them
+for (const [tag] of I18N.LANGS) {
+  const g = I18N.catalogs[tag].digitGroup;
+  const got = `${I18N.number(1234, tag)} ${I18N.number(12345, tag)}`;
+  if (got !== g) bad(`${tag}: digitGroup ${JSON.stringify(g)} formats as ${JSON.stringify(got)}`);
+}
+// a language without the data groups as Intl does
+if (I18N.number(5677, "xx-test") !== new Intl.NumberFormat("xx-test").format(5677)) bad("number without digitGroup");
 const fmt = (tag, text, values) => I18N.format(text, values, tag);
 if (fmt("ru", "{n, plural, other {# обложек}}", { n: 5677 }) !== "5677 обложек") bad("ru plural number");
-if (fmt("fr", "{n} pochettes", { n: 12345 }) !== "12\u202f345 pochettes") bad("fr argument number");
+if (fmt("fr", "{n} pochettes", { n: 12345 }) !== "12\u00a0345 pochettes") bad("fr argument number");
 if (I18N.number(30.5, "ru", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) !== "30,5") bad("ru decimals");
 // a message a catalog lacks falls back to English (UK)
 I18N.add("xx-test", { checkButton: "Prüfen" });

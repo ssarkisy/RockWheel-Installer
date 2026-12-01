@@ -725,5 +725,6 @@ I18N.add("it", {
    "mac": "Impossibile espellere l’iPod: {error}",
    "windows": "Impossibile rimuovere l’iPod in sicurezza: {error}"
   }
- }
+ },
+ "digitGroup": "1234 12.345"
 });

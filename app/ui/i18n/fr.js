@@ -725,5 +725,6 @@ I18N.add("fr", {
    "mac": "L’iPod n’a pas pu être éjecté : {error}",
    "windows": "L’iPod n’a pas pu être retiré en toute sécurité : {error}"
   }
- }
+ },
+ "digitGroup": "1234 12 345"
 });

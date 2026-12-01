@@ -725,5 +725,6 @@ I18N.add("da", {
    "mac": "iPod'en kunne ikke skubbes ud: {error}",
    "windows": "iPod'en kunne ikke fjernes sikkert: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

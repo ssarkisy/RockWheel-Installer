@@ -725,5 +725,6 @@ I18N.add("vi", {
    "mac": "Không đẩy iPod ra được: {error}",
    "windows": "Không tháo iPod an toàn được: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

@@ -725,5 +725,6 @@ I18N.add("ar", {
    "mac": "تعذّر إخراج iPod: {error}",
    "windows": "تعذّرت إزالة iPod بأمان: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

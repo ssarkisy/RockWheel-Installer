@@ -725,5 +725,6 @@ I18N.add("tl", {
    "mac": "Hindi ma-eject ang iPod: {error}",
    "windows": "Hindi ligtas na matanggal ang iPod: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

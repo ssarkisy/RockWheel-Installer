@@ -725,5 +725,6 @@ I18N.add("sv", {
    "mac": "iPoden kunde inte matas ut: {error}",
    "windows": "iPoden kunde inte tas bort säkert: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

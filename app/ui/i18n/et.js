@@ -725,5 +725,6 @@ I18N.add("et", {
    "mac": "iPodi ei saanud väljastada: {error}",
    "windows": "iPodi ei saanud turvaliselt eemaldada: {error}"
   }
- }
+ },
+ "digitGroup": "1234 12 345"
 });

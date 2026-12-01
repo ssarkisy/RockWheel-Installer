@@ -725,5 +725,6 @@ I18N.add("sl", {
    "mac": "iPoda ni bilo mogoče izvreči: {error}",
    "windows": "iPoda ni bilo mogoče varno odstraniti: {error}"
   }
- }
+ },
+ "digitGroup": "1234 12.345"
 });

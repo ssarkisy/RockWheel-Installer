@@ -725,5 +725,6 @@ I18N.add("lt", {
    "mac": "iPod nepavyko išstumti: {error}",
    "windows": "iPod nepavyko saugiai pašalinti: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

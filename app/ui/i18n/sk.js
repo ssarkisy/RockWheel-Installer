@@ -725,5 +725,6 @@ I18N.add("sk", {
    "mac": "iPod sa nepodarilo vysunúť: {error}",
    "windows": "iPod sa nepodarilo bezpečne odstrániť: {error}"
   }
- }
+ },
+ "digitGroup": "1 234 12 345"
 });

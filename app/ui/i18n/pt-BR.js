@@ -725,5 +725,6 @@ I18N.add("pt-BR", {
    "mac": "Não foi possível ejetar o iPod: {error}",
    "windows": "Não foi possível remover o iPod com segurança: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

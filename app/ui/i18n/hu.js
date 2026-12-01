@@ -725,5 +725,6 @@ I18N.add("hu", {
    "mac": "Az iPodot nem sikerült kiadni: {error}",
    "windows": "Az iPodot nem sikerült biztonságosan eltávolítani: {error}"
   }
- }
+ },
+ "digitGroup": "1234 12 345"
 });

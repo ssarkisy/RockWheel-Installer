@@ -725,5 +725,6 @@ I18N.add("ja", {
    "mac": "iPodを取り出せませんでした: {error}",
    "windows": "iPodを安全に取り外せませんでした: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

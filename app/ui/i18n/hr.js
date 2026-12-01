@@ -725,5 +725,6 @@ I18N.add("hr", {
    "mac": "iPod nije bilo moguće izbaciti: {error}",
    "windows": "iPod nije bilo moguće sigurno ukloniti: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });

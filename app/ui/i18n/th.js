@@ -725,5 +725,6 @@ I18N.add("th", {
    "mac": "ดีด iPod ออกไม่ได้: {error}",
    "windows": "ถอด iPod อย่างปลอดภัยไม่ได้: {error}"
   }
- }
+ },
+ "digitGroup": "1,234 12,345"
 });

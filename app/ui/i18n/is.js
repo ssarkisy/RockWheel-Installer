@@ -725,5 +725,6 @@ I18N.add("is", {
    "mac": "Ekki tókst að aftengja iPodinn: {error}",
    "windows": "Ekki tókst að fjarlægja iPodinn á öruggan hátt: {error}"
   }
- }
+ },
+ "digitGroup": "1.234 12.345"
 });
