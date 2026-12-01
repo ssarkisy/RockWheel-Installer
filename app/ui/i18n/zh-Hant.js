@@ -533,7 +533,7 @@ I18N.add("zh-Hant", {
    "line": {
     "awaitingSync": "封面尚未同步。請同步 iPod。",
     "waiting": "{n, plural, other {# 個封面尚未同步。請再次同步。}}",
-    "cantShow": "{n, plural, other {# 個封面無法在 iPod 上顯示。「製作封面」可以修正。}}",
+    "cantShow": "{n, plural, other {# 個封面無法在 iPod 上顯示。下方的按鈕可以修正。}}",
     "noArtwork": {
      "mac": "{n, plural, other {# 首歌曲在「音樂」中沒有封面。請在「音樂」中加入封面，然後同步。}}",
      "windows": "{n, plural, other {# 首歌曲在 iTunes 中沒有封面。請在 iTunes 中加入封面，然後同步。}}",

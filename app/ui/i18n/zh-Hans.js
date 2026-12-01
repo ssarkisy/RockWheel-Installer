@@ -533,7 +533,7 @@ I18N.add("zh-Hans", {
    "line": {
     "awaitingSync": "封面尚未同步。请同步 iPod。",
     "waiting": "{n, plural, other {# 个封面尚未同步。请再次同步。}}",
-    "cantShow": "{n, plural, other {# 个封面无法在 iPod 上显示。“制作封面”可以修复。}}",
+    "cantShow": "{n, plural, other {# 个封面无法在 iPod 上显示。下方的按钮可以修复。}}",
     "noArtwork": {
      "mac": "{n, plural, other {# 首歌曲在“音乐”中没有封面。请在“音乐”中添加封面，然后同步。}}",
      "windows": "{n, plural, other {# 首歌曲在 iTunes 中没有封面。请在 iTunes 中添加封面，然后同步。}}",

@@ -533,7 +533,7 @@ I18N.add("de", {
    "line": {
     "awaitingSync": "Cover sind noch nicht synchronisiert. Synchronisieren Sie Ihren iPod.",
     "waiting": "{n, plural, one {# Cover ist noch nicht synchronisiert. Synchronisieren Sie erneut.} other {# Cover sind noch nicht synchronisiert. Synchronisieren Sie erneut.}}",
-    "cantShow": "{n, plural, one {# Cover kann auf dem iPod nicht angezeigt werden. „Cover erstellen“ behebt das.} other {# Cover können auf dem iPod nicht angezeigt werden. „Cover erstellen“ behebt das.}}",
+    "cantShow": "{n, plural, one {# Cover kann auf dem iPod nicht angezeigt werden. Die Schaltfläche unten behebt das.} other {# Cover können auf dem iPod nicht angezeigt werden. Die Schaltfläche unten behebt das.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# Titel hat kein Cover in Musik. Fügen Sie es in Musik hinzu und synchronisieren Sie dann.} other {# Titel haben kein Cover in Musik. Fügen Sie es in Musik hinzu und synchronisieren Sie dann.}}",
      "windows": "{n, plural, one {# Titel hat kein Cover in iTunes. Fügen Sie es in iTunes hinzu und synchronisieren Sie dann.} other {# Titel haben kein Cover in iTunes. Fügen Sie es in iTunes hinzu und synchronisieren Sie dann.}}",

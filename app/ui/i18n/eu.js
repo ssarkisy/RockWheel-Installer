@@ -533,7 +533,7 @@ I18N.add("eu", {
    "line": {
     "awaitingSync": "Azalak ez dira oraindik sinkronizatu. Sinkronizatu iPoda.",
     "waiting": "{n, plural, one {# azal ez da oraindik sinkronizatu. Sinkronizatu berriro.} other {# azal ez dira oraindik sinkronizatu. Sinkronizatu berriro.}}",
-    "cantShow": "{n, plural, one {# azal ezin da iPodean erakutsi. «Egin azalak» aukerak konpontzen du.} other {# azal ezin dira iPodean erakutsi. «Egin azalak» aukerak konpontzen ditu.}}",
+    "cantShow": "{n, plural, one {# azal ezin da iPodean erakutsi. Beheko botoiak konpontzen du.} other {# azal ezin dira iPodean erakutsi. Beheko botoiak konpontzen ditu.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# abestik ez du azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.} other {# abestik ez dute azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.}}",
      "windows": "{n, plural, one {# abestik ez du azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.} other {# abestik ez dute azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.}}",

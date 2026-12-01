@@ -533,7 +533,7 @@ I18N.add("ja", {
    "line": {
     "awaitingSync": "アートワークはまだ同期されていません。iPodを同期してください。",
     "waiting": "{n, plural, other {#点のアートワークがまだ同期されていません。もう一度同期してください。}}",
-    "cantShow": "{n, plural, other {#点のアートワークをiPodで表示できません。「アートワークを作成」で直せます。}}",
+    "cantShow": "{n, plural, other {#点のアートワークをiPodで表示できません。下のボタンで直せます。}}",
     "noArtwork": {
      "mac": "{n, plural, other {#曲にミュージックのアートワークがありません。ミュージックでアートワークを追加してから同期してください。}}",
      "windows": "{n, plural, other {#曲にiTunesのアートワークがありません。iTunesでアートワークを追加してから同期してください。}}",

@@ -533,7 +533,7 @@ I18N.add("ko", {
    "line": {
     "awaitingSync": "앨범 표지가 아직 동기화되지 않았습니다. iPod을 동기화하세요.",
     "waiting": "{n, plural, other {앨범 표지 #개가 아직 동기화되지 않았습니다. 다시 동기화하세요.}}",
-    "cantShow": "{n, plural, other {앨범 표지 #개를 iPod에서 표시할 수 없습니다. ‘앨범 표지 만들기’로 해결됩니다.}}",
+    "cantShow": "{n, plural, other {앨범 표지 #개를 iPod에서 표시할 수 없습니다. 아래 버튼으로 해결됩니다.}}",
     "noArtwork": {
      "mac": "{n, plural, other {노래 #곡에 음악 앱의 앨범 표지가 없습니다. 음악 앱에서 앨범 표지를 추가한 다음 동기화하세요.}}",
      "windows": "{n, plural, other {노래 #곡에 iTunes의 앨범 표지가 없습니다. iTunes에서 앨범 표지를 추가한 다음 동기화하세요.}}",

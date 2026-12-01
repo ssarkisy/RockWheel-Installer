@@ -533,7 +533,7 @@ I18N.add("tr", {
    "line": {
     "awaitingSync": "Kapaklar henüz eşzamanlanmadı. iPod'unuzu eşzamanlayın.",
     "waiting": "{n, plural, one {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.} other {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.}}",
-    "cantShow": "{n, plural, one {# kapak iPod'da gösterilemiyor. “Kapakları Yap” bunu düzeltir.} other {# kapak iPod'da gösterilemiyor. “Kapakları Yap” bunu düzeltir.}}",
+    "cantShow": "{n, plural, one {# kapak iPod'da gösterilemiyor. Aşağıdaki düğme bunu düzeltir.} other {# kapak iPod'da gösterilemiyor. Aşağıdaki düğme bunu düzeltir.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.} other {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.}}",
      "windows": "{n, plural, one {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.} other {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.}}",
