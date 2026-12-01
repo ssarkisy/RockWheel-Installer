@@ -70,12 +70,7 @@ const val = (x, arg) => {
 function gb(b) {
   if (b == null) return null;
   const digits = b >= 100e9 ? 0 : 1;
-  let n = (b / 1e9).toFixed(digits);
-  try {
-    n = new Intl.NumberFormat(I18N.current, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(b / 1e9);
-  } catch {
-    // the number as it is
-  }
+  const n = I18N.number(b / 1e9, I18N.current, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   // isolated (U+2068…U+2069), so that "30.0 GB" stays one piece inside a
   // right-to-left sentence
   return `\u2068${S.gb(n)}\u2069`;
@@ -538,13 +533,7 @@ function renderAppUpdate() {
   show("app-update", has);
   if (!has) return;
   const u = S.appUpdate;
-  const pct = (n) => {
-    try {
-      return new Intl.NumberFormat(I18N.current).format(n);
-    } catch {
-      return String(n);
-    }
-  };
+  const pct = (n) => I18N.number(n, I18N.current);
   setText(
     "app-update-text",
     (appUpdateNote && u[appUpdateNote]) ||

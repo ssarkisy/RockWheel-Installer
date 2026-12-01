@@ -185,11 +185,20 @@ const I18N = (() => {
     return p;
   }
 
-  function number(n, locale) {
+  // A number in the language's digits, grouped by its own rule: Russian,
+  // Ukrainian and French keep four digits whole ("5677", "12 345"), as
+  // RockWheel's firmware writes its counts (CLDR's minimum grouping digits
+  // 2); the others group as Intl's CLDR data has them. Done here rather than
+  // with Intl's useGrouping "min2", which older WebKit doesn't take.
+  const WHOLE_FOUR = ["ru", "uk", "fr"];
+  function number(n, locale, options) {
+    const opts = { ...(options || {}) };
+    if (WHOLE_FOUR.includes(String(locale || "").split("-")[0]) && Math.abs(n) < 10000) opts.useGrouping = false;
     try {
-      return new Intl.NumberFormat(locale).format(n);
+      return new Intl.NumberFormat(locale, opts).format(n);
     } catch {
-      return String(n);
+      // the number as it is, to the digits asked
+      return opts.maximumFractionDigits == null ? String(n) : n.toFixed(opts.maximumFractionDigits);
     }
   }
 
@@ -296,6 +305,7 @@ const I18N = (() => {
     match,
     matchOne,
     format,
+    number,
     strings,
     load,
     dir,

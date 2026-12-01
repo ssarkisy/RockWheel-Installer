@@ -94,6 +94,18 @@ const corner = [
   [f("{n, plural, one {# file} other {# files}}", { n: "$&" }), "$& files"],
 ];
 for (const [got, want] of corner) if (got !== want) bad(`format: ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
+// numbers grouped as the iPod's firmware writes them: four digits whole in
+// Russian, Ukrainian and French, CLDR's own rule elsewhere
+const nums = [
+  ["ru", 5677, "5677"], ["ru", 12345, "12\u00a0345"], ["uk", 9999, "9999"], ["uk", 10000, "10\u00a0000"],
+  ["fr", 5677, "5677"], ["fr", 1234567, "1\u202f234\u202f567"], ["en-GB", 5677, "5,677"], ["de", 5677, "5.677"],
+  ["pl", 5677, "5677"], ["pl", 12345, "12\u00a0345"], ["ru", 1.5, "1,5"], ["ru", -5677, "-5677"],
+];
+for (const [tag, n, want] of nums) if (I18N.number(n, tag) !== want) bad(`number ${tag} ${n}: ${JSON.stringify(I18N.number(n, tag))}, want ${JSON.stringify(want)}`);
+const fmt = (tag, text, values) => I18N.format(text, values, tag);
+if (fmt("ru", "{n, plural, other {# обложек}}", { n: 5677 }) !== "5677 обложек") bad("ru plural number");
+if (fmt("fr", "{n} pochettes", { n: 12345 }) !== "12\u202f345 pochettes") bad("fr argument number");
+if (I18N.number(30.5, "ru", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) !== "30,5") bad("ru decimals");
 // a message a catalog lacks falls back to English (UK)
 I18N.add("xx-test", { checkButton: "Prüfen" });
 const X = I18N.strings("xx-test");
