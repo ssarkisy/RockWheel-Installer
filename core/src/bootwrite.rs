@@ -818,7 +818,30 @@ impl fmt::Display for WriteError {
 
 impl std::error::Error for WriteError {}
 
+/// Where a FAT boot sector holds the state byte Linux's vfat sets while it
+/// has the volume mounted read-write and clears at a clean unmount
+/// (fs/fat/inode.c, fat_set_state; Windows uses the same byte): FAT32's
+/// BS_Reserved1 at 0x41, FAT12's and FAT16's at 0x25. A FAT32 boot sector
+/// is one whose 16-bit FAT size (BPB_FATSz16, 0x16) is zero.
+pub fn fat_state_offset(boot: &[u8]) -> usize {
+    if boot.len() >= 0x18 && u16::from_le_bytes([boot[0x16], boot[0x17]]) == 0 {
+        0x41
+    } else {
+        0x25
+    }
+}
+
+/// The same music volume's boot sector: every byte the same but its state
+/// byte. A plan read while the volume was mounted (dirty) is checked after
+/// the unmount before the write (clean), and a backup's identity may be
+/// read either way: the serial, the label and the BPB stay strict.
+pub fn same_fat_boot(planned: &[u8], now: &[u8]) -> bool {
+    let skip = fat_state_offset(planned);
+    planned.len() == now.len() && planned.iter().zip(now).enumerate().all(|(i, (a, b))| i == skip || a == b)
+}
+
 /// The disk is the one planned for: the same size, MBR and FAT boot sector
+/// (but for its mount state, [`same_fat_boot`])
 pub fn same_disk(d: &mut impl SectorRead, p: &Plan, disk_bytes: Option<u64>) -> Result<(), String> {
     if let (Some(a), Some(b)) = (p.disk_bytes, disk_bytes) {
         if a != b {
@@ -835,7 +858,7 @@ pub fn same_disk(d: &mut impl SectorRead, p: &Plan, disk_bytes: Option<u64>) -> 
         return Err("another partition table".into());
     }
     d.read_at(p.fat_boot_offset, &mut buf).map_err(|e| e.to_string())?;
-    if buf != p.fat_boot {
+    if !same_fat_boot(&p.fat_boot, &buf) {
         return Err("another music volume".into());
     }
     Ok(())

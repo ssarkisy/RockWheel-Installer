@@ -514,6 +514,46 @@ fn another_disk_between_the_check_and_the_write() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// The Deck's first install (2026-11-30): the plan read the boot sector
+/// while KDE had the volume mounted, Linux's vfat had set its state byte,
+/// and the clean unmount before the write cleared it. The write goes on;
+/// another serial, label or BPB byte is still another volume
+#[test]
+fn a_volume_unmounted_since_the_plan_is_the_same_volume() {
+    let (_, img) = stock_owner(15);
+    let p = plan(&mut MemDisk(img.clone()), 2048, Some(img.len() as u64), &ours(), Policy::FirstInstallOnly).unwrap();
+    let at = p.fat_boot_offset as usize;
+    assert_eq!(fat_state_offset(&p.fat_boot), 0x41, "the synthetic music volume is FAT32");
+    // the plan as read with the volume mounted: its state byte dirty
+    let mut dirty = p.clone();
+    dirty.fat_boot[0x41] |= 0x01;
+    let (k, dir) = kept(&dirty, "dirty");
+    let mut d = MemDisk(img.clone());
+    write(&mut d, &dirty, Some(img.len() as u64), &k).unwrap();
+    assert!(d.0 != img, "written");
+    // and the other way: planned clean, written while marked dirty
+    let mut marked = img.clone();
+    marked[at + 0x41] |= 0x01;
+    assert!(same_disk(&mut MemDisk(marked.clone()), &p, None).is_ok());
+    // every other byte of the boot sector still tells volumes apart
+    for off in [0x43, 0x47, 0x0d, 0x24, 0x40, 0x42, 0x1fe] {
+        let mut other = img.clone();
+        other[at + off] ^= 0x01;
+        assert_eq!(same_disk(&mut MemDisk(other), &p, None), Err("another music volume".into()), "{off:#x}");
+    }
+    // FAT12/16 keep it at 0x25
+    let mut fat16 = vec![0u8; 512];
+    fat16[0x16] = 0x20;
+    assert_eq!(fat_state_offset(&fat16), 0x25);
+    let mut f16b = fat16.clone();
+    f16b[0x25] = 1;
+    assert!(same_fat_boot(&fat16, &f16b));
+    f16b[0x41] = 1;
+    assert!(!same_fat_boot(&fat16, &f16b));
+    assert!(!same_fat_boot(&fat16, &fat16[..511]));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// M3: a kept plan is put back only onto sectors that hold its old or new
 /// bytes, and only when it checks out against the disk and the table
 #[test]

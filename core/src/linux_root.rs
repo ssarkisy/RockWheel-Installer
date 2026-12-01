@@ -427,3 +427,69 @@ fn linux_root_no_wait_for_a_disk_gone() {
     assert!(t.elapsed() < std::time::Duration::from_secs(2), "waited {:?}", t.elapsed());
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+/// The owner's Deck (2026-11-30): a first install planned while the music
+/// volume was mounted read-write, so Linux's vfat had set the boot sector's
+/// state byte; the unmount before the write cleared it, and the write's
+/// identity check took the volume for another. Now the same volume is
+/// written; a volume formatted again in between (another serial) is still
+/// refused, with nothing written.
+#[test]
+#[ignore = "root in a Linux VM: RW_LINUX_ROOT_TESTS=1"]
+fn linux_root_a_volume_mounted_at_the_plan_is_written_after_its_unmount() {
+    if !wanted() {
+        return;
+    }
+    let images = PathBuf::from(std::env::var("RW_TEST_IMAGES").expect("RW_TEST_IMAGES: the stock images"));
+    let boot = crate::bootloaders::embedded(crate::model::Model::Video).expect("vendor/bootloader built in");
+    let file = crate::bootwrite::known_file(boot).unwrap();
+    for another in [false, true] {
+        let dir = scratch(&format!("dirty-{another}"));
+        let img = dir.join("ipod.img");
+        std::fs::copy(images.join("video-512-stock.img"), &img).unwrap();
+        // room past the firmware for a real FAT32 music volume
+        std::fs::OpenOptions::new().write(true).open(&img).unwrap().set_len(256 << 20).unwrap();
+        let lo = Loop::new(&img, 512, true);
+        let part = format!("{}p2", lo.0);
+        sh("mkfs.fat", &["-F", "32", "-n", "IPOD", "-i", "1A2B3C4D", &part]);
+        let _ = Command::new("udevadm").arg("settle").status();
+        let m = Mount::new(&part, &dir.join("mnt"));
+        std::env::set_var("RW_DEV_DISK", &lo.0);
+
+        let mut s = crate::linux_disk::Session::begin(lo.name()).unwrap_or_else(|e| panic!("{}: {e}", lo.0));
+        let (_, mut rd) = crate::linux_disk::inspect_with(&mut s, None).unwrap();
+        let (ss, bytes) = (rd.sector, rd.bytes);
+        let plan = crate::bootwrite::plan(&mut rd, ss, bytes, &file, crate::bootwrite::Policy::Replaceable).unwrap();
+        assert_eq!(plan.fat_boot[0x41] & 1, 1, "read while mounted: vfat's dirty state");
+        let kept = crate::bootwrite::keep_from_disk(&plan, &dir.join("backup"), &mut rd).unwrap();
+        drop(rd);
+        crate::linux_disk::unmount_disk(lo.name()).unwrap();
+        std::mem::forget(m); // unmounted already
+        if another {
+            sh("mkfs.fat", &["-F", "32", "-n", "IPOD", "-i", "5E6F7A8B", &part]);
+        }
+        let mut w = s.open(true).unwrap_or_else(|e| panic!("read-write: {e}"));
+        let mut now = vec![0u8; 512];
+        crate::fwpart::SectorRead::read_at(&mut w, plan.fat_boot_offset, &mut now).unwrap();
+        // what the check before this fix compared: every byte
+        let differ: Vec<usize> = (0..512).filter(|&i| now[i] != plan.fat_boot[i]).collect();
+        let before = std::fs::read(&img).unwrap();
+        let bytes = w.bytes;
+        let r = crate::bootwrite::write(&mut w, &plan, bytes, &kept);
+        drop(w);
+        std::env::remove_var("RW_DEV_DISK");
+        if another {
+            assert!(differ.iter().any(|&i| i != 0x41), "another serial: {differ:?}");
+            assert!(matches!(r, Err(crate::bootwrite::WriteError::NotTheSameDisk(_))), "{r:?}");
+            assert!(std::fs::read(&img).unwrap() == before, "nothing written");
+            eprintln!("formatted again: refused ({:?})", r.unwrap_err());
+        } else {
+            assert_eq!(differ, vec![0x41], "the unmount cleared the state byte only");
+            r.unwrap_or_else(|e| panic!("the same volume, refused: {e}"));
+            assert!(std::fs::read(&img).unwrap() != before, "written");
+            eprintln!("dirty at the plan, clean at the write: written");
+        }
+        drop(lo);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}
