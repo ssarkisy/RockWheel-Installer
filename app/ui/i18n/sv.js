@@ -529,19 +529,26 @@ I18N.add("sv", {
    }
   },
   "covers": {
-   "title": "Bygg om synkroniserade omslag",
-   "text": "Vid nästa synkronisering gör datorn om alla omslag, med skarpa för huvudmenyn.",
-   "hint": "På iPoden: Inställningar › Bygg om synkroniserade omslag, och synkronisera sedan."
+   "title": "Omslag",
+   "line": {
+    "awaitingSync": "Omslagen har inte synkroniserats än. Synkronisera din iPod.",
+    "waiting": "{n, plural, one {# omslag har inte synkroniserats än. Synkronisera igen.} other {# omslag har inte synkroniserats än. Synkronisera igen.}}",
+    "cantShow": "{n, plural, one {# omslag kan inte visas på iPoden. ”Gör omslag” fixar det.} other {# omslag kan inte visas på iPoden. ”Gör omslag” fixar dem.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# låt saknar omslag i Musik. Lägg till det i Musik och synkronisera sedan.} other {# låtar saknar omslag i Musik. Lägg till det i Musik och synkronisera sedan.}}",
+     "windows": "{n, plural, one {# låt saknar omslag i iTunes. Lägg till det i iTunes och synkronisera sedan.} other {# låtar saknar omslag i iTunes. Lägg till det i iTunes och synkronisera sedan.}}",
+     "linux": "{n, plural, one {# låt saknar omslag i appen du synkroniserar med. Lägg till det där och synkronisera sedan.} other {# låtar saknar omslag i appen du synkroniserar med. Lägg till det där och synkronisera sedan.}}"
+    },
+    "blurry": "Vissa omslag ser suddiga ut i huvudmenyn. Välj ”Bygg om synkroniserade omslag” på iPoden och synkronisera sedan.",
+    "allFine": "Alla omslag finns på iPoden."
+   },
+   "go": "Gör omslag för manuellt tillagda låtar",
+   "goCount": "{n, plural, one {Gör omslag för # manuellt tillagd låt} other {Gör omslag för # manuellt tillagda låtar}}",
+   "synced": "Synkroniserade låtar får sina omslag från din dator.",
+   "allSynced": "Alla låtar på den här iPoden är synkroniserade. Deras omslag kommer från din dator."
   },
   "extcovers": {
-   "title": "Omslag för låtar som lagts till utan synkronisering",
-   "text": {
-    "mac": "För låtar som du själv har kopierat till iPoden. Den här Macen gör deras omslag så att iPoden slipper, även från PNG och progressiv JPEG som iPoden inte visar själv.",
-    "windows": "För låtar som du själv har kopierat till iPoden. Den här datorn gör deras omslag så att iPoden slipper, även från PNG och progressiv JPEG som iPoden inte visar själv.",
-    "linux": "För låtar som du själv har kopierat till iPoden. Den här datorn gör deras omslag så att iPoden slipper, även från PNG och progressiv JPEG som iPoden inte visar själv."
-   },
    "hint": "Bilderna hämtas från själva låtarna, eller från cover.jpg eller folder.jpg bredvid dem.",
-   "go": "Gör omslag",
    "stop": "Stoppa",
    "stopping": "Stoppar …",
    "reading": "Läser låtarna på iPoden …",
@@ -553,9 +560,8 @@ I18N.add("sv", {
    "clashing": "{n, plural, one {# bild lämnades åt iPoden: den börjar och slutar som en annan, och iPoden skulle blanda ihop dem.} other {# bilder lämnades åt iPoden: varje börjar och slutar som en annan, och iPoden skulle blanda ihop dem.}}",
    "undecodable": "{n, plural, one {# bild kunde inte läsas.} other {# bilder kunde inte läsas.}}",
    "eject": "Mata ut den, så visas de när den har uppdaterat sitt bibliotek.",
-   "noSongs": "Den här iPoden har inga låtar som lagts till utan synkronisering.",
-   "noPictures": "Ingen av låtarna som lagts till utan synkronisering har en bild, varken i låten eller bredvid.",
-   "allKnown": "iPoden har redan omslagen till alla låtar som lagts till utan synkronisering.",
+   "noPictures": "Ingen av de manuellt tillagda låtarna har en bild, varken i låten eller bredvid.",
+   "allKnown": "iPoden har redan omslagen till alla manuellt tillagda låtar.",
    "knownRest": "Resten har iPoden redan.",
    "unreadable": "Bilderna i de här låtarna kunde inte läsas. Ingenting skrevs.",
    "noRoom": "Det finns inte plats på iPoden för omslagen. Frigör utrymme och försök igen. Ingenting skrevs.",

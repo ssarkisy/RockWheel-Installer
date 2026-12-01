@@ -529,19 +529,26 @@ I18N.add("sk", {
    }
   },
   "covers": {
-   "title": "Obnoviť synchronizované obaly",
-   "text": "Pri ďalšej synchronizácii počítač vytvorí všetky obaly znova, s ostrými pre hlavnú ponuku.",
-   "hint": "Na iPode: Nastavenia › Obnoviť synchronizované obaly, potom synchronizujte."
+   "title": "Obaly",
+   "line": {
+    "awaitingSync": "Obaly ešte nie sú synchronizované. Synchronizujte iPod.",
+    "waiting": "{n, plural, one {# obal ešte nie je synchronizovaný. Synchronizujte znova.} few {# obaly ešte nie sú synchronizované. Synchronizujte znova.} many {Zatiaľ nesynchronizované obaly: #. Synchronizujte znova.} other {# obalov ešte nie je synchronizovaných. Synchronizujte znova.}}",
+    "cantShow": "{n, plural, one {# obal sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.} few {# obaly sa nedajú zobraziť na iPode. Opraví to „Urobiť obaly“.} many {# obalu sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.} other {# obalov sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# skladba nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} few {# skladby nemajú obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} many {# skladby nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} other {# skladieb nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.}}",
+     "windows": "{n, plural, one {# skladba nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.} few {# skladby nemajú obal v iTunes. Pridajte ho v iTunes a synchronizujte.} many {# skladby nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.} other {# skladieb nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.}}",
+     "linux": "{n, plural, one {# skladba nemá obal v aplikácii, s ktorou synchronizujete. Pridajte ho tam a synchronizujte.} few {# skladby nemajú obal v aplikácii, s ktorou synchronizujete. Pridajte ho tam a synchronizujte.} many {# skladby nemá obal v aplikácii, s ktorou synchronizujete. Pridajte ho tam a synchronizujte.} other {# skladieb nemá obal v aplikácii, s ktorou synchronizujete. Pridajte ho tam a synchronizujte.}}"
+    },
+    "blurry": "Niektoré obaly vyzerajú v hlavnej ponuke rozmazane. Na iPode vyberte „Obnoviť synchronizované obaly“ a potom synchronizujte.",
+    "allFine": "Všetky obaly sú na iPode."
+   },
+   "go": "Urobiť obaly pre ručne pridané skladby",
+   "goCount": "{n, plural, one {Urobiť obaly pre # ručne pridanú skladbu} few {Urobiť obaly pre # ručne pridané skladby} many {Urobiť obaly pre # ručne pridanej skladby} other {Urobiť obaly pre # ručne pridaných skladieb}}",
+   "synced": "Synchronizované skladby dostávajú obaly z vášho počítača.",
+   "allSynced": "Všetky skladby na tomto iPode sú synchronizované. Ich obaly prichádzajú z vášho počítača."
   },
   "extcovers": {
-   "title": "Obaly pre skladby pridané bez synchronizácie",
-   "text": {
-    "mac": "Pre skladby, ktoré ste na iPod skopírovali sami. Tento Mac im urobí obaly, aby to nemusel robiť iPod, aj z PNG a progresívnych JPEG, ktoré iPod sám nezobrazí.",
-    "windows": "Pre skladby, ktoré ste na iPod skopírovali sami. Tento počítač im urobí obaly, aby to nemusel robiť iPod, aj z PNG a progresívnych JPEG, ktoré iPod sám nezobrazí.",
-    "linux": "Pre skladby, ktoré ste na iPod skopírovali sami. Tento počítač im urobí obaly, aby to nemusel robiť iPod, aj z PNG a progresívnych JPEG, ktoré iPod sám nezobrazí."
-   },
    "hint": "Obrázky sa berú zo samotných skladieb alebo z cover.jpg či folder.jpg vedľa nich.",
-   "go": "Urobiť obaly",
    "stop": "Zastaviť",
    "stopping": "Zastavuje sa…",
    "reading": "Čítajú sa skladby na iPode…",
@@ -553,9 +560,8 @@ I18N.add("sk", {
    "clashing": "{n, plural, one {# obrázok zostal na iPod: začína a končí ako iný a iPod by si ich pomýlil.} few {# obrázky zostali na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.} many {# obrázka zostalo na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.} other {# obrázkov zostalo na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.}}",
    "undecodable": "{n, plural, one {# obrázok sa nepodarilo prečítať.} few {# obrázky sa nepodarilo prečítať.} many {# obrázka sa nepodarilo prečítať.} other {# obrázkov sa nepodarilo prečítať.}}",
    "eject": "Vysuňte ho a objavia sa, keď iPod aktualizuje knižnicu.",
-   "noSongs": "Na tomto iPode nie sú žiadne skladby pridané bez synchronizácie.",
-   "noPictures": "Žiadna zo skladieb pridaných bez synchronizácie nemá obrázok, v skladbe ani vedľa nej.",
-   "allKnown": "iPod už má obaly všetkých skladieb pridaných bez synchronizácie.",
+   "noPictures": "Žiadna z ručne pridaných skladieb nemá obrázok, v skladbe ani vedľa nej.",
+   "allKnown": "iPod už má obaly všetkých ručne pridaných skladieb.",
    "knownRest": "Ostatné už iPod má.",
    "unreadable": "Obrázky týchto skladieb sa nepodarilo prečítať. Nič sa nezapísalo.",
    "noRoom": "Na iPode nie je na obaly miesto. Uvoľnite miesto a skúste to znova. Nič sa nezapísalo.",

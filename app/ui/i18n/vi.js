@@ -529,19 +529,26 @@ I18N.add("vi", {
    }
   },
   "covers": {
-   "title": "Tạo lại ảnh bìa đã đồng bộ",
-   "text": "Ở lần đồng bộ tới, máy tính tạo lại mọi ảnh bìa, sắc nét cho menu chính.",
-   "hint": "Trên iPod: Cài đặt › Tạo lại ảnh bìa đã đồng bộ, sau đó đồng bộ."
+   "title": "Ảnh bìa",
+   "line": {
+    "awaitingSync": "Ảnh bìa chưa được đồng bộ. Hãy đồng bộ iPod.",
+    "waiting": "{n, plural, other {# ảnh bìa chưa được đồng bộ. Hãy đồng bộ lại.}}",
+    "cantShow": "{n, plural, other {# ảnh bìa không hiển thị được trên iPod. “Tạo ảnh bìa” sẽ khắc phục.}}",
+    "noArtwork": {
+     "mac": "{n, plural, other {# bài hát không có ảnh bìa trong Nhạc. Hãy thêm ảnh bìa trong Nhạc rồi đồng bộ.}}",
+     "windows": "{n, plural, other {# bài hát không có ảnh bìa trong iTunes. Hãy thêm ảnh bìa trong iTunes rồi đồng bộ.}}",
+     "linux": "{n, plural, other {# bài hát không có ảnh bìa trong ứng dụng bạn dùng để đồng bộ. Hãy thêm ảnh bìa ở đó rồi đồng bộ.}}"
+    },
+    "blurry": "Một số ảnh bìa trông bị mờ ở menu chính. Chọn “Tạo lại ảnh bìa đã đồng bộ” trên iPod rồi đồng bộ.",
+    "allFine": "Tất cả ảnh bìa đã có trên iPod."
+   },
+   "go": "Tạo ảnh bìa cho bài hát thêm thủ công",
+   "goCount": "{n, plural, other {Tạo ảnh bìa cho # bài hát thêm thủ công}}",
+   "synced": "Bài hát đã đồng bộ nhận ảnh bìa từ máy tính của bạn.",
+   "allSynced": "Mọi bài hát trên iPod này đều đã đồng bộ. Ảnh bìa của chúng đến từ máy tính của bạn."
   },
   "extcovers": {
-   "title": "Ảnh bìa cho bài hát thêm vào mà không đồng bộ",
-   "text": {
-    "mac": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy Mac này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
-    "windows": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được.",
-    "linux": "Dành cho những bài hát bạn tự sao chép vào iPod. Máy PC này tạo ảnh bìa cho chúng để iPod khỏi phải làm, kể cả từ PNG và JPEG lũy tiến mà iPod không tự hiển thị được."
-   },
    "hint": "Hình được lấy từ chính bài hát, hoặc từ cover.jpg hay folder.jpg nằm cạnh bài hát.",
-   "go": "Tạo ảnh bìa",
    "stop": "Dừng",
    "stopping": "Đang dừng…",
    "reading": "Đang đọc bài hát trên iPod…",
@@ -553,9 +560,8 @@ I18N.add("vi", {
    "clashing": "{n, plural, other {# hình được để iPod tự tạo: mỗi hình có phần đầu và cuối giống một hình khác, và iPod sẽ nhầm chúng.}}",
    "undecodable": "{n, plural, other {Không đọc được # hình.}}",
    "eject": "Hãy tháo iPod ra, ảnh bìa sẽ xuất hiện sau khi nó cập nhật thư viện.",
-   "noSongs": "iPod này không có bài hát nào thêm vào mà không đồng bộ.",
-   "noPictures": "Không bài hát nào thêm vào mà không đồng bộ có hình, cả trong bài hát lẫn bên cạnh.",
-   "allKnown": "iPod đã có ảnh bìa của mọi bài hát thêm vào mà không đồng bộ.",
+   "noPictures": "Không bài hát thêm thủ công nào có hình, cả trong bài hát lẫn bên cạnh.",
+   "allKnown": "iPod đã có ảnh bìa của mọi bài hát thêm thủ công.",
    "knownRest": "iPod đã có những ảnh còn lại.",
    "unreadable": "Không đọc được hình của các bài hát này. Không ghi gì cả.",
    "noRoom": "iPod không còn chỗ cho ảnh bìa. Hãy giải phóng dung lượng rồi thử lại. Không ghi gì cả.",

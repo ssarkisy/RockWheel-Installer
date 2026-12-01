@@ -529,19 +529,26 @@ I18N.add("de", {
    }
   },
   "covers": {
-   "title": "Synchronisierte Cover neu aufbauen",
-   "text": "Ihr Computer erstellt bei der nächsten Synchronisierung alle Cover neu, mit scharfen für das Hauptmenü.",
-   "hint": "Auf dem iPod: Einstellungen › Synchronisierte Cover neu aufbauen, dann synchronisieren."
+   "title": "Cover",
+   "line": {
+    "awaitingSync": "Cover sind noch nicht synchronisiert. Synchronisieren Sie Ihren iPod.",
+    "waiting": "{n, plural, one {# Cover ist noch nicht synchronisiert. Synchronisieren Sie erneut.} other {# Cover sind noch nicht synchronisiert. Synchronisieren Sie erneut.}}",
+    "cantShow": "{n, plural, one {# Cover kann auf dem iPod nicht angezeigt werden. „Cover erstellen“ behebt das.} other {# Cover können auf dem iPod nicht angezeigt werden. „Cover erstellen“ behebt das.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# Titel hat kein Cover in Musik. Fügen Sie es in Musik hinzu und synchronisieren Sie dann.} other {# Titel haben kein Cover in Musik. Fügen Sie es in Musik hinzu und synchronisieren Sie dann.}}",
+     "windows": "{n, plural, one {# Titel hat kein Cover in iTunes. Fügen Sie es in iTunes hinzu und synchronisieren Sie dann.} other {# Titel haben kein Cover in iTunes. Fügen Sie es in iTunes hinzu und synchronisieren Sie dann.}}",
+     "linux": "{n, plural, one {# Titel hat kein Cover in der App, mit der Sie synchronisieren. Fügen Sie es dort hinzu und synchronisieren Sie dann.} other {# Titel haben kein Cover in der App, mit der Sie synchronisieren. Fügen Sie es dort hinzu und synchronisieren Sie dann.}}"
+    },
+    "blurry": "Einige Cover wirken im Hauptmenü unscharf. Wählen Sie auf dem iPod „Synchronisierte Cover neu aufbauen“ und synchronisieren Sie dann.",
+    "allFine": "Alle Cover sind auf dem iPod."
+   },
+   "go": "Cover für manuell hinzugefügte Titel erstellen",
+   "goCount": "{n, plural, one {Cover für # manuell hinzugefügten Titel erstellen} other {Cover für # manuell hinzugefügte Titel erstellen}}",
+   "synced": "Synchronisierte Titel erhalten ihre Cover von Ihrem Computer.",
+   "allSynced": "Alle Titel auf diesem iPod sind synchronisiert. Ihre Cover kommen von Ihrem Computer."
   },
   "extcovers": {
-   "title": "Cover für ohne Synchronisierung hinzugefügte Titel",
-   "text": {
-    "mac": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser Mac erstellt ihre Cover, damit der iPod es nicht tun muss, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt.",
-    "windows": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser PC erstellt ihre Cover, damit der iPod es nicht tun muss, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt.",
-    "linux": "Für Titel, die Sie selbst auf den iPod kopiert haben. Dieser PC erstellt ihre Cover, damit der iPod es nicht tun muss, auch aus PNG und progressivem JPEG, die der iPod selbst nicht zeigt."
-   },
    "hint": "Die Bilder stammen aus den Titeln selbst oder aus cover.jpg oder folder.jpg daneben.",
-   "go": "Cover erstellen",
    "stop": "Stopp",
    "stopping": "Wird gestoppt …",
    "reading": "Titel auf dem iPod werden gelesen …",
@@ -553,9 +560,8 @@ I18N.add("de", {
    "clashing": "{n, plural, one {# Bild bleibt dem iPod überlassen: Es beginnt und endet wie ein anderes, und der iPod würde sie verwechseln.} other {# Bilder bleiben dem iPod überlassen: Jedes beginnt und endet wie ein anderes, und der iPod würde sie verwechseln.}}",
    "undecodable": "{n, plural, one {# Bild konnte nicht gelesen werden.} other {# Bilder konnten nicht gelesen werden.}}",
    "eject": "Werfen Sie ihn aus, dann erscheinen sie, sobald er seine Mediathek aktualisiert hat.",
-   "noSongs": "Auf diesem iPod gibt es keine ohne Synchronisierung hinzugefügten Titel.",
-   "noPictures": "Keiner der ohne Synchronisierung hinzugefügten Titel hat ein Bild, weder im Titel noch daneben.",
-   "allKnown": "Der iPod hat die Cover aller ohne Synchronisierung hinzugefügten Titel bereits.",
+   "noPictures": "Keiner der manuell hinzugefügten Titel hat ein Bild, weder im Titel noch daneben.",
+   "allKnown": "Der iPod hat die Cover aller manuell hinzugefügten Titel bereits.",
    "knownRest": "Die übrigen hat der iPod bereits.",
    "unreadable": "Die Bilder dieser Titel konnten nicht gelesen werden. Nichts wurde geschrieben.",
    "noRoom": "Auf dem iPod ist kein Platz für die Cover. Schaffen Sie Platz und versuchen Sie es erneut. Nichts wurde geschrieben.",

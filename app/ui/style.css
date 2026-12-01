@@ -269,6 +269,12 @@ ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
 .opt .status.bad { color: var(--danger); }
 /* covers for songs added without syncing: their run's bar */
 .opt .bar2 { max-width: 260px; }
+/* Options › Covers: the iPod's covers in one line, warm while there is
+   something to do, green when all are there; the line under Make Covers */
+.opt .s.covers-line { color: var(--fg); margin-top: 3px; font-weight: 500; }
+.opt .s.covers-line.warn { color: var(--warn); }
+.opt .s.covers-line.ok { color: var(--ok); }
+.opt .s.covers-under { margin-top: 6px; }
 .sw {
   flex: none; width: 34px; height: 20px; border-radius: 10px; border: 0; padding: 0;
   background: var(--track); position: relative; margin-top: 1px; cursor: pointer;

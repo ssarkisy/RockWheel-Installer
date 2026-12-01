@@ -529,19 +529,26 @@ I18N.add("fi", {
    }
   },
   "covers": {
-   "title": "Luo synkronoidut kannet uudelleen",
-   "text": "Tietokoneesi tekee kaikki kannet uudelleen seuraavassa synkronoinnissa, tarkat päävalikkoa varten.",
-   "hint": "iPodissa: Asetukset › Luo synkronoidut kannet uudelleen, synkronoi sitten."
+   "title": "Kannet",
+   "line": {
+    "awaitingSync": "Kansia ei ole vielä synkronoitu. Synkronoi iPodisi.",
+    "waiting": "{n, plural, one {# kansi ei ole vielä synkronoitu. Synkronoi uudelleen.} other {# kantta ei ole vielä synkronoitu. Synkronoi uudelleen.}}",
+    "cantShow": "{n, plural, one {# kantta ei voi näyttää iPodissa. ”Tee kannet” korjaa sen.} other {# kantta ei voi näyttää iPodissa. ”Tee kannet” korjaa ne.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# kappaleella ei ole kantta Musiikissa. Lisää se Musiikissa ja synkronoi sitten.} other {# kappaleella ei ole kantta Musiikissa. Lisää se Musiikissa ja synkronoi sitten.}}",
+     "windows": "{n, plural, one {# kappaleella ei ole kantta iTunesissa. Lisää se iTunesissa ja synkronoi sitten.} other {# kappaleella ei ole kantta iTunesissa. Lisää se iTunesissa ja synkronoi sitten.}}",
+     "linux": "{n, plural, one {# kappaleella ei ole kantta sovelluksessa, jolla synkronoit. Lisää se siellä ja synkronoi sitten.} other {# kappaleella ei ole kantta sovelluksessa, jolla synkronoit. Lisää se siellä ja synkronoi sitten.}}"
+    },
+    "blurry": "Jotkin kannet näyttävät päävalikossa sumeilta. Valitse iPodissa ”Luo synkronoidut kannet uudelleen” ja synkronoi sitten.",
+    "allFine": "Kaikki kannet ovat iPodissa."
+   },
+   "go": "Tee kannet käsin lisätyille kappaleille",
+   "goCount": "{n, plural, one {Tee kannet # käsin lisätylle kappaleelle} other {Tee kannet # käsin lisätylle kappaleelle}}",
+   "synced": "Synkronoidut kappaleet saavat kantensa tietokoneeltasi.",
+   "allSynced": "Kaikki tämän iPodin kappaleet on synkronoitu. Niiden kannet tulevat tietokoneeltasi."
   },
   "extcovers": {
-   "title": "Kannet ilman synkronointia lisätyille kappaleille",
-   "text": {
-    "mac": "Kappaleille, jotka kopioit iPodiin itse. Tämä Mac tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
-    "windows": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä.",
-    "linux": "Kappaleille, jotka kopioit iPodiin itse. Tämä PC tekee niiden kannet, jotta iPodin ei tarvitse, myös PNG- ja progressiivisista JPEG-kuvista, joita iPod ei itse näytä."
-   },
    "hint": "Kuvat tulevat itse kappaleista tai niiden vieressä olevista tiedostoista cover.jpg ja folder.jpg.",
-   "go": "Tee kannet",
    "stop": "Pysäytä",
    "stopping": "Pysäytetään…",
    "reading": "Luetaan iPodin kappaleita…",
@@ -553,9 +560,8 @@ I18N.add("fi", {
    "clashing": "{n, plural, one {# kuva jäi iPodin tehtäväksi: se alkaa ja loppuu kuin toinen, ja iPod sekoittaisi ne.} other {# kuvaa jäi iPodin tehtäväksi: kukin alkaa ja loppuu kuin jokin toinen, ja iPod sekoittaisi ne.}}",
    "undecodable": "{n, plural, one {# kuvaa ei voitu lukea.} other {# kuvaa ei voitu lukea.}}",
    "eject": "Poista se, niin kannet näkyvät, kun iPod on päivittänyt kirjastonsa.",
-   "noSongs": "Tässä iPodissa ei ole ilman synkronointia lisättyjä kappaleita.",
-   "noPictures": "Yhdessäkään ilman synkronointia lisätyssä kappaleessa ei ole kuvaa, ei kappaleessa eikä sen vieressä.",
-   "allKnown": "iPodissa on jo kaikkien ilman synkronointia lisättyjen kappaleiden kannet.",
+   "noPictures": "Yhdessäkään käsin lisätyssä kappaleessa ei ole kuvaa, ei kappaleessa eikä sen vieressä.",
+   "allKnown": "iPodissa on jo kaikkien käsin lisättyjen kappaleiden kannet.",
    "knownRest": "Muut iPodissa on jo.",
    "unreadable": "Näiden kappaleiden kuvia ei voitu lukea. Mitään ei kirjoitettu.",
    "noRoom": "iPodissa ei ole tilaa kansille. Vapauta tilaa ja yritä uudelleen. Mitään ei kirjoitettu.",

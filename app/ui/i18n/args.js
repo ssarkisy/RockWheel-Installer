@@ -122,6 +122,18 @@ I18N.args({
   "folders",
   "playlists"
  ],
+ "options.covers.line.waiting": [
+  "n"
+ ],
+ "options.covers.line.cantShow": [
+  "n"
+ ],
+ "options.covers.line.noArtwork": [
+  "n"
+ ],
+ "options.covers.goCount": [
+  "n"
+ ],
  "options.extcovers.readingCount": [
   "@"
  ],

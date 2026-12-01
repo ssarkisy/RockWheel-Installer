@@ -529,19 +529,26 @@ I18N.add("eo", {
    }
   },
   "covers": {
-   "title": "Refari sinkronigitajn kovrilojn",
-   "text": "Ĉe la sekva sinkronigo la komputilo refaras ĉiujn kovrilojn, kun akraj por la ĉefmenuo.",
-   "hint": "Sur la iPod: Agordoj › Refari sinkronigitajn kovrilojn, poste sinkronigu."
+   "title": "Kovriloj",
+   "line": {
+    "awaitingSync": "Kovriloj ankoraŭ ne estas sinkronigitaj. Sinkronigu vian iPod-on.",
+    "waiting": "{n, plural, one {# kovrilo ankoraŭ ne estas sinkronigita. Sinkronigu denove.} other {# kovriloj ankoraŭ ne estas sinkronigitaj. Sinkronigu denove.}}",
+    "cantShow": "{n, plural, one {# kovrilo ne montreblas sur la iPod. «Fari kovrilojn» riparas ĝin.} other {# kovriloj ne montreblas sur la iPod. «Fari kovrilojn» riparas ilin.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# kanto ne havas kovrilon en Music. Aldonu ĝin en Music, poste sinkronigu.} other {# kantoj ne havas kovrilon en Music. Aldonu ĝin en Music, poste sinkronigu.}}",
+     "windows": "{n, plural, one {# kanto ne havas kovrilon en iTunes. Aldonu ĝin en iTunes, poste sinkronigu.} other {# kantoj ne havas kovrilon en iTunes. Aldonu ĝin en iTunes, poste sinkronigu.}}",
+     "linux": "{n, plural, one {# kanto ne havas kovrilon en la aplikaĵo, per kiu vi sinkronigas. Aldonu ĝin tie, poste sinkronigu.} other {# kantoj ne havas kovrilon en la aplikaĵo, per kiu vi sinkronigas. Aldonu ĝin tie, poste sinkronigu.}}"
+    },
+    "blurry": "Kelkaj kovriloj aspektas malklaraj en la ĉefmenuo. Elektu «Refari sinkronigitajn kovrilojn» sur la iPod, poste sinkronigu.",
+    "allFine": "Ĉiuj kovriloj estas sur la iPod."
+   },
+   "go": "Fari kovrilojn por mane aldonitaj kantoj",
+   "goCount": "{n, plural, one {Fari kovrilojn por # mane aldonita kanto} other {Fari kovrilojn por # mane aldonitaj kantoj}}",
+   "synced": "Sinkronigitaj kantoj ricevas siajn kovrilojn de via komputilo.",
+   "allSynced": "Ĉiuj kantoj en ĉi tiu iPod estas sinkronigitaj. Iliaj kovriloj venas de via komputilo."
   },
   "extcovers": {
-   "title": "Kovriloj por kantoj aldonitaj sen sinkronigo",
-   "text": {
-    "mac": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu Mac faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
-    "windows": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras.",
-    "linux": "Por kantoj, kiujn vi mem kopiis al la iPod. Ĉi tiu komputilo faras iliajn kovrilojn, por ke la iPod ne devu, ankaŭ el PNG kaj progresivaj JPEG, kiujn la iPod mem ne montras."
-   },
    "hint": "La bildoj venas el la kantoj mem, aŭ el cover.jpg aŭ folder.jpg apud ili.",
-   "go": "Fari kovrilojn",
    "stop": "Haltigi",
    "stopping": "Haltigante…",
    "reading": "Legante la kantojn sur la iPod…",
@@ -553,9 +560,8 @@ I18N.add("eo", {
    "clashing": "{n, plural, one {# bildo restas por la iPod: ĝi komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.} other {# bildoj restas por la iPod: ĉiu komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.}}",
    "undecodable": "{n, plural, one {# bildo ne legeblis.} other {# bildoj ne legeblis.}}",
    "eject": "Elĵetu ĝin, kaj ili aperos, kiam ĝi ĝisdatigis sian bibliotekon.",
-   "noSongs": "Ĉi tiu iPod havas neniujn kantojn aldonitajn sen sinkronigo.",
-   "noPictures": "Neniu el la kantoj aldonitaj sen sinkronigo havas bildon, nek en si nek apude.",
-   "allKnown": "La iPod jam havas la kovrilojn de ĉiuj kantoj aldonitaj sen sinkronigo.",
+   "noPictures": "Neniu el la mane aldonitaj kantoj havas bildon, nek en si nek apude.",
+   "allKnown": "La iPod jam havas la kovrilojn de ĉiuj mane aldonitaj kantoj.",
    "knownRest": "La aliajn la iPod jam havas.",
    "unreadable": "Ne eblis legi la bildojn de ĉi tiuj kantoj. Nenio estis skribita.",
    "noRoom": "Mankas loko sur la iPod por la kovriloj. Liberigu iom da loko, kaj reprovu. Nenio estis skribita.",

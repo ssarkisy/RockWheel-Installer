@@ -529,19 +529,26 @@ I18N.add("zh-Hant", {
    }
   },
   "covers": {
-   "title": "重建同步的封面",
-   "text": "下次同步時，電腦會重新製作所有封面，並為主選單提供清晰的封面。",
-   "hint": "在 iPod 上：「設定」›「重建同步的封面」，然後同步。"
+   "title": "封面",
+   "line": {
+    "awaitingSync": "封面尚未同步。請同步 iPod。",
+    "waiting": "{n, plural, other {# 個封面尚未同步。請再次同步。}}",
+    "cantShow": "{n, plural, other {# 個封面無法在 iPod 上顯示。「製作封面」可以修正。}}",
+    "noArtwork": {
+     "mac": "{n, plural, other {# 首歌曲在「音樂」中沒有封面。請在「音樂」中加入封面，然後同步。}}",
+     "windows": "{n, plural, other {# 首歌曲在 iTunes 中沒有封面。請在 iTunes 中加入封面，然後同步。}}",
+     "linux": "{n, plural, other {# 首歌曲在你用來同步的 App 中沒有封面。請在該 App 中加入封面，然後同步。}}"
+    },
+    "blurry": "部分封面在主選單中看起來模糊。請在 iPod 上選擇「重建同步的封面」，然後同步。",
+    "allFine": "所有封面都已在 iPod 上。"
+   },
+   "go": "為手動加入的歌曲製作封面",
+   "goCount": "{n, plural, other {為 # 首手動加入的歌曲製作封面}}",
+   "synced": "同步的歌曲從你的電腦取得封面。",
+   "allSynced": "這部 iPod 上的歌曲都是同步的。它們的封面來自你的電腦。"
   },
   "extcovers": {
-   "title": "未經同步加入的歌曲的封面",
-   "text": {
-    "mac": "用於你自己拷貝到 iPod 的歌曲。這台 Mac 為它們製作封面，這樣 iPod 就不必自己做，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。",
-    "windows": "用於你自己拷貝到 iPod 的歌曲。這台電腦為它們製作封面，這樣 iPod 就不必自己做，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。",
-    "linux": "用於你自己拷貝到 iPod 的歌曲。這台電腦為它們製作封面，這樣 iPod 就不必自己做，也能用 iPod 自己無法顯示的 PNG 和漸進式 JPEG 製作。"
-   },
    "hint": "圖片來自歌曲本身，或來自歌曲旁邊的 cover.jpg 或 folder.jpg。",
-   "go": "製作封面",
    "stop": "停止",
    "stopping": "正在停止⋯",
    "reading": "正在讀取 iPod 上的歌曲⋯",
@@ -553,9 +560,8 @@ I18N.add("zh-Hant", {
    "clashing": "{n, plural, other {有 # 張圖片留給 iPod 自己製作：每張的開頭和結尾都與另一張相同，iPod 會把它們弄混。}}",
    "undecodable": "{n, plural, other {有 # 張圖片無法讀取。}}",
    "eject": "退出 iPod，它更新資料庫後封面就會出現。",
-   "noSongs": "這部 iPod 上沒有未經同步加入的歌曲。",
-   "noPictures": "未經同步加入的歌曲都沒有圖片，歌曲裡和旁邊都沒有。",
-   "allKnown": "iPod 已經有所有未經同步加入的歌曲的封面。",
+   "noPictures": "手動加入的歌曲都沒有圖片，歌曲裡和旁邊都沒有。",
+   "allKnown": "iPod 已經有所有手動加入的歌曲的封面。",
    "knownRest": "其餘的 iPod 已經有了。",
    "unreadable": "無法讀取這些歌曲的圖片。未寫入任何內容。",
    "noRoom": "iPod 上沒有空間放封面。請騰出一些空間後再試。未寫入任何內容。",

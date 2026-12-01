@@ -529,19 +529,26 @@ I18N.add("nl", {
    }
   },
   "covers": {
-   "title": "Sync-illustraties opnieuw maken",
-   "text": "Bij de volgende synchronisatie maakt de computer alle illustraties opnieuw, met scherpe voor het hoofdmenu.",
-   "hint": "Op de iPod: Instellingen › Sync-illustraties opnieuw maken, en synchroniseer dan."
+   "title": "Illustraties",
+   "line": {
+    "awaitingSync": "Illustraties zijn nog niet gesynchroniseerd. Synchroniseer je iPod.",
+    "waiting": "{n, plural, one {# illustratie is nog niet gesynchroniseerd. Synchroniseer opnieuw.} other {# illustraties zijn nog niet gesynchroniseerd. Synchroniseer opnieuw.}}",
+    "cantShow": "{n, plural, one {# illustratie kan niet op de iPod worden getoond. 'Maak illustraties' lost dat op.} other {# illustraties kunnen niet op de iPod worden getoond. 'Maak illustraties' lost dat op.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# nummer heeft geen illustratie in Muziek. Voeg die toe in Muziek en synchroniseer dan.} other {# nummers hebben geen illustratie in Muziek. Voeg die toe in Muziek en synchroniseer dan.}}",
+     "windows": "{n, plural, one {# nummer heeft geen illustratie in iTunes. Voeg die toe in iTunes en synchroniseer dan.} other {# nummers hebben geen illustratie in iTunes. Voeg die toe in iTunes en synchroniseer dan.}}",
+     "linux": "{n, plural, one {# nummer heeft geen illustratie in de app waarmee je synchroniseert. Voeg die daar toe en synchroniseer dan.} other {# nummers hebben geen illustratie in de app waarmee je synchroniseert. Voeg die daar toe en synchroniseer dan.}}"
+    },
+    "blurry": "Sommige illustraties zien er wazig uit in het hoofdmenu. Kies 'Sync-illustraties opnieuw maken' op de iPod en synchroniseer dan.",
+    "allFine": "Alle illustraties staan op de iPod."
+   },
+   "go": "Maak illustraties voor handmatig toegevoegde nummers",
+   "goCount": "{n, plural, one {Maak illustraties voor # handmatig toegevoegd nummer} other {Maak illustraties voor # handmatig toegevoegde nummers}}",
+   "synced": "Gesynchroniseerde nummers krijgen hun illustraties van je computer.",
+   "allSynced": "Alle nummers op deze iPod zijn gesynchroniseerd. Hun illustraties komen van je computer."
   },
   "extcovers": {
-   "title": "Illustraties voor nummers die zonder synchronisatie zijn toegevoegd",
-   "text": {
-    "mac": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze Mac maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
-    "windows": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze pc maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont.",
-    "linux": "Voor nummers die je zelf naar de iPod hebt gekopieerd. Deze pc maakt hun illustraties zodat de iPod dat niet hoeft te doen, ook uit PNG en progressieve JPEG die de iPod zelf niet toont."
-   },
    "hint": "De afbeeldingen komen uit de nummers zelf, of uit cover.jpg of folder.jpg ernaast.",
-   "go": "Maak illustraties",
    "stop": "Stop",
    "stopping": "Stoppen…",
    "reading": "Nummers op de iPod lezen…",
@@ -553,9 +560,8 @@ I18N.add("nl", {
    "clashing": "{n, plural, one {# afbeelding is aan de iPod overgelaten: die begint en eindigt als een andere, en de iPod zou ze verwarren.} other {# afbeeldingen zijn aan de iPod overgelaten: elk begint en eindigt als een andere, en de iPod zou ze verwarren.}}",
    "undecodable": "{n, plural, one {# afbeelding kon niet gelezen worden.} other {# afbeeldingen konden niet gelezen worden.}}",
    "eject": "Werp hem uit, dan verschijnen ze zodra hij zijn bibliotheek heeft bijgewerkt.",
-   "noSongs": "Deze iPod heeft geen nummers die zonder synchronisatie zijn toegevoegd.",
-   "noPictures": "Geen van de nummers die zonder synchronisatie zijn toegevoegd heeft een afbeelding, in het nummer of ernaast.",
-   "allKnown": "De iPod heeft de illustraties van alle nummers die zonder synchronisatie zijn toegevoegd al.",
+   "noPictures": "Geen van de handmatig toegevoegde nummers heeft een afbeelding, in het nummer of ernaast.",
+   "allKnown": "De iPod heeft de illustraties van alle handmatig toegevoegde nummers al.",
    "knownRest": "De rest heeft de iPod al.",
    "unreadable": "De afbeeldingen van deze nummers konden niet gelezen worden. Er is niets geschreven.",
    "noRoom": "Er is geen ruimte op de iPod voor de illustraties. Maak ruimte vrij en probeer het opnieuw. Er is niets geschreven.",

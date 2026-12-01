@@ -529,19 +529,26 @@ I18N.add("hu", {
    }
   },
   "covers": {
-   "title": "Szinkronizált borítók újraépítése",
-   "text": "A következő szinkronizáláskor a számítógép minden borítót újra elkészít, élesen a főmenühöz.",
-   "hint": "Az iPodon: Beállítások › Szinkronizált borítók újraépítése, majd szinkronizáljon."
+   "title": "Borítók",
+   "line": {
+    "awaitingSync": "A borítók még nincsenek szinkronizálva. Szinkronizálja az iPodot.",
+    "waiting": "{n, plural, one {# borító még nincs szinkronizálva. Szinkronizáljon újra.} other {# borító még nincs szinkronizálva. Szinkronizáljon újra.}}",
+    "cantShow": "{n, plural, one {# borítót nem tud megjeleníteni az iPod. A „Borítók készítése” megoldja.} other {# borítót nem tud megjeleníteni az iPod. A „Borítók készítése” megoldja.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# dalnak nincs borítója a Zenében. Adja hozzá a Zenében, majd szinkronizáljon.} other {# dalnak nincs borítója a Zenében. Adja hozzá a Zenében, majd szinkronizáljon.}}",
+     "windows": "{n, plural, one {# dalnak nincs borítója az iTunesban. Adja hozzá az iTunesban, majd szinkronizáljon.} other {# dalnak nincs borítója az iTunesban. Adja hozzá az iTunesban, majd szinkronizáljon.}}",
+     "linux": "{n, plural, one {# dalnak nincs borítója abban az alkalmazásban, amellyel szinkronizál. Adja hozzá ott, majd szinkronizáljon.} other {# dalnak nincs borítója abban az alkalmazásban, amellyel szinkronizál. Adja hozzá ott, majd szinkronizáljon.}}"
+    },
+    "blurry": "Néhány borító homályos a főmenüben. Válassza az iPodon a „Szinkronizált borítók újraépítése” lehetőséget, majd szinkronizáljon.",
+    "allFine": "Minden borító az iPodon van."
+   },
+   "go": "Borítók készítése kézzel hozzáadott dalokhoz",
+   "goCount": "{n, plural, one {Borítók készítése # kézzel hozzáadott dalhoz} other {Borítók készítése # kézzel hozzáadott dalhoz}}",
+   "synced": "A szinkronizált dalok a számítógépéről kapják a borítójukat.",
+   "allSynced": "Az iPodon minden dal szinkronizálva van. A borítóik a számítógépéről érkeznek."
   },
   "extcovers": {
-   "title": "Borítók a szinkronizálás nélkül hozzáadott dalokhoz",
-   "text": {
-    "mac": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a Mac elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
-    "windows": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a PC elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg.",
-    "linux": "Azokhoz a dalokhoz, amelyeket saját maga másolt az iPodra. Ez a PC elkészíti a borítóikat, hogy ne az iPodnak kelljen, a PNG és progresszív JPEG képekből is, amelyeket az iPod magától nem jelenít meg."
-   },
    "hint": "A képek magukból a dalokból, illetve a mellettük lévő cover.jpg vagy folder.jpg fájlból származnak.",
-   "go": "Borítók készítése",
    "stop": "Leállítás",
    "stopping": "Leállítás…",
    "reading": "Az iPodon lévő dalok olvasása…",
@@ -553,9 +560,8 @@ I18N.add("hu", {
    "clashing": "{n, plural, one {# kép elkészítése az iPodra marad: úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.} other {# kép elkészítése az iPodra marad: mindegyik úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.}}",
    "undecodable": "{n, plural, one {# képet nem sikerült beolvasni.} other {# képet nem sikerült beolvasni.}}",
    "eject": "Vegye ki, és a borítók megjelennek, amint frissítette a könyvtárát.",
-   "noSongs": "Ezen az iPodon nincs szinkronizálás nélkül hozzáadott dal.",
-   "noPictures": "A szinkronizálás nélkül hozzáadott dalok közül egyiknek sincs képe, sem a dalban, sem mellette.",
-   "allKnown": "Az iPodon már megvannak a szinkronizálás nélkül hozzáadott összes dal borítói.",
+   "noPictures": "A kézzel hozzáadott dalok közül egyiknek sincs képe, sem a dalban, sem mellette.",
+   "allKnown": "Az iPodon már megvannak a kézzel hozzáadott összes dal borítói.",
    "knownRest": "A többi már megvan az iPodon.",
    "unreadable": "Ezeknek a daloknak a képeit nem sikerült beolvasni. Semmi sem íródott.",
    "noRoom": "Nincs hely az iPodon a borítóknak. Szabadítson fel helyet, majd próbálja újra. Semmi sem íródott.",

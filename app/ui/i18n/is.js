@@ -529,19 +529,26 @@ I18N.add("is", {
    }
   },
   "covers": {
-   "title": "Endurgera samstillt umslög",
-   "text": "Við næstu samstillingu gerir tölvan öll umslög aftur, með skörpum fyrir aðalvalmyndina.",
-   "hint": "Á iPodnum: Stillingar › Endurgera samstillt umslög, og samstilltu svo."
+   "title": "Umslög",
+   "line": {
+    "awaitingSync": "Umslögin eru ekki enn samstillt. Samstilltu iPodinn.",
+    "waiting": "{n, plural, one {# umslag er ekki enn samstillt. Samstilltu aftur.} other {# umslög eru ekki enn samstillt. Samstilltu aftur.}}",
+    "cantShow": "{n, plural, one {Ekki er hægt að sýna # umslag á iPodnum. „Gera umslög“ lagar það.} other {Ekki er hægt að sýna # umslög á iPodnum. „Gera umslög“ lagar þau.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# lag er ekki með umslag í Music. Bættu því við í Music og samstilltu svo.} other {# lög eru ekki með umslag í Music. Bættu því við í Music og samstilltu svo.}}",
+     "windows": "{n, plural, one {# lag er ekki með umslag í iTunes. Bættu því við í iTunes og samstilltu svo.} other {# lög eru ekki með umslag í iTunes. Bættu því við í iTunes og samstilltu svo.}}",
+     "linux": "{n, plural, one {# lag er ekki með umslag í forritinu sem þú samstillir með. Bættu því við þar og samstilltu svo.} other {# lög eru ekki með umslag í forritinu sem þú samstillir með. Bættu því við þar og samstilltu svo.}}"
+    },
+    "blurry": "Sum umslög virðast óskýr í aðalvalmyndinni. Veldu „Endurgera samstillt umslög“ á iPodnum og samstilltu svo.",
+    "allFine": "Öll umslög eru á iPodnum."
+   },
+   "go": "Gera umslög fyrir lög sem bætt var við handvirkt",
+   "goCount": "{n, plural, one {Gera umslög fyrir # lag sem bætt var við handvirkt} other {Gera umslög fyrir # lög sem bætt var við handvirkt}}",
+   "synced": "Samstillt lög fá umslögin sín úr tölvunni þinni.",
+   "allSynced": "Öll lög á þessum iPod eru samstillt. Umslögin þeirra koma úr tölvunni þinni."
   },
   "extcovers": {
-   "title": "Umslög fyrir lög sem bætt var við án samstillingar",
-   "text": {
-    "mac": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi Mac-tölva gerir umslög þeirra svo iPodinn þurfi þess ekki, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur.",
-    "windows": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi tölva gerir umslög þeirra svo iPodinn þurfi þess ekki, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur.",
-    "linux": "Fyrir lög sem þú afritaðir beint á iPodinn. Þessi tölva gerir umslög þeirra svo iPodinn þurfi þess ekki, líka úr PNG og stigvaxandi JPEG sem iPodinn sýnir ekki sjálfur."
-   },
    "hint": "Myndirnar koma úr lögunum sjálfum, eða úr cover.jpg eða folder.jpg við hliðina á þeim.",
-   "go": "Gera umslög",
    "stop": "Stöðva",
    "stopping": "Stöðvar…",
    "reading": "Les lögin á iPodnum…",
@@ -553,9 +560,8 @@ I18N.add("is", {
    "clashing": "{n, plural, one {# mynd var látin iPodnum eftir: hún byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.} other {# myndir voru látnar iPodnum eftir: hver byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.}}",
    "undecodable": "{n, plural, one {Ekki tókst að lesa # mynd.} other {Ekki tókst að lesa # myndir.}}",
    "eject": "Taktu hann út og umslögin birtast þegar hann hefur uppfært safnið sitt.",
-   "noSongs": "Á þessum iPod eru engin lög sem bætt var við án samstillingar.",
-   "noPictures": "Ekkert laganna sem bætt var við án samstillingar er með mynd, hvorki í laginu né við hliðina.",
-   "allKnown": "iPodinn er þegar með umslög allra laga sem bætt var við án samstillingar.",
+   "noPictures": "Ekkert laganna sem bætt var við handvirkt er með mynd, hvorki í laginu né við hliðina.",
+   "allKnown": "iPodinn er þegar með umslög allra laga sem bætt var við handvirkt.",
    "knownRest": "Hin er iPodinn þegar með.",
    "unreadable": "Ekki tókst að lesa myndir þessara laga. Ekkert var skrifað.",
    "noRoom": "Það er ekki pláss á iPodnum fyrir umslögin. Losaðu pláss og reyndu aftur. Ekkert var skrifað.",

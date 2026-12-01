@@ -529,19 +529,26 @@ I18N.add("pt-PT", {
    }
   },
   "covers": {
-   "title": "Refazer capas sincronizadas",
-   "text": "Na próxima sincronização, o computador volta a criar todas as capas, nítidas para o menu principal.",
-   "hint": "No iPod: Definições › Refazer capas sincronizadas, e depois sincronize."
+   "title": "Capas",
+   "line": {
+    "awaitingSync": "As capas ainda não foram sincronizadas. Sincronize o iPod.",
+    "waiting": "{n, plural, one {# capa ainda não foi sincronizada. Sincronize novamente.} many {# capas ainda não foram sincronizadas. Sincronize novamente.} other {# capas ainda não foram sincronizadas. Sincronize novamente.}}",
+    "cantShow": "{n, plural, one {# capa não pode ser mostrada no iPod. «Fazer capas» resolve isso.} many {# capas não podem ser mostradas no iPod. «Fazer capas» resolve isso.} other {# capas não podem ser mostradas no iPod. «Fazer capas» resolve isso.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# música não tem capa na Música. Adicione a capa na Música e sincronize.} many {# músicas não têm capa na Música. Adicione a capa na Música e sincronize.} other {# músicas não têm capa na Música. Adicione a capa na Música e sincronize.}}",
+     "windows": "{n, plural, one {# música não tem capa no iTunes. Adicione a capa no iTunes e sincronize.} many {# músicas não têm capa no iTunes. Adicione a capa no iTunes e sincronize.} other {# músicas não têm capa no iTunes. Adicione a capa no iTunes e sincronize.}}",
+     "linux": "{n, plural, one {# música não tem capa na aplicação com que sincroniza. Adicione a capa aí e sincronize.} many {# músicas não têm capa na aplicação com que sincroniza. Adicione a capa aí e sincronize.} other {# músicas não têm capa na aplicação com que sincroniza. Adicione a capa aí e sincronize.}}"
+    },
+    "blurry": "Algumas capas parecem desfocadas no menu principal. Escolha «Refazer capas sincronizadas» no iPod e sincronize.",
+    "allFine": "Todas as capas estão no iPod."
+   },
+   "go": "Fazer capas para músicas adicionadas manualmente",
+   "goCount": "{n, plural, one {Fazer capas para # música adicionada manualmente} many {Fazer capas para # músicas adicionadas manualmente} other {Fazer capas para # músicas adicionadas manualmente}}",
+   "synced": "As músicas sincronizadas recebem as capas do computador.",
+   "allSynced": "Todas as músicas deste iPod estão sincronizadas. As capas vêm do computador."
   },
   "extcovers": {
-   "title": "Capas para músicas adicionadas sem sincronizar",
-   "text": {
-    "mac": "Para as músicas que copiou para o iPod por si. Este Mac faz as capas delas para que o iPod não tenha de as fazer, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho.",
-    "windows": "Para as músicas que copiou para o iPod por si. Este PC faz as capas delas para que o iPod não tenha de as fazer, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho.",
-    "linux": "Para as músicas que copiou para o iPod por si. Este PC faz as capas delas para que o iPod não tenha de as fazer, incluindo PNG e JPEG progressivo, que o iPod não mostra sozinho."
-   },
    "hint": "As imagens vêm das próprias músicas, ou de cover.jpg ou folder.jpg ao lado delas.",
-   "go": "Fazer capas",
    "stop": "Parar",
    "stopping": "A parar…",
    "reading": "A ler as músicas do iPod…",
@@ -553,9 +560,8 @@ I18N.add("pt-PT", {
    "clashing": "{n, plural, one {# imagem ficou para o iPod: começa e acaba como outra, e o iPod confundi-las-ia.} many {# imagens ficaram para o iPod: cada uma começa e acaba como outra, e o iPod confundi-las-ia.} other {# imagens ficaram para o iPod: cada uma começa e acaba como outra, e o iPod confundi-las-ia.}}",
    "undecodable": "{n, plural, one {Não foi possível ler # imagem.} many {Não foi possível ler # imagens.} other {Não foi possível ler # imagens.}}",
    "eject": "Ejete-o e elas aparecem quando ele tiver atualizado a biblioteca.",
-   "noSongs": "Este iPod não tem músicas adicionadas sem sincronizar.",
-   "noPictures": "Nenhuma das músicas adicionadas sem sincronizar tem imagem, nem na música nem ao lado.",
-   "allKnown": "O iPod já tem as capas de todas as músicas adicionadas sem sincronizar.",
+   "noPictures": "Nenhuma das músicas adicionadas manualmente tem imagem, nem na música nem ao lado.",
+   "allKnown": "O iPod já tem as capas de todas as músicas adicionadas manualmente.",
    "knownRest": "As restantes o iPod já tem.",
    "unreadable": "Não foi possível ler as imagens destas músicas. Nada foi escrito.",
    "noRoom": "Não há espaço no iPod para as capas. Liberte espaço e tente novamente. Nada foi escrito.",

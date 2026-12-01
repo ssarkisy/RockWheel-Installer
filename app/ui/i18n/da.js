@@ -529,19 +529,26 @@ I18N.add("da", {
    }
   },
   "covers": {
-   "title": "Genopbyg synkroniserede covere",
-   "text": "Ved næste synkronisering laver computeren alle covere igen, med skarpe til hovedmenuen.",
-   "hint": "På iPod'en: Indstillinger › Genopbyg synkroniserede covere, og synkroniser så."
+   "title": "Covere",
+   "line": {
+    "awaitingSync": "Covere er ikke synkroniseret endnu. Synkroniser din iPod.",
+    "waiting": "{n, plural, one {# cover er ikke synkroniseret endnu. Synkroniser igen.} other {# covere er ikke synkroniseret endnu. Synkroniser igen.}}",
+    "cantShow": "{n, plural, one {# cover kan ikke vises på iPod'en. \"Lav covere\" retter det.} other {# covere kan ikke vises på iPod'en. \"Lav covere\" retter dem.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# sang har intet cover i Musik. Tilføj det i Musik, og synkroniser så.} other {# sange har intet cover i Musik. Tilføj det i Musik, og synkroniser så.}}",
+     "windows": "{n, plural, one {# sang har intet cover i iTunes. Tilføj det i iTunes, og synkroniser så.} other {# sange har intet cover i iTunes. Tilføj det i iTunes, og synkroniser så.}}",
+     "linux": "{n, plural, one {# sang har intet cover i den app, du synkroniserer med. Tilføj det der, og synkroniser så.} other {# sange har intet cover i den app, du synkroniserer med. Tilføj det der, og synkroniser så.}}"
+    },
+    "blurry": "Nogle covere ser slørede ud i hovedmenuen. Vælg \"Genopbyg synkroniserede covere\" på iPod'en, og synkroniser så.",
+    "allFine": "Alle covere er på iPod'en."
+   },
+   "go": "Lav covere til manuelt tilføjede sange",
+   "goCount": "{n, plural, one {Lav covere til # manuelt tilføjet sang} other {Lav covere til # manuelt tilføjede sange}}",
+   "synced": "Synkroniserede sange får deres covere fra computeren.",
+   "allSynced": "Alle sange på denne iPod er synkroniseret. Deres covere kommer fra computeren."
   },
   "extcovers": {
-   "title": "Covere til sange tilføjet uden synkronisering",
-   "text": {
-    "mac": "Til sange, du selv har kopieret over på iPod'en. Denne Mac laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
-    "windows": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise.",
-    "linux": "Til sange, du selv har kopieret over på iPod'en. Denne pc laver deres covere, så iPod'en ikke skal, også PNG og progressive JPEG, som iPod'en ikke selv kan vise."
-   },
    "hint": "Billederne kommer fra selve sangene eller fra cover.jpg eller folder.jpg ved siden af dem.",
-   "go": "Lav covere",
    "stop": "Stop",
    "stopping": "Stopper…",
    "reading": "Læser sangene på iPod'en…",
@@ -553,9 +560,8 @@ I18N.add("da", {
    "clashing": "{n, plural, one {# billede er overladt til iPod'en: det begynder og slutter som et andet, og iPod'en ville forveksle dem.} other {# billeder er overladt til iPod'en: hvert begynder og slutter som et andet, og iPod'en ville forveksle dem.}}",
    "undecodable": "{n, plural, one {# billede kunne ikke læses.} other {# billeder kunne ikke læses.}}",
    "eject": "Skub den ud, så vises de, når den har opdateret sit bibliotek.",
-   "noSongs": "Denne iPod har ingen sange tilføjet uden synkronisering.",
-   "noPictures": "Ingen af sangene tilføjet uden synkronisering har et billede, hverken i sangen eller ved siden af.",
-   "allKnown": "iPod'en har allerede coverne til alle sange tilføjet uden synkronisering.",
+   "noPictures": "Ingen af de manuelt tilføjede sange har et billede, hverken i sangen eller ved siden af.",
+   "allKnown": "iPod'en har allerede coverne til alle manuelt tilføjede sange.",
    "knownRest": "Resten har iPod'en allerede.",
    "unreadable": "Billederne i disse sange kunne ikke læses. Intet blev skrevet.",
    "noRoom": "Der er ikke plads på iPod'en til coverne. Frigør noget plads, og prøv igen. Intet blev skrevet.",

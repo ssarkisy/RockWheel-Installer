@@ -573,6 +573,9 @@ async fn eject_ipod(
             return Ok(rw_core::eject::EjectOutcome::Ejected);
         }
         let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
+        // the Covers card's reading, if one is under way, done first: its
+        // files closed
+        let _one = VOLUME_READ.lock().unwrap_or_else(|p| p.into_inner());
         Ok(rw_core::eject::eject(&disk))
     })
     .await
@@ -802,6 +805,7 @@ fn main() {
         .manage(Last::default())
         .manage(Running::default())
         .manage(covers::CoversStop::default())
+        .manage(covers::CoversSeen::default())
         .manage(BringingFolders::default())
         .manage(lastfm::SigningIn::default())
         .setup(|app| {
@@ -823,6 +827,7 @@ fn main() {
             eject_ipod,
             covers::start_covers,
             covers::stop_covers,
+            covers::covers_state,
             system_languages,
             set_texts,
             test_source,

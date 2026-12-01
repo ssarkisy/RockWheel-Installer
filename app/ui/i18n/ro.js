@@ -529,19 +529,26 @@ I18N.add("ro", {
    }
   },
   "covers": {
-   "title": "Refă copertele sincronizate",
-   "text": "La următoarea sincronizare, computerul creează din nou toate copertele, clare pentru meniul principal.",
-   "hint": "Pe iPod: Setări › Refă copertele sincronizate, apoi sincronizează."
+   "title": "Coperte",
+   "line": {
+    "awaitingSync": "Copertele nu s-au sincronizat încă. Sincronizează iPodul.",
+    "waiting": "{n, plural, one {# copertă nu s-a sincronizat încă. Sincronizează din nou.} few {# coperte nu s-au sincronizat încă. Sincronizează din nou.} other {# de coperte nu s-au sincronizat încă. Sincronizează din nou.}}",
+    "cantShow": "{n, plural, one {# copertă nu poate fi afișată pe iPod. „Fă copertele” o repară.} few {# coperte nu pot fi afișate pe iPod. „Fă copertele” le repară.} other {# de coperte nu pot fi afișate pe iPod. „Fă copertele” le repară.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# melodie nu are copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.} few {# melodii nu au copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.} other {# de melodii nu au copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.}}",
+     "windows": "{n, plural, one {# melodie nu are copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.} few {# melodii nu au copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.} other {# de melodii nu au copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.}}",
+     "linux": "{n, plural, one {# melodie nu are copertă în aplicația cu care sincronizezi. Adaug-o acolo, apoi sincronizează.} few {# melodii nu au copertă în aplicația cu care sincronizezi. Adaug-o acolo, apoi sincronizează.} other {# de melodii nu au copertă în aplicația cu care sincronizezi. Adaug-o acolo, apoi sincronizează.}}"
+    },
+    "blurry": "Unele coperte par neclare în meniul principal. Alege „Refă copertele sincronizate” pe iPod, apoi sincronizează.",
+    "allFine": "Toate copertele sunt pe iPod."
+   },
+   "go": "Fă copertele pentru melodiile adăugate manual",
+   "goCount": "{n, plural, one {Fă copertele pentru # melodie adăugată manual} few {Fă copertele pentru # melodii adăugate manual} other {Fă copertele pentru # de melodii adăugate manual}}",
+   "synced": "Melodiile sincronizate își primesc copertele de la computer.",
+   "allSynced": "Toate melodiile de pe acest iPod sunt sincronizate. Copertele lor vin de la computer."
   },
   "extcovers": {
-   "title": "Coperte pentru melodiile adăugate fără sincronizare",
-   "text": {
-    "mac": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest Mac le face copertele ca să nu trebuiască iPodul să le facă, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur.",
-    "windows": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest PC le face copertele ca să nu trebuiască iPodul să le facă, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur.",
-    "linux": "Pentru melodiile pe care le-ai copiat tu pe iPod. Acest PC le face copertele ca să nu trebuiască iPodul să le facă, inclusiv din PNG și JPEG progresiv, pe care iPodul nu le arată singur."
-   },
    "hint": "Imaginile vin din melodiile însele sau din cover.jpg ori folder.jpg de lângă ele.",
-   "go": "Fă copertele",
    "stop": "Oprește",
    "stopping": "Se oprește…",
    "reading": "Se citesc melodiile de pe iPod…",
@@ -553,9 +560,8 @@ I18N.add("ro", {
    "clashing": "{n, plural, one {# imagine a rămas pentru iPod: începe și se termină ca alta, iar iPodul le-ar încurca.} few {# imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.} other {# de imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.}}",
    "undecodable": "{n, plural, one {# imagine nu a putut fi citită.} few {# imagini nu au putut fi citite.} other {# de imagini nu au putut fi citite.}}",
    "eject": "Scoate-l, iar copertele apar după ce își actualizează biblioteca.",
-   "noSongs": "Acest iPod nu are melodii adăugate fără sincronizare.",
-   "noPictures": "Niciuna dintre melodiile adăugate fără sincronizare nu are imagine, nici în melodie, nici lângă ea.",
-   "allKnown": "iPodul are deja copertele tuturor melodiilor adăugate fără sincronizare.",
+   "noPictures": "Niciuna dintre melodiile adăugate manual nu are imagine, nici în melodie, nici lângă ea.",
+   "allKnown": "iPodul are deja copertele tuturor melodiilor adăugate manual.",
    "knownRest": "Pe celelalte iPodul le are deja.",
    "unreadable": "Imaginile acestor melodii nu au putut fi citite. Nu s-a scris nimic.",
    "noRoom": "Nu e loc pe iPod pentru coperte. Eliberează spațiu, apoi încearcă din nou. Nu s-a scris nimic.",

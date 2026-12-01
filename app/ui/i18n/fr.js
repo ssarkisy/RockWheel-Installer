@@ -529,19 +529,26 @@ I18N.add("fr", {
    }
   },
   "covers": {
-   "title": "Refaire les pochettes synchronisées",
-   "text": "À la prochaine synchronisation, l’ordinateur refait toutes les pochettes, nettes pour le menu principal.",
-   "hint": "Sur l’iPod : Réglages › Refaire les pochettes synchronisées, puis synchronisez."
+   "title": "Pochettes",
+   "line": {
+    "awaitingSync": "Les pochettes ne sont pas encore synchronisées. Synchronisez votre iPod.",
+    "waiting": "{n, plural, one {# pochette n’est pas encore synchronisée. Synchronisez à nouveau.} many {# pochettes ne sont pas encore synchronisées. Synchronisez à nouveau.} other {# pochettes ne sont pas encore synchronisées. Synchronisez à nouveau.}}",
+    "cantShow": "{n, plural, one {# pochette ne peut pas s’afficher sur l’iPod. « Faire les pochettes » la répare.} many {# pochettes ne peuvent pas s’afficher sur l’iPod. « Faire les pochettes » les répare.} other {# pochettes ne peuvent pas s’afficher sur l’iPod. « Faire les pochettes » les répare.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# morceau n’a pas de pochette dans Musique. Ajoutez-la dans Musique, puis synchronisez.} many {# morceaux n’ont pas de pochette dans Musique. Ajoutez-la dans Musique, puis synchronisez.} other {# morceaux n’ont pas de pochette dans Musique. Ajoutez-la dans Musique, puis synchronisez.}}",
+     "windows": "{n, plural, one {# morceau n’a pas de pochette dans iTunes. Ajoutez-la dans iTunes, puis synchronisez.} many {# morceaux n’ont pas de pochette dans iTunes. Ajoutez-la dans iTunes, puis synchronisez.} other {# morceaux n’ont pas de pochette dans iTunes. Ajoutez-la dans iTunes, puis synchronisez.}}",
+     "linux": "{n, plural, one {# morceau n’a pas de pochette dans l’app avec laquelle vous synchronisez. Ajoutez-la dans cette app, puis synchronisez.} many {# morceaux n’ont pas de pochette dans l’app avec laquelle vous synchronisez. Ajoutez-la dans cette app, puis synchronisez.} other {# morceaux n’ont pas de pochette dans l’app avec laquelle vous synchronisez. Ajoutez-la dans cette app, puis synchronisez.}}"
+    },
+    "blurry": "Certaines pochettes semblent floues dans le menu principal. Choisissez « Refaire les pochettes synchronisées » sur l’iPod, puis synchronisez.",
+    "allFine": "Toutes les pochettes sont sur l’iPod."
+   },
+   "go": "Faire les pochettes des morceaux ajoutés manuellement",
+   "goCount": "{n, plural, one {Faire les pochettes pour # morceau ajouté manuellement} many {Faire les pochettes pour # morceaux ajoutés manuellement} other {Faire les pochettes pour # morceaux ajoutés manuellement}}",
+   "synced": "Les morceaux synchronisés reçoivent leurs pochettes de votre ordinateur.",
+   "allSynced": "Tous les morceaux de cet iPod sont synchronisés. Leurs pochettes viennent de votre ordinateur."
   },
   "extcovers": {
-   "title": "Pochettes des morceaux ajoutés sans synchronisation",
-   "text": {
-    "mac": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce Mac fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
-    "windows": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul.",
-    "linux": "Pour les morceaux que vous avez copiés vous-même sur l’iPod. Ce PC fait leurs pochettes pour que l’iPod n’ait pas à les faire, y compris les PNG et JPEG progressifs que l’iPod n’affiche pas seul."
-   },
    "hint": "Les images viennent des morceaux eux-mêmes, ou de cover.jpg ou folder.jpg à côté d’eux.",
-   "go": "Faire les pochettes",
    "stop": "Arrêter",
    "stopping": "Arrêt…",
    "reading": "Lecture des morceaux de l’iPod…",
@@ -553,9 +560,8 @@ I18N.add("fr", {
    "clashing": "{n, plural, one {# image est laissée à l’iPod : elle commence et finit comme une autre, et l’iPod les confondrait.} many {# images sont laissées à l’iPod : chacune commence et finit comme une autre, et l’iPod les confondrait.} other {# images sont laissées à l’iPod : chacune commence et finit comme une autre, et l’iPod les confondrait.}}",
    "undecodable": "{n, plural, one {# image n’a pas pu être lue.} many {# images n’ont pas pu être lues.} other {# images n’ont pas pu être lues.}}",
    "eject": "Éjectez-le : elles apparaîtront une fois sa bibliothèque mise à jour.",
-   "noSongs": "Cet iPod n’a aucun morceau ajouté sans synchronisation.",
-   "noPictures": "Aucun des morceaux ajoutés sans synchronisation n’a d’image, ni dans le morceau ni à côté.",
-   "allKnown": "L’iPod a déjà les pochettes de tous les morceaux ajoutés sans synchronisation.",
+   "noPictures": "Aucun des morceaux ajoutés manuellement n’a d’image, ni dans le morceau ni à côté.",
+   "allKnown": "L’iPod a déjà les pochettes de tous les morceaux ajoutés manuellement.",
    "knownRest": "L’iPod a déjà les autres.",
    "unreadable": "Les images de ces morceaux n’ont pas pu être lues. Rien n’a été écrit.",
    "noRoom": "Il n’y a pas de place sur l’iPod pour les pochettes. Libérez de l’espace, puis réessayez. Rien n’a été écrit.",

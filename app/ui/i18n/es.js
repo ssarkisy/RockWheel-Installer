@@ -529,19 +529,26 @@ I18N.add("es", {
    }
   },
   "covers": {
-   "title": "Rehacer portadas sincronizadas",
-   "text": "En la próxima sincronización, el ordenador vuelve a crear todas las portadas, nítidas para el menú principal.",
-   "hint": "En el iPod: Ajustes › Rehacer portadas sincronizadas, y luego sincroniza."
+   "title": "Portadas",
+   "line": {
+    "awaitingSync": "Las portadas aún no se han sincronizado. Sincroniza tu iPod.",
+    "waiting": "{n, plural, one {# portada aún no se ha sincronizado. Vuelve a sincronizar.} many {# portadas aún no se han sincronizado. Vuelve a sincronizar.} other {# portadas aún no se han sincronizado. Vuelve a sincronizar.}}",
+    "cantShow": "{n, plural, one {# portada no se puede mostrar en el iPod. «Hacer portadas» lo arregla.} many {# portadas no se pueden mostrar en el iPod. «Hacer portadas» lo arregla.} other {# portadas no se pueden mostrar en el iPod. «Hacer portadas» lo arregla.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# canción no tiene portada en Música. Añade la portada en Música y luego sincroniza.} many {# canciones no tienen portada en Música. Añade la portada en Música y luego sincroniza.} other {# canciones no tienen portada en Música. Añade la portada en Música y luego sincroniza.}}",
+     "windows": "{n, plural, one {# canción no tiene portada en iTunes. Añade la portada en iTunes y luego sincroniza.} many {# canciones no tienen portada en iTunes. Añade la portada en iTunes y luego sincroniza.} other {# canciones no tienen portada en iTunes. Añade la portada en iTunes y luego sincroniza.}}",
+     "linux": "{n, plural, one {# canción no tiene portada en la app con la que sincronizas. Añade la portada allí y luego sincroniza.} many {# canciones no tienen portada en la app con la que sincronizas. Añade la portada allí y luego sincroniza.} other {# canciones no tienen portada en la app con la que sincronizas. Añade la portada allí y luego sincroniza.}}"
+    },
+    "blurry": "Algunas portadas se ven borrosas en el menú principal. Elige «Rehacer portadas sincronizadas» en el iPod y luego sincroniza.",
+    "allFine": "Todas las portadas están en el iPod."
+   },
+   "go": "Hacer portadas para canciones añadidas manualmente",
+   "goCount": "{n, plural, one {Hacer portadas para # canción añadida manualmente} many {Hacer portadas para # canciones añadidas manualmente} other {Hacer portadas para # canciones añadidas manualmente}}",
+   "synced": "Las canciones sincronizadas reciben sus portadas de tu ordenador.",
+   "allSynced": "Todas las canciones de este iPod están sincronizadas. Sus portadas vienen de tu ordenador."
   },
   "extcovers": {
-   "title": "Portadas para canciones añadidas sin sincronizar",
-   "text": {
-    "mac": "Para las canciones que copiaste tú al iPod. Este Mac hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
-    "windows": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo.",
-    "linux": "Para las canciones que copiaste tú al iPod. Este PC hace sus portadas para que no tenga que hacerlas el iPod, incluidas las PNG y JPEG progresivas que el iPod no muestra por sí solo."
-   },
    "hint": "Las imágenes salen de las propias canciones, o de cover.jpg o folder.jpg junto a ellas.",
-   "go": "Hacer portadas",
    "stop": "Detener",
    "stopping": "Deteniendo…",
    "reading": "Leyendo las canciones del iPod…",
@@ -553,9 +560,8 @@ I18N.add("es", {
    "clashing": "{n, plural, one {# imagen se ha dejado para el iPod: empieza y acaba como otra, y el iPod las confundiría.} many {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.} other {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.}}",
    "undecodable": "{n, plural, one {No se pudo leer # imagen.} many {No se pudieron leer # imágenes.} other {No se pudieron leer # imágenes.}}",
    "eject": "Expúlsalo y aparecerán cuando haya actualizado su biblioteca.",
-   "noSongs": "Este iPod no tiene canciones añadidas sin sincronizar.",
-   "noPictures": "Ninguna de las canciones añadidas sin sincronizar tiene imagen, ni en la canción ni a su lado.",
-   "allKnown": "El iPod ya tiene las portadas de todas las canciones añadidas sin sincronizar.",
+   "noPictures": "Ninguna de las canciones añadidas manualmente tiene imagen, ni en la canción ni a su lado.",
+   "allKnown": "El iPod ya tiene las portadas de todas las canciones añadidas manualmente.",
    "knownRest": "Las demás ya las tiene el iPod.",
    "unreadable": "No se pudieron leer las imágenes de estas canciones. No se ha escrito nada.",
    "noRoom": "No hay espacio en el iPod para las portadas. Libera espacio y vuelve a intentarlo. No se ha escrito nada.",

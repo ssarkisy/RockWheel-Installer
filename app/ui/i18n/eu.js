@@ -529,19 +529,26 @@ I18N.add("eu", {
    }
   },
   "covers": {
-   "title": "Berregin sinkronizatutako azalak",
-   "text": "Hurrengo sinkronizazioan ordenagailuak azal guztiak berriro egiten ditu, garbiak menu nagusirako.",
-   "hint": "iPodean: Aukerak › Berregin sinkronizatutako azalak, eta gero sinkronizatu."
+   "title": "Azalak",
+   "line": {
+    "awaitingSync": "Azalak ez dira oraindik sinkronizatu. Sinkronizatu iPoda.",
+    "waiting": "{n, plural, one {# azal ez da oraindik sinkronizatu. Sinkronizatu berriro.} other {# azal ez dira oraindik sinkronizatu. Sinkronizatu berriro.}}",
+    "cantShow": "{n, plural, one {# azal ezin da iPodean erakutsi. «Egin azalak» aukerak konpontzen du.} other {# azal ezin dira iPodean erakutsi. «Egin azalak» aukerak konpontzen ditu.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# abestik ez du azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.} other {# abestik ez dute azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.}}",
+     "windows": "{n, plural, one {# abestik ez du azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.} other {# abestik ez dute azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.}}",
+     "linux": "{n, plural, one {# abestik ez du azalik sinkronizatzeko erabiltzen duzun aplikazioan. Gehitu azala bertan eta sinkronizatu.} other {# abestik ez dute azalik sinkronizatzeko erabiltzen duzun aplikazioan. Gehitu azala bertan eta sinkronizatu.}}"
+    },
+    "blurry": "Azal batzuk lausoak dira menu nagusian. Aukeratu «Berregin sinkronizatutako azalak» iPodean, eta gero sinkronizatu.",
+    "allFine": "Azal guztiak iPodean daude."
+   },
+   "go": "Egin eskuz gehitutako abestien azalak",
+   "goCount": "{n, plural, one {Egin eskuz gehitutako # abestiren azalak} other {Egin eskuz gehitutako # abestiren azalak}}",
+   "synced": "Sinkronizatutako abestiek ordenagailutik jasotzen dituzte azalak.",
+   "allSynced": "iPod honetako abesti guztiak sinkronizatuta daude. Haien azalak ordenagailutik datoz."
   },
   "extcovers": {
-   "title": "Sinkronizatu gabe gehitutako abestien azalak",
-   "text": {
-    "mac": "Zuk zeuk iPodera kopiatutako abestietarako. Mac honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
-    "windows": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere.",
-    "linux": "Zuk zeuk iPodera kopiatutako abestietarako. PC honek egiten ditu haien azalak, iPodak egin behar izan ez ditzan, baita iPodak berak erakusten ez dituen PNG eta JPEG progresiboetatik ere."
-   },
    "hint": "Irudiak abestietatik bertatik ateratzen dira, edo ondoko cover.jpg edo folder.jpg fitxategietatik.",
-   "go": "Egin azalak",
    "stop": "Gelditu",
    "stopping": "Gelditzen…",
    "reading": "iPodeko abestiak irakurtzen…",
@@ -553,9 +560,8 @@ I18N.add("eu", {
    "clashing": "{n, plural, one {# irudi iPodak egiteko utzi da: beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.} other {# irudi iPodak egiteko utzi dira: bakoitza beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.}}",
    "undecodable": "{n, plural, one {Ezin izan da # irudi irakurri.} other {Ezin izan dira # irudi irakurri.}}",
    "eject": "Egotzi, eta azalak agertuko dira bere liburutegia eguneratu ondoren.",
-   "noSongs": "iPod honek ez du sinkronizatu gabe gehitutako abestirik.",
-   "noPictures": "Sinkronizatu gabe gehitutako abestietako batek ere ez du irudirik, ez barruan ez ondoan.",
-   "allKnown": "iPodak badauzka jada sinkronizatu gabe gehitutako abesti guztien azalak.",
+   "noPictures": "Eskuz gehitutako abestietako batek ere ez du irudirik, ez barruan ez ondoan.",
+   "allKnown": "iPodak badauzka jada eskuz gehitutako abesti guztien azalak.",
    "knownRest": "Gainerakoak iPodak badauzka jada.",
    "unreadable": "Ezin izan dira abesti hauen irudiak irakurri. Ez da ezer idatzi.",
    "noRoom": "Ez dago lekurik iPodean azalentzat. Egin lekua, eta saiatu berriro. Ez da ezer idatzi.",

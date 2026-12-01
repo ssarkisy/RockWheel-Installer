@@ -529,19 +529,26 @@ I18N.add("lv", {
    }
   },
   "covers": {
-   "title": "Izveidot sinhronizētos vākus no jauna",
-   "text": "Nākamajā sinhronizācijā dators visus vākus izveido no jauna, ar asiem galvenajai izvēlnei.",
-   "hint": "iPod: Iestatījumi › Izveidot sinhronizētos vākus no jauna, pēc tam sinhronizējiet."
+   "title": "Vāki",
+   "line": {
+    "awaitingSync": "Vāki vēl nav sinhronizēti. Sinhronizējiet iPod.",
+    "waiting": "{n, plural, zero {# vāki vēl nav sinhronizēti. Sinhronizējiet vēlreiz.} one {# vāks vēl nav sinhronizēts. Sinhronizējiet vēlreiz.} other {# vāki vēl nav sinhronizēti. Sinhronizējiet vēlreiz.}}",
+    "cantShow": "{n, plural, zero {# vākus nevar parādīt iPod. “Izveidot vākus” to labo.} one {# vāku nevar parādīt iPod. “Izveidot vākus” to labo.} other {# vākus nevar parādīt iPod. “Izveidot vākus” to labo.}}",
+    "noArtwork": {
+     "mac": "{n, plural, zero {# dziesmām nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.} one {# dziesmai nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.} other {# dziesmām nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.}}",
+     "windows": "{n, plural, zero {# dziesmām nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.} one {# dziesmai nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.} other {# dziesmām nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.}}",
+     "linux": "{n, plural, zero {# dziesmām nav vāka lietotnē, ar kuru sinhronizējat. Pievienojiet to tur un sinhronizējiet.} one {# dziesmai nav vāka lietotnē, ar kuru sinhronizējat. Pievienojiet to tur un sinhronizējiet.} other {# dziesmām nav vāka lietotnē, ar kuru sinhronizējat. Pievienojiet to tur un sinhronizējiet.}}"
+    },
+    "blurry": "Daži vāki galvenajā izvēlnē izskatās izplūduši. iPod izvēlieties “Izveidot sinhronizētos vākus no jauna” un sinhronizējiet.",
+    "allFine": "Visi vāki ir iPod."
+   },
+   "go": "Izveidot vākus manuāli pievienotām dziesmām",
+   "goCount": "{n, plural, zero {Izveidot vākus # manuāli pievienotām dziesmām} one {Izveidot vākus # manuāli pievienotai dziesmai} other {Izveidot vākus # manuāli pievienotām dziesmām}}",
+   "synced": "Sinhronizētās dziesmas saņem vākus no jūsu datora.",
+   "allSynced": "Visas šī iPod dziesmas ir sinhronizētas. To vāki nāk no jūsu datora."
   },
   "extcovers": {
-   "title": "Vāki dziesmām, kas pievienotas bez sinhronizācijas",
-   "text": {
-    "mac": "Dziesmām, ko pats nokopējāt uz iPod. Šis Mac dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
-    "windows": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda.",
-    "linux": "Dziesmām, ko pats nokopējāt uz iPod. Šis dators izveido to vākus, lai tas nebūtu jādara iPod, arī no PNG un progresīviem JPEG, ko iPod pats nerāda."
-   },
    "hint": "Attēli tiek ņemti no pašām dziesmām vai no blakus esošajiem cover.jpg vai folder.jpg.",
-   "go": "Izveidot vākus",
    "stop": "Apturēt",
    "stopping": "Aptur…",
    "reading": "Lasa dziesmas iPod…",
@@ -553,9 +560,8 @@ I18N.add("lv", {
    "clashing": "{n, plural, zero {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.} one {# attēls atstāts iPod: tas sākas un beidzas kā cits, un iPod tos sajauktu.} other {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.}}",
    "undecodable": "{n, plural, zero {# attēlus neizdevās nolasīt.} one {# attēlu neizdevās nolasīt.} other {# attēlus neizdevās nolasīt.}}",
    "eject": "Izņemiet to, un vāki parādīsies, kad tas būs atjauninājis savu bibliotēku.",
-   "noSongs": "Šajā iPod nav dziesmu, kas pievienotas bez sinhronizācijas.",
-   "noPictures": "Nevienai no dziesmām, kas pievienotas bez sinhronizācijas, nav attēla – ne dziesmā, ne blakus.",
-   "allKnown": "iPod jau ir visu bez sinhronizācijas pievienoto dziesmu vāki.",
+   "noPictures": "Nevienai no manuāli pievienotajām dziesmām nav attēla – ne dziesmā, ne blakus.",
+   "allKnown": "iPod jau ir visu manuāli pievienoto dziesmu vāki.",
    "knownRest": "Pārējie iPod jau ir.",
    "unreadable": "Šo dziesmu attēlus neizdevās nolasīt. Nekas netika ierakstīts.",
    "noRoom": "iPod nav vietas vākiem. Atbrīvojiet vietu un mēģiniet vēlreiz. Nekas netika ierakstīts.",

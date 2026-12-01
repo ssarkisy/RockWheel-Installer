@@ -529,19 +529,26 @@ I18N.add("en-GB", {
    }
   },
   "covers": {
-   "title": "Rebuild synced covers",
-   "text": "Your computer makes every cover again at the next sync, with sharp ones for the main menu.",
-   "hint": "On the iPod: Settings › Rebuild Synced Covers, then sync."
+   "title": "Covers",
+   "line": {
+    "awaitingSync": "Covers haven’t synced yet. Sync your iPod.",
+    "waiting": "{n, plural, one {# cover hasn’t synced yet. Sync again.} other {# covers haven’t synced yet. Sync again.}}",
+    "cantShow": "{n, plural, one {# cover can’t be shown on the iPod. Make Covers fixes it.} other {# covers can’t be shown on the iPod. Make Covers fixes them.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# song has no artwork in Music. Add it in Music, then sync.} other {# songs have no artwork in Music. Add it in Music, then sync.}}",
+     "windows": "{n, plural, one {# song has no artwork in iTunes. Add it in iTunes, then sync.} other {# songs have no artwork in iTunes. Add it in iTunes, then sync.}}",
+     "linux": "{n, plural, one {# song has no artwork in the app you sync with. Add it there, then sync.} other {# songs have no artwork in the app you sync with. Add it there, then sync.}}"
+    },
+    "blurry": "Some covers look blurry in the main menu. Choose Rebuild Synced Covers on the iPod, then sync.",
+    "allFine": "All covers are on the iPod."
+   },
+   "go": "Make Covers for Sideloaded Songs",
+   "goCount": "{n, plural, one {Make Covers for # Sideloaded Song} other {Make Covers for # Sideloaded Songs}}",
+   "synced": "Synced songs get their covers from your computer.",
+   "allSynced": "All songs on this iPod are synced. Their covers come from your computer."
   },
   "extcovers": {
-   "title": "Covers for songs added without syncing",
-   "text": {
-    "mac": "For songs you copied onto the iPod yourself. This Mac makes their covers so the iPod doesn’t have to, including PNG and progressive JPEG ones the iPod can’t show on its own.",
-    "windows": "For songs you copied onto the iPod yourself. This PC makes their covers so the iPod doesn’t have to, including PNG and progressive JPEG ones the iPod can’t show on its own.",
-    "linux": "For songs you copied onto the iPod yourself. This PC makes their covers so the iPod doesn’t have to, including PNG and progressive JPEG ones the iPod can’t show on its own."
-   },
    "hint": "Pictures come from the songs themselves, or from cover.jpg or folder.jpg beside them.",
-   "go": "Make Covers",
    "stop": "Stop",
    "stopping": "Stopping…",
    "reading": "Reading the songs on the iPod…",
@@ -553,9 +560,8 @@ I18N.add("en-GB", {
    "clashing": "{n, plural, one {# picture was left for the iPod to make: it begins and ends like another, and the iPod would mix them up.} other {# pictures were left for the iPod to make: each begins and ends like another, and the iPod would mix them up.}}",
    "undecodable": "{n, plural, one {# picture couldn’t be read.} other {# pictures couldn’t be read.}}",
    "eject": "Eject it, and they appear once it has updated its library.",
-   "noSongs": "This iPod has no songs added without syncing.",
-   "noPictures": "None of the songs added without syncing has a picture, in the song or beside it.",
-   "allKnown": "The iPod already has the covers of every song added without syncing.",
+   "noPictures": "None of the sideloaded songs has a picture, in the song or beside it.",
+   "allKnown": "The iPod already has the covers of every sideloaded song.",
    "knownRest": "The iPod already has the others.",
    "unreadable": "The pictures of these songs couldn’t be read. Nothing was written.",
    "noRoom": "There isn’t room on the iPod for the covers. Free up some space, then try again. Nothing was written.",

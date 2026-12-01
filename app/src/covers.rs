@@ -1,16 +1,76 @@
-//! Options › Covers for songs added without syncing: rw_core::covers run on
+//! Options › Covers: what the card says of the iPod (rw_core::covers::
+//! state), and Make Covers for its sideloaded songs, rw_core::covers run on
 //! the one iPod connected, as a run of its own. No install and no bringing
 //! of playlist folders meanwhile (the Running mutex), the Last.fm helper
 //! held off its log as during an install, and Stop, which ends it with
 //! nothing written. It tells the window by "covers" events.
 
-use crate::{flow, BringingFolders, Done, Running};
+use crate::{flow, BringingFolders, Done, Last, Running, VOLUME_READ};
+use rw_core::covers::state::{self as covers_state_of, CoversState};
 use rw_core::covers::{self, Progress};
+use rw_core::state::{Installed, IpodState};
 use serde::Serialize;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 use tauri::{AppHandle, Emitter, Manager, State};
+
+/// The card's last reading: of that disk's volume, with its watched files'
+/// sizes and times then
+#[derive(Default)]
+pub(crate) struct CoversSeen(Mutex<Option<Known>>);
+
+#[derive(Clone)]
+struct Known {
+    disk: String,
+    mount: PathBuf,
+    stamps: Vec<Option<(u64, SystemTime)>>,
+    state: CoversState,
+}
+
+/// What Options' Covers card says of the one iPod with RockWheel the main
+/// screen shows, None for none or for a volume that couldn't be read whole.
+/// Read again when its watched files change (a sync), or `fresh` (after
+/// Make Covers, when the window comes to the front: songs copied meanwhile);
+/// else the last reading. Never during a run or an eject, whose Running slot
+/// is taken: then the last reading of that disk. One read of the volume at
+/// a time, the window's (VOLUME_READ), which an eject waits for.
+#[tauri::command]
+pub(crate) async fn covers_state(app: AppHandle, fresh: bool) -> Result<Option<CoversState>, String> {
+    let target = {
+        let last = app.state::<Last>();
+        let seen = last.0.lock().unwrap_or_else(|p| p.into_inner());
+        match seen.as_ref().map(|s| &s.state) {
+            Some(IpodState::One { ipod, installed: Installed::RockWheel { .. } | Installed::Unfinished { .. } }) => {
+                ipod.mount_point.clone().map(|m| (ipod.disk.clone(), m))
+            }
+            _ => None,
+        }
+    };
+    let Some((disk, mount)) = target else { return Ok(None) };
+    tauri::async_runtime::spawn_blocking(move || {
+        let _one = VOLUME_READ.lock().unwrap_or_else(|p| p.into_inner());
+        let seen = app.state::<CoversSeen>();
+        let cached = seen.0.lock().unwrap_or_else(|p| p.into_inner()).clone().filter(|k| k.disk == disk && k.mount == mount);
+        if app.state::<Running>().0.lock().unwrap_or_else(|p| p.into_inner()).is_some() {
+            return cached.map(|k| k.state);
+        }
+        let Ok(stamps) = covers_state_of::stamps(&mount) else {
+            *seen.0.lock().unwrap_or_else(|p| p.into_inner()) = None;
+            return None;
+        };
+        if let Some(k) = cached.filter(|k| !fresh && k.stamps == stamps) {
+            return Some(k.state);
+        }
+        let read = covers_state_of::read(&mount, &AtomicBool::new(false)).ok();
+        *seen.0.lock().unwrap_or_else(|p| p.into_inner()) =
+            read.clone().map(|state| Known { disk, mount, stamps, state });
+        read
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
 
 /// The covers run's own Stop flag while it runs: Stop stops it and nothing
 /// else (an install keeps Running's)
@@ -26,7 +86,7 @@ pub(crate) enum CoversEvent {
     /// out as another has their size and ends, `undecodable` couldn't be
     /// read here
     Done { made: usize, left_out: usize, clashing: usize, undecodable: usize },
-    /// nothing to make: no song added without syncing (`songs` 0), none with
+    /// nothing to make: no sideloaded song (`songs` 0), none with
     /// a picture, or the iPod has them all already, the rest left out or
     /// unreadable
     Nothing { songs: usize, with_picture: usize, known: usize, clashing: usize, undecodable: usize },

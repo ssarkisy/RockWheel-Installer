@@ -200,22 +200,18 @@
         <div class="status" id="folders-status" role="status" aria-live="polite"></div>
       </div>
     </div>
-    <div class="opt">
+    <!-- Covers: what the iPod's covers need, in one line read from its
+         files, and Make Covers for its sideloaded songs (none: no button) -->
+    <div class="opt" id="covers-opt">
       <div class="txt">
         <div class="t" id="covers-title"></div>
-        <div class="s" id="covers-text"></div>
-        <div class="hint" id="covers-hint"></div>
-      </div>
-    </div>
-    <div class="opt" id="extcovers-opt">
-      <div class="txt">
-        <div class="t" id="extcovers-title"></div>
-        <div class="s" id="extcovers-text"></div>
-        <div class="hint" id="extcovers-hint"></div>
-        <div class="opt-act">
-          <button class="ghost" type="button" id="extcovers-go" aria-describedby="extcovers-status"></button>
+        <div class="s covers-line" id="covers-line" hidden></div>
+        <div class="opt-act" id="extcovers-act">
+          <button class="ghost" type="button" id="extcovers-go" aria-describedby="extcovers-text extcovers-status"></button>
           <button class="link small" type="button" id="extcovers-eject" hidden></button>
         </div>
+        <div class="s covers-under" id="extcovers-text"></div>
+        <div class="hint" id="extcovers-hint"></div>
         <div class="bar2" id="extcovers-bar" hidden><i id="extcovers-bar-fill"></i></div>
         <div class="status" id="extcovers-status" role="status" aria-live="polite"></div>
       </div>

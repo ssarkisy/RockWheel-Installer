@@ -529,19 +529,26 @@ I18N.add("et", {
    }
   },
   "covers": {
-   "title": "Loo sünkroonitud kaaned uuesti",
-   "text": "Järgmisel sünkroonimisel teeb arvuti kõik kaaned uuesti, teravad peamenüü jaoks.",
-   "hint": "iPodis: Seaded › Loo sünkroonitud kaaned uuesti, seejärel sünkrooni."
+   "title": "Kaaned",
+   "line": {
+    "awaitingSync": "Kaaned pole veel sünkroonitud. Sünkrooni oma iPod.",
+    "waiting": "{n, plural, one {# kaas pole veel sünkroonitud. Sünkrooni uuesti.} other {# kaant pole veel sünkroonitud. Sünkrooni uuesti.}}",
+    "cantShow": "{n, plural, one {# kaant ei saa iPodis näidata. „Tee kaaned” parandab selle.} other {# kaant ei saa iPodis näidata. „Tee kaaned” parandab selle.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# lool pole rakenduses Music kaant. Lisa see rakenduses Music ja sünkrooni.} other {# lool pole rakenduses Music kaant. Lisa see rakenduses Music ja sünkrooni.}}",
+     "windows": "{n, plural, one {# lool pole iTunesis kaant. Lisa see iTunesis ja sünkrooni.} other {# lool pole iTunesis kaant. Lisa see iTunesis ja sünkrooni.}}",
+     "linux": "{n, plural, one {# lool pole rakenduses, millega sünkroonid, kaant. Lisa see seal ja sünkrooni.} other {# lool pole rakenduses, millega sünkroonid, kaant. Lisa see seal ja sünkrooni.}}"
+    },
+    "blurry": "Mõni kaas paistab peamenüüs udune. Vali iPodis „Loo sünkroonitud kaaned uuesti” ja sünkrooni.",
+    "allFine": "Kõik kaaned on iPodis."
+   },
+   "go": "Tee kaaned käsitsi lisatud lugudele",
+   "goCount": "{n, plural, one {Tee kaaned # käsitsi lisatud loole} other {Tee kaaned # käsitsi lisatud loole}}",
+   "synced": "Sünkroonitud lood saavad oma kaaned sinu arvutist.",
+   "allSynced": "Kõik selle iPodi lood on sünkroonitud. Nende kaaned tulevad sinu arvutist."
   },
   "extcovers": {
-   "title": "Kaaned ilma sünkroonimata lisatud lugudele",
-   "text": {
-    "mac": "Lugudele, mille kopeerisid iPodi ise. See Mac teeb nende kaaned, et iPod ei peaks seda tegema, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita.",
-    "windows": "Lugudele, mille kopeerisid iPodi ise. See arvuti teeb nende kaaned, et iPod ei peaks seda tegema, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita.",
-    "linux": "Lugudele, mille kopeerisid iPodi ise. See arvuti teeb nende kaaned, et iPod ei peaks seda tegema, ka PNG- ja progressiivsetest JPEG-piltidest, mida iPod ise ei näita."
-   },
    "hint": "Pildid tulevad lugudest endist või nende kõrval olevatest failidest cover.jpg ja folder.jpg.",
-   "go": "Tee kaaned",
    "stop": "Peata",
    "stopping": "Peatan…",
    "reading": "Loen iPodis olevaid lugusid…",
@@ -553,9 +560,8 @@ I18N.add("et", {
    "clashing": "{n, plural, one {# pilt jäi iPodi teha: see algab ja lõpeb nagu teine ning iPod ajaks need segi.} other {# pilti jäi iPodi teha: igaüks algab ja lõpeb nagu mõni teine ning iPod ajaks need segi.}}",
    "undecodable": "{n, plural, one {# pilti ei saanud lugeda.} other {# pilti ei saanud lugeda.}}",
    "eject": "Väljuta see ja kaaned ilmuvad, kui iPod on oma kogu uuendanud.",
-   "noSongs": "Selles iPodis pole ilma sünkroonimata lisatud lugusid.",
-   "noPictures": "Ühelgi ilma sünkroonimata lisatud lool pole pilti, ei loos ega selle kõrval.",
-   "allKnown": "iPodis on juba kõigi ilma sünkroonimata lisatud lugude kaaned.",
+   "noPictures": "Ühelgi käsitsi lisatud lool pole pilti, ei loos ega selle kõrval.",
+   "allKnown": "iPodis on juba kõigi käsitsi lisatud lugude kaaned.",
    "knownRest": "Ülejäänud on iPodis juba olemas.",
    "unreadable": "Nende lugude pilte ei saanud lugeda. Midagi ei kirjutatud.",
    "noRoom": "iPodis pole kaante jaoks ruumi. Vabasta ruumi ja proovi uuesti. Midagi ei kirjutatud.",

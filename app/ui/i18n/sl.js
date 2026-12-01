@@ -529,19 +529,26 @@ I18N.add("sl", {
    }
   },
   "covers": {
-   "title": "Znova ustvari sinhronizirane ovitke",
-   "text": "Ob naslednji sinhronizaciji računalnik znova ustvari vse ovitke, ostre za glavni meni.",
-   "hint": "Na iPodu: Nastavitve › Znova ustvari sinhronizirane ovitke, nato sinhronizirajte."
+   "title": "Ovitki",
+   "line": {
+    "awaitingSync": "Ovitki še niso sinhronizirani. Sinhronizirajte iPod.",
+    "waiting": "{n, plural, one {# ovitek še ni sinhroniziran. Znova sinhronizirajte.} two {# ovitka še nista sinhronizirana. Znova sinhronizirajte.} few {# ovitki še niso sinhronizirani. Znova sinhronizirajte.} other {# ovitkov še ni sinhroniziranih. Znova sinhronizirajte.}}",
+    "cantShow": "{n, plural, one {# ovitka ni mogoče prikazati na iPodu. »Naredi ovitke« to popravi.} two {# ovitkov ni mogoče prikazati na iPodu. »Naredi ovitke« to popravi.} few {# ovitkov ni mogoče prikazati na iPodu. »Naredi ovitke« to popravi.} other {# ovitkov ni mogoče prikazati na iPodu. »Naredi ovitke« to popravi.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# skladba nima ovitka v Music. Dodajte ga v Music in sinhronizirajte.} two {# skladbi nimata ovitka v Music. Dodajte ga v Music in sinhronizirajte.} few {# skladbe nimajo ovitka v Music. Dodajte ga v Music in sinhronizirajte.} other {# skladb nima ovitka v Music. Dodajte ga v Music in sinhronizirajte.}}",
+     "windows": "{n, plural, one {# skladba nima ovitka v iTunes. Dodajte ga v iTunes in sinhronizirajte.} two {# skladbi nimata ovitka v iTunes. Dodajte ga v iTunes in sinhronizirajte.} few {# skladbe nimajo ovitka v iTunes. Dodajte ga v iTunes in sinhronizirajte.} other {# skladb nima ovitka v iTunes. Dodajte ga v iTunes in sinhronizirajte.}}",
+     "linux": "{n, plural, one {# skladba nima ovitka v aplikaciji, s katero sinhronizirate. Dodajte ga tam in sinhronizirajte.} two {# skladbi nimata ovitka v aplikaciji, s katero sinhronizirate. Dodajte ga tam in sinhronizirajte.} few {# skladbe nimajo ovitka v aplikaciji, s katero sinhronizirate. Dodajte ga tam in sinhronizirajte.} other {# skladb nima ovitka v aplikaciji, s katero sinhronizirate. Dodajte ga tam in sinhronizirajte.}}"
+    },
+    "blurry": "Nekateri ovitki so v glavnem meniju videti zamegljeni. Na iPodu izberite »Znova ustvari sinhronizirane ovitke« in sinhronizirajte.",
+    "allFine": "Vsi ovitki so na iPodu."
+   },
+   "go": "Naredi ovitke za ročno dodane skladbe",
+   "goCount": "{n, plural, one {Naredi ovitke za # ročno dodano skladbo} two {Naredi ovitke za # ročno dodani skladbi} few {Naredi ovitke za # ročno dodane skladbe} other {Naredi ovitke za # ročno dodanih skladb}}",
+   "synced": "Sinhronizirane skladbe dobijo ovitke iz vašega računalnika.",
+   "allSynced": "Vse skladbe na tem iPodu so sinhronizirane. Njihovi ovitki prihajajo iz vašega računalnika."
   },
   "extcovers": {
-   "title": "Ovitki za skladbe, dodane brez sinhronizacije",
-   "text": {
-    "mac": "Za skladbe, ki ste jih na iPod kopirali sami. Ta Mac naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
-    "windows": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže.",
-    "linux": "Za skladbe, ki ste jih na iPod kopirali sami. Ta računalnik naredi njihove ovitke, da jih iPodu ni treba, tudi iz PNG in progresivnih JPEG, ki jih iPod sam ne prikaže."
-   },
    "hint": "Slike so iz samih skladb ali iz cover.jpg ali folder.jpg poleg njih.",
-   "go": "Naredi ovitke",
    "stop": "Ustavi",
    "stopping": "Ustavljanje …",
    "reading": "Branje skladb na iPodu …",
@@ -553,9 +560,8 @@ I18N.add("sl", {
    "clashing": "{n, plural, one {# slika je prepuščena iPodu: začne in konča se kot druga in iPod bi ju zamenjal.} two {# sliki sta prepuščeni iPodu: vsaka se začne in konča kot druga in iPod bi ju zamenjal.} few {# slike so prepuščene iPodu: vsaka se začne in konča kot druga in iPod bi jih zamenjal.} other {# slik je prepuščenih iPodu: vsaka se začne in konča kot druga in iPod bi jih zamenjal.}}",
    "undecodable": "{n, plural, one {# slike ni bilo mogoče prebrati.} two {# slik ni bilo mogoče prebrati.} few {# slik ni bilo mogoče prebrati.} other {# slik ni bilo mogoče prebrati.}}",
    "eject": "Izvrzite ga in pojavili se bodo, ko bo posodobil svojo knjižnico.",
-   "noSongs": "Na tem iPodu ni skladb, dodanih brez sinhronizacije.",
-   "noPictures": "Nobena od skladb, dodanih brez sinhronizacije, nima slike, ne v skladbi ne poleg nje.",
-   "allKnown": "iPod že ima ovitke vseh skladb, dodanih brez sinhronizacije.",
+   "noPictures": "Nobena od ročno dodanih skladb nima slike, ne v skladbi ne poleg nje.",
+   "allKnown": "iPod že ima ovitke vseh ročno dodanih skladb.",
    "knownRest": "Ostale iPod že ima.",
    "unreadable": "Slik teh skladb ni bilo mogoče prebrati. Nič ni bilo zapisano.",
    "noRoom": "Na iPodu ni prostora za ovitke. Sprostite prostor in poskusite znova. Nič ni bilo zapisano.",

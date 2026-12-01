@@ -529,19 +529,26 @@ I18N.add("hr", {
    }
   },
   "covers": {
-   "title": "Ponovno izradi sinkronizirane omote",
-   "text": "Pri sljedećoj sinkronizaciji računalo ponovno izrađuje sve omote, oštre za glavni izbornik.",
-   "hint": "Na iPodu: Postavke › Ponovno izradi sinkronizirane omote, zatim sinkronizirajte."
+   "title": "Omoti",
+   "line": {
+    "awaitingSync": "Omoti još nisu sinkronizirani. Sinkronizirajte iPod.",
+    "waiting": "{n, plural, one {# omot još nije sinkroniziran. Sinkronizirajte ponovno.} few {# omota još nisu sinkronizirana. Sinkronizirajte ponovno.} other {# omota još nije sinkronizirano. Sinkronizirajte ponovno.}}",
+    "cantShow": "{n, plural, one {# omot ne može se prikazati na iPodu. „Izradi omote” to popravlja.} few {# omota ne mogu se prikazati na iPodu. „Izradi omote” to popravlja.} other {# omota ne može se prikazati na iPodu. „Izradi omote” to popravlja.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# pjesma nema omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.} few {# pjesme nemaju omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.} other {# pjesama nema omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.}}",
+     "windows": "{n, plural, one {# pjesma nema omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.} few {# pjesme nemaju omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.} other {# pjesama nema omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.}}",
+     "linux": "{n, plural, one {# pjesma nema omot u aplikaciji s kojom sinkronizirate. Dodajte ga ondje pa sinkronizirajte.} few {# pjesme nemaju omot u aplikaciji s kojom sinkronizirate. Dodajte ga ondje pa sinkronizirajte.} other {# pjesama nema omot u aplikaciji s kojom sinkronizirate. Dodajte ga ondje pa sinkronizirajte.}}"
+    },
+    "blurry": "Neki omoti izgledaju mutno u glavnom izborniku. Na iPodu odaberite „Ponovno izradi sinkronizirane omote” pa sinkronizirajte.",
+    "allFine": "Svi omoti su na iPodu."
+   },
+   "go": "Izradi omote za ručno dodane pjesme",
+   "goCount": "{n, plural, one {Izradi omote za # ručno dodanu pjesmu} few {Izradi omote za # ručno dodane pjesme} other {Izradi omote za # ručno dodanih pjesama}}",
+   "synced": "Sinkronizirane pjesme dobivaju omote s vašeg računala.",
+   "allSynced": "Sve pjesme na ovom iPodu su sinkronizirane. Njihovi omoti dolaze s vašeg računala."
   },
   "extcovers": {
-   "title": "Omoti za pjesme dodane bez sinkronizacije",
-   "text": {
-    "mac": "Za pjesme koje ste sami kopirali na iPod. Ovaj Mac izrađuje njihove omote da ih iPod ne mora, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje.",
-    "windows": "Za pjesme koje ste sami kopirali na iPod. Ovo računalo izrađuje njihove omote da ih iPod ne mora, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje.",
-    "linux": "Za pjesme koje ste sami kopirali na iPod. Ovo računalo izrađuje njihove omote da ih iPod ne mora, i iz PNG-a i progresivnih JPEG-ova koje iPod sam ne prikazuje."
-   },
    "hint": "Slike dolaze iz samih pjesama ili iz cover.jpg ili folder.jpg pokraj njih.",
-   "go": "Izradi omote",
    "stop": "Zaustavi",
    "stopping": "Zaustavljanje…",
    "reading": "Čitanje pjesama na iPodu…",
@@ -553,9 +560,8 @@ I18N.add("hr", {
    "clashing": "{n, plural, one {# slika ostavljena je iPodu: počinje i završava kao druga, a iPod bi ih zamijenio.} few {# slike ostavljene su iPodu: svaka počinje i završava kao neka druga, a iPod bi ih zamijenio.} other {# slika ostavljeno je iPodu: svaka počinje i završava kao neka druga, a iPod bi ih zamijenio.}}",
    "undecodable": "{n, plural, one {# slika nije se mogla pročitati.} few {# slike nisu se mogle pročitati.} other {# slika nije se moglo pročitati.}}",
    "eject": "Izbacite ga i pojavit će se kad ažurira svoju biblioteku.",
-   "noSongs": "Na ovom iPodu nema pjesama dodanih bez sinkronizacije.",
-   "noPictures": "Nijedna pjesma dodana bez sinkronizacije nema sliku, ni u pjesmi ni pokraj nje.",
-   "allKnown": "iPod već ima omote svih pjesama dodanih bez sinkronizacije.",
+   "noPictures": "Nijedna ručno dodana pjesma nema sliku, ni u pjesmi ni pokraj nje.",
+   "allKnown": "iPod već ima omote svih ručno dodanih pjesama.",
    "knownRest": "Ostale iPod već ima.",
    "unreadable": "Slike ovih pjesama nisu se mogle pročitati. Ništa nije zapisano.",
    "noRoom": "Na iPodu nema mjesta za omote. Oslobodite prostor pa pokušajte ponovno. Ništa nije zapisano.",

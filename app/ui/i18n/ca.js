@@ -529,19 +529,26 @@ I18N.add("ca", {
    }
   },
   "covers": {
-   "title": "Refés les caràtules sincronitzades",
-   "text": "A la propera sincronització, l’ordinador torna a crear totes les caràtules, nítides per al menú principal.",
-   "hint": "A l’iPod: Configuració › Refés les caràtules sincronitzades, i després sincronitzeu."
+   "title": "Caràtules",
+   "line": {
+    "awaitingSync": "Les caràtules encara no s’han sincronitzat. Sincronitzeu l’iPod.",
+    "waiting": "{n, plural, one {# caràtula encara no s’ha sincronitzat. Torneu a sincronitzar.} many {# caràtules encara no s’han sincronitzat. Torneu a sincronitzar.} other {# caràtules encara no s’han sincronitzat. Torneu a sincronitzar.}}",
+    "cantShow": "{n, plural, one {# caràtula no es pot mostrar a l’iPod. «Fes les caràtules» ho arregla.} many {# caràtules no es poden mostrar a l’iPod. «Fes les caràtules» ho arregla.} other {# caràtules no es poden mostrar a l’iPod. «Fes les caràtules» ho arregla.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# cançó no té caràtula a Música. Afegiu-la a Música i després sincronitzeu.} many {# cançons no tenen caràtula a Música. Afegiu-la a Música i després sincronitzeu.} other {# cançons no tenen caràtula a Música. Afegiu-la a Música i després sincronitzeu.}}",
+     "windows": "{n, plural, one {# cançó no té caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.} many {# cançons no tenen caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.} other {# cançons no tenen caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.}}",
+     "linux": "{n, plural, one {# cançó no té caràtula a l’aplicació amb què sincronitzeu. Afegiu-la allà i després sincronitzeu.} many {# cançons no tenen caràtula a l’aplicació amb què sincronitzeu. Afegiu-la allà i després sincronitzeu.} other {# cançons no tenen caràtula a l’aplicació amb què sincronitzeu. Afegiu-la allà i després sincronitzeu.}}"
+    },
+    "blurry": "Algunes caràtules es veuen borroses al menú principal. Trieu «Refés les caràtules sincronitzades» a l’iPod i després sincronitzeu.",
+    "allFine": "Totes les caràtules són a l’iPod."
+   },
+   "go": "Fes les caràtules de les cançons afegides manualment",
+   "goCount": "{n, plural, one {Fes les caràtules de # cançó afegida manualment} many {Fes les caràtules de # cançons afegides manualment} other {Fes les caràtules de # cançons afegides manualment}}",
+   "synced": "Les cançons sincronitzades reben les caràtules de l’ordinador.",
+   "allSynced": "Totes les cançons d’aquest iPod estan sincronitzades. Les seves caràtules vénen de l’ordinador."
   },
   "extcovers": {
-   "title": "Caràtules per a cançons afegides sense sincronitzar",
-   "text": {
-    "mac": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest Mac en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
-    "windows": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte.",
-    "linux": "Per a les cançons que heu copiat vosaltres mateixos a l’iPod. Aquest PC en fa les caràtules perquè no les hagi de fer l’iPod, incloses les PNG i JPEG progressives que l’iPod no mostra pel seu compte."
-   },
    "hint": "Les imatges surten de les mateixes cançons, o de cover.jpg o folder.jpg al seu costat.",
-   "go": "Fes les caràtules",
    "stop": "Atura",
    "stopping": "S’està aturant…",
    "reading": "S’estan llegint les cançons de l’iPod…",
@@ -553,9 +560,8 @@ I18N.add("ca", {
    "clashing": "{n, plural, one {# imatge s’ha deixat perquè la faci l’iPod: comença i acaba com una altra, i l’iPod les confondria.} many {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.} other {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.}}",
    "undecodable": "{n, plural, one {No s’ha pogut llegir # imatge.} many {No s’han pogut llegir # imatges.} other {No s’han pogut llegir # imatges.}}",
    "eject": "Expulseu-lo i apareixeran quan hagi actualitzat la biblioteca.",
-   "noSongs": "Aquest iPod no té cançons afegides sense sincronitzar.",
-   "noPictures": "Cap de les cançons afegides sense sincronitzar no té imatge, ni dins la cançó ni al costat.",
-   "allKnown": "L’iPod ja té les caràtules de totes les cançons afegides sense sincronitzar.",
+   "noPictures": "Cap de les cançons afegides manualment no té imatge, ni dins la cançó ni al costat.",
+   "allKnown": "L’iPod ja té les caràtules de totes les cançons afegides manualment.",
    "knownRest": "La resta, l’iPod ja les té.",
    "unreadable": "No s’han pogut llegir les imatges d’aquestes cançons. No s’ha escrit res.",
    "noRoom": "No hi ha espai a l’iPod per a les caràtules. Allibereu espai i torneu-ho a provar. No s’ha escrit res.",

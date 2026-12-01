@@ -529,19 +529,26 @@ I18N.add("nb", {
    }
   },
   "covers": {
-   "title": "Lag synkroniserte omslag på nytt",
-   "text": "Ved neste synkronisering lager datamaskinen alle omslag på nytt, med skarpe for hovedmenyen.",
-   "hint": "På iPod-en: Innstillinger › Lag synkroniserte omslag på nytt, og synkroniser så."
+   "title": "Omslag",
+   "line": {
+    "awaitingSync": "Omslagene er ikke synkronisert ennå. Synkroniser iPod-en.",
+    "waiting": "{n, plural, one {# omslag er ikke synkronisert ennå. Synkroniser på nytt.} other {# omslag er ikke synkronisert ennå. Synkroniser på nytt.}}",
+    "cantShow": "{n, plural, one {# omslag kan ikke vises på iPod-en. «Lag omslag» retter det.} other {# omslag kan ikke vises på iPod-en. «Lag omslag» retter dem.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# sang har ikke omslag i Musikk. Legg det til i Musikk, og synkroniser så.} other {# sanger har ikke omslag i Musikk. Legg det til i Musikk, og synkroniser så.}}",
+     "windows": "{n, plural, one {# sang har ikke omslag i iTunes. Legg det til i iTunes, og synkroniser så.} other {# sanger har ikke omslag i iTunes. Legg det til i iTunes, og synkroniser så.}}",
+     "linux": "{n, plural, one {# sang har ikke omslag i appen du synkroniserer med. Legg det til der, og synkroniser så.} other {# sanger har ikke omslag i appen du synkroniserer med. Legg det til der, og synkroniser så.}}"
+    },
+    "blurry": "Noen omslag ser uskarpe ut i hovedmenyen. Velg «Lag synkroniserte omslag på nytt» på iPod-en, og synkroniser så.",
+    "allFine": "Alle omslag er på iPod-en."
+   },
+   "go": "Lag omslag for sanger lagt til manuelt",
+   "goCount": "{n, plural, one {Lag omslag for # sang lagt til manuelt} other {Lag omslag for # sanger lagt til manuelt}}",
+   "synced": "Synkroniserte sanger får omslagene sine fra datamaskinen din.",
+   "allSynced": "Alle sangene på denne iPod-en er synkronisert. Omslagene deres kommer fra datamaskinen din."
   },
   "extcovers": {
-   "title": "Omslag for sanger lagt til uten synkronisering",
-   "text": {
-    "mac": "For sanger du har kopiert til iPod-en selv. Denne Macen lager omslagene deres så iPod-en slipper, også fra PNG og progressiv JPEG som iPod-en ikke viser selv.",
-    "windows": "For sanger du har kopiert til iPod-en selv. Denne PC-en lager omslagene deres så iPod-en slipper, også fra PNG og progressiv JPEG som iPod-en ikke viser selv.",
-    "linux": "For sanger du har kopiert til iPod-en selv. Denne PC-en lager omslagene deres så iPod-en slipper, også fra PNG og progressiv JPEG som iPod-en ikke viser selv."
-   },
    "hint": "Bildene hentes fra selve sangene, eller fra cover.jpg eller folder.jpg ved siden av dem.",
-   "go": "Lag omslag",
    "stop": "Stopp",
    "stopping": "Stopper …",
    "reading": "Leser sangene på iPod-en …",
@@ -553,9 +560,8 @@ I18N.add("nb", {
    "clashing": "{n, plural, one {# bilde er overlatt til iPod-en: det begynner og slutter som et annet, og iPod-en ville blandet dem.} other {# bilder er overlatt til iPod-en: hvert begynner og slutter som et annet, og iPod-en ville blandet dem.}}",
    "undecodable": "{n, plural, one {# bilde kunne ikke leses.} other {# bilder kunne ikke leses.}}",
    "eject": "Løs den ut, så vises de når den har oppdatert biblioteket sitt.",
-   "noSongs": "Denne iPod-en har ingen sanger lagt til uten synkronisering.",
-   "noPictures": "Ingen av sangene lagt til uten synkronisering har et bilde, verken i sangen eller ved siden av.",
-   "allKnown": "iPod-en har allerede omslagene til alle sanger lagt til uten synkronisering.",
+   "noPictures": "Ingen av sangene lagt til manuelt har et bilde, verken i sangen eller ved siden av.",
+   "allKnown": "iPod-en har allerede omslagene til alle sanger lagt til manuelt.",
    "knownRest": "Resten har iPod-en allerede.",
    "unreadable": "Bildene i disse sangene kunne ikke leses. Ingenting ble skrevet.",
    "noRoom": "Det er ikke plass på iPod-en til omslagene. Frigjør plass, og prøv igjen. Ingenting ble skrevet.",

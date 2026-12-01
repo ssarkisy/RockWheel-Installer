@@ -529,19 +529,26 @@ I18N.add("lt", {
    }
   },
   "covers": {
-   "title": "Perkurti sinchronizuotus viršelius",
-   "text": "Per kitą sinchronizavimą kompiuteris iš naujo sukuria visus viršelius, ryškius pagrindiniam meniu.",
-   "hint": "iPod: Nuostatos › Perkurti sinchronizuotus viršelius, tada sinchronizuokite."
+   "title": "Viršeliai",
+   "line": {
+    "awaitingSync": "Viršeliai dar nesinchronizuoti. Sinchronizuokite iPod.",
+    "waiting": "{n, plural, one {# viršelis dar nesinchronizuotas. Sinchronizuokite dar kartą.} few {# viršeliai dar nesinchronizuoti. Sinchronizuokite dar kartą.} many {# viršelio dar nesinchronizuota. Sinchronizuokite dar kartą.} other {# viršelių dar nesinchronizuota. Sinchronizuokite dar kartą.}}",
+    "cantShow": "{n, plural, one {iPod negali rodyti # viršelio. „Kurti viršelius“ tai sutvarko.} few {iPod negali rodyti # viršelių. „Kurti viršelius“ tai sutvarko.} many {iPod negali rodyti # viršelio. „Kurti viršelius“ tai sutvarko.} other {iPod negali rodyti # viršelių. „Kurti viršelius“ tai sutvarko.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# daina neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} few {# dainos neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} many {# dainos neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} other {# dainų neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.}}",
+     "windows": "{n, plural, one {# daina neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} few {# dainos neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} many {# dainos neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} other {# dainų neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.}}",
+     "linux": "{n, plural, one {# daina neturi viršelio programoje, su kuria sinchronizuojate. Pridėkite jį ten ir sinchronizuokite.} few {# dainos neturi viršelio programoje, su kuria sinchronizuojate. Pridėkite jį ten ir sinchronizuokite.} many {# dainos neturi viršelio programoje, su kuria sinchronizuojate. Pridėkite jį ten ir sinchronizuokite.} other {# dainų neturi viršelio programoje, su kuria sinchronizuojate. Pridėkite jį ten ir sinchronizuokite.}}"
+    },
+    "blurry": "Kai kurie viršeliai pagrindiniame meniu atrodo neryškūs. iPod pasirinkite „Perkurti sinchronizuotus viršelius“ ir sinchronizuokite.",
+    "allFine": "Visi viršeliai yra iPod."
+   },
+   "go": "Kurti viršelius rankiniu būdu pridėtoms dainoms",
+   "goCount": "{n, plural, one {Kurti viršelius # rankiniu būdu pridėtai dainai} few {Kurti viršelius # rankiniu būdu pridėtoms dainoms} many {Kurti viršelius # rankiniu būdu pridėtos dainos} other {Kurti viršelius # rankiniu būdu pridėtų dainų}}",
+   "synced": "Sinchronizuotos dainos viršelius gauna iš jūsų kompiuterio.",
+   "allSynced": "Visos šio iPod dainos sinchronizuotos. Jų viršeliai ateina iš jūsų kompiuterio."
   },
   "extcovers": {
-   "title": "Viršeliai be sinchronizavimo pridėtoms dainoms",
-   "text": {
-    "mac": "Dainoms, kurias į iPod nukopijavote patys. Šis „Mac“ kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
-    "windows": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo.",
-    "linux": "Dainoms, kurias į iPod nukopijavote patys. Šis kompiuteris sukuria jų viršelius, kad to nereikėtų daryti iPod, net iš PNG ir progresyvinių JPEG, kurių iPod pats nerodo."
-   },
    "hint": "Paveikslėliai imami iš pačių dainų arba iš šalia esančių cover.jpg ar folder.jpg.",
-   "go": "Kurti viršelius",
    "stop": "Stabdyti",
    "stopping": "Stabdoma…",
    "reading": "Skaitomos iPod dainos…",
@@ -553,9 +560,8 @@ I18N.add("lt", {
    "clashing": "{n, plural, one {# paveikslėlis paliktas iPod: jis prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} few {# paveikslėliai palikti iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} many {# paveikslėlio palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} other {# paveikslėlių palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.}}",
    "undecodable": "{n, plural, one {Nepavyko perskaityti # paveikslėlio.} few {Nepavyko perskaityti # paveikslėlių.} many {Nepavyko perskaityti # paveikslėlio.} other {Nepavyko perskaityti # paveikslėlių.}}",
    "eject": "Išimkite jį, ir viršeliai atsiras, kai iPod atnaujins savo biblioteką.",
-   "noSongs": "Šiame iPod nėra be sinchronizavimo pridėtų dainų.",
-   "noPictures": "Nė viena be sinchronizavimo pridėta daina neturi paveikslėlio – nei viduje, nei šalia.",
-   "allKnown": "iPod jau turi visų be sinchronizavimo pridėtų dainų viršelius.",
+   "noPictures": "Nė viena rankiniu būdu pridėta daina neturi paveikslėlio – nei viduje, nei šalia.",
+   "allKnown": "iPod jau turi visų rankiniu būdu pridėtų dainų viršelius.",
    "knownRest": "Kitus iPod jau turi.",
    "unreadable": "Nepavyko perskaityti šių dainų paveikslėlių. Niekas neįrašyta.",
    "noRoom": "iPod nėra vietos viršeliams. Atlaisvinkite vietos ir bandykite dar kartą. Niekas neįrašyta.",

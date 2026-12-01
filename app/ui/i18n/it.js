@@ -529,19 +529,26 @@ I18N.add("it", {
    }
   },
   "covers": {
-   "title": "Ricrea copertine sincronizzate",
-   "text": "Alla prossima sincronizzazione il computer ricrea tutte le copertine, nitide per il menu principale.",
-   "hint": "Sull’iPod: Impostazioni › Ricrea copertine sincronizzate, poi sincronizza."
+   "title": "Copertine",
+   "line": {
+    "awaitingSync": "Le copertine non sono ancora sincronizzate. Sincronizza l’iPod.",
+    "waiting": "{n, plural, one {# copertina non è ancora sincronizzata. Sincronizza di nuovo.} many {# copertine non sono ancora sincronizzate. Sincronizza di nuovo.} other {# copertine non sono ancora sincronizzate. Sincronizza di nuovo.}}",
+    "cantShow": "{n, plural, one {# copertina non si può mostrare sull’iPod. «Crea copertine» la sistema.} many {# copertine non si possono mostrare sull’iPod. «Crea copertine» le sistema.} other {# copertine non si possono mostrare sull’iPod. «Crea copertine» le sistema.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# brano non ha la copertina in Musica. Aggiungila in Musica, poi sincronizza.} many {# brani non hanno la copertina in Musica. Aggiungila in Musica, poi sincronizza.} other {# brani non hanno la copertina in Musica. Aggiungila in Musica, poi sincronizza.}}",
+     "windows": "{n, plural, one {# brano non ha la copertina in iTunes. Aggiungila in iTunes, poi sincronizza.} many {# brani non hanno la copertina in iTunes. Aggiungila in iTunes, poi sincronizza.} other {# brani non hanno la copertina in iTunes. Aggiungila in iTunes, poi sincronizza.}}",
+     "linux": "{n, plural, one {# brano non ha la copertina nell’app con cui sincronizzi. Aggiungila lì, poi sincronizza.} many {# brani non hanno la copertina nell’app con cui sincronizzi. Aggiungila lì, poi sincronizza.} other {# brani non hanno la copertina nell’app con cui sincronizzi. Aggiungila lì, poi sincronizza.}}"
+    },
+    "blurry": "Alcune copertine sembrano sfocate nel menu principale. Scegli «Ricrea copertine sincronizzate» sull’iPod, poi sincronizza.",
+    "allFine": "Tutte le copertine sono sull’iPod."
+   },
+   "go": "Crea copertine per brani aggiunti manualmente",
+   "goCount": "{n, plural, one {Crea copertine per # brano aggiunto manualmente} many {Crea copertine per # brani aggiunti manualmente} other {Crea copertine per # brani aggiunti manualmente}}",
+   "synced": "I brani sincronizzati ricevono le copertine dal tuo computer.",
+   "allSynced": "Tutti i brani di questo iPod sono sincronizzati. Le loro copertine arrivano dal tuo computer."
   },
   "extcovers": {
-   "title": "Copertine per brani aggiunti senza sincronizzare",
-   "text": {
-    "mac": "Per i brani che hai copiato tu sull’iPod. Questo Mac ne crea le copertine perché non debba farlo l’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra.",
-    "windows": "Per i brani che hai copiato tu sull’iPod. Questo PC ne crea le copertine perché non debba farlo l’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra.",
-    "linux": "Per i brani che hai copiato tu sull’iPod. Questo PC ne crea le copertine perché non debba farlo l’iPod, anche da PNG e JPEG progressivi che l’iPod da solo non mostra."
-   },
    "hint": "Le immagini vengono dai brani stessi, o da cover.jpg o folder.jpg accanto a loro.",
-   "go": "Crea copertine",
    "stop": "Interrompi",
    "stopping": "Interruzione…",
    "reading": "Lettura dei brani sull’iPod…",
@@ -553,9 +560,8 @@ I18N.add("it", {
    "clashing": "{n, plural, one {# immagine è lasciata all’iPod: inizia e finisce come un’altra, e l’iPod le confonderebbe.} many {# immagini sono lasciate all’iPod: ognuna inizia e finisce come un’altra, e l’iPod le confonderebbe.} other {# immagini sono lasciate all’iPod: ognuna inizia e finisce come un’altra, e l’iPod le confonderebbe.}}",
    "undecodable": "{n, plural, one {Non è stato possibile leggere # immagine.} many {Non è stato possibile leggere # immagini.} other {Non è stato possibile leggere # immagini.}}",
    "eject": "Espellilo e compariranno quando avrà aggiornato la libreria.",
-   "noSongs": "Su questo iPod non ci sono brani aggiunti senza sincronizzare.",
-   "noPictures": "Nessuno dei brani aggiunti senza sincronizzare ha un’immagine, né nel brano né accanto.",
-   "allKnown": "L’iPod ha già le copertine di tutti i brani aggiunti senza sincronizzare.",
+   "noPictures": "Nessuno dei brani aggiunti manualmente ha un’immagine, né nel brano né accanto.",
+   "allKnown": "L’iPod ha già le copertine di tutti i brani aggiunti manualmente.",
    "knownRest": "Le altre l’iPod le ha già.",
    "unreadable": "Non è stato possibile leggere le immagini di questi brani. Non è stato scritto nulla.",
    "noRoom": "Sull’iPod non c’è spazio per le copertine. Libera spazio, poi riprova. Non è stato scritto nulla.",

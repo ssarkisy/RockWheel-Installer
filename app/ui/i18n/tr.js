@@ -529,19 +529,26 @@ I18N.add("tr", {
    }
   },
   "covers": {
-   "title": "Eşzamanlı Kapakları Yenile",
-   "text": "Sonraki eşzamanlamada bilgisayar tüm kapakları yeniden yapar, ana menü için net olanlarıyla.",
-   "hint": "iPod'da: Ayarlar › Eşzamanlı Kapakları Yenile, sonra eşzamanlayın."
+   "title": "Kapaklar",
+   "line": {
+    "awaitingSync": "Kapaklar henüz eşzamanlanmadı. iPod'unuzu eşzamanlayın.",
+    "waiting": "{n, plural, one {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.} other {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.}}",
+    "cantShow": "{n, plural, one {# kapak iPod'da gösterilemiyor. “Kapakları Yap” bunu düzeltir.} other {# kapak iPod'da gösterilemiyor. “Kapakları Yap” bunu düzeltir.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.} other {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.}}",
+     "windows": "{n, plural, one {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.} other {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.}}",
+     "linux": "{n, plural, one {# şarkının eşzamanlamada kullandığınız uygulamada kapağı yok. Kapağı orada ekleyin, sonra eşzamanlayın.} other {# şarkının eşzamanlamada kullandığınız uygulamada kapağı yok. Kapağı orada ekleyin, sonra eşzamanlayın.}}"
+    },
+    "blurry": "Bazı kapaklar ana menüde bulanık görünüyor. iPod'da “Eşzamanlı Kapakları Yenile” öğesini seçin, sonra eşzamanlayın.",
+    "allFine": "Tüm kapaklar iPod'da."
+   },
+   "go": "Elle Eklenen Şarkıların Kapaklarını Yap",
+   "goCount": "{n, plural, one {Elle Eklenen # Şarkının Kapaklarını Yap} other {Elle Eklenen # Şarkının Kapaklarını Yap}}",
+   "synced": "Eşzamanlanan şarkılar kapaklarını bilgisayarınızdan alır.",
+   "allSynced": "Bu iPod'daki tüm şarkılar eşzamanlanmış. Kapakları bilgisayarınızdan gelir."
   },
   "extcovers": {
-   "title": "Eşzamanlamadan eklenen şarkıların kapakları",
-   "text": {
-    "mac": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu Mac yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
-    "windows": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de.",
-    "linux": "iPod'a kendiniz kopyaladığınız şarkılar için. iPod'un uğraşmaması için kapaklarını bu bilgisayar yapar; iPod'un kendi başına gösteremediği PNG ve aşamalı JPEG görüntülerden de."
-   },
    "hint": "Görüntüler şarkıların kendisinden ya da yanlarındaki cover.jpg veya folder.jpg dosyasından alınır.",
-   "go": "Kapakları Yap",
    "stop": "Durdur",
    "stopping": "Durduruluyor…",
    "reading": "iPod'daki şarkılar okunuyor…",
@@ -553,9 +560,8 @@ I18N.add("tr", {
    "clashing": "{n, plural, one {# görüntü iPod'a bırakıldı: başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.} other {# görüntü iPod'a bırakıldı: her birinin başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.}}",
    "undecodable": "{n, plural, one {# görüntü okunamadı.} other {# görüntü okunamadı.}}",
    "eject": "Çıkarın; iPod arşivini güncelleyince kapaklar görünür.",
-   "noSongs": "Bu iPod'da eşzamanlamadan eklenmiş şarkı yok.",
-   "noPictures": "Eşzamanlamadan eklenen şarkıların hiçbirinde, ne içinde ne yanında, görüntü yok.",
-   "allKnown": "iPod'da eşzamanlamadan eklenen tüm şarkıların kapakları zaten var.",
+   "noPictures": "Elle eklenen şarkıların hiçbirinde, ne içinde ne yanında, görüntü yok.",
+   "allKnown": "iPod'da elle eklenen tüm şarkıların kapakları zaten var.",
    "knownRest": "Diğerleri iPod'da zaten var.",
    "unreadable": "Bu şarkıların görüntüleri okunamadı. Hiçbir şey yazılmadı.",
    "noRoom": "iPod'da kapaklar için yer yok. Biraz yer açın, sonra yeniden deneyin. Hiçbir şey yazılmadı.",

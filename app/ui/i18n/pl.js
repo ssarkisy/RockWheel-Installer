@@ -529,19 +529,26 @@ I18N.add("pl", {
    }
   },
   "covers": {
-   "title": "Odbuduj zsynchronizowane okładki",
-   "text": "Przy następnej synchronizacji komputer tworzy wszystkie okładki od nowa, z ostrymi dla menu głównego.",
-   "hint": "Na iPodzie: Ustawienia › Odbuduj zsynchronizowane okładki, a potem zsynchronizuj."
+   "title": "Okładki",
+   "line": {
+    "awaitingSync": "Okładki nie są jeszcze zsynchronizowane. Zsynchronizuj iPoda.",
+    "waiting": "{n, plural, one {# okładka nie jest jeszcze zsynchronizowana. Zsynchronizuj ponownie.} few {# okładki nie są jeszcze zsynchronizowane. Zsynchronizuj ponownie.} many {# okładek nie jest jeszcze zsynchronizowanych. Zsynchronizuj ponownie.} other {Okładki jeszcze niezsynchronizowane: #. Zsynchronizuj ponownie.}}",
+    "cantShow": "{n, plural, one {iPod nie może pokazać # okładki. Naprawi to „Zrób okładki”.} few {iPod nie może pokazać # okładek. Naprawi to „Zrób okładki”.} many {iPod nie może pokazać # okładek. Naprawi to „Zrób okładki”.} other {iPod nie może pokazać # okładki. Naprawi to „Zrób okładki”.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# utwór nie ma okładki w Muzyce. Dodaj ją w Muzyce, a potem zsynchronizuj.} few {# utwory nie mają okładki w Muzyce. Dodaj ją w Muzyce, a potem zsynchronizuj.} many {# utworów nie ma okładki w Muzyce. Dodaj ją w Muzyce, a potem zsynchronizuj.} other {# utworu nie ma okładki w Muzyce. Dodaj ją w Muzyce, a potem zsynchronizuj.}}",
+     "windows": "{n, plural, one {# utwór nie ma okładki w iTunes. Dodaj ją w iTunes, a potem zsynchronizuj.} few {# utwory nie mają okładki w iTunes. Dodaj ją w iTunes, a potem zsynchronizuj.} many {# utworów nie ma okładki w iTunes. Dodaj ją w iTunes, a potem zsynchronizuj.} other {# utworu nie ma okładki w iTunes. Dodaj ją w iTunes, a potem zsynchronizuj.}}",
+     "linux": "{n, plural, one {# utwór nie ma okładki w aplikacji, z którą synchronizujesz. Dodaj ją tam, a potem zsynchronizuj.} few {# utwory nie mają okładki w aplikacji, z którą synchronizujesz. Dodaj ją tam, a potem zsynchronizuj.} many {# utworów nie ma okładki w aplikacji, z którą synchronizujesz. Dodaj ją tam, a potem zsynchronizuj.} other {# utworu nie ma okładki w aplikacji, z którą synchronizujesz. Dodaj ją tam, a potem zsynchronizuj.}}"
+    },
+    "blurry": "Niektóre okładki wyglądają na rozmyte w menu głównym. Wybierz na iPodzie „Odbuduj zsynchronizowane okładki”, a potem zsynchronizuj.",
+    "allFine": "Wszystkie okładki są na iPodzie."
+   },
+   "go": "Zrób okładki dla utworów dodanych ręcznie",
+   "goCount": "{n, plural, one {Zrób okładki dla # utworu dodanego ręcznie} few {Zrób okładki dla # utworów dodanych ręcznie} many {Zrób okładki dla # utworów dodanych ręcznie} other {Zrób okładki dla # utworu dodanego ręcznie}}",
+   "synced": "Zsynchronizowane utwory dostają okładki z komputera.",
+   "allSynced": "Wszystkie utwory na tym iPodzie są zsynchronizowane. Ich okładki pochodzą z komputera."
   },
   "extcovers": {
-   "title": "Okładki utworów dodanych bez synchronizacji",
-   "text": {
-    "mac": "Dla utworów skopiowanych na iPoda samodzielnie. Ten Mac robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
-    "windows": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje.",
-    "linux": "Dla utworów skopiowanych na iPoda samodzielnie. Ten komputer robi ich okładki, żeby nie musiał tego robić iPod, także z PNG i progresywnych JPEG, których iPod sam nie pokazuje."
-   },
    "hint": "Obrazy pochodzą z samych utworów albo z plików cover.jpg lub folder.jpg obok nich.",
-   "go": "Zrób okładki",
    "stop": "Zatrzymaj",
    "stopping": "Zatrzymywanie…",
    "reading": "Odczytywanie utworów na iPodzie…",
@@ -553,9 +560,8 @@ I18N.add("pl", {
    "clashing": "{n, plural, one {# obraz zostawiono iPodowi: zaczyna się i kończy jak inny, a iPod by je pomylił.} few {# obrazy zostawiono iPodowi: każdy zaczyna się i kończy jak inny, a iPod by je pomylił.} many {# obrazów zostawiono iPodowi: każdy zaczyna się i kończy jak inny, a iPod by je pomylił.} other {# obrazu zostawiono iPodowi: każdy zaczyna się i kończy jak inny, a iPod by je pomylił.}}",
    "undecodable": "{n, plural, one {Nie udało się odczytać # obrazu.} few {Nie udało się odczytać # obrazów.} many {Nie udało się odczytać # obrazów.} other {Nie udało się odczytać # obrazu.}}",
    "eject": "Wysuń go, a pojawią się, gdy zaktualizuje swoją bibliotekę.",
-   "noSongs": "Na tym iPodzie nie ma utworów dodanych bez synchronizacji.",
-   "noPictures": "Żaden z utworów dodanych bez synchronizacji nie ma obrazu – ani w utworze, ani obok niego.",
-   "allKnown": "iPod ma już okładki wszystkich utworów dodanych bez synchronizacji.",
+   "noPictures": "Żaden z utworów dodanych ręcznie nie ma obrazu – ani w utworze, ani obok niego.",
+   "allKnown": "iPod ma już okładki wszystkich utworów dodanych ręcznie.",
    "knownRest": "Pozostałe iPod już ma.",
    "unreadable": "Nie udało się odczytać obrazów tych utworów. Nic nie zostało zapisane.",
    "noRoom": "Na iPodzie nie ma miejsca na okładki. Zwolnij trochę miejsca i spróbuj ponownie. Nic nie zostało zapisane.",

@@ -1,7 +1,7 @@
 // The window: the main screen (the iPod's state, polled; the latest release,
 // once when the window opens; Check iPod), the Options column (the extra games
-// for the next run, playlist folders, the covers hint, covers for songs added
-// without syncing, Install from a Folder…), and an install or update told by
+// for the next run, playlist folders, the iPod's covers and Make Covers for its
+// sideloaded songs, Install from a Folder…), and an install or update told by
 // the backend's "install" events:
 // progress, done, an error with its report, or the Full Disk Access screen.
 // Every text comes from the language's catalog (i18n.js), as S.
@@ -25,10 +25,15 @@ let note = ""; // a one-time line under the versions, by its key ("cancelledNote
 // window until a run takes it to the iPod, or another iPod is connected
 let games = null; // { key, on }
 let bringing = false; // playlist folders are being read and written
-// covers for songs added without syncing are being made: their last progress,
+// Make Covers is making the sideloaded songs' covers: its last progress,
 // and whether Stop was asked
 let covering = null; // { progress, stopping }
 let coversAnswer = null; // the last run's end, for a change of language
+// The Covers card's reading of the iPod shown: { key, state } (state null:
+// not read whole), and whether one is under way, with a fresh one asked
+let coversSeen = null;
+let coversReading = false;
+let coversAgain = false;
 let ejecting = false; // the iPod is being ejected: nothing polls or writes
 let appUpdate = null; // { version }: a newer app, from the launch's check
 let appUpdating = null; // the app's update under way: { pct }, or "installing"
@@ -491,6 +496,7 @@ async function refresh(reread) {
     });
     setPlatform(v.platform);
     if (!run && !ejecting) render(v);
+    readCovers(false);
   } catch (e) {
     deviceCard(null);
     // Linux without udisks2: the app can't find the iPod at all
@@ -761,10 +767,6 @@ function renderOptions() {
 
   renderLastfm();
 
-  setText("covers-title", o.covers.title);
-  setText("covers-text", o.covers.text);
-  setText("covers-hint", o.covers.hint);
-
   renderExtCovers(hasRockWheel);
 
   // the language: automatic (the system's), or one by its own name
@@ -883,6 +885,7 @@ function forgetOptionsAnswers() {
     show("folders-open", false);
   }
   if (!covering) coversAnswer = null;
+  coversSeen = null;
   show("folders-eject", false);
   show("extcovers-eject", false);
 }
@@ -910,18 +913,94 @@ async function bringFolders() {
 
 let foldersAnswer = null; // the last Bring Over's answer, for a change of language
 
-// ---------------------------------------------------------------- covers for
-// songs added without syncing: made on the computer, taken by the iPod at its
-// next Updating Library (rw_core::covers), a run of their own
+// ---------------------------------------------------------------- covers:
+// the iPod's in one line, read from its files (rw_core::covers::state); and
+// Make Covers for its sideloaded songs, made on the computer and taken by the
+// iPod at its next Updating Library (rw_core::covers), a run of its own
+
+// The card's reading of the iPod shown, with RockWheel: again when its files
+// change (the backend compares them at each poll) or `fresh`. Not while
+// anything else reads or writes the iPod.
+async function readCovers(fresh) {
+  const st = optionsIpod();
+  const key = st && ["rockwheel", "unfinished"].includes(st.installed.kind) ? ipodKey(st) : null;
+  if (!key) {
+    if (coversSeen) {
+      coversSeen = null;
+      renderOptions();
+    }
+    return;
+  }
+  if (coversReading) {
+    coversAgain = coversAgain || fresh;
+    return;
+  }
+  if (busy || run || covering || ejecting || ejectAsked) return;
+  coversReading = true;
+  let state = null;
+  try {
+    state = (await invoke("covers_state", { fresh: !!fresh })) || null;
+  } catch {
+    state = null;
+  }
+  coversReading = false;
+  // still the iPod it was read for
+  const now = optionsIpod();
+  if (now && ipodKey(now) === key) {
+    coversSeen = { key, state };
+    renderOptions();
+  }
+  if (coversAgain) {
+    coversAgain = false;
+    readCovers(true);
+  }
+}
+
+// The line for the card's state, with its look: something to do, or all there
+function coversLine(s) {
+  const l = S.options.covers.line;
+  switch (s.kind) {
+    case "awaiting_sync":
+      return [l.awaitingSync, "warn"];
+    case "waiting":
+      return [l.waiting(s.n), "warn"];
+    case "cant_show":
+      return [l.cantShow(s.n), "warn"];
+    case "no_artwork":
+      return [val(l.noArtwork, s.n), ""];
+    case "blurry":
+      return [l.blurry, ""];
+    case "all_fine":
+      return [l.allFine, "ok"];
+    default:
+      // no song at all: nothing to say
+      return null;
+  }
+}
 
 function renderExtCovers(hasRockWheel) {
+  const o = S.options.covers;
   const c = S.options.extcovers;
-  setText("extcovers-title", c.title);
-  setText("extcovers-text", per(c.text));
-  setText("extcovers-hint", c.hint);
+  setText("covers-title", o.title);
+  const st = optionsIpod();
+  const seen = coversSeen && st && coversSeen.key === ipodKey(st) ? coversSeen.state : null;
+  const said = seen && seen.status ? coversLine(seen.status) : null;
+  const line = $("covers-line");
+  line.hidden = !said;
+  line.className = said && said[1] ? `s covers-line ${said[1]}` : "s covers-line";
+  line.textContent = said ? said[0] : "";
+  // Make Covers for the sideloaded songs found; none found, no button, and
+  // where the covers come from (an iPod of no song at all: no claim)
+  const n = seen ? seen.sideloaded : null;
+  const button = !!covering || n !== 0;
+  const empty = !!seen && !!seen.status && seen.status.kind === "empty";
+  setText("extcovers-text", button || empty ? o.synced : o.allSynced);
+  setText("extcovers-hint", button ? c.hint : "");
+  show("extcovers-hint", button);
   const go = $("extcovers-go");
   const p = covering && covering.progress;
-  go.textContent = covering ? c.stop : c.go;
+  show("extcovers-go", button);
+  go.textContent = covering ? c.stop : n ? o.goCount(n) : o.go;
   // Stop can't take effect once the file is being written
   go.disabled = covering ? covering.stopping || (!!p && p.phase === "writing") : busy || bringing || !!run || ejecting || !!appUpdating || !hasRockWheel;
   const bar = $("extcovers-bar");
@@ -930,14 +1009,15 @@ function renderExtCovers(hasRockWheel) {
   const status = $("extcovers-status");
   status.title = "";
   // after covers were made, the iPod can be ejected from here
-  show("extcovers-eject", !covering && !!coversAnswer && coversAnswer.kind === "done");
+  const eject = !covering && !!coversAnswer && coversAnswer.kind === "done";
+  show("extcovers-eject", eject);
+  show("extcovers-act", button || eject);
   if (covering) {
     status.className = "status";
     status.textContent = covering.stopping ? c.stopping : coversProgress(p);
   } else if (coversAnswer) {
     coversStatus(coversAnswer);
   } else {
-    const st = optionsIpod();
     status.className = "status";
     status.textContent = st && !hasRockWheel ? c.needsRockWheel : "";
   }
@@ -964,7 +1044,8 @@ function coversStatus(res) {
     cls = "status ok";
     text = [c.done(res.made), ...(res.left_out ? [c.leftOut(res.left_out)] : []), ...aside, c.eject].join(" ");
   } else if (res.kind === "nothing") {
-    if (!res.songs) text = c.noSongs;
+    // none sideloaded after all: the card says where the covers come from
+    if (!res.songs) text = "";
     else if (!res.with_picture) text = c.noPictures;
     else if (aside.length) text = [...aside, ...(res.known ? [c.knownRest] : [])].join(" ");
     else text = res.known ? c.allKnown : c.unreadable;
@@ -1019,6 +1100,8 @@ function onCovers(e) {
   }
   renderOptions();
   if (view) render(view);
+  // what the iPod has now: the app's covers waiting for it, or no songs
+  if (e.kind !== "progress") readCovers(true);
 }
 
 function foldersStatus(res) {
@@ -1883,4 +1966,6 @@ setInterval(() => {
 }, POLL_MS);
 window.addEventListener("focus", () => {
   if (!busy && !run) refresh(false);
+  // songs may have been copied onto the iPod meanwhile
+  readCovers(true);
 });

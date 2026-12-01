@@ -529,19 +529,26 @@ I18N.add("tl", {
    }
   },
   "covers": {
-   "title": "Gawing muli ang naka-sync na pabalat",
-   "text": "Sa susunod na sync, gagawin muli ng computer ang lahat ng pabalat, malinaw para sa pangunahing menu.",
-   "hint": "Sa iPod: Mga Setting › Gawing Muli ang Naka-sync na Pabalat, saka mag-sync."
+   "title": "Mga pabalat",
+   "line": {
+    "awaitingSync": "Hindi pa naka-sync ang mga pabalat. I-sync ang iyong iPod.",
+    "waiting": "{n, plural, one {# pabalat ang hindi pa naka-sync. Mag-sync muli.} other {# pabalat ang hindi pa naka-sync. Mag-sync muli.}}",
+    "cantShow": "{n, plural, one {# pabalat ang hindi maipakita sa iPod. Inaayos ito ng Gumawa ng pabalat.} other {# pabalat ang hindi maipakita sa iPod. Inaayos ito ng Gumawa ng pabalat.}}",
+    "noArtwork": {
+     "mac": "{n, plural, one {# kanta ang walang pabalat sa Music. Idagdag ito sa Music, saka mag-sync.} other {# kanta ang walang pabalat sa Music. Idagdag ito sa Music, saka mag-sync.}}",
+     "windows": "{n, plural, one {# kanta ang walang pabalat sa iTunes. Idagdag ito sa iTunes, saka mag-sync.} other {# kanta ang walang pabalat sa iTunes. Idagdag ito sa iTunes, saka mag-sync.}}",
+     "linux": "{n, plural, one {# kanta ang walang pabalat sa app na ginagamit mo sa pag-sync. Idagdag ito roon, saka mag-sync.} other {# kanta ang walang pabalat sa app na ginagamit mo sa pag-sync. Idagdag ito roon, saka mag-sync.}}"
+    },
+    "blurry": "Malabo ang ilang pabalat sa pangunahing menu. Piliin ang Gawing Muli ang Naka-sync na Pabalat sa iPod, saka mag-sync.",
+    "allFine": "Nasa iPod ang lahat ng pabalat."
+   },
+   "go": "Gumawa ng pabalat para sa mga kantang idinagdag nang mano-mano",
+   "goCount": "{n, plural, one {Gumawa ng pabalat para sa # kantang idinagdag nang mano-mano} other {Gumawa ng pabalat para sa # kantang idinagdag nang mano-mano}}",
+   "synced": "Kinukuha ng mga naka-sync na kanta ang kanilang pabalat mula sa iyong computer.",
+   "allSynced": "Naka-sync ang lahat ng kanta sa iPod na ito. Galing sa iyong computer ang kanilang pabalat."
   },
   "extcovers": {
-   "title": "Mga pabalat para sa mga kantang idinagdag nang walang sync",
-   "text": {
-    "mac": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng Mac na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
-    "windows": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa.",
-    "linux": "Para sa mga kantang ikaw mismo ang kumopya sa iPod. Gagawin ng PC na ito ang mga pabalat nila para hindi na kailangang gawin ng iPod, pati mula sa PNG at progressive JPEG na hindi maipakita ng iPod nang mag-isa."
-   },
    "hint": "Galing ang mga larawan sa mga kanta mismo, o sa cover.jpg o folder.jpg na katabi nila.",
-   "go": "Gumawa ng pabalat",
    "stop": "Itigil",
    "stopping": "Itinitigil…",
    "reading": "Binabasa ang mga kanta sa iPod…",
@@ -553,9 +560,8 @@ I18N.add("tl", {
    "clashing": "{n, plural, one {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ito gaya ng iba, at mapagpapalit ng iPod ang mga ito.} other {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ang bawat isa gaya ng iba, at mapagpapalit ng iPod ang mga ito.}}",
    "undecodable": "{n, plural, one {Hindi mabasa ang # larawan.} other {Hindi mabasa ang # larawan.}}",
    "eject": "I-eject ito, at lalabas ang mga ito kapag na-update na nito ang library.",
-   "noSongs": "Walang kantang idinagdag nang walang sync sa iPod na ito.",
-   "noPictures": "Wala sa mga kantang idinagdag nang walang sync ang may larawan, sa kanta man o katabi nito.",
-   "allKnown": "Nasa iPod na ang mga pabalat ng lahat ng kantang idinagdag nang walang sync.",
+   "noPictures": "Wala sa mga kantang idinagdag nang mano-mano ang may larawan, sa kanta man o katabi nito.",
+   "allKnown": "Nasa iPod na ang mga pabalat ng lahat ng kantang idinagdag nang mano-mano.",
    "knownRest": "Nasa iPod na ang iba.",
    "unreadable": "Hindi mabasa ang mga larawan ng mga kantang ito. Walang isinulat.",
    "noRoom": "Walang espasyo sa iPod para sa mga pabalat. Magbakante ng espasyo, saka subukan ulit. Walang isinulat.",
