@@ -21,7 +21,50 @@ use tauri::{AppHandle, Emitter, Manager, State};
 #[derive(Default)]
 pub(crate) struct CoversSeen {
     known: Mutex<Option<Known>>,
-    reading: Mutex<Option<Arc<AtomicBool>>>,
+    reading: Reading,
+}
+
+/// The Stop of the reading under way, if one is
+#[derive(Default)]
+struct Reading(Mutex<Option<Arc<AtomicBool>>>);
+
+impl Reading {
+    fn slot(&self) -> std::sync::MutexGuard<'_, Option<Arc<AtomicBool>>> {
+        self.0.lock().unwrap_or_else(|p| p.into_inner())
+    }
+
+    /// A reading's Stop, put in place before `busy` is asked: a run takes
+    /// its slot first and then stops the reading (stop_reading()), so one
+    /// that starts meanwhile is either seen here or stops this one. None,
+    /// and nothing in place, while busy.
+    fn begin(&self, busy: impl FnOnce() -> bool) -> Option<Arc<AtomicBool>> {
+        let stop = Arc::new(AtomicBool::new(false));
+        *self.slot() = Some(stop.clone());
+        if busy() {
+            self.end();
+            return None;
+        }
+        Some(stop)
+    }
+
+    fn stop(&self) {
+        if let Some(stop) = &*self.slot() {
+            stop.store(true, Ordering::SeqCst);
+        }
+    }
+
+    fn end(&self) {
+        *self.slot() = None;
+    }
+}
+
+/// The reading's Stop taken away however the reading ends
+struct Ended<'a>(&'a Reading);
+
+impl Drop for Ended<'_> {
+    fn drop(&mut self) {
+        self.0.end();
+    }
 }
 
 #[derive(Clone)]
@@ -42,9 +85,7 @@ struct Known {
 /// Covers, Bring Over or an eject is starting. Its last reading stays.
 pub(crate) fn stop_reading(app: &AppHandle) {
     if let Some(seen) = app.try_state::<CoversSeen>() {
-        if let Some(stop) = &*seen.reading.lock().unwrap_or_else(|p| p.into_inner()) {
-            stop.store(true, Ordering::SeqCst);
-        }
+        seen.reading.stop();
     }
 }
 
@@ -75,11 +116,14 @@ pub(crate) async fn covers_state(app: AppHandle, fresh: bool) -> Result<Option<C
         let seen = app.state::<CoversSeen>();
         let lock = || seen.known.lock().unwrap_or_else(|p| p.into_inner());
         let cached = lock().clone().filter(|k| k.disk == disk && k.mount == mount);
-        let busy = app.state::<Running>().0.lock().unwrap_or_else(|p| p.into_inner()).is_some()
-            || app.state::<BringingFolders>().0.load(Ordering::SeqCst);
-        if busy {
+        let busy = || {
+            app.state::<Running>().0.lock().unwrap_or_else(|p| p.into_inner()).is_some()
+                || app.state::<BringingFolders>().0.load(Ordering::SeqCst)
+        };
+        let Some(stop) = seen.reading.begin(busy) else {
             return cached.and_then(|k| k.state);
-        }
+        };
+        let _ended = Ended(&seen.reading);
         let Ok(stamps) = covers_state_of::stamps(&mount) else {
             *lock() = None;
             return None;
@@ -93,10 +137,7 @@ pub(crate) async fn covers_state(app: AppHandle, fresh: bool) -> Result<Option<C
                 return k.state.clone();
             }
         }
-        let stop = Arc::new(AtomicBool::new(false));
-        *seen.reading.lock().unwrap_or_else(|p| p.into_inner()) = Some(stop.clone());
         let read = covers_state_of::read(&mount, &stop);
-        *seen.reading.lock().unwrap_or_else(|p| p.into_inner()) = None;
         // stopped for a run: the last reading stays, and the next poll after
         // it reads again if the files changed
         if stop.load(Ordering::SeqCst) {
@@ -311,6 +352,35 @@ mod tests {
         assert_eq!(io_code("read", &denied, Some(12)), old);
         assert_eq!(io_code("read", &other, Some(12)), "read");
         assert_eq!(io_code("write", &other, Some(15)), "write");
+    }
+
+    /// Review 1, R1: a run that starts while a reading begins either is
+    /// seen by it or stops it; a reading doesn't start while one runs
+    #[test]
+    fn a_run_starting_as_a_reading_begins_stops_it() {
+        let r = Reading::default();
+        // busy: no reading, and no Stop left in place
+        assert!(r.begin(|| true).is_none());
+        assert!(r.slot().is_none());
+        // a run taking its slot right after the busy check stops the reading
+        let stop = r.begin(|| false).unwrap();
+        assert!(!stop.load(Ordering::SeqCst));
+        r.stop();
+        assert!(stop.load(Ordering::SeqCst));
+        r.end();
+        // a run taking its slot while busy is being asked: its stop_reading()
+        // comes after, and finds this reading's Stop in place
+        let stop = r.begin(|| {
+            r.stop();
+            false
+        });
+        assert!(stop.is_some_and(|s| s.load(Ordering::SeqCst)));
+        r.end();
+        // ended: a later run's stop touches nothing
+        let stop = r.begin(|| false).unwrap();
+        drop(Ended(&r));
+        r.stop();
+        assert!(!stop.load(Ordering::SeqCst));
     }
 
     #[test]
