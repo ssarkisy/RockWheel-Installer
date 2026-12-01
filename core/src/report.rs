@@ -86,7 +86,7 @@ pub fn os_name(os_release: &str) -> Option<String> {
     Some(name)
 }
 
-/// "SteamOS (Linux 6.5.0-valve22-1-neptune, x86_64)"
+/// "SteamOS 3.9.5, build 20261023.100 (Linux 7.2.7-valve2-2-neptune-72-g31504582a073, x86_64)"
 pub fn linux_system(os: &str, kernel: &str, arch: &str) -> String {
     let kernel: String = kernel.chars().filter(|c| !c.is_control()).take(60).collect();
     if kernel.is_empty() {

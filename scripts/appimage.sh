@@ -56,8 +56,10 @@ fetch() { # url sha256 file
 fetch "$RUNTIME_URL" "$RUNTIME_SHA256" runtime-x86_64
 fetch "$TOOL_URL" "$TOOL_SHA256" appimagetool-x86_64.AppImage
 
-# --- 1. the system's OpenSSL, not a copy
+# --- 1. the system's OpenSSL, not a copy, nor linuxdeploy's copy of its
+# package's notice
 rm -f "$appdir"/usr/lib/libssl.so* "$appdir"/usr/lib/libcrypto.so*
+rm -rf "$appdir/usr/share/doc/libssl3"
 if find "$appdir" -name 'libssl.so*' -o -name 'libcrypto.so*' | grep -q .; then
   echo "appimage.sh: OpenSSL is still in the AppDir" >&2
   exit 1

@@ -312,7 +312,8 @@ install it (the AppImage is also Linux's update), and for the updater:
 
   from the three files and their `.sig` (the Windows setup's and the
   AppImage's signed with `cargo xtask updater-sign <file>` on the owner's
-  Mac; the AppImage comes from CI), with the workspace's version. The
+  Mac; the AppImage is built on Ubuntu 22.04, "The Linux AppImage" above),
+  with the workspace's version. The
   AppImage's key is `linux-x86_64`: there is no ARM Linux build of the app.
 
 An update of the app alone replaces those five files on the current latest
