@@ -517,8 +517,14 @@ fn a_volume_read_whole() {
     let f = fs::File::create(root.join("iPod_Control/Artwork/F1024_1.ithmb")).unwrap();
     f.set_len(2 * 153600).unwrap();
     assert_eq!(read_as(&root, Some(Model::Video), &stop).unwrap().status, Some(Status::Waiting { n: 1 }));
+    // the frames' files are watched: one that grows is a change
+    let was = stamps(&root).unwrap();
+    assert!(was.iter().any(|(n, _, _)| n == "iPod_Control/Artwork/F1029_1.ithmb"), "{was:?}");
     fs::File::options().write(true).open(root.join("iPod_Control/Artwork/F1029_1.ithmb")).unwrap().set_len(160000).unwrap();
+    assert_ne!(stamps(&root).unwrap(), was);
     assert_eq!(read_as(&root, Some(Model::Video), &stop).unwrap().status, Some(Status::AllFine));
+    // a reading asked to stop ends with nothing
+    assert_eq!(read_as(&root, Some(Model::Video), &AtomicBool::new(true)).unwrap_err().kind(), std::io::ErrorKind::Interrupted);
     // Rebuild: the artwork aside, none since
     fs::rename(root.join("iPod_Control/Artwork"), root.join("iPod_Control/Artwork.set-aside")).unwrap();
     assert_eq!(read_as(&root, Some(Model::Video), &stop).unwrap().status, Some(Status::AwaitingSync));

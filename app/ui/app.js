@@ -30,10 +30,12 @@ let bringing = false; // playlist folders are being read and written
 let covering = null; // { progress, stopping }
 let coversAnswer = null; // the last run's end, for a change of language
 // The Covers card's reading of the iPod shown: { key, state } (state null:
-// not read whole), and whether one is under way, with a fresh one asked
+// not read whole); whether one is under way, with a fresh one asked after
+// it; and a fresh one asked while none could start
 let coversSeen = null;
 let coversReading = false;
 let coversAgain = false;
+let coversFresh = false;
 let ejecting = false; // the iPod is being ejected: nothing polls or writes
 let appUpdate = null; // { version }: a newer app, from the launch's check
 let appUpdating = null; // the app's update under way: { pct }, or "installing"
@@ -907,9 +909,13 @@ let foldersAnswer = null; // the last Bring Over's answer, for a change of langu
 // Make Covers for its sideloaded songs, made on the computer and taken by the
 // iPod at its next Updating Library (rw_core::covers), a run of its own
 
-// The card's reading of the iPod shown, with RockWheel: again when its files
-// change (the backend compares them at each poll) or `fresh`. Not while
-// anything else reads or writes the iPod.
+// The card's reading of the iPod shown, with RockWheel, asked at each poll:
+// the backend reads again once its files have changed and settled, and at
+// once when fresh (the first reading of an iPod, not one kept from when it
+// was connected before; after Make Covers; the window come to the front).
+// None starts while anything else reads or writes the iPod (Check iPod, an
+// install, Make Covers, Bring Over, an eject): a fresh one asked then waits
+// for the next poll.
 async function readCovers(fresh) {
   const st = optionsIpod();
   const key = st && ["rockwheel", "unfinished"].includes(st.installed.kind) ? ipodKey(st) : null;
@@ -920,15 +926,20 @@ async function readCovers(fresh) {
     }
     return;
   }
+  const want = !!fresh || coversFresh || !coversSeen || coversSeen.key !== key;
   if (coversReading) {
-    coversAgain = coversAgain || fresh;
+    coversAgain = coversAgain || want;
     return;
   }
-  if (busy || run || covering || ejecting || ejectAsked) return;
+  if (busy || run || covering || bringing || ejecting || ejectAsked) {
+    coversFresh = coversFresh || want;
+    return;
+  }
+  coversFresh = false;
   coversReading = true;
   let state = null;
   try {
-    state = (await invoke("covers_state", { fresh: !!fresh })) || null;
+    state = (await invoke("covers_state", { fresh: want })) || null;
   } catch {
     state = null;
   }
@@ -1089,8 +1100,12 @@ function onCovers(e) {
   }
   renderOptions();
   if (view) render(view);
-  // what the iPod has now: the app's covers waiting for it, or no songs
-  if (e.kind !== "progress") readCovers(true);
+  // what the iPod has now (the app's covers waiting for it, or no songs):
+  // the iPod's state read again, then the card's, fresh
+  if (e.kind !== "progress") {
+    coversFresh = true;
+    refresh(true);
+  }
 }
 
 function foldersStatus(res) {

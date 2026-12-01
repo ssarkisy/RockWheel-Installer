@@ -530,6 +530,8 @@ fn start_install(
         }
         *r = Some(stop.clone());
     }
+    // the Covers card's reading, if one is under way, ends
+    covers::stop_reading(&app);
     let hwnd = window_handle(&app);
     std::thread::spawn(move || {
         // cleared however the run ends; a panic only in a debug build, since
@@ -565,6 +567,7 @@ async fn eject_ipod(
         }
         *r = Some(Arc::new(AtomicBool::new(false)));
     }
+    covers::stop_reading(&app);
     let res = tauri::async_runtime::spawn_blocking(move || -> Result<rw_core::eject::EjectOutcome, String> {
         if !find_ipods()?.iter().any(|d| d.disk == disk) {
             return Err("not_connected".into());
@@ -573,8 +576,8 @@ async fn eject_ipod(
             return Ok(rw_core::eject::EjectOutcome::Ejected);
         }
         let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
-        // the Covers card's reading, if one is under way, done first: its
-        // files closed
+        // the Covers card's reading, if one is under way, ended first (at its
+        // next file or folder): its files closed
         let _one = VOLUME_READ.lock().unwrap_or_else(|p| p.into_inner());
         Ok(rw_core::eject::eject(&disk))
     })
@@ -711,6 +714,7 @@ async fn bring_folders(
             return Err("already bringing playlist folders over".into());
         }
     }
+    covers::stop_reading(&app);
     // Windows: read-folders.ps1 beside the app, in Program Files
     let resources = app.path().resource_dir().ok();
     let res = tauri::async_runtime::spawn_blocking(move || bring_folders_now(resources.as_deref())).await;

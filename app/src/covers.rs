@@ -6,36 +6,57 @@
 //! nothing written. It tells the window by "covers" events.
 
 use crate::{flow, BringingFolders, Done, Last, Running, VOLUME_READ};
-use rw_core::covers::state::{self as covers_state_of, CoversState};
+use rw_core::covers::state::{self as covers_state_of, CoversState, Stamps};
 use rw_core::covers::{self, Progress};
 use rw_core::state::{Installed, IpodState};
 use serde::Serialize;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager, State};
 
-/// The card's last reading: of that disk's volume, with its watched files'
-/// sizes and times then
+/// The card's last reading of that disk's volume, with its watched files'
+/// sizes and times then; and the Stop of a reading under way
 #[derive(Default)]
-pub(crate) struct CoversSeen(Mutex<Option<Known>>);
+pub(crate) struct CoversSeen {
+    known: Mutex<Option<Known>>,
+    reading: Mutex<Option<Arc<AtomicBool>>>,
+}
 
 #[derive(Clone)]
 struct Known {
     disk: String,
     mount: PathBuf,
-    stamps: Vec<Option<(u64, SystemTime)>>,
-    state: CoversState,
+    stamps: Stamps,
+    /// None: that reading failed, and isn't tried again while the files
+    /// stay as they were
+    state: Option<CoversState>,
+    /// the files as the last poll found them, changed since the reading: it
+    /// is read again once they stay so for a poll, as a sync writes them for
+    /// minutes
+    settling: Option<Stamps>,
+}
+
+/// A reading under way stops at its next file or folder: an install, Make
+/// Covers, Bring Over or an eject is starting. Its last reading stays.
+pub(crate) fn stop_reading(app: &AppHandle) {
+    if let Some(seen) = app.try_state::<CoversSeen>() {
+        if let Some(stop) = &*seen.reading.lock().unwrap_or_else(|p| p.into_inner()) {
+            stop.store(true, Ordering::SeqCst);
+        }
+    }
 }
 
 /// What Options' Covers card says of the one iPod with RockWheel the main
 /// screen shows, None for none or for a volume that couldn't be read whole.
-/// Read again when its watched files change (a sync), or `fresh` (after
-/// Make Covers, when the window comes to the front: songs copied meanwhile);
-/// else the last reading. Never during a run or an eject, whose Running slot
-/// is taken: then the last reading of that disk. One read of the volume at
-/// a time, the window's (VOLUME_READ), which an eject waits for.
+/// The last reading while the watched files stay as they were, a failed one
+/// too; read again once they have changed and then stayed so for a poll (a
+/// sync), or at once when `fresh` (another iPod, after Make Covers, the
+/// window come to the front: songs copied meanwhile). None is started during
+/// an install, Make Covers, Bring Over or an eject, which stop one under way
+/// (stop_reading()): the last reading of that disk then. One read of the
+/// volume at a time, the window's (VOLUME_READ), which an eject waits for.
 #[tauri::command]
 pub(crate) async fn covers_state(app: AppHandle, fresh: bool) -> Result<Option<CoversState>, String> {
     let target = {
@@ -52,21 +73,38 @@ pub(crate) async fn covers_state(app: AppHandle, fresh: bool) -> Result<Option<C
     tauri::async_runtime::spawn_blocking(move || {
         let _one = VOLUME_READ.lock().unwrap_or_else(|p| p.into_inner());
         let seen = app.state::<CoversSeen>();
-        let cached = seen.0.lock().unwrap_or_else(|p| p.into_inner()).clone().filter(|k| k.disk == disk && k.mount == mount);
-        if app.state::<Running>().0.lock().unwrap_or_else(|p| p.into_inner()).is_some() {
-            return cached.map(|k| k.state);
+        let lock = || seen.known.lock().unwrap_or_else(|p| p.into_inner());
+        let cached = lock().clone().filter(|k| k.disk == disk && k.mount == mount);
+        let busy = app.state::<Running>().0.lock().unwrap_or_else(|p| p.into_inner()).is_some()
+            || app.state::<BringingFolders>().0.load(Ordering::SeqCst);
+        if busy {
+            return cached.and_then(|k| k.state);
         }
         let Ok(stamps) = covers_state_of::stamps(&mount) else {
-            *seen.0.lock().unwrap_or_else(|p| p.into_inner()) = None;
+            *lock() = None;
             return None;
         };
-        if let Some(k) = cached.filter(|k| !fresh && k.stamps == stamps) {
-            return Some(k.state);
+        if let Some(k) = cached.as_ref().filter(|_| !fresh) {
+            if k.stamps == stamps {
+                return k.state.clone();
+            }
+            if k.settling.as_ref() != Some(&stamps) {
+                *lock() = Some(Known { settling: Some(stamps), ..k.clone() });
+                return k.state.clone();
+            }
         }
-        let read = covers_state_of::read(&mount, &AtomicBool::new(false)).ok();
-        *seen.0.lock().unwrap_or_else(|p| p.into_inner()) =
-            read.clone().map(|state| Known { disk, mount, stamps, state });
-        read
+        let stop = Arc::new(AtomicBool::new(false));
+        *seen.reading.lock().unwrap_or_else(|p| p.into_inner()) = Some(stop.clone());
+        let read = covers_state_of::read(&mount, &stop);
+        *seen.reading.lock().unwrap_or_else(|p| p.into_inner()) = None;
+        // stopped for a run: the last reading stays, and the next poll after
+        // it reads again if the files changed
+        if stop.load(Ordering::SeqCst) {
+            return cached.and_then(|k| k.state);
+        }
+        let state = read.ok();
+        *lock() = Some(Known { disk, mount, stamps, state: state.clone(), settling: None });
+        state
     })
     .await
     .map_err(|e| e.to_string())
@@ -119,15 +157,20 @@ pub(crate) fn start_covers(
         *r = Some(stop.clone());
         *mine.0.lock().unwrap() = Some(stop.clone());
     }
+    stop_reading(&app);
     std::thread::spawn(move || {
-        // the run's end however it ends: no run, the volume read again
-        let _done = Done(app.clone());
-        let _mine = Forget(app.clone());
-        // the Last.fm helper doesn't send while the iPod is being written
-        let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
-        let end = make(&stop, &mut |p| {
-            let _ = app.emit("covers", CoversEvent::Progress(p));
-        });
+        let end = {
+            // the run's end however it ends: no run, the volume read again
+            let _done = Done(app.clone());
+            let _mine = Forget(app.clone());
+            // the Last.fm helper doesn't send while the iPod is being written
+            let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
+            make(&stop, &mut |p| {
+                let _ = app.emit("covers", CoversEvent::Progress(p));
+            })
+        };
+        // told once the run's slot is free, so that the window's reading of
+        // what the iPod has now isn't refused as during the run
         let _ = app.emit("covers", end);
     });
     Ok(())

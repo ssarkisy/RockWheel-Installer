@@ -27,6 +27,7 @@ use std::collections::{HashMap, HashSet};
 use std::io::{self, Read};
 use std::path::Path;
 use std::sync::atomic::AtomicBool;
+use std::time::SystemTime;
 
 pub const ITUNESDB: &str = "iPod_Control/iTunes/iTunesDB";
 pub const ARTWORKDB: &str = "iPod_Control/Artwork/ArtworkDB";
@@ -37,8 +38,9 @@ pub const ASIDE_DB: &str = "iPod_Control/Artwork.set-aside/ArtworkDB";
 pub const COVERS_SONGS: &str = ".rockbox/covers_songs.dat";
 pub const COVERS_INDEX: &str = ".rockbox/covers.dat";
 pub const SYSINFO_EXTENDED: &str = crate::sysinfo::SYSINFO_EXTENDED;
-/// The files whose change asks for another reading, besides the songs
-/// outside Finder's folder: the window compares their sizes and times
+/// The files whose change asks for another reading, besides the frames'
+/// files (stamps()) and the songs outside Finder's folder: the window
+/// compares their sizes and times
 pub const WATCHED: [&str; 7] = [
     ITUNESDB,
     ARTWORKDB,
@@ -218,7 +220,8 @@ pub fn tracks(data: &[u8]) -> Option<Vec<Track>> {
         return None;
     }
     let mut pos = next_record(list, le32(p, 4), list_end);
-    let mut out = Vec::with_capacity(listed as usize);
+    // a damaged count reserves no more than the file could hold
+    let mut out = Vec::with_capacity((listed as usize).min(data.len() / 12));
     for _ in 0..listed {
         let Some(p) = b.record(pos, b"mhit", 12) else { break };
         let next = record_end(pos, p, list_end);
@@ -614,8 +617,8 @@ pub fn status(aside: bool, s: &Synced, cant_show: usize, sideloaded: usize, menu
 // ---------------------------------------------------------------- the songs'
 // record
 
-/// covers_table.h's reasons a song's picture isn't shown that the app's
-/// covers mend: a PNG, a progressive JPEG
+/// itunesdb.h's enum itunesdb_cover_reason, a song's picture not shown
+/// that the app's covers mend: a PNG, a progressive JPEG
 const COVER_PNG: u32 = 1;
 const COVER_PROGRESSIVE: u32 = 2;
 /// itunesdb.c SONG_STALE: its file changed since
@@ -692,8 +695,10 @@ pub fn inbox_sums(d: &[u8]) -> Option<HashSet<(u32, u32, u32)>> {
 }
 
 /// The Video's description lists the main menu's frame (1024) among its
-/// covers' formats, or the iPod gives the firmware's own, which does
-/// (synced_covers.c): then a sync after Rebuild writes it
+/// covers' formats (synced_covers.c adds it to the file on the disk), or
+/// there's no file and the iPod gives the firmware's built-in one, which
+/// lists it (usbstack/ipod_sysinfo_5g.h): then a sync after Rebuild writes
+/// it
 pub fn lists_menu_frame(description: Option<&[u8]>) -> bool {
     let Some(d) = description else { return true };
     let Ok(text) = std::str::from_utf8(d) else { return false };
@@ -705,9 +710,9 @@ pub fn lists_menu_frame(description: Option<&[u8]>) -> bool {
 
 // ---------------------------------------------------------------- the volume
 
-/// A file of the volume whole, as the user, not through a link: None if
-/// there's none (or it's a folder, or larger than any real one), an error
-/// if it can't be read
+/// A file of the volume whole, as the user (not through a link on Unix,
+/// O_NOFOLLOW; FAT on Windows has none): None if there's none (or it's a
+/// folder, or larger than any real one), an error if it can't be read
 fn read_file(path: &Path) -> io::Result<Option<Vec<u8>>> {
     let mut o = std::fs::OpenOptions::new();
     o.read(true);
@@ -729,22 +734,59 @@ fn read_file(path: &Path) -> io::Result<Option<Vec<u8>>> {
         return Ok(None);
     }
     let mut out = Vec::with_capacity(m.len() as usize);
-    f.read_to_end(&mut out)?;
-    Ok(Some(out))
+    // not past the most, should it grow as it's read
+    (&mut f).take(MAX_FILE + 1).read_to_end(&mut out)?;
+    Ok((out.len() as u64 <= MAX_FILE).then_some(out))
 }
 
-/// A file's size and time, None for none
-fn stamp(path: &Path) -> io::Result<Option<(u64, std::time::SystemTime)>> {
-    match std::fs::symlink_metadata(path) {
-        Ok(m) => Ok(Some((m.len(), m.modified()?))),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
-        Err(e) => Err(e),
+/// The watched files there are, each with its size and time
+pub type Stamps = Vec<(String, u64, SystemTime)>;
+
+/// The watched files' sizes and times, and the frames' files' in
+/// iPod_Control/Artwork, for the window to tell a change by: a sync lists
+/// the frames in ArtworkDB before it writes them, and a count of covers to
+/// come changes as those files grow
+pub fn stamps(root: &Path) -> io::Result<Stamps> {
+    let mut out = Stamps::new();
+    let mut add = |name: String, path: &Path| -> io::Result<()> {
+        match std::fs::symlink_metadata(path) {
+            Ok(m) => out.push((name, m.len(), m.modified()?)),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+            Err(e) => return Err(e),
+        }
+        Ok(())
+    };
+    for f in WATCHED {
+        add(f.to_string(), &root.join(f))?;
     }
+    let dir = root.join(ARTWORK_DIR);
+    let rd = match std::fs::read_dir(&dir) {
+        Ok(rd) => rd,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(out),
+        Err(e) => return Err(e),
+    };
+    let mut frames: Vec<String> = Vec::new();
+    for e in rd {
+        let name = e?.file_name().to_string_lossy().into_owned();
+        let lower = name.to_ascii_lowercase();
+        if lower.starts_with('f') && lower.ends_with(".ithmb") {
+            frames.push(name);
+        }
+    }
+    frames.sort();
+    for name in frames {
+        add(format!("{ARTWORK_DIR}/{name}"), &dir.join(&name))?;
+    }
+    Ok(out)
 }
 
-/// The watched files' sizes and times, for the window to tell a change by
-pub fn stamps(root: &Path) -> io::Result<Vec<Option<(u64, std::time::SystemTime)>>> {
-    WATCHED.iter().map(|f| stamp(&root.join(f))).collect()
+/// Stopped: a run or an eject asked it to end
+fn stopped(stop: &AtomicBool) -> io::Result<()> {
+    if stop.load(std::sync::atomic::Ordering::Relaxed) {
+        Err(io::Error::new(io::ErrorKind::Interrupted, "stopped"))
+    } else {
+        Ok(())
+    }
 }
 
 /// The covers' state of the iPod mounted at `root` (or a folder standing
@@ -756,6 +798,7 @@ pub fn read(root: &Path, stop: &AtomicBool) -> io::Result<CoversState> {
 /// `read()` for that model
 pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Result<CoversState> {
     let before = stamps(root)?;
+    stopped(stop)?;
     let tracks = match read_file(&root.join(ITUNESDB))? {
         Some(d) => tracks(&d),
         // never synced: no synced song
@@ -783,6 +826,7 @@ pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Resu
             }
         })
     };
+    stopped(stop)?;
     let images = match read_file(&root.join(ARTWORKDB))? {
         Some(d) => images(&d, screen, &mut ithmb),
         None => None,
@@ -790,6 +834,7 @@ pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Resu
     if let Some(e) = failed {
         return Err(e);
     }
+    stopped(stop)?;
     let synced_paths: HashSet<u64> = tracks.iter().flatten().filter_map(|t| t.path).collect();
     let inbox = read_file(&root.join(".rockbox").join(super::inbox::INBOX))?.and_then(|d| inbox_sums(&d));
     let cant = match read_file(&root.join(COVERS_SONGS))? {
@@ -799,6 +844,7 @@ pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Resu
     let sideloaded = match super::songs(root, stop) {
         Ok(list) => list.len(),
         Err(super::Error::Read(e)) => return Err(e),
+        Err(super::Error::Stopped) => return Err(io::Error::new(io::ErrorKind::Interrupted, "stopped")),
         Err(e) => return Err(io::Error::other(e.to_string())),
     };
     let menu_frame = model == Some(Model::Video) && lists_menu_frame(read_file(&root.join(SYSINFO_EXTENDED))?.as_deref());
