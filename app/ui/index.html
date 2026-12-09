@@ -76,6 +76,7 @@
   <button class="btn" type="button" id="go" hidden></button>
   <div class="row">
     <button class="link" type="button" id="check"></button>
+    <button class="link" type="button" id="send-logs" hidden></button>
   </div>
   <div class="foot"><span id="foot-left"></span><span><span id="foot-right"></span><span id="app-update" hidden><span id="app-update-text"></span><span id="app-update-act"> · <button class="link small" type="button" id="app-update-go"></button></span><details id="app-update-why" class="foot-why" hidden><summary id="app-update-why-label"></summary><span id="app-update-error" class="code"></span></details></span> · <button class="link small" type="button" id="about-open"></button></span></div>
   </div>
@@ -216,6 +217,18 @@
         <div class="status" id="extcovers-status" role="status" aria-live="polite"></div>
       </div>
     </div>
+    <!-- Damaged files: what the iPod's logs and its list name, in one line,
+         and the report; a RockWheel iPod's only -->
+    <div class="opt" id="damaged-opt" hidden>
+      <div class="txt">
+        <div class="t" id="damaged-title"></div>
+        <div class="s dmg-line" id="damaged-line"></div>
+        <div class="opt-act" id="damaged-act">
+          <button class="ghost" type="button" id="damaged-review"></button>
+        </div>
+        <div class="s dmg-under" id="damaged-under"></div>
+      </div>
+    </div>
     <div class="opt" id="lastfm-opt">
       <div class="txt">
         <div class="t" id="lastfm-title"></div>
@@ -279,6 +292,88 @@
     <div class="actions">
       <button class="ghost" type="button" id="ahead-keep"></button>
       <button class="small-btn" type="button" id="ahead-aside"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Send Logs: the files that go, names left out or not, a note, the text
+     itself; then email or GitHub -->
+<div class="scrim" id="logs" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="logs-title">
+    <h3 id="logs-title"></h3>
+    <div class="sheet-scroll">
+      <p class="sub" id="logs-sub"></p>
+      <div class="files" id="logs-files" hidden></div>
+      <div class="sw-row" id="logs-hide-row" hidden>
+        <div>
+          <div class="t" id="logs-hide-label"></div>
+          <div class="s" id="logs-hide-text"></div>
+          <div class="s" id="logs-hide-car"></div>
+          <div class="s" id="logs-hide-github"></div>
+        </div>
+        <button class="sw" type="button" role="switch" aria-checked="true" id="logs-hide" aria-labelledby="logs-hide-label" aria-describedby="logs-hide-text"></button>
+      </div>
+      <div class="note-field" id="logs-note-field" hidden>
+        <label for="logs-note" id="logs-note-label"></label>
+        <textarea id="logs-note" maxlength="4000" spellcheck="true" aria-describedby="logs-note-public"></textarea>
+        <div class="s" id="logs-note-public"></div>
+      </div>
+      <details class="preview" id="logs-preview" hidden>
+        <summary id="logs-preview-label"></summary>
+        <div class="tabs" id="logs-tabs"></div>
+        <pre id="logs-text"></pre>
+        <div class="legend" id="logs-legend"></div>
+      </details>
+      <p class="status" id="logs-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="ways" id="logs-ways"></p>
+    <div class="actions">
+      <button class="ghost" type="button" id="logs-cancel"></button>
+      <span class="grow"></span>
+      <button class="ghost" type="button" id="logs-github"></button>
+      <button class="small-btn" type="button" id="logs-email"></button>
+    </div>
+  </div>
+</div>
+
+<!-- After Send Logs: the zip in Downloads, and what is left to the person -->
+<div class="scrim" id="sent" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="sent-title">
+    <h3 id="sent-title"></h3>
+    <div class="sheet-scroll">
+      <div class="done-line">
+        <span class="ok-mark"><svg width="12" height="12" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.6 4.6L20.5 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div id="sent-saved"></div>
+      </div>
+      <p id="sent-text"></p>
+      <ol class="left-steps" id="sent-steps" hidden></ol>
+      <div class="notice" id="sent-notice">
+        <span class="i" id="sent-mark" aria-hidden="true"></span>
+        <div><p id="sent-n1"></p><p id="sent-n2"></p></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="ghost" type="button" id="sent-reveal"></button>
+      <span class="grow"></span>
+      <button class="small-btn" type="button" id="sent-done"></button>
+    </div>
+  </div>
+</div>
+
+<!-- The damaged files' report: a group a kind, its first rows and the rest
+     on request, what to do -->
+<div class="scrim" id="report" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <h3 id="report-title"></h3>
+    <div class="sheet-scroll" id="report-scroll">
+      <p class="sub" id="report-sub"></p>
+      <div id="report-groups"></div>
+      <div class="dmg-foot" id="report-foot"></div>
+    </div>
+    <div class="actions">
+      <button class="ghost" type="button" id="report-send"></button>
+      <span class="grow"></span>
+      <button class="small-btn" type="button" id="report-done"></button>
     </div>
   </div>
 </div>

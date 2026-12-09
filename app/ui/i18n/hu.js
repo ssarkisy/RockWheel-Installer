@@ -7,6 +7,12 @@ I18N.add("hu", {
  "fromFolder": "Telepítés mappából…",
  "footChecks": "Megnyitáskor új verziókat keres",
  "about": "Névjegy",
+ "sendLogs": "Naplók küldése…",
+ "showIn": {
+  "mac": "Megjelenítés a Finderben",
+  "windows": "Megjelenítés a Fájlkezelőben",
+  "linux": "Megjelenítés mappában"
+ },
  "download": "{mb} MB letöltés",
  "searching": "Az iPod keresése…",
  "connectHead": "Csatlakoztassa az iPodot",
@@ -73,7 +79,7 @@ I18N.add("hu", {
   "install": "A RockWheel {to} telepíthető. A zenéje az iPodon marad, és az eredeti firmware is.",
   "rockbox": "Rockbox. A beállításai egy .rockbox-old nevű mappába kerülnének.",
   "update": "Elérhető frissítés: {from} → {to}. A beállításai, a könyvtára és a lejátszásszámai változatlanok maradnak.",
-  "up_to_date": "Naprakész: a {version} a legújabb kiadás.",
+  "up_to_date": "Az iPodon a legújabb kiadás van, a {version}.",
   "newer": "A {version} újabb a legújabb kiadásnál ({latest}).",
   "development_build": "Fejlesztői verzió: magától nem kap ajánlatot egyetlen kiadásra sem.",
   "unknown_version": "RockWheel, de a verziója nem olvasható.",
@@ -478,8 +484,8 @@ I18N.add("hu", {
     "windows": "Az iTunes nem szinkronizálja a lejátszásilista-mappákat erre az iPodra. Hozza át őket az iTunesból, és a következő szinkronizálás után megjelennek."
    },
    "more": {
-    "mac": "Módosította a mappáit? Hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra, és semmi sem hagyja el ezt a Macet.",
-    "windows": "Módosította a mappáit? Hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra, és semmi sem hagyja el ezt a számítógépet."
+    "mac": "Ha módosítja a mappáit, hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra.",
+    "windows": "Ha módosítja a mappáit, hozza át őket újra. Csak a mappák neve és a bennük lévő lejátszási listák kerülnek az iPodra."
    },
    "hint": {
     "mac": "A macOS egyszer megkérdezi, olvashatja-e a RockWheel a lejátszási listáit a Zene alkalmazásban.",
@@ -498,7 +504,7 @@ I18N.add("hu", {
     "mac": "A Zenében nincsenek lejátszásilista-mappák, ezért semmi sem íródott: az iPod megtartja a meglévő mappáit. Ha a Zene most nyílt meg, várja meg, amíg a könyvtár betöltődik, és próbálja újra.",
     "windows": "Az iTunesban nincsenek lejátszásilista-mappák, ezért semmi sem íródott: az iPod megtartja a meglévő mappáit. Ha az iTunes most nyílt meg, várja meg, amíg a könyvtár betöltődik, és próbálja újra."
    },
-   "needsRockWheel": "Előbb telepítse a RockWheelt: a mappák az iPodon a saját mappájába kerülnek.",
+   "needsRockWheel": "Előbb telepítse a RockWheelt, mert a mappák az iPodon a saját mappájába kerülnek.",
    "openAutomation": "Beállítások megnyitása",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("hu", {
    "line": {
     "awaitingSync": "A borítók még nincsenek szinkronizálva. Szinkronizálja az iPodot.",
     "waiting": "{n, plural, one {# borító még nincs szinkronizálva. Szinkronizáljon újra.} other {# borító még nincs szinkronizálva. Szinkronizáljon újra.}}",
-    "cantShow": "{n, plural, one {# borítót nem tud megjeleníteni az iPod. A „Borítók készítése” megoldja.} other {# borítót nem tud megjeleníteni az iPod. A „Borítók készítése” megoldja.}}",
+    "cantShow": "{n, plural, one {# borítót nem tud megjeleníteni az iPod. Kattintson a lenti gombra, és készítsen róla olyan másolatot, amelyet meg tud jeleníteni.} other {# borítót nem tud megjeleníteni az iPod. Kattintson a lenti gombra, és készítsen róluk olyan másolatokat, amelyeket meg tud jeleníteni.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# dalnak nincs borítója a Zenében. Adja hozzá a Zenében, majd szinkronizáljon.} other {# dalnak nincs borítója a Zenében. Adja hozzá a Zenében, majd szinkronizáljon.}}",
      "windows": "{n, plural, one {# dalnak nincs borítója az iTunesban. Adja hozzá az iTunesban, majd szinkronizáljon.} other {# dalnak nincs borítója az iTunesban. Adja hozzá az iTunesban, majd szinkronizáljon.}}",
@@ -556,7 +562,7 @@ I18N.add("hu", {
    "making": "Borítók készítése… {done}/{total}",
    "writing": "A borítók írása az iPodra…",
    "done": "{n, plural, one {# borító került az iPodra.} other {# borító került az iPodra.}}",
-   "leftOut": "{n, plural, one {# nem fért el: az iPod maga készíti el, ha tudja.} other {# nem fért el: az iPod maga készíti el, amelyiket tudja.}}",
+   "leftOut": "{n, plural, one {# nem fért el. Az iPod maga készíti el, ha tudja.} other {# nem fért el. Az iPod maga készíti el, amelyiket tudja.}}",
    "clashing": "{n, plural, one {# kép elkészítése az iPodra marad: úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.} other {# kép elkészítése az iPodra marad: mindegyik úgy kezdődik és végződik, mint egy másik, és az iPod összetévesztené őket.}}",
    "undecodable": "{n, plural, one {# képet nem sikerült beolvasni.} other {# képet nem sikerült beolvasni.}}",
    "eject": "Vegye ki, és a borítók megjelennek, amint frissítette a könyvtárát.",
@@ -566,7 +572,7 @@ I18N.add("hu", {
    "unreadable": "Ezeknek a daloknak a képeit nem sikerült beolvasni. Semmi sem íródott.",
    "noRoom": "Nincs hely az iPodon a borítóknak. Szabadítson fel helyet, majd próbálja újra. Semmi sem íródott.",
    "stopped": "Leállítva. Semmi sem íródott.",
-   "needsRockWheel": "Előbb telepítse a RockWheelt: a borítók az iPodon a saját mappájába kerülnek.",
+   "needsRockWheel": "Előbb telepítse a RockWheelt, mert a borítók az iPodon a saját mappájába kerülnek.",
    "errors": {
     "older": "Előbb frissítse a RockWheelt: az iPodon lévő verzió nem fogad borítókat a számítógépről. Semmi sem íródott.",
     "read": "Az iPodon lévő dalokat nem sikerült beolvasni. Csatlakoztassa újra, majd próbálja újra. Semmi sem íródott.",
@@ -575,16 +581,154 @@ I18N.add("hu", {
     "write": "A borítókat nem sikerült az iPodra írni. Csatlakoztassa újra, majd próbálja újra."
    }
   },
+  "damaged": {
+   "title": "Sérült fájlok",
+   "none": "Az iPod nem észlelt sérült fájlt.",
+   "songs": "{n, plural, one {# dal sérült.} other {# dal sérült.}}",
+   "albums": "{n, plural, one {# album borítói sérültek.} other {# album borítói sérültek.}}",
+   "both": "{songs, plural, one {# dal} other {# dal}} és {albums, plural, one {# album borítói} other {# album borítói}} sérültek.",
+   "pictures": "{n, plural, one {Az iPod # képet nem tud beolvasni.} other {Az iPod # képet nem tud beolvasni.}}",
+   "review": "Áttekintés…",
+   "under": {
+    "mac": "A RockWheel azokban a naplókban találja meg a sérült fájlokat, amelyeket az iPod minden csatlakoztatáskor ír. A lista ezen a Macen marad.",
+    "windows": "A RockWheel azokban a naplókban találja meg a sérült fájlokat, amelyeket az iPod minden csatlakoztatáskor ír. A lista ezen a számítógépen marad.",
+    "linux": "A RockWheel azokban a naplókban találja meg a sérült fájlokat, amelyeket az iPod minden csatlakoztatáskor ír. A lista ezen a számítógépen marad."
+   }
+  },
   "language": {
    "title": "Nyelv",
    "automatic": "Automatikus: {language}"
   }
  },
+ "logs": {
+  "head": "Az iPod naplóinak elküldése",
+  "sub": "A RockWheel ezeket a fájlokat az iPodról egyetlen zipbe teszi a Letöltések mappában. A zipet Ön küldi el, e-mailben vagy a GitHubon.",
+  "what": {
+   "health": "hibák, akkumulátor, alvás és processzorsebességek",
+   "crash": "összeomlások és lefagyások",
+   "accessory": "üzenetek az iPod és egy autó, dokkoló vagy távirányító között",
+   "drive": "a lemez típusa és képességei, a sorozatszáma nélkül",
+   "older": "a(z) {name} korábbi bejegyzései"
+  },
+  "tooBig": "1 MB fölött, kihagyva",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "kb. {size}",
+  "hide": "Dalnevek és útvonalak kihagyása",
+  "named": "{n, plural, =0 {Egyik sorban sincs dal-, album- vagy fájlnév.} one {# sorban van dal-, album- vagy fájlnév. A név helyére <song 1>, <album 1> vagy hasonló kerül.} other {# sorban van dal-, album- vagy fájlnév. A nevek helyére <song 1>, <album 1> és így tovább kerül.}}",
+  "car": "Az iPod és az autó közötti üzenetekben lévő nevek is kimaradnak.",
+  "githubHides": "A GitHubhoz a dalnevek és útvonalak mindig kimaradnak.",
+  "note": "Mi történt? (nem kötelező)",
+  "notePublic": "A GitHubon a megjegyzése nyilvános. Ez lesz az issue címe és szövege.",
+  "placeholder": "Például: az iPod lefagyott, amikor megnyitottam a Cover Flow-t.",
+  "preview": "Az elküldött tartalom megjelenítése",
+  "legend": "A kiemelt szavak neveket helyettesítenek. A többi pontosan úgy szerepel, ahogy az iPod leírta.",
+  "legendRaw": "Ez pontosan úgy szerepel, ahogy az iPod leírta.",
+  "ways": "Az e-mail csak a RockWheel szerzőjéhez jut el. A GitHubon egy issue-t és a benne lévő naplókat bárki elolvashatja.",
+  "cancel": "Mégsem",
+  "github": "Issue megnyitása a GitHubon",
+  "email": "E-mail létrehozása",
+  "done": "Kész",
+  "reading": "Az iPod naplóinak olvasása…",
+  "busy": "Várjon, amíg a RockWheel végez az iPoddal, aztán próbálja újra.",
+  "readFailed": "Nem sikerült beolvasni a naplókat az iPodról. Csatlakoztassa újra, aztán próbálja meg ismét.",
+  "none": "Ezen az iPodon még nincsenek naplók.",
+  "saveFailed": "Nem sikerült menteni a zipet a Letöltések mappába.",
+  "saved": "{hidden, select, yes {A(z) {zip} a Letöltésekben van, dalnevek és útvonalak nélkül.} other {A(z) {zip} a Letöltésekben van, a naplókkal pontosan úgy, ahogy az iPod leírta őket.}}",
+  "mail": {
+   "head": "Az e-mail készen áll",
+   "composed": {
+    "mac": "A Mailben új üzenet vár a RockWheel szerzőjének, benne a zippel és a megjegyzésével. Nézze át az üzenetet, aztán kattintson a Küldés gombra a Mailben.",
+    "windows": "A levelezőprogramjában új üzenet vár a RockWheel szerzőjének, benne a zippel és a megjegyzésével. Nézze át az üzenetet, aztán küldje el."
+   },
+   "composedNote": "A levelezőprogramjában új üzenet vár a RockWheel szerzőjének, benne a megjegyzésével. Nézze át az üzenetet, aztán küldje el.",
+   "ifMissing": "Ha a zip nincs az üzenetben, húzza bele a Letöltések mappából.",
+   "dragIn": "Húzza a zipet az üzenetbe a Letöltések mappából.",
+   "anyAccount": "A zipet bármelyik e-mail-fiókjából elküldheti a(z) {address} címre is.",
+   "noApp": "Nem nyílt meg levelezőprogram. Küldje el a zipet bármelyik e-mail-fiókjából a(z) {address} címre."
+  },
+  "issue": {
+   "head": "Fejezze be az issue-t a GitHubon",
+   "opened": "A böngészőben megnyílt egy új issue. A megjegyzése, az iPod típusa és mindkét verzió már ki van töltve.",
+   "noBrowser": "A böngésző nem nyílt meg. Hozzon létre egy issue-t itt: {address}, aztán húzza a zipet a szövegébe.",
+   "steps": [
+    "Jelentkezzen be a GitHubra, ha kéri.",
+    "Húzza a zipet a Letöltések mappából az issue szövegébe.",
+    "Kattintson a Create gombra."
+   ],
+   "publicHead": "Az issue nyilvános.",
+   "public": "Bárki elolvashatja, a naplókkal együtt, ezért a GitHubhoz a dalnevek és útvonalak mindig kimaradnak."
+  }
+ },
+ "report": {
+  "head": "Sérült fájlok az iPodon",
+  "sub": "{since, select, none {Ha kijavít egy fájlt, az iPod következő könyvtárfrissítése után lekerül erről a listáról.} other {Az iPod {since} óta észlelte őket. Ha kijavít egy fájlt, az iPod következő könyvtárfrissítése után lekerül erről a listáról.}}",
+  "synced": "Szinkronizált",
+  "syncedSongs": "{n, plural, one {# szinkronizált dal} other {# szinkronizált dal}}",
+  "how": "{how, select, before {megállt, mielőtt bármi megszólalt} after {megállt, miután elkezdett szólni} other {a címkéit nem sikerült beolvasni}}",
+  "now": "{now, select, gone {azóta törölve} other {azóta lecserélve}}",
+  "picture": "{p, select, folder {a mappa képe} other {a dalban lévő kép}}",
+  "frozeFile": "{size} méretű {format}-fájl",
+  "songs": "{n, plural, one {# dal} other {# dal}}",
+  "songsNamed": "{n, plural, one {# dal név szerint} other {# dal név szerint}}",
+  "allOf": "{n, plural, one {a mappa egyetlen dala} other {a mappa mind a(z) # dala}}",
+  "ofIts": "a mappa {total, plural, one {# dalából} other {# dalából}} {n}",
+  "more": {
+   "songs": "{n, plural, one {Még # dal megjelenítése} other {Még # dal megjelenítése}}",
+   "files": "{n, plural, one {Még # fájl megjelenítése} other {Még # fájl megjelenítése}}",
+   "albums": "{n, plural, one {Még # album megjelenítése} other {Még # album megjelenítése}}",
+   "pictures": "{n, plural, one {Még # kép megjelenítése} other {Még # kép megjelenítése}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {Az iPod egyszerre csak néhány dalt nevez meg, így még # sikertelen lejátszásnak nincs neve.} other {Az iPod egyszerre csak néhány dalt nevez meg, így még # sikertelen lejátszásnak nincs neve.}}",
+   "albums": "{total, plural, one {Az iPod # album közül {n} nevét adta meg. Egy újraépítés kijavítja.} other {Az iPod # album közül az első {n} nevét adta meg. Egy újraépítés mindet kijavítja.}}",
+   "some": "{total, plural, one {Az iPod # közül {n} nevét adta meg. Egyszerre csak néhányat nevez meg. Javítsa ki ezeket, és adja ki az iPodot. A könyvtárfrissítése után csatlakoztassa újra, és meglátja a következőket.} other {Az iPod # közül {n} nevét adta meg. Egyszerre csak néhányat nevez meg. Javítsa ki ezeket, és adja ki az iPodot. A könyvtárfrissítése után csatlakoztassa újra, és meglátja a következőket.}}",
+   "list": "{total, plural, one {Az iPod listája # közül {n} nevét adja meg. Ha ezeket kijavította, a következő könyvtárfrissítés felsorolja a többit.} other {Az iPod listája # közül {n} nevét adja meg. Ha ezeket kijavította, a következő könyvtárfrissítés felsorolja a többit.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "A könyvtárból kimaradt dalok",
+    "text": "{n, plural, one {Az iPod nem tudja beolvasni a címkéit, ezért nem jeleníti meg a Zenében. Szinkronizálás nélkül került az iPodra.} other {Az iPod nem tudja beolvasni a címkéiket, ezért nem jeleníti meg őket a Zenében. Szinkronizálás nélkül kerültek az iPodra.}}",
+    "advice": "Tegyen a helyére egy ép példányt, vagy törölje a fájlt. Az iPod a következő könyvtárfrissítéskor újra beolvassa."
+   },
+   "not_played": {
+    "title": "Dalok, amelyek nem szóltak",
+    "text": "{n, plural, one {Az iPod nem tudta lejátszani a fájlban lévő hiba miatt.} other {Az iPod nem tudta lejátszani őket a fájlokban lévő hibák miatt.}}",
+    "advice": {
+     "mac": "{has, select, synced {Játssza le a dalt a Zenében ezen a Macen. Ha ott sem szól, maga a dal sérült, ezért cserélje le a Zenében, és szinkronizáljon. Ha szól, küldje el az iPod naplóit.} sideloaded {Tegyen a helyére egy ép példányt, vagy törölje a fájlt.} other {Játsszon le egy szinkronizált dalt a Zenében ezen a Macen. Ha ott sem szól, maga a dal sérült, ezért cserélje le a Zenében, és szinkronizáljon. Ha szól, küldje el az iPod naplóit. A kézzel hozzáadott fájlt cserélje ép példányra, vagy törölje.}}",
+     "windows": "{has, select, synced {Játssza le a dalt az iTunesban ezen a számítógépen. Ha ott sem szól, maga a dal sérült, ezért cserélje le az iTunesban, és szinkronizáljon. Ha szól, küldje el az iPod naplóit.} sideloaded {Tegyen a helyére egy ép példányt, vagy törölje a fájlt.} other {Játsszon le egy szinkronizált dalt az iTunesban ezen a számítógépen. Ha ott sem szól, maga a dal sérült, ezért cserélje le az iTunesban, és szinkronizáljon. Ha szól, küldje el az iPod naplóit. A kézzel hozzáadott fájlt cserélje ép példányra, vagy törölje.}}",
+     "linux": "{has, select, synced {Játssza le a dalt abban az alkalmazásban, amellyel szinkronizál. Ha ott sem szól, maga a dal sérült, ezért cserélje le ott, és szinkronizáljon. Ha szól, küldje el az iPod naplóit.} sideloaded {Tegyen a helyére egy ép példányt, vagy törölje a fájlt.} other {Játsszon le egy szinkronizált dalt abban az alkalmazásban, amellyel szinkronizál. Ha ott sem szól, maga a dal sérült, ezért cserélje le ott, és szinkronizáljon. Ha szól, küldje el az iPod naplóit. A kézzel hozzáadott fájlt cserélje ép példányra, vagy törölje.}}"
+    }
+   },
+   "froze": {
+    "title": "Fájlok, amelyeken az iPod lefagyott",
+    "text": "{n, plural, one {Az iPod lefagyott vagy újraindult, miközben ennek a fájlnak a címkéit olvasta. Most kihagyja a fájlt a könyvtárból, amíg a fájl nem változik.} other {Az iPod lefagyott vagy újraindult, miközben ezeknek a fájloknak a címkéit olvasta. Most kihagyja őket a könyvtárból, amíg nem változnak.}}",
+    "advice": "Tegyen a helyére egy ép példányt, vagy törölje a fájlt."
+   },
+   "noise": {
+    "title": "Albumok sérült szinkronizált borítókkal",
+    "text": "{n, plural, one {Az ehhez az albumhoz az iPodra szinkronizált borítók közül néhány sérült. Az iPod a borító egy másik ép példányát mutatja, ha van ilyen, különben nem mutat borítót.} other {Az ezekhez az albumokhoz az iPodra szinkronizált borítók közül néhány sérült. Az iPod a borító egy másik ép példányát mutatja, ha van ilyen, különben nem mutat borítót.}}",
+    "advice": "Válassza a „Szinkronizált borítók újraépítése” lehetőséget az iPodon, aztán szinkronizáljon. Ez a szinkronizálás minden borítót újra átmásol, és eltarthat egy ideig."
+   },
+   "cant_show": {
+    "title": "Borítók, amelyeket az iPod nem tud megjeleníteni",
+    "text": "{n, plural, one {Ennek a kézzel hozzáadott dalnak a képe PNG vagy progresszív JPEG, és ezeket az iPod nem tudja megjeleníteni.} other {Ezeknek a kézzel hozzáadott daloknak a képe PNG vagy progresszív JPEG, és ezeket az iPod nem tudja megjeleníteni.}}",
+    "advice": "A RockWheel tud olyan másolatokat készíteni, amelyeket az iPod meg tud jeleníteni."
+   },
+   "pictures": {
+    "title": "Képek, amelyeket az iPod nem tud beolvasni",
+    "text": "{n, plural, one {Ez a kézzel hozzáadott dalhoz tartozó kép sérült, vagy olyan formátumú, amelyet az iPod nem olvas.} other {Ezek a kézzel hozzáadott dalokhoz tartozó képek sérültek, vagy olyan formátumúak, amelyet az iPod nem olvas.}}",
+    "advice": "Nyissa meg a képet egy képszerkesztőben, és mentse újra JPEG formátumban."
+   }
+  },
+  "unplugged": "{n, plural, one {Az iPodot egyszer kiadás nélkül húzták ki, miután a számítógép írt rá. Adja ki, mielőtt kihúzza, mert egy még íródó fájl megsérülhet.} other {Az iPodot # alkalommal kiadás nélkül húzták ki, miután a számítógép írt rá. Adja ki, mielőtt kihúzza, mert egy még íródó fájl megsérülhet.}}",
+  "limits": "Ezen a listán csak az szerepel, amit az iPod észrevett. Egy MP3 a sérült részen túl is tovább szól, és más sérült dalokat az iPod csak akkor talál meg, amikor lejátssza őket."
+ },
  "lastfm": {
   "send": "Hallgatásaim küldése a Last.fm-re",
   "text": {
-   "mac": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi a menüsorban.",
-   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, egy ikon jelzi az értesítési területen."
+   "mac": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, a RockWheel egy ikont tart a menüsorban.",
+   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a Last.fm-fiókjába kerülnek. Amíg ez be van kapcsolva, a RockWheel egy ikont tart az értesítési területen."
   },
   "signingIn": "Engedélyezze a RockWheelt a Last.fm oldalán a böngészőben, majd jöjjön vissza ide.",
   "openPage": "Oldal újbóli megnyitása",
@@ -664,7 +808,7 @@ I18N.add("hu", {
   "version": "Appverzió: {version}",
   "line": "{version} · {system}",
   "licence": "Szabad szoftver: megoszthatja és módosíthatja a GNU General Public License 3-as vagy későbbi változata szerint. A forráskódja a GPL 2-es vagy későbbi változata alá tartozik; az app a Tauri ablakkezelő könyvtárával készül, amely az Apache License 2.0 alá tartozik, így az app egésze a 3-as vagy későbbi változat alá tartozik.",
-  "network": "Megnyitáskor megkérdezi a GitHubot a legújabb RockWheel-kiadásról és ennek az appnak a legújabb verziójáról. Csak annak a kiadásnak a fájljait tölti le, és az app új verzióját, amikor a Frissítés lehetőséget választja. Önről, erről a számítógépről és az iPodjáról semmit sem küld. Ha a „Hallgatásaim küldése a Last.fm-re” be van kapcsolva, az iPodján lejátszott dalok a Last.fm-fiókjába kerülnek.",
+  "network": "Megnyitáskor megkérdezi a GitHubot a legújabb RockWheel-kiadásról és ennek az appnak a legújabb verziójáról. Csak annak a kiadásnak a fájljait tölti le, és az app új verzióját, amikor a Frissítés lehetőséget választja. Maga a RockWheel semmit sem küld Önről, erről a számítógépről és az iPodjáról. Ha a Naplók küldése lehetőséget választja, az iPod naplóit zipként a Letöltésekbe menti, és megnyit egy e-mailt vagy egy GitHub-issue-t, benne a megjegyzésével, az iPod típusával, az iPodon lévő RockWheel és ennek az appnak a verziójával, valamint a számítógép operációs rendszerével. Az elküldést Ön végzi el. Ha a „Hallgatásaim küldése a Last.fm-re” be van kapcsolva, az iPodján lejátszott dalok a Last.fm-fiókjába kerülnek.",
   "close": "Bezárás"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("hu", {
   "menu_window": "Ablak",
   "menu_minimize": "Kis méret",
   "menu_zoom": "Nagyítás",
-  "menu_help": "Súgó"
+  "menu_help": "Súgó",
+  "menu_send_logs": "iPod-naplók küldése…"
  },
  "eject": {
   "button": "iPod kiadása",

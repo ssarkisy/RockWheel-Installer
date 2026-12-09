@@ -465,6 +465,9 @@ function render(v) {
   const btn = $("check");
   btn.disabled = busy || !canCheck || bringing || !!covering || ejecting || !!appUpdating;
   btn.textContent = busy ? S.checking : S.checkButton;
+  // Send Logs: a RockWheel iPod's, while nothing else reads or writes it
+  show("send-logs", rockWheelOn(optionsIpod()));
+  $("send-logs").disabled = !canSendLogs();
   $("from-folder").disabled = busy || bringing || !!covering || ejecting || !!appUpdating || st.kind !== "one";
   // the conversion's screen is for the iPod it showed, as it was
   if (erasing && !(st.kind === "mac_formatted" && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
@@ -759,6 +762,7 @@ function renderOptions() {
   renderLastfm();
 
   renderExtCovers(hasRockWheel);
+  renderDamaged(hasRockWheel);
 
   // the language: automatic (the system's), or one by its own name
   setText("lang-title", o.language.title);
@@ -877,6 +881,11 @@ function forgetOptionsAnswers() {
   }
   if (!covering) coversAnswer = null;
   coversSeen = null;
+  // the logs and the report were that iPod's; a zip already saved stays
+  damagedSeen = null;
+  reportOpen = {};
+  closeReport(false);
+  if (!$("logs").hidden) show("logs", false);
   show("folders-eject", false);
   show("extcovers-eject", false);
 }
@@ -924,6 +933,7 @@ async function readCovers(fresh) {
       coversSeen = null;
       renderOptions();
     }
+    readDamaged(false);
     return;
   }
   const want = !!fresh || coversFresh || !coversSeen || coversSeen.key !== key;
@@ -949,6 +959,8 @@ async function readCovers(fresh) {
   if (now && ipodKey(now) === key) {
     coversSeen = { key, state };
     renderOptions();
+    // the report takes this reading's pictures and songs
+    readDamaged(want);
   }
   if (coversAgain) {
     coversAgain = false;
@@ -1465,6 +1477,511 @@ async function showAbout() {
   show("about", true);
 }
 
+// ---------------------------------------------------------------- Send Logs
+// The iPod's own logs (rw_core::logs): read by their names for the sheet,
+// shown as they go, then zipped into Downloads and handed to the mail program
+// or a GitHub issue, which the person sends. A RockWheel iPod's only.
+
+let logsView = null; // the last logs_preview answer
+let logsError = ""; // why there is none: busy, read, no_ipod
+let logsTab = 0; // the file the preview shows
+let logsHide = true; // names and paths left out
+let logsBusy = false; // reading, or saving and handing over
+let sentView = null; // the last logs_send answer
+let sheetFrom = null; // the button a sheet returns the focus to
+
+function rockWheelOn(st) {
+  return !!st && ["rockwheel", "unfinished"].includes(st.installed.kind);
+}
+
+// Send Logs is offered for the RockWheel iPod shown, while nothing else
+// reads or writes it
+function canSendLogs() {
+  return rockWheelOn(optionsIpod()) && !busy && !run && !bringing && !covering && !ejecting && !ejectAsked && !appUpdating;
+}
+
+// A size as the Finder shows a small one: KB under a megabyte, else MB with
+// one decimal, in the language's digits
+function sizeText(b) {
+  const L = S.logs;
+  if (b < 1e6) return L.kb(I18N.number(Math.max(1, Math.round(b / 1e3)), I18N.current));
+  return L.mb(I18N.number(b / 1e6, I18N.current, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+// what each file holds
+const LOG_WHAT = { "health.log": "health", "crash.log": "crash", "accessory.log": "accessory", "drive.txt": "drive" };
+
+function logWhat(name) {
+  const W = S.logs.what;
+  const own = LOG_WHAT[name];
+  if (own) return W[own];
+  const of = name.replace(".old.", ".");
+  return LOG_WHAT[of] ? W.older(of) : "";
+}
+
+function renderLogs() {
+  const L = S.logs;
+  setText("logs-title", L.head);
+  setText("logs-sub", L.sub);
+  const v = logsView;
+  const read = v ? v.files.filter((f) => !f.too_big) : [];
+  show("logs-files", !!v && v.files.length > 0);
+  show("logs-hide-row", read.length > 0);
+  show("logs-note-field", read.length > 0);
+  show("logs-preview", read.length > 0);
+  const status = $("logs-status");
+  status.className = "status";
+  if (!v) {
+    status.textContent = logsError ? (logsError === "busy" ? L.busy : L.readFailed) : L.reading;
+    if (logsError) status.className = "status bad";
+  } else if (!read.length) {
+    status.textContent = L.none;
+  } else {
+    status.textContent = sentView && sentView.error ? L.saveFailed : "";
+    if (sentView && sentView.error) status.className = "status bad";
+  }
+  if (v) {
+    const rows = v.files.map((f) => {
+      const r = el("div", "f");
+      r.append(el("span", "n", f.name), el("span", "w", f.too_big ? L.tooBig : logWhat(f.name)), el("span", "z", sizeText(f.size)));
+      return r;
+    });
+    if (read.length) {
+      const sum = el("div", "f sum");
+      sum.append(el("span", "w", v.zip_name), el("span", "z", L.about(sizeText(logsHide ? v.zip_hidden : v.zip_raw))));
+      rows.push(sum);
+    }
+    $("logs-files").replaceChildren(...rows);
+  }
+  setText("logs-hide-label", L.hide);
+  setText("logs-hide-text", v ? L.named(v.named_lines) : "");
+  setText("logs-hide-car", v && v.car_lines ? L.car : "");
+  // the preview then shows the email's text, not the issue's
+  setText("logs-hide-github", v && !logsHide ? L.githubHides : "");
+  $("logs-hide").setAttribute("aria-checked", logsHide ? "true" : "false");
+  $("logs-hide").disabled = logsBusy;
+  setText("logs-note-label", L.note);
+  setText("logs-note-public", L.notePublic);
+  $("logs-note").placeholder = L.placeholder;
+  setText("logs-preview-label", L.preview);
+  if (v && read.length) {
+    logsTab = Math.min(logsTab, read.length - 1);
+    $("logs-tabs").replaceChildren(
+      ...read.map((f, i) => {
+        const b = el("button", i === logsTab ? "on" : "", f.name);
+        b.type = "button";
+        b.setAttribute("aria-pressed", i === logsTab ? "true" : "false");
+        b.addEventListener("click", () => {
+          logsTab = i;
+          renderLogs();
+        });
+        return b;
+      })
+    );
+    const pre = $("logs-text");
+    if (logsHide) {
+      pre.replaceChildren(...v.hidden[logsTab].parts.map((p) => (p.m ? el("mark", "", p.t) : document.createTextNode(p.t))));
+    } else {
+      pre.textContent = v.raw[logsTab];
+    }
+    setText("logs-legend", logsHide ? L.legend : L.legendRaw);
+  }
+  setText("logs-ways", L.ways);
+  setText("logs-cancel", L.cancel);
+  setText("logs-github", L.github);
+  setText("logs-email", L.email);
+  const off = logsBusy || !read.length;
+  $("logs-github").disabled = off;
+  $("logs-email").disabled = off;
+}
+
+async function openLogs(from) {
+  if (!canSendLogs() || !$("logs").hidden) return;
+  closeReport(false);
+  sheetFrom = from || $("send-logs");
+  logsView = null;
+  logsError = "";
+  logsTab = 0;
+  logsHide = true;
+  sentView = null;
+  $("logs-note").value = "";
+  $("logs-preview").open = false;
+  logsBusy = true;
+  renderLogs();
+  show("logs", true);
+  $("logs-cancel").focus();
+  try {
+    logsView = await invoke("logs_preview");
+  } catch (e) {
+    logsError = String(e);
+  }
+  logsBusy = false;
+  if (!$("logs").hidden) renderLogs();
+}
+
+function closeLogs() {
+  show("logs", false);
+  if (sheetFrom && !sheetFrom.hidden) sheetFrom.focus();
+}
+
+async function sendLogs(how) {
+  if (logsBusy || !logsView) return;
+  logsBusy = true;
+  sentView = null;
+  renderLogs();
+  let res = null;
+  try {
+    res = await invoke("logs_send", { how, hide: logsHide, note: $("logs-note").value });
+  } catch (e) {
+    sentView = { error: String(e) };
+  }
+  logsBusy = false;
+  // no result, or the mail program's message closed unsent: the sheet again
+  if (!res || res.way === "cancelled") return renderLogs();
+  sentView = res;
+  show("logs", false);
+  renderSent();
+  show("sent", true);
+  $("sent-done").focus();
+}
+
+// The zip's name in its own type inside the sentence
+function withZip(id, message, zip) {
+  const mark = "\u0001";
+  const [before, after] = message(mark).split(mark);
+  $(id).replaceChildren(document.createTextNode(before || ""), el("span", "zipname", zip), document.createTextNode(after || ""));
+}
+
+function renderSent() {
+  const r = sentView;
+  if (!r || r.error) return;
+  const M = S.logs.mail;
+  const I = S.logs.issue;
+  const issue = r.way === "issue" || r.way === "no_browser";
+  setText("sent-title", issue ? I.head : M.head);
+  withZip("sent-saved", (zip) => S.logs.saved({ zip, hidden: r.hidden ? "yes" : "no" }), r.zip);
+  const steps = $("sent-steps");
+  steps.hidden = r.way !== "issue";
+  steps.replaceChildren(...(r.way === "issue" ? I.steps.map((s) => el("li", "", s)) : []));
+  const notice = $("sent-notice");
+  notice.className = issue ? "notice warn" : "notice";
+  setText("sent-mark", issue ? "!" : "i");
+  const address = "s.sarkisian@mail.com";
+  let text, n1, n2;
+  if (r.way === "issue") [text, n1, n2] = [I.opened, I.publicHead, I.public];
+  else if (r.way === "no_browser") [text, n1, n2] = [I.noBrowser("github.com/ssarkisy/RockWheel/issues"), I.publicHead, I.public];
+  else if (r.way === "attached") [text, n1, n2] = [per(M.composed), M.ifMissing, M.anyAccount(address)];
+  else if (r.way === "maybe") [text, n1, n2] = [M.composedNote, M.ifMissing, M.anyAccount(address)];
+  else if (r.way === "mailto") [text, n1, n2] = [M.composedNote, M.dragIn, M.anyAccount(address)];
+  else [text, n1, n2] = [M.noApp(address), "", ""];
+  setText("sent-text", text);
+  setText("sent-n1", n1);
+  setText("sent-n2", n2);
+  notice.hidden = !n1 && !n2;
+  setText("sent-reveal", per(S.showIn));
+  setText("sent-done", S.logs.done);
+}
+
+function closeSent() {
+  show("sent", false);
+  if (sheetFrom && !sheetFrom.hidden) sheetFrom.focus();
+}
+
+// ------------------------------------------------- Options › Damaged files
+
+// The report of the iPod shown (logs.rs damaged_state), asked after each
+// reading of the Covers card, whose pictures and songs it takes: { key, report }
+let damagedSeen = null;
+let damagedReading = false;
+// which lists and folders of the report are open, by their place
+let reportOpen = {};
+const SHOWN = 5;
+
+async function readDamaged(fresh) {
+  const st = optionsIpod();
+  const key = rockWheelOn(st) ? ipodKey(st) : null;
+  if (!key) {
+    if (damagedSeen) {
+      damagedSeen = null;
+      renderOptions();
+    }
+    return;
+  }
+  if (damagedReading || busy || run || covering || bringing || ejecting || ejectAsked) return;
+  damagedReading = true;
+  let report = null;
+  try {
+    report = (await invoke("damaged_state", { fresh: !!fresh || !damagedSeen || damagedSeen.key !== key })) || null;
+  } catch {
+    report = null;
+  }
+  damagedReading = false;
+  const now = optionsIpod();
+  if (now && ipodKey(now) === key) {
+    if (!damagedSeen || damagedSeen.key !== key) reportOpen = {};
+    damagedSeen = { key, report };
+    renderOptions();
+    if (!$("report").hidden) renderReport();
+  }
+}
+
+function damagedReport() {
+  const st = optionsIpod();
+  return damagedSeen && st && damagedSeen.key === ipodKey(st) ? damagedSeen.report : null;
+}
+
+const groupOf = (r, kind) => (r ? r.groups.find((g) => g.kind === kind) : null);
+const totalOf = (r, kind) => (groupOf(r, kind) || { total: 0 }).total;
+
+function renderDamaged(hasRw) {
+  const D = S.options.damaged;
+  const r = damagedReport();
+  show("damaged-opt", hasRw && !!r);
+  if (!r) return;
+  setText("damaged-title", D.title);
+  const songs = totalOf(r, "left_out") + totalOf(r, "not_played") + totalOf(r, "froze");
+  const albums = totalOf(r, "noise");
+  const pictures = totalOf(r, "pictures");
+  let line = D.none;
+  if (songs && albums) line = D.both({ songs, albums });
+  else if (songs) line = D.songs(songs);
+  else if (albums) line = D.albums(albums);
+  else if (pictures) line = D.pictures(pictures);
+  const lineEl = $("damaged-line");
+  lineEl.textContent = line;
+  lineEl.className = `s dmg-line ${songs || albums || pictures ? "warn" : "ok"}`;
+  setText("damaged-review", D.review);
+  show("damaged-act", r.groups.length > 0 || r.unplugged > 0);
+  setText("damaged-under", per(D.under));
+}
+
+// "24 November", and the year when it isn't this one
+function dayText(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(`${iso}T12:00:00`);
+    const opts = { day: "numeric", month: "long" };
+    if (d.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
+    return new Intl.DateTimeFormat(I18N.current, opts).format(d);
+  } catch {
+    return iso;
+  }
+}
+
+const pathText = (parts) => (parts || []).join(" › ");
+const meta = (...parts) => parts.filter((p) => p);
+
+// a row's second line: its parts each isolated, so that on a right-to-left
+// page a Latin path and a number keep their places
+function metaLine(parts) {
+  const line = el("div", "mt");
+  parts.forEach((p, i) => {
+    if (i) line.append(" · ");
+    line.append(el("span", "", p));
+  });
+  return line;
+}
+
+function revealButton(path) {
+  const b = el("button", "link", per(S.showIn));
+  b.type = "button";
+  b.addEventListener("click", () => invoke("logs_reveal", { what: path }).catch(() => {}));
+  return b;
+}
+
+// a file's row: its name, and what the report knows of it
+function itemRow(g, item, sub) {
+  const R = S.report;
+  const row = el("div", sub ? "dmg-row sub" : "dmg-row");
+  if (!sub && g.clusters) row.append(el("span", "chev"));
+  const what = el("div", "what");
+  // a synced song with its artist, as in the album rows
+  const name = item.format ? R.frozeFile({ format: item.format, size: sizeText(item.bytes || 0) }) : item.synced && item.artist && !sub ? `${item.name} — ${item.artist}` : item.name;
+  what.append(el("div", "nm", name));
+  const how = item.how ? R.how(item.how) : "";
+  const now = item.now ? R.now(item.now) : "";
+  const size = item.bytes != null && !item.format && !item.synced && ["left_out", "froze"].includes(g.kind) ? sizeText(item.bytes) : "";
+  let m;
+  if (item.synced) m = meta(sub ? "" : R.synced, how, dayText(item.date));
+  else if (item.picture) m = meta(pathText(item.parent), R.picture(item.picture));
+  else if (sub) m = meta(how, dayText(item.date), now);
+  else m = meta(pathText(item.parent), sub ? "" : size, how, dayText(item.date), now);
+  if (m.length) what.append(metaLine(m));
+  row.append(what);
+  if (sub && size) row.append(el("span", "n", size));
+  if (item.reveal) row.append(revealButton(item.reveal));
+  return row;
+}
+
+// "Show 13 More Songs": the group's kind of file
+function moreText(kind, n) {
+  const R = S.report.more;
+  if (kind === "noise") return R.albums(n);
+  if (kind === "pictures") return R.pictures(n);
+  if (kind === "froze") return R.files(n);
+  return R.songs(n);
+}
+
+function moreRow(text, open, inTree) {
+  const row = el("div", inTree ? "dmg-row more sub" : "dmg-row more");
+  const b = el("button", "link", text);
+  b.type = "button";
+  b.addEventListener("click", () => {
+    open();
+    renderReport();
+  });
+  row.append(b);
+  return row;
+}
+
+const countOf = (row) => (row.t === "file" ? 1 : row.items.length);
+
+// a folder's or an album's row, which opens in place to its files
+function clusterRows(g, row, key) {
+  const R = S.report;
+  const open = !!reportOpen[key];
+  const head = el("div", "dmg-row");
+  const chev = el("button", "chev", open ? "▼" : "▶");
+  chev.type = "button";
+  chev.setAttribute("aria-expanded", open ? "true" : "false");
+  const what = el("div", "what");
+  const n = row.items.length;
+  let name, m;
+  if (row.t === "album") {
+    name = row.artist ? `${row.album} — ${row.artist}` : row.album;
+    m = [R.syncedSongs(n)];
+  } else {
+    name = row.name;
+    const count = g.kind === "left_out" && !damagedReport().listed ? R.songsNamed(n) : row.of == null ? R.songs(n) : row.of <= n ? R.allOf(n) : R.ofIts({ n, total: row.of });
+    m = meta(pathText(row.parent), count);
+  }
+  chev.setAttribute("aria-label", name);
+  what.append(el("div", "nm", name), metaLine(m));
+  head.append(chev, what);
+  if (row.t === "folder") head.append(revealButton(row.reveal));
+  chev.addEventListener("click", () => {
+    reportOpen[key] = !open;
+    renderReport();
+  });
+  const out = [head];
+  if (open) {
+    const all = !!reportOpen[`${key}+`];
+    const items = all ? row.items : row.items.slice(0, SHOWN);
+    out.push(...items.map((it) => itemRow(g, it, true)));
+    if (!all && row.items.length > SHOWN) out.push(moreRow(moreText(g.kind, row.items.length - SHOWN), () => (reportOpen[`${key}+`] = true), true));
+  }
+  return out;
+}
+
+function listOf(g) {
+  const list = el("div", g.clusters ? "dmg-list tree" : "dmg-list");
+  const all = !!reportOpen[g.kind];
+  const rows = all ? g.rows : g.rows.slice(0, SHOWN);
+  rows.forEach((row, i) => {
+    if (row.t === "file") list.append(itemRow(g, row.item, false));
+    else list.append(...clusterRows(g, row, `${g.kind}/${i}`));
+  });
+  if (!all && g.rows.length > SHOWN) {
+    const hidden = g.rows.slice(SHOWN).reduce((s, r) => s + countOf(r), 0);
+    list.append(moreRow(moreText(g.kind, hidden), () => (reportOpen[g.kind] = true), false));
+  }
+  return list;
+}
+
+// where the iPod named only some, or the list was cut
+function namedLine(r, g) {
+  const R = S.report.named;
+  if (g.kind === "not_played") return g.unnamed_plays ? R.plays(g.unnamed_plays) : "";
+  if (g.named >= g.total) return "";
+  if (g.kind === "noise") return R.albums({ n: g.named, total: g.total });
+  if (g.kind === "left_out" && !r.listed) return R.some({ n: g.named, total: g.total });
+  if (r.listed && ["left_out", "froze"].includes(g.kind)) return R.list({ n: g.named, total: g.total });
+  return "";
+}
+
+// "synced", "sideloaded" or "both" (also for a group that names none)
+function songsOf(g) {
+  const synced = g.rows.some((r) => r.t === "album" || (r.t === "file" && r.item.synced));
+  const sideloaded = g.rows.some((r) => r.t === "folder" || (r.t === "file" && !r.item.synced));
+  return synced === sideloaded ? "both" : synced ? "synced" : "sideloaded";
+}
+
+function groupBox(r, g) {
+  const G = S.report.groups[g.kind];
+  const box = el("div", "dmg-group");
+  const head = el("div", "dmg-head");
+  head.append(el("span", "t", G.title), el("span", "c", I18N.number(g.total, I18N.current)));
+  box.append(head, el("div", "s", G.text(g.total)));
+  if (g.rows.length) box.append(listOf(g));
+  const named = namedLine(r, g);
+  if (named) box.append(el("p", "dmg-named", named));
+  // not_played's advice is for what it lists: synced songs, sideloaded files, or both
+  let say = per(G.advice);
+  if (typeof say === "function") say = say(songsOf(g));
+  const advice = el("p", "advice", say);
+  if (g.kind === "cant_show") {
+    // the card's own button, which makes covers for every sideloaded song
+    const st = optionsIpod();
+    const seen = coversSeen && st && coversSeen.key === ipodKey(st) ? coversSeen.state : null;
+    const n = seen ? seen.sideloaded : 0;
+    const go = el("button", "link", n ? S.options.covers.goCount(n) : S.options.covers.go);
+    go.type = "button";
+    go.disabled = !!covering || busy || bringing || !!run || ejecting || !!appUpdating;
+    go.addEventListener("click", () => {
+      closeReport(false);
+      extCovers();
+      $("extcovers-go").focus();
+    });
+    advice.append(" ", go);
+  }
+  box.append(advice);
+  return box;
+}
+
+function renderReport() {
+  const R = S.report;
+  const r = damagedReport();
+  setText("report-title", R.head);
+  setText("report-send", S.sendLogs);
+  setText("report-done", S.logs.done);
+  $("report-send").disabled = !canSendLogs();
+  if (!r) {
+    setText("report-sub", "");
+    $("report-groups").replaceChildren();
+    $("report-foot").replaceChildren();
+    return;
+  }
+  setText("report-sub", R.sub({ since: r.since ? dayText(r.since) : "none" }));
+  const boxes = r.groups.map((g) => groupBox(r, g));
+  if (!boxes.length) boxes.push(el("p", "dmg-none", S.options.damaged.none));
+  $("report-groups").replaceChildren(...boxes);
+  const foot = [];
+  if (r.unplugged) foot.push(el("p", "", R.unplugged(r.unplugged)));
+  foot.push(el("p", "", R.limits));
+  $("report-foot").replaceChildren(...foot);
+}
+
+function openReport() {
+  if (!damagedReport()) return;
+  sheetFrom = $("damaged-review");
+  renderReport();
+  show("report", true);
+  $("report-done").focus();
+}
+
+function closeReport(refocus = true) {
+  if ($("report").hidden) return;
+  show("report", false);
+  if (refocus && sheetFrom && !sheetFrom.hidden) sheetFrom.focus();
+}
+
 // ---------------------------------------------------------------- language
 
 const LANG_KEY = "rockwheel.language"; // "auto", or a catalog's tag
@@ -1778,6 +2295,7 @@ function relabel() {
   setText("check", busy ? S.checking : S.checkButton);
   setText("from-folder", S.fromFolder);
   setText("about-open", S.about);
+  setText("send-logs", S.sendLogs);
   $("eject").setAttribute("aria-label", S.eject.label);
   $("eject").title = S.eject.label;
 }
@@ -1809,6 +2327,9 @@ async function applyLanguage(choice) {
   if (foldersAnswer && $("folders-status").dataset.kept && !bringing) foldersStatus(foldersAnswer);
   renderOptions();
   if (!$("ahead").hidden) renderAhead();
+  if (!$("logs").hidden) renderLogs();
+  if (!$("sent").hidden) renderSent();
+  if (!$("report").hidden) renderReport();
 }
 
 async function chooseLanguage(choice) {
@@ -1915,6 +2436,31 @@ $("ahead-aside").addEventListener("click", setAside);
 $("ahead").addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAhead();
 });
+$("send-logs").addEventListener("click", () => openLogs($("send-logs")));
+$("logs-cancel").addEventListener("click", closeLogs);
+$("logs-email").addEventListener("click", () => sendLogs("email"));
+$("logs-github").addEventListener("click", () => sendLogs("github"));
+$("logs-hide").addEventListener("click", () => {
+  if (logsBusy) return;
+  logsHide = !logsHide;
+  renderLogs();
+});
+$("logs").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLogs();
+});
+$("sent-done").addEventListener("click", closeSent);
+$("sent-reveal").addEventListener("click", () => invoke("logs_reveal", { what: "zip" }).catch(() => {}));
+$("sent").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSent();
+});
+$("damaged-review").addEventListener("click", openReport);
+$("report-done").addEventListener("click", () => closeReport());
+$("report-send").addEventListener("click", () => openLogs($("damaged-review")));
+$("report").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeReport();
+});
+// Help › Send iPod Logs… (a Mac's menu bar)
+listen("send-logs", () => openLogs($("send-logs")));
 listen("lastfm-page", (ev) => {
   lfPage = ev.payload;
   renderLastfm();

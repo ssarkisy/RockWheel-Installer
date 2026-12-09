@@ -7,6 +7,12 @@ I18N.add("vi", {
  "fromFolder": "Cài đặt từ thư mục…",
  "footChecks": "Kiểm tra phiên bản mới khi mở",
  "about": "Giới thiệu",
+ "sendLogs": "Gửi nhật ký…",
+ "showIn": {
+  "mac": "Hiển thị trong Finder",
+  "windows": "Hiển thị trong File Explorer",
+  "linux": "Hiển thị trong thư mục"
+ },
  "download": "Tải về {mb} MB",
  "searching": "Đang tìm iPod của bạn…",
  "connectHead": "Kết nối iPod của bạn",
@@ -73,7 +79,7 @@ I18N.add("vi", {
   "install": "Có thể cài đặt RockWheel {to}. Nhạc của bạn vẫn ở trên iPod, firmware gốc cũng vậy.",
   "rockbox": "Rockbox. Cài đặt của nó sẽ được giữ trong thư mục tên .rockbox-old.",
   "update": "Có bản cập nhật {from} → {to}. Cài đặt, thư viện và số lần phát của bạn vẫn giữ nguyên.",
-  "up_to_date": "Đã mới nhất: {version} là phiên bản mới nhất.",
+  "up_to_date": "iPod đang có phiên bản mới nhất, {version}.",
   "newer": "{version} mới hơn phiên bản phát hành mới nhất, {latest}.",
   "development_build": "Một bản phát triển: tự nó sẽ không được đề xuất phiên bản nào.",
   "unknown_version": "RockWheel, nhưng không đọc được phiên bản.",
@@ -478,8 +484,8 @@ I18N.add("vi", {
     "windows": "iTunes không đồng bộ thư mục danh sách phát sang iPod này. Hãy chuyển chúng từ iTunes, chúng sẽ xuất hiện sau lần đồng bộ tiếp theo."
    },
    "more": {
-    "mac": "Đã đổi thư mục? Hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod, và không có gì rời khỏi máy Mac này.",
-    "windows": "Đã đổi thư mục? Hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod, và không có gì rời khỏi PC này."
+    "mac": "Khi bạn đổi thư mục, hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod.",
+    "windows": "Khi bạn đổi thư mục, hãy chuyển lại. Chỉ tên các thư mục và danh sách phát nào nằm trong đó được đưa sang iPod."
    },
    "hint": {
     "mac": "macOS sẽ hỏi một lần xem RockWheel có được đọc danh sách phát của bạn trong Nhạc không.",
@@ -498,7 +504,7 @@ I18N.add("vi", {
     "mac": "Nhạc không có thư mục danh sách phát nào, nên không ghi gì cả: iPod giữ các thư mục đang có. Nếu Nhạc vừa mới mở, hãy chờ thư viện tải xong rồi thử lại.",
     "windows": "iTunes không có thư mục danh sách phát nào, nên không ghi gì cả: iPod giữ các thư mục đang có. Nếu iTunes vừa mới mở, hãy chờ thư viện tải xong rồi thử lại."
    },
-   "needsRockWheel": "Hãy cài đặt RockWheel trước: các thư mục được đưa vào thư mục riêng của nó trên iPod.",
+   "needsRockWheel": "Hãy cài đặt RockWheel trước, vì các thư mục được đưa vào thư mục riêng của nó trên iPod.",
    "openAutomation": "Mở Cài đặt",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("vi", {
    "line": {
     "awaitingSync": "Ảnh bìa chưa được đồng bộ. Hãy đồng bộ iPod.",
     "waiting": "{n, plural, other {# ảnh bìa chưa được đồng bộ. Hãy đồng bộ lại.}}",
-    "cantShow": "{n, plural, other {# ảnh bìa không hiển thị được trên iPod. “Tạo ảnh bìa” sẽ khắc phục.}}",
+    "cantShow": "{n, plural, =1 {1 ảnh bìa không hiển thị được trên iPod. Hãy bấm nút bên dưới để tạo một bản sao mà nó hiển thị được.} other {# ảnh bìa không hiển thị được trên iPod. Hãy bấm nút bên dưới để tạo các bản sao mà nó hiển thị được.}}",
     "noArtwork": {
      "mac": "{n, plural, other {# bài hát không có ảnh bìa trong Nhạc. Hãy thêm ảnh bìa trong Nhạc rồi đồng bộ.}}",
      "windows": "{n, plural, other {# bài hát không có ảnh bìa trong iTunes. Hãy thêm ảnh bìa trong iTunes rồi đồng bộ.}}",
@@ -556,7 +562,7 @@ I18N.add("vi", {
    "making": "Đang tạo ảnh bìa… {done}/{total}",
    "writing": "Đang ghi ảnh bìa vào iPod…",
    "done": "{n, plural, other {Đã đưa # ảnh bìa vào iPod.}}",
-   "leftOut": "{n, plural, other {# ảnh không đủ chỗ: iPod tự tạo những ảnh nó có thể.}}",
+   "leftOut": "{n, plural, other {# ảnh không đủ chỗ. iPod tự tạo những ảnh nó có thể.}}",
    "clashing": "{n, plural, other {# hình được để iPod tự tạo: mỗi hình có phần đầu và cuối giống một hình khác, và iPod sẽ nhầm chúng.}}",
    "undecodable": "{n, plural, other {Không đọc được # hình.}}",
    "eject": "Hãy tháo iPod ra, ảnh bìa sẽ xuất hiện sau khi nó cập nhật thư viện.",
@@ -566,7 +572,7 @@ I18N.add("vi", {
    "unreadable": "Không đọc được hình của các bài hát này. Không ghi gì cả.",
    "noRoom": "iPod không còn chỗ cho ảnh bìa. Hãy giải phóng dung lượng rồi thử lại. Không ghi gì cả.",
    "stopped": "Đã dừng. Không ghi gì cả.",
-   "needsRockWheel": "Hãy cài đặt RockWheel trước: ảnh bìa được đưa vào thư mục riêng của nó trên iPod.",
+   "needsRockWheel": "Hãy cài đặt RockWheel trước, vì ảnh bìa được đưa vào thư mục riêng của nó trên iPod.",
    "errors": {
     "older": "Hãy cập nhật RockWheel trước: phiên bản trên iPod này không nhận ảnh bìa từ máy tính. Không ghi gì cả.",
     "read": "Không đọc được bài hát trên iPod. Hãy kết nối lại rồi thử lại. Không ghi gì cả.",
@@ -575,16 +581,154 @@ I18N.add("vi", {
     "write": "Không ghi được ảnh bìa vào iPod. Hãy kết nối lại rồi thử lại."
    }
   },
+  "damaged": {
+   "title": "Tệp bị hỏng",
+   "none": "iPod chưa thấy tệp nào bị hỏng.",
+   "songs": "{n, plural, other {# bài hát bị hỏng.}}",
+   "albums": "{n, plural, other {Ảnh bìa của # album bị hỏng.}}",
+   "both": "{songs, plural, other {# bài hát}} và {albums, plural, other {ảnh bìa của # album}} bị hỏng.",
+   "pictures": "{n, plural, other {iPod không đọc được # hình.}}",
+   "review": "Xem lại…",
+   "under": {
+    "mac": "RockWheel tìm tệp bị hỏng trong các nhật ký iPod ghi mỗi lần bạn kết nối nó. Danh sách được giữ trên máy Mac này.",
+    "windows": "RockWheel tìm tệp bị hỏng trong các nhật ký iPod ghi mỗi lần bạn kết nối nó. Danh sách được giữ trên PC này.",
+    "linux": "RockWheel tìm tệp bị hỏng trong các nhật ký iPod ghi mỗi lần bạn kết nối nó. Danh sách được giữ trên máy tính này."
+   }
+  },
   "language": {
    "title": "Ngôn ngữ",
    "automatic": "Tự động: {language}"
   }
  },
+ "logs": {
+  "head": "Gửi nhật ký của iPod",
+  "sub": "RockWheel gom các tệp này từ iPod vào một tệp zip trong thư mục Tải về. Bạn tự gửi tệp zip, qua email hoặc trên GitHub.",
+  "what": {
+   "health": "lỗi, pin, chế độ ngủ và tốc độ bộ xử lý",
+   "crash": "sự cố và treo máy",
+   "accessory": "tin nhắn giữa iPod và ô tô, đế cắm hoặc điều khiển từ xa",
+   "drive": "kiểu và tính năng của ổ đĩa, không có số sê-ri",
+   "older": "các mục cũ hơn của {name}"
+  },
+  "tooBig": "trên 1 MB, bỏ qua",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "khoảng {size}",
+  "hide": "Bỏ tên bài hát và đường dẫn",
+  "named": "{n, plural, =0 {Không dòng nào có tên bài hát, album hay tệp.} =1 {1 dòng có tên bài hát, album hoặc tệp. Tên đó sẽ thành <song 1>, <album 1> hoặc tương tự.} other {# dòng có tên bài hát, album hoặc tệp. Các tên sẽ thành <song 1>, <album 1> và tương tự.}}",
+  "car": "Tên trong tin nhắn giữa iPod và ô tô cũng được bỏ đi.",
+  "githubHides": "Với GitHub, tên bài hát và đường dẫn luôn được bỏ đi.",
+  "note": "Đã xảy ra chuyện gì? (không bắt buộc)",
+  "notePublic": "Trên GitHub, ghi chú của bạn là công khai. Nó trở thành tiêu đề và nội dung của issue.",
+  "placeholder": "Ví dụ: iPod bị treo khi tôi mở Cover Flow.",
+  "preview": "Hiển thị nội dung sẽ gửi",
+  "legend": "Các từ được tô sáng thay cho tên. Phần còn lại đúng như iPod đã ghi.",
+  "legendRaw": "Đây đúng như iPod đã ghi.",
+  "ways": "Email chỉ đến tác giả của RockWheel. Ai cũng đọc được một issue trên GitHub và các nhật ký trong đó.",
+  "cancel": "Hủy",
+  "github": "Mở issue trên GitHub",
+  "email": "Tạo email",
+  "done": "Xong",
+  "reading": "Đang đọc nhật ký trên iPod…",
+  "busy": "Hãy đợi RockWheel xong việc với iPod, rồi thử lại.",
+  "readFailed": "Không đọc được nhật ký từ iPod. Hãy kết nối lại, rồi thử lại.",
+  "none": "iPod này chưa có nhật ký nào.",
+  "saveFailed": "Không lưu được tệp zip vào thư mục Tải về.",
+  "saved": "{hidden, select, yes {{zip} nằm trong Tải về, đã bỏ tên bài hát và đường dẫn.} other {{zip} nằm trong Tải về, với nhật ký đúng như iPod đã ghi.}}",
+  "mail": {
+   "head": "Email của bạn đã sẵn sàng",
+   "composed": {
+    "mac": "Mail có một thư mới gửi tác giả của RockWheel, kèm tệp zip và ghi chú của bạn. Hãy xem lại thư, rồi bấm Gửi trong Mail.",
+    "windows": "Chương trình thư của bạn có một thư mới gửi tác giả của RockWheel, kèm tệp zip và ghi chú của bạn. Hãy xem lại thư, rồi gửi đi."
+   },
+   "composedNote": "Chương trình thư của bạn có một thư mới gửi tác giả của RockWheel, kèm ghi chú của bạn. Hãy xem lại thư, rồi gửi đi.",
+   "ifMissing": "Nếu tệp zip không có trong thư, hãy kéo nó vào từ thư mục Tải về.",
+   "dragIn": "Hãy kéo tệp zip vào thư từ thư mục Tải về.",
+   "anyAccount": "Bạn cũng có thể gửi tệp zip từ bất kỳ tài khoản email nào đến {address}.",
+   "noApp": "Không có chương trình thư nào mở ra. Hãy gửi tệp zip từ bất kỳ tài khoản email nào đến {address}."
+  },
+  "issue": {
+   "head": "Hoàn tất issue trên GitHub",
+   "opened": "Một issue mới đang mở trong trình duyệt. Ghi chú của bạn, kiểu iPod và cả hai phiên bản đã được điền sẵn.",
+   "noBrowser": "Trình duyệt không mở. Hãy tạo issue tại {address}, rồi kéo tệp zip vào nội dung của nó.",
+   "steps": [
+    "Đăng nhập GitHub nếu được hỏi.",
+    "Kéo tệp zip từ thư mục Tải về vào nội dung issue.",
+    "Bấm Create."
+   ],
+   "publicHead": "Issue này công khai.",
+   "public": "Ai cũng đọc được nó và các nhật ký, nên với GitHub, tên bài hát và đường dẫn luôn được bỏ đi."
+  }
+ },
+ "report": {
+  "head": "Tệp bị hỏng trên iPod",
+  "sub": "{since, select, none {Khi bạn sửa một tệp, tệp đó sẽ rời khỏi danh sách này sau lần cập nhật thư viện tiếp theo của iPod.} other {iPod tìm thấy chúng từ {since}. Khi bạn sửa một tệp, tệp đó sẽ rời khỏi danh sách này sau lần cập nhật thư viện tiếp theo của iPod.}}",
+  "synced": "Đã đồng bộ",
+  "syncedSongs": "{n, plural, other {# bài hát đã đồng bộ}}",
+  "how": "{how, select, before {dừng trước khi có âm thanh} after {dừng sau khi đã bắt đầu phát} other {không đọc được thẻ của bài}}",
+  "now": "{now, select, gone {đã bị xóa từ đó} other {đã được thay từ đó}}",
+  "picture": "{p, select, folder {hình của thư mục} other {hình bên trong bài hát}}",
+  "frozeFile": "Một tệp {format} {size}",
+  "songs": "{n, plural, other {# bài hát}}",
+  "songsNamed": "{n, plural, other {# bài hát được nêu tên}}",
+  "allOf": "{n, plural, =1 {bài hát duy nhất của nó} other {cả # bài hát của nó}}",
+  "ofIts": "{n} trong {total, plural, other {# bài hát của nó}}",
+  "more": {
+   "songs": "{n, plural, other {Hiển thị thêm # bài hát}}",
+   "files": "{n, plural, other {Hiển thị thêm # tệp}}",
+   "albums": "{n, plural, other {Hiển thị thêm # album}}",
+   "pictures": "{n, plural, other {Hiển thị thêm # hình}}"
+  },
+  "named": {
+   "plays": "{n, plural, other {iPod chỉ nêu tên vài bài hát mỗi lần, nên thêm # lần phát lỗi không có tên.}}",
+   "albums": "{total, plural, =1 {iPod đã nêu tên {n} trong # album. Một lần tạo lại sẽ sửa được.} other {iPod đã nêu tên {n} album đầu tiên trong # album. Một lần tạo lại sẽ sửa tất cả.}}",
+   "some": "{total, plural, other {iPod đã nêu tên {n} trong số #. Mỗi lần nó chỉ nêu tên vài mục. Hãy sửa những mục này và tháo iPod. Sau khi nó cập nhật thư viện, hãy kết nối lại để xem các mục tiếp theo.}}",
+   "list": "{total, plural, other {Danh sách của iPod nêu tên {n} trong số #. Sau khi bạn sửa những mục này, lần cập nhật thư viện tiếp theo sẽ liệt kê phần còn lại.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Bài hát bị bỏ ra ngoài thư viện",
+    "text": "{n, plural, =1 {iPod không đọc được thẻ của bài hát này, nên không hiện nó trong Nhạc. Bài hát được sao chép vào iPod mà không qua đồng bộ.} other {iPod không đọc được thẻ của các bài hát này, nên không hiện chúng trong Nhạc. Chúng được sao chép vào iPod mà không qua đồng bộ.}}",
+    "advice": "Hãy đặt một bản tốt vào chỗ của nó, hoặc xóa tệp. iPod sẽ đọc lại nó ở lần cập nhật thư viện tiếp theo."
+   },
+   "not_played": {
+    "title": "Bài hát không phát được",
+    "text": "{n, plural, =1 {iPod không phát được bài này vì tệp có lỗi.} other {iPod không phát được các bài này vì các tệp có lỗi.}}",
+    "advice": {
+     "mac": "{has, select, synced {Hãy phát bài hát trong Nhạc trên máy Mac này. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó trong Nhạc rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod.} sideloaded {Hãy đặt một bản tốt vào chỗ của nó, hoặc xóa tệp.} other {Hãy phát một bài đã đồng bộ trong Nhạc trên máy Mac này. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó trong Nhạc rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod. Với tệp thêm thủ công, hãy thay bằng một bản tốt hoặc xóa nó.}}",
+     "windows": "{has, select, synced {Hãy phát bài hát trong iTunes trên PC này. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó trong iTunes rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod.} sideloaded {Hãy đặt một bản tốt vào chỗ của nó, hoặc xóa tệp.} other {Hãy phát một bài đã đồng bộ trong iTunes trên PC này. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó trong iTunes rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod. Với tệp thêm thủ công, hãy thay bằng một bản tốt hoặc xóa nó.}}",
+     "linux": "{has, select, synced {Hãy phát bài hát trong ứng dụng bạn dùng để đồng bộ. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó ở đó rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod.} sideloaded {Hãy đặt một bản tốt vào chỗ của nó, hoặc xóa tệp.} other {Hãy phát một bài đã đồng bộ trong ứng dụng bạn dùng để đồng bộ. Nếu ở đó cũng không phát được, chính bài hát bị hỏng, nên hãy thay nó ở đó rồi đồng bộ. Nếu phát được, hãy gửi nhật ký của iPod. Với tệp thêm thủ công, hãy thay bằng một bản tốt hoặc xóa nó.}}"
+    }
+   },
+   "froze": {
+    "title": "Tệp làm iPod bị treo",
+    "text": "{n, plural, =1 {iPod bị treo hoặc khởi động lại trong khi đọc thẻ của tệp này. Giờ nó để tệp ngoài thư viện cho đến khi tệp thay đổi.} other {iPod bị treo hoặc khởi động lại trong khi đọc thẻ của các tệp này. Giờ nó để chúng ngoài thư viện cho đến khi chúng thay đổi.}}",
+    "advice": "Hãy đặt một bản tốt vào chỗ của nó, hoặc xóa tệp."
+   },
+   "noise": {
+    "title": "Album có ảnh bìa đồng bộ bị hỏng",
+    "text": "{n, plural, =1 {Một số ảnh bìa đồng bộ vào iPod cho album này bị hỏng. iPod hiện một bản tốt khác của ảnh bìa nếu có, nếu không thì không hiện ảnh bìa nào.} other {Một số ảnh bìa đồng bộ vào iPod cho các album này bị hỏng. iPod hiện một bản tốt khác của ảnh bìa nếu có, nếu không thì không hiện ảnh bìa nào.}}",
+    "advice": "Hãy chọn “Tạo lại ảnh bìa đã đồng bộ” trên iPod, rồi đồng bộ. Lần đồng bộ đó sao chép lại mọi ảnh bìa và có thể mất một lúc."
+   },
+   "cant_show": {
+    "title": "Ảnh bìa iPod không hiển thị được",
+    "text": "{n, plural, =1 {Bài hát thêm thủ công này có hình ở dạng PNG hoặc JPEG lũy tiến, và iPod không hiển thị được những hình đó.} other {Các bài hát thêm thủ công này có hình ở dạng PNG hoặc JPEG lũy tiến, và iPod không hiển thị được những hình đó.}}",
+    "advice": "RockWheel có thể tạo bản sao mà iPod hiển thị được."
+   },
+   "pictures": {
+    "title": "Hình iPod không đọc được",
+    "text": "{n, plural, =1 {Hình này của một bài hát thêm thủ công bị hỏng, hoặc ở định dạng iPod không đọc.} other {Các hình này của những bài hát thêm thủ công bị hỏng, hoặc ở định dạng iPod không đọc.}}",
+    "advice": "Hãy mở hình trong một trình chỉnh sửa ảnh và lưu lại dưới dạng JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {iPod đã bị rút ra một lần mà không tháo sau khi máy tính ghi vào nó. Hãy tháo nó trước khi rút ra, vì tệp đang được ghi có thể bị hỏng.} other {iPod đã bị rút ra # lần mà không tháo sau khi máy tính ghi vào nó. Hãy tháo nó trước khi rút ra, vì tệp đang được ghi có thể bị hỏng.}}",
+  "limits": "Danh sách này chỉ có những gì iPod nhận thấy. MP3 vẫn phát tiếp qua phần bị hỏng, và iPod chỉ tìm thấy các bài hỏng khác khi phát chúng."
+ },
  "lastfm": {
   "send": "Gửi các bài tôi đã nghe lên Last.fm",
   "text": {
-   "mac": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trên thanh menu sẽ cho biết.",
-   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, một biểu tượng trong vùng thông báo sẽ cho biết."
+   "mac": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, RockWheel giữ một biểu tượng trên thanh menu.",
+   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản Last.fm của bạn. Khi tùy chọn này bật, RockWheel giữ một biểu tượng trong vùng thông báo."
   },
   "signingIn": "Cho phép RockWheel trên trang Last.fm trong trình duyệt, rồi quay lại đây.",
   "openPage": "Mở lại trang",
@@ -664,7 +808,7 @@ I18N.add("vi", {
   "version": "Phiên bản ứng dụng {version}",
   "line": "{version} · {system}",
   "licence": "Phần mềm tự do: bạn có thể chia sẻ và sửa đổi theo Giấy phép Công cộng GNU, phiên bản 3 hoặc mới hơn. Mã nguồn của nó theo GPL phiên bản 2 hoặc mới hơn; ứng dụng được xây dựng với thư viện cửa sổ của Tauri, vốn theo Giấy phép Apache 2.0, nên toàn bộ ứng dụng theo phiên bản 3 hoặc mới hơn.",
-  "network": "Khi mở, nó hỏi GitHub về phiên bản RockWheel mới nhất và phiên bản mới nhất của ứng dụng này. Nó chỉ tải về các tệp của phiên bản đó, và một phiên bản mới của ứng dụng khi bạn chọn Cập nhật. Không gửi đi thông tin gì về bạn, máy tính này hay iPod của bạn. Khi bật “Gửi các bài tôi đã nghe lên Last.fm”, các bài iPod của bạn đã phát sẽ được gửi vào tài khoản Last.fm của bạn.",
+  "network": "Khi mở, nó hỏi GitHub về phiên bản RockWheel mới nhất và phiên bản mới nhất của ứng dụng này. Nó chỉ tải về các tệp của phiên bản đó, và một phiên bản mới của ứng dụng khi bạn chọn Cập nhật. Bản thân RockWheel không gửi đi thông tin gì về bạn, máy tính này hay iPod của bạn. Khi bạn chọn Gửi nhật ký, nó lưu nhật ký của iPod thành một tệp zip trong Tải về và mở một email hoặc một issue trên GitHub có ghi chú của bạn, kiểu iPod, phiên bản RockWheel trên iPod và của ứng dụng này, cùng hệ điều hành của máy tính này. Bạn tự gửi đi. Khi bật “Gửi các bài tôi đã nghe lên Last.fm”, các bài iPod của bạn đã phát sẽ được gửi vào tài khoản Last.fm của bạn.",
   "close": "Đóng"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("vi", {
   "menu_window": "Cửa sổ",
   "menu_minimize": "Thu nhỏ",
   "menu_zoom": "Phóng to/Thu nhỏ",
-  "menu_help": "Trợ giúp"
+  "menu_help": "Trợ giúp",
+  "menu_send_logs": "Gửi nhật ký iPod…"
  },
  "eject": {
   "button": "Đẩy iPod ra",

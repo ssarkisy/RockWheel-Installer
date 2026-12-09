@@ -7,6 +7,12 @@ I18N.add("zh-Hant", {
  "fromFolder": "從檔案夾安裝⋯",
  "footChecks": "開啟時檢查是否有新版本",
  "about": "關於",
+ "sendLogs": "傳送記錄檔⋯",
+ "showIn": {
+  "mac": "在 Finder 中顯示",
+  "windows": "在檔案總管中顯示",
+  "linux": "在檔案夾中顯示"
+ },
  "download": "下載 {mb} MB",
  "searching": "正在尋找你的 iPod⋯",
  "connectHead": "連接你的 iPod",
@@ -73,7 +79,7 @@ I18N.add("zh-Hant", {
   "install": "可以安裝 RockWheel {to}。你的音樂會留在 iPod 上，原廠韌體也會保留。",
   "rockbox": "Rockbox。它的設定會保存在名為 .rockbox-old 的檔案夾中。",
   "update": "有可用的更新 {from} → {to}。你的設定、資料庫和播放次數會維持不變。",
-  "up_to_date": "已是最新：{version} 是最新版本。",
+  "up_to_date": "iPod 上已是最新版本 {version}。",
   "newer": "{version} 比最新發佈的版本 {latest} 還新。",
   "development_build": "開發版本：不會單獨為它提供版本。",
   "unknown_version": "RockWheel，但無法讀取其版本。",
@@ -478,8 +484,8 @@ I18N.add("zh-Hant", {
     "windows": "iTunes 不會將播放列表檔案夾同步到這部 iPod。請從 iTunes 帶過來，它們會在下次同步後出現。"
    },
    "more": {
-    "mac": "更改了檔案夾？請再帶過來一次。只有檔案夾的名稱及其中有哪些播放列表會傳到 iPod，沒有任何內容會離開這台 Mac。",
-    "windows": "更改了檔案夾？請再帶過來一次。只有檔案夾的名稱及其中有哪些播放列表會傳到 iPod，沒有任何內容會離開這台電腦。"
+    "mac": "更改檔案夾後，請再帶過來一次。只有檔案夾的名稱及其中有哪些播放列表會傳到 iPod。",
+    "windows": "更改檔案夾後，請再帶過來一次。只有檔案夾的名稱及其中有哪些播放列表會傳到 iPod。"
    },
    "hint": {
     "mac": "macOS 會詢問一次是否允許 RockWheel 讀取你在「音樂」中的播放列表。",
@@ -498,7 +504,7 @@ I18N.add("zh-Hant", {
     "mac": "「音樂」中沒有播放列表檔案夾，因此未寫入任何內容：iPod 會保留已有的檔案夾。如果「音樂」剛打開，請等資料庫載入後再試一次。",
     "windows": "iTunes 中沒有播放列表檔案夾，因此未寫入任何內容：iPod 會保留已有的檔案夾。如果 iTunes 剛打開，請等資料庫載入後再試一次。"
    },
-   "needsRockWheel": "請先安裝 RockWheel：這些檔案夾會放入 iPod 上它自己的檔案夾中。",
+   "needsRockWheel": "請先安裝 RockWheel，因為這些檔案夾會放入 iPod 上它自己的檔案夾中。",
    "openAutomation": "打開系統設定",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("zh-Hant", {
    "line": {
     "awaitingSync": "封面尚未同步。請同步 iPod。",
     "waiting": "{n, plural, other {# 個封面尚未同步。請再次同步。}}",
-    "cantShow": "{n, plural, other {# 個封面無法在 iPod 上顯示。下方的按鈕可以修正。}}",
+    "cantShow": "{n, plural, =1 {1 個封面無法在 iPod 上顯示。按一下下方的按鈕，製作一個它能顯示的拷貝。} other {# 個封面無法在 iPod 上顯示。按一下下方的按鈕，製作它能顯示的拷貝。}}",
     "noArtwork": {
      "mac": "{n, plural, other {# 首歌曲在「音樂」中沒有封面。請在「音樂」中加入封面，然後同步。}}",
      "windows": "{n, plural, other {# 首歌曲在 iTunes 中沒有封面。請在 iTunes 中加入封面，然後同步。}}",
@@ -556,7 +562,7 @@ I18N.add("zh-Hant", {
    "making": "正在製作封面⋯ {done}/{total}",
    "writing": "正在將封面寫入 iPod⋯",
    "done": "{n, plural, other {已將 # 個封面寫入 iPod。}}",
-   "leftOut": "{n, plural, other {有 # 個放不下：iPod 會自己製作它能製作的。}}",
+   "leftOut": "{n, plural, other {有 # 個放不下。iPod 會自己製作它能製作的。}}",
    "clashing": "{n, plural, other {有 # 張圖片留給 iPod 自己製作：每張的開頭和結尾都與另一張相同，iPod 會把它們弄混。}}",
    "undecodable": "{n, plural, other {有 # 張圖片無法讀取。}}",
    "eject": "退出 iPod，它更新資料庫後封面就會出現。",
@@ -566,7 +572,7 @@ I18N.add("zh-Hant", {
    "unreadable": "無法讀取這些歌曲的圖片。未寫入任何內容。",
    "noRoom": "iPod 上沒有空間放封面。請騰出一些空間後再試。未寫入任何內容。",
    "stopped": "已停止。未寫入任何內容。",
-   "needsRockWheel": "請先安裝 RockWheel：封面會放入 iPod 上它自己的檔案夾中。",
+   "needsRockWheel": "請先安裝 RockWheel，因為封面會放入 iPod 上它自己的檔案夾中。",
    "errors": {
     "older": "請先更新 RockWheel：這部 iPod 上的版本不接受來自電腦的封面。未寫入任何內容。",
     "read": "無法讀取 iPod 上的歌曲。請重新連接它，然後再試。未寫入任何內容。",
@@ -575,16 +581,154 @@ I18N.add("zh-Hant", {
     "write": "無法將封面寫入 iPod。請重新連接它，然後再試。"
    }
   },
+  "damaged": {
+   "title": "已損毀的檔案",
+   "none": "iPod 沒有發現任何已損毀的檔案。",
+   "songs": "{n, plural, other {# 首歌曲已損毀。}}",
+   "albums": "{n, plural, other {# 張專輯的封面已損毀。}}",
+   "both": "{songs, plural, other {# 首歌曲}}和{albums, plural, other {# 張專輯的封面}}已損毀。",
+   "pictures": "{n, plural, other {iPod 無法讀取 # 張圖片。}}",
+   "review": "檢視⋯",
+   "under": {
+    "mac": "RockWheel 會從 iPod 每次連接時寫下的記錄檔中找出已損毀的檔案。這份列表只保存在這台 Mac 上。",
+    "windows": "RockWheel 會從 iPod 每次連接時寫下的記錄檔中找出已損毀的檔案。這份列表只保存在這台電腦上。",
+    "linux": "RockWheel 會從 iPod 每次連接時寫下的記錄檔中找出已損毀的檔案。這份列表只保存在這台電腦上。"
+   }
+  },
   "language": {
    "title": "語言",
    "automatic": "自動：{language}"
   }
  },
+ "logs": {
+  "head": "傳送 iPod 的記錄檔",
+  "sub": "RockWheel 會把 iPod 上的這些檔案放進「下載」檔案夾中的一個 zip。zip 由你自己透過電子郵件或在 GitHub 上傳送。",
+  "what": {
+   "health": "錯誤、電池、睡眠和處理器速度",
+   "crash": "當機和凍結",
+   "accessory": "iPod 與汽車、底座或遙控器之間的訊息",
+   "drive": "磁碟的型號和功能，不含序號",
+   "older": "{name} 的較早項目"
+  },
+  "tooBig": "超過 1 MB，已略去",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "約 {size}",
+  "hide": "略去歌曲名稱和路徑",
+  "named": "{n, plural, =0 {沒有任何一行含有歌曲、專輯或檔案的名稱。} other {有 # 行含有歌曲、專輯或檔案的名稱。名稱會變成 <song 1>、<album 1> 等。}}",
+  "car": "iPod 與汽車之間的訊息中的名稱也會略去。",
+  "githubHides": "用於 GitHub 時一律略去歌曲名稱和路徑。",
+  "note": "發生了什麼事？（選填）",
+  "notePublic": "在 GitHub 上，你的備註是公開的。它會成為 issue 的標題和內文。",
+  "placeholder": "例如：打開 Cover Flow 時 iPod 凍結了。",
+  "preview": "顯示要傳送的內容",
+  "legend": "反白的字詞代替了名稱。其餘內容與 iPod 寫下的完全相同。",
+  "legendRaw": "這與 iPod 寫下的完全相同。",
+  "ways": "電子郵件只會寄給 RockWheel 的作者。GitHub 上的 issue 及其中的記錄檔任何人都能看到。",
+  "cancel": "取消",
+  "github": "在 GitHub 上開啟 issue",
+  "email": "製作電子郵件",
+  "done": "完成",
+  "reading": "正在讀取 iPod 上的記錄檔⋯",
+  "busy": "請等 RockWheel 處理完 iPod，然後再試一次。",
+  "readFailed": "無法從 iPod 讀取記錄檔。請重新連接它，然後再試一次。",
+  "none": "這台 iPod 還沒有記錄檔。",
+  "saveFailed": "無法將 zip 儲存到「下載」檔案夾。",
+  "saved": "{hidden, select, yes {{zip} 已在「下載」中，略去了歌曲名稱和路徑。} other {{zip} 已在「下載」中，記錄檔與 iPod 寫下的完全相同。}}",
+  "mail": {
+   "head": "你的電子郵件已準備好",
+   "composed": {
+    "mac": "「郵件」中有一封寄給 RockWheel 作者的新郵件，附有 zip 和你的備註。請檢查郵件，然後在「郵件」中按一下「傳送」。",
+    "windows": "你的郵件程式中有一封寄給 RockWheel 作者的新郵件，附有 zip 和你的備註。請檢查郵件，然後傳送。"
+   },
+   "composedNote": "你的郵件程式中有一封寄給 RockWheel 作者的新郵件，附有你的備註。請檢查郵件，然後傳送。",
+   "ifMissing": "如果郵件中沒有 zip，請從「下載」檔案夾把它拖進去。",
+   "dragIn": "請從「下載」檔案夾把 zip 拖到郵件中。",
+   "anyAccount": "你也可以從任何電子郵件帳號把 zip 寄到 {address}。",
+   "noApp": "沒有開啟任何郵件程式。請從任何電子郵件帳號把 zip 寄到 {address}。"
+  },
+  "issue": {
+   "head": "在 GitHub 上完成 issue",
+   "opened": "瀏覽器中已開啟一個新的 issue。你的備註、iPod 的型號和兩個版本都已填好。",
+   "noBrowser": "瀏覽器沒有開啟。請在 {address} 建立一個 issue，然後把 zip 拖到它的內文中。",
+   "steps": [
+    "如有要求，請登入 GitHub。",
+    "把 zip 從「下載」檔案夾拖到 issue 的內文中。",
+    "按一下 Create。"
+   ],
+   "publicHead": "issue 是公開的。",
+   "public": "任何人都能看到它和其中的記錄檔，因此用於 GitHub 時一律略去歌曲名稱和路徑。"
+  }
+ },
+ "report": {
+  "head": "iPod 上已損毀的檔案",
+  "sub": "{since, select, none {修好一個檔案後，它會在 iPod 下次更新資料庫後從這份列表中消失。} other {這些是 iPod 自 {since} 以來發現的。修好一個檔案後，它會在 iPod 下次更新資料庫後從這份列表中消失。}}",
+  "synced": "已同步",
+  "syncedSongs": "{n, plural, other {# 首已同步的歌曲}}",
+  "how": "{how, select, before {在發出聲音前停止} after {開始播放後停止} other {無法讀取其標籤}}",
+  "now": "{now, select, gone {之後已刪除} other {之後已替換}}",
+  "picture": "{p, select, folder {檔案夾的圖片} other {歌曲內的圖片}}",
+  "frozeFile": "一個 {size} 的 {format} 檔案",
+  "songs": "{n, plural, other {# 首歌曲}}",
+  "songsNamed": "{n, plural, other {提到名稱的 # 首歌曲}}",
+  "allOf": "{n, plural, =1 {檔案夾中唯一的歌曲} other {檔案夾中全部 # 首歌曲}}",
+  "ofIts": "檔案夾中 {total, plural, other {# 首歌曲}}中的 {n} 首",
+  "more": {
+   "songs": "{n, plural, other {再顯示 # 首歌曲}}",
+   "files": "{n, plural, other {再顯示 # 個檔案}}",
+   "albums": "{n, plural, other {再顯示 # 張專輯}}",
+   "pictures": "{n, plural, other {再顯示 # 張圖片}}"
+  },
+  "named": {
+   "plays": "{n, plural, other {iPod 每次只提到幾首歌曲的名稱，因此另外 # 次失敗的播放沒有名稱。}}",
+   "albums": "{total, plural, =1 {iPod 提到了 # 張專輯中 {n} 張的名稱。重建一次即可修好。} other {iPod 提到了 # 張專輯中前 {n} 張的名稱。重建一次即可全部修好。}}",
+   "some": "{total, plural, other {iPod 提到了 # 個中的 {n} 個。它每次只提到幾個。請修好這些並退出 iPod。等它更新資料庫後再連接，就能看到接下來的那些。}}",
+   "list": "{total, plural, other {iPod 的列表提到了 # 個中的 {n} 個。修好這些後，下次更新資料庫會列出其餘的。}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "未收入資料庫的歌曲",
+    "text": "{n, plural, =1 {iPod 無法讀取這首歌曲的標籤，因此不會在「音樂」中顯示它。它是未經同步拷貝到 iPod 上的。} other {iPod 無法讀取這些歌曲的標籤，因此不會在「音樂」中顯示它們。它們是未經同步拷貝到 iPod 上的。}}",
+    "advice": "請用完好的拷貝替換它，或刪除該檔案。iPod 會在下次更新資料庫時重新讀取。"
+   },
+   "not_played": {
+    "title": "無法播放的歌曲",
+    "text": "{n, plural, =1 {由於檔案中有錯誤，iPod 無法播放這首歌曲。} other {由於檔案中有錯誤，iPod 無法播放這些歌曲。}}",
+    "advice": {
+     "mac": "{has, select, synced {請在這台 Mac 上的「音樂」中播放這首歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在「音樂」中替換它並同步。如果能播放，請傳送 iPod 的記錄檔。} sideloaded {請用完好的拷貝替換它，或刪除該檔案。} other {請在這台 Mac 上的「音樂」中播放一首已同步的歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在「音樂」中替換它並同步。如果能播放，請傳送 iPod 的記錄檔。手動加入的檔案請用完好的拷貝替換，或將其刪除。}}",
+     "windows": "{has, select, synced {請在這台電腦上的 iTunes 中播放這首歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在 iTunes 中替換它並同步。如果能播放，請傳送 iPod 的記錄檔。} sideloaded {請用完好的拷貝替換它，或刪除該檔案。} other {請在這台電腦上的 iTunes 中播放一首已同步的歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在 iTunes 中替換它並同步。如果能播放，請傳送 iPod 的記錄檔。手動加入的檔案請用完好的拷貝替換，或將其刪除。}}",
+     "linux": "{has, select, synced {請在你用來同步的 App 中播放這首歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在那裡替換它並同步。如果能播放，請傳送 iPod 的記錄檔。} sideloaded {請用完好的拷貝替換它，或刪除該檔案。} other {請在你用來同步的 App 中播放一首已同步的歌曲。如果在那裡也無法播放，表示歌曲本身已損毀，請在那裡替換它並同步。如果能播放，請傳送 iPod 的記錄檔。手動加入的檔案請用完好的拷貝替換，或將其刪除。}}"
+    }
+   },
+   "froze": {
+    "title": "讓 iPod 凍結的檔案",
+    "text": "{n, plural, =1 {iPod 在讀取這個檔案的標籤時凍結或重新啟動。現在它會把這個檔案排除在資料庫之外，直到檔案有所變更。} other {iPod 在讀取這些檔案的標籤時凍結或重新啟動。現在它會把它們排除在資料庫之外，直到它們有所變更。}}",
+    "advice": "請用完好的拷貝替換它，或刪除該檔案。"
+   },
+   "noise": {
+    "title": "同步的封面已損毀的專輯",
+    "text": "{n, plural, =1 {為這張專輯同步到 iPod 的部分封面已損毀。iPod 如有某個封面的其他完好拷貝就會顯示它，否則不顯示封面。} other {為這些專輯同步到 iPod 的部分封面已損毀。iPod 如有某個封面的其他完好拷貝就會顯示它，否則不顯示封面。}}",
+    "advice": "請在 iPod 上選擇「重建同步的封面」，然後同步。這次同步會重新拷貝每個封面，可能需要一些時間。"
+   },
+   "cant_show": {
+    "title": "iPod 無法顯示的封面",
+    "text": "{n, plural, =1 {這首手動加入的歌曲的圖片是 PNG 或漸進式 JPEG，iPod 無法顯示這類圖片。} other {這些手動加入的歌曲的圖片是 PNG 或漸進式 JPEG，iPod 無法顯示這類圖片。}}",
+    "advice": "RockWheel 可以製作 iPod 能顯示的拷貝。"
+   },
+   "pictures": {
+    "title": "iPod 無法讀取的圖片",
+    "text": "{n, plural, =1 {手動加入的歌曲的這張圖片已損毀，或是 iPod 不讀取的格式。} other {手動加入的歌曲的這些圖片已損毀，或是 iPod 不讀取的格式。}}",
+    "advice": "請在影像編輯器中打開這張圖片，然後重新儲存為 JPEG。"
+   }
+  },
+  "unplugged": "{n, plural, =1 {電腦寫入 iPod 後，iPod 有 1 次未經退出就被拔下。請先退出再拔下，因為仍在寫入的檔案可能會損毀。} other {電腦寫入 iPod 後，iPod 有 # 次未經退出就被拔下。請先退出再拔下，因為仍在寫入的檔案可能會損毀。}}",
+  "limits": "這份列表只包含 iPod 注意到的內容。MP3 會越過損毀的部分繼續播放，而其他已損毀的歌曲只有在 iPod 播放它們時才會被發現。"
+ },
  "lastfm": {
   "send": "將我的播放記錄傳送到 Last.fm",
   "text": {
-   "mac": "連接裝有 RockWheel 的 iPod 時，它播放過的歌曲會傳送到你的 Last.fm 帳號。開啟期間，選單列中會顯示一個圖像。",
-   "windows": "連接裝有 RockWheel 的 iPod 時，它播放過的歌曲會傳送到你的 Last.fm 帳號。開啟期間，通知區域中會顯示一個圖示。"
+   "mac": "連接裝有 RockWheel 的 iPod 時，它播放過的歌曲會傳送到你的 Last.fm 帳號。開啟期間，RockWheel 會在選單列中顯示一個圖像。",
+   "windows": "連接裝有 RockWheel 的 iPod 時，它播放過的歌曲會傳送到你的 Last.fm 帳號。開啟期間，RockWheel 會在通知區域中顯示一個圖示。"
   },
   "signingIn": "請在瀏覽器中的 Last.fm 頁面上允許 RockWheel，然後回到這裡。",
   "openPage": "再次打開頁面",
@@ -664,7 +808,7 @@ I18N.add("zh-Hant", {
   "version": "App 版本 {version}",
   "line": "{version} · {system}",
   "licence": "自由軟體：你可以依 GNU 通用公共授權條款第 3 版或更新版本分享和修改它。它的原始碼採用 GPL 第 2 版或更新版本；本 App 使用 Tauri 的視窗程式庫建置，該程式庫採用 Apache 授權條款 2.0，因此本 App 整體採用第 3 版或更新版本。",
-  "network": "打開時，它會向 GitHub 詢問最新的 RockWheel 版本以及這個 App 的最新版本。它只會下載該版本的檔案，並在你選擇「更新」時下載 App 的新版本。不會傳送任何關於你、這台電腦或你的 iPod 的資訊。開啟「將我的播放記錄傳送到 Last.fm」後，iPod 播放過的歌曲會傳送到你的 Last.fm 帳號。",
+  "network": "打開時，它會向 GitHub 詢問最新的 RockWheel 版本以及這個 App 的最新版本。它只會下載該版本的檔案，並在你選擇「更新」時下載 App 的新版本。RockWheel 本身不會傳送任何關於你、這台電腦或你的 iPod 的資訊。當你選擇「傳送記錄檔」時，它會把 iPod 的記錄檔儲存為 zip 放在「下載」中，並開啟一封電子郵件或 GitHub 上的 issue，其中有你的備註、iPod 的型號、iPod 上 RockWheel 和這個 App 的版本，以及這台電腦的作業系統。由你自己傳送。開啟「將我的播放記錄傳送到 Last.fm」後，iPod 播放過的歌曲會傳送到你的 Last.fm 帳號。",
   "close": "關閉"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("zh-Hant", {
   "menu_window": "視窗",
   "menu_minimize": "縮到最小",
   "menu_zoom": "縮放",
-  "menu_help": "輔助說明"
+  "menu_help": "輔助說明",
+  "menu_send_logs": "傳送 iPod 記錄檔⋯"
  },
  "eject": {
   "button": "退出 iPod",

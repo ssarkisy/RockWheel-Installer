@@ -35,13 +35,21 @@ core-foundation = "0.10"
 core-foundation-sys = "0.8"
 # Move to Applications: older copies go to the Trash as Finder puts them
 # there (Put Back, the right volume's Trash)
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSFileManager", "NSURL", "NSError", "NSString"] }
+# Send Logs: Mail's new message with the zip attached (NSSharingService's
+# compose email), nothing else of AppKit's
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSSharingService"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = [
     "Win32_Foundation",
     "Win32_Globalization",
     "Win32_System_Com",
+    # Send Logs: the default mail program's new message (MAPISendMailW, loaded
+    # from MAPI32.DLL when it is used)
+    "Win32_System_LibraryLoader",
+    "Win32_System_Mapi",
     "Win32_System_Registry",
     "Win32_System_Threading",
     "Win32_UI_Shell",

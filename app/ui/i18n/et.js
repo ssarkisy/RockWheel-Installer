@@ -7,6 +7,12 @@ I18N.add("et", {
  "fromFolder": "Paigalda kaustast…",
  "footChecks": "Avamisel otsib uusi versioone",
  "about": "Teave",
+ "sendLogs": "Saada logid…",
+ "showIn": {
+  "mac": "Näita Finderis",
+  "windows": "Näita Failihalduris",
+  "linux": "Näita kaustas"
+ },
  "download": "Allalaadimine {mb} MB",
  "searching": "Otsin sinu iPodi…",
  "connectHead": "Ühenda oma iPod",
@@ -73,7 +79,7 @@ I18N.add("et", {
   "install": "RockWheel {to} on võimalik paigaldada. Sinu muusika jääb iPodi, ka originaalpüsivara jääb alles.",
   "rockbox": "Rockbox. Selle seaded säilitataks kaustas nimega .rockbox-old.",
   "update": "Uuendus {from} → {to} on saadaval. Sinu seaded, muusikakogu ja esitusloendurid jäävad samaks.",
-  "up_to_date": "Ajakohane: {version} on uusim väljalase.",
+  "up_to_date": "iPodis on uusim väljalase, {version}.",
   "newer": "{version} on uuem kui uusim väljalase, {latest}.",
   "development_build": "Arendusversioon: sellele ei pakuta iseenesest ühtegi väljalaset.",
   "unknown_version": "RockWheel, kuid selle versiooni ei saa lugeda.",
@@ -478,8 +484,8 @@ I18N.add("et", {
     "windows": "iTunes ei sünkrooni esitusloendite kaustu sellesse iPodi. Too need üle iTunesist ja need ilmuvad pärast järgmist sünkroonimist."
    },
    "more": {
-    "mac": "Muutsid oma kaustu? Too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on, ning miski ei lahku sellest Macist.",
-    "windows": "Muutsid oma kaustu? Too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on, ning miski ei lahku sellest arvutist."
+    "mac": "Kui muudad oma kaustu, too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on.",
+    "windows": "Kui muudad oma kaustu, too need uuesti üle. iPodi lähevad ainult kaustade nimed ja see, millised esitusloendid neis on."
    },
    "hint": {
     "mac": "macOS küsib ühe korra, kas RockWheel tohib lugeda sinu esitusloendeid rakenduses Music.",
@@ -498,7 +504,7 @@ I18N.add("et", {
     "mac": "Rakenduses Music pole esitusloendite kaustu, seega ei kirjutatud midagi: iPod jätab oma kaustad alles. Kui Music just avati, oota, kuni muusikakogu laaditakse, ja proovi uuesti.",
     "windows": "iTunesis pole esitusloendite kaustu, seega ei kirjutatud midagi: iPod jätab oma kaustad alles. Kui iTunes just avati, oota, kuni muusikakogu laaditakse, ja proovi uuesti."
    },
-   "needsRockWheel": "Paigalda esmalt RockWheel: kaustad lähevad selle enda kausta iPodis.",
+   "needsRockWheel": "Paigalda esmalt RockWheel, sest kaustad lähevad selle enda kausta iPodis.",
    "openAutomation": "Ava Privaatsus ja turvalisus",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("et", {
    "line": {
     "awaitingSync": "Kaaned pole veel sünkroonitud. Sünkrooni oma iPod.",
     "waiting": "{n, plural, one {# kaas pole veel sünkroonitud. Sünkrooni uuesti.} other {# kaant pole veel sünkroonitud. Sünkrooni uuesti.}}",
-    "cantShow": "{n, plural, one {# kaant ei saa iPodis näidata. „Tee kaaned” parandab selle.} other {# kaant ei saa iPodis näidata. „Tee kaaned” parandab selle.}}",
+    "cantShow": "{n, plural, one {# kaant ei saa iPodis näidata. Klõpsa allolevat nuppu, et teha sellest koopia, mida iPod suudab näidata.} other {# kaant ei saa iPodis näidata. Klõpsa allolevat nuppu, et teha neist koopiad, mida iPod suudab näidata.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# lool pole rakenduses Music kaant. Lisa see rakenduses Music ja sünkrooni.} other {# lool pole rakenduses Music kaant. Lisa see rakenduses Music ja sünkrooni.}}",
      "windows": "{n, plural, one {# lool pole iTunesis kaant. Lisa see iTunesis ja sünkrooni.} other {# lool pole iTunesis kaant. Lisa see iTunesis ja sünkrooni.}}",
@@ -556,7 +562,7 @@ I18N.add("et", {
    "making": "Teen kaasi… {done}/{total}",
    "writing": "Kirjutan kaaned iPodi…",
    "done": "{n, plural, one {# kaas läks iPodi.} other {# kaant läks iPodi.}}",
-   "leftOut": "{n, plural, one {# ei mahtunud: iPod teeb selle ise, kui suudab.} other {# ei mahtunud: iPod teeb need, mida suudab, ise.}}",
+   "leftOut": "{n, plural, one {# ei mahtunud. iPod teeb selle ise, kui suudab.} other {# ei mahtunud. iPod teeb need, mida suudab, ise.}}",
    "clashing": "{n, plural, one {# pilt jäi iPodi teha: see algab ja lõpeb nagu teine ning iPod ajaks need segi.} other {# pilti jäi iPodi teha: igaüks algab ja lõpeb nagu mõni teine ning iPod ajaks need segi.}}",
    "undecodable": "{n, plural, one {# pilti ei saanud lugeda.} other {# pilti ei saanud lugeda.}}",
    "eject": "Väljuta see ja kaaned ilmuvad, kui iPod on oma kogu uuendanud.",
@@ -566,7 +572,7 @@ I18N.add("et", {
    "unreadable": "Nende lugude pilte ei saanud lugeda. Midagi ei kirjutatud.",
    "noRoom": "iPodis pole kaante jaoks ruumi. Vabasta ruumi ja proovi uuesti. Midagi ei kirjutatud.",
    "stopped": "Peatatud. Midagi ei kirjutatud.",
-   "needsRockWheel": "Paigalda esmalt RockWheel: kaaned lähevad selle enda kausta iPodis.",
+   "needsRockWheel": "Paigalda esmalt RockWheel, sest kaaned lähevad selle enda kausta iPodis.",
    "errors": {
     "older": "Uuenda esmalt RockWheeli: selle iPodi versioon ei võta kaasi arvutist. Midagi ei kirjutatud.",
     "read": "iPodis olevaid lugusid ei saanud lugeda. Ühenda see uuesti ja proovi uuesti. Midagi ei kirjutatud.",
@@ -575,16 +581,154 @@ I18N.add("et", {
     "write": "Kaasi ei saanud iPodi kirjutada. Ühenda see uuesti ja proovi uuesti."
    }
   },
+  "damaged": {
+   "title": "Kahjustatud failid",
+   "none": "iPod pole kahjustatud faile märganud.",
+   "songs": "{n, plural, one {# lugu on kahjustatud.} other {# lugu on kahjustatud.}}",
+   "albums": "{n, plural, one {# albumi kaaned on kahjustatud.} other {# albumi kaaned on kahjustatud.}}",
+   "both": "{songs, plural, one {# lugu} other {# lugu}} ja {albums, plural, one {# albumi kaaned} other {# albumi kaaned}} on kahjustatud.",
+   "pictures": "{n, plural, one {iPod ei suuda lugeda # pilti.} other {iPod ei suuda lugeda # pilti.}}",
+   "review": "Vaata üle…",
+   "under": {
+    "mac": "RockWheel leiab kahjustatud failid logidest, mida iPod kirjutab iga kord, kui selle ühendad. Loend jääb sellesse Maci.",
+    "windows": "RockWheel leiab kahjustatud failid logidest, mida iPod kirjutab iga kord, kui selle ühendad. Loend jääb sellesse arvutisse.",
+    "linux": "RockWheel leiab kahjustatud failid logidest, mida iPod kirjutab iga kord, kui selle ühendad. Loend jääb sellesse arvutisse."
+   }
+  },
   "language": {
    "title": "Keel",
    "automatic": "Automaatne: {language}"
   }
  },
+ "logs": {
+  "head": "Saada iPodi logid",
+  "sub": "RockWheel paneb need iPodi failid ühte zip-faili sinu kausta Allalaadimised. Zip-faili saadad sa ise, e-postiga või GitHubis.",
+  "what": {
+   "health": "vead, aku, unerežiim ja protsessori kiirused",
+   "crash": "kokkujooksmised ja hangumised",
+   "accessory": "sõnumid iPodi ja auto, doki või kaugjuhtimispuldi vahel",
+   "drive": "ketta mudel ja võimalused, ilma seerianumbrita",
+   "older": "faili {name} varasemad read"
+  },
+  "tooBig": "üle 1 MB, jäetakse välja",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "umbes {size}",
+  "hide": "Jäta lugude nimed ja teed välja",
+  "named": "{n, plural, =0 {Ükski rida ei sisalda loo, albumi ega faili nime.} one {# rida sisaldab loo, albumi või faili nime. Nime asemele tuleb <song 1>, <album 1> või muu taoline.} other {# rida sisaldavad lugude, albumite või failide nimesid. Nimede asemele tuleb <song 1>, <album 1> ja nii edasi.}}",
+  "car": "Ka iPodi ja auto vaheliste sõnumite nimed jäetakse välja.",
+  "githubHides": "GitHubi jaoks jäetakse lugude nimed ja teed alati välja.",
+  "note": "Mis juhtus? (valikuline)",
+  "notePublic": "GitHubis on sinu märkus avalik. Sellest saab issue pealkiri ja tekst.",
+  "placeholder": "Näiteks: iPod hangus, kui avasin Cover Flow.",
+  "preview": "Näita, mis saadetakse",
+  "legend": "Esile tõstetud sõnad on nimede asemel. Ülejäänu on täpselt selline, nagu iPod selle kirjutas.",
+  "legendRaw": "See on täpselt selline, nagu iPod selle kirjutas.",
+  "ways": "E-kiri läheb ainult RockWheeli autorile. GitHubi issue’t ja selles olevaid logisid saab lugeda igaüks.",
+  "cancel": "Loobu",
+  "github": "Ava issue GitHubis",
+  "email": "Koosta e-kiri",
+  "done": "Valmis",
+  "reading": "iPodi logide lugemine…",
+  "busy": "Oota, kuni RockWheel on iPodiga lõpetanud, ja proovi siis uuesti.",
+  "readFailed": "Logisid ei saanud iPodist lugeda. Ühenda see uuesti ja proovi siis uuesti.",
+  "none": "Selles iPodis pole veel logisid.",
+  "saveFailed": "Zip-faili ei saanud salvestada sinu kausta Allalaadimised.",
+  "saved": "{hidden, select, yes {{zip} on kaustas Allalaadimised, ilma lugude nimede ja teedeta.} other {{zip} on kaustas Allalaadimised, logid täpselt sellised, nagu iPod need kirjutas.}}",
+  "mail": {
+   "head": "Sinu e-kiri on valmis",
+   "composed": {
+    "mac": "Mailis on uus kiri RockWheeli autorile, selles on zip-fail ja sinu märkus. Kontrolli kirja ja klõpsa siis Mailis Saada.",
+    "windows": "Sinu e-posti programmis on uus kiri RockWheeli autorile, selles on zip-fail ja sinu märkus. Kontrolli kirja ja saada see."
+   },
+   "composedNote": "Sinu e-posti programmis on uus kiri RockWheeli autorile, selles on sinu märkus. Kontrolli kirja ja saada see.",
+   "ifMissing": "Kui zip-faili pole kirjas, lohista see sinna kaustast Allalaadimised.",
+   "dragIn": "Lohista zip-fail kirja kaustast Allalaadimised.",
+   "anyAccount": "Võid zip-faili saata ka mis tahes e-posti kontolt aadressile {address}.",
+   "noApp": "Ükski e-posti programm ei avanenud. Saada zip-fail mis tahes e-posti kontolt aadressile {address}."
+  },
+  "issue": {
+   "head": "Lõpeta issue GitHubis",
+   "opened": "Brauseris on avatud uus issue. Sinu märkus, iPodi mudel ja mõlemad versioonid on juba sisse kirjutatud.",
+   "noBrowser": "Brauser ei avanenud. Loo issue aadressil {address} ja lohista zip-fail selle teksti.",
+   "steps": [
+    "Logi GitHubi sisse, kui see seda küsib.",
+    "Lohista zip-fail kaustast Allalaadimised issue teksti.",
+    "Klõpsa Create."
+   ],
+   "publicHead": "Issue on avalik.",
+   "public": "Seda ja logisid saab lugeda igaüks, seega jäetakse GitHubi jaoks lugude nimed ja teed alati välja."
+  }
+ },
+ "report": {
+  "head": "Kahjustatud failid iPodis",
+  "sub": "{since, select, none {Kui parandad faili, kaob see loendist pärast iPodi järgmist muusikakogu uuendamist.} other {iPod leidis need alates {since}. Kui parandad faili, kaob see loendist pärast iPodi järgmist muusikakogu uuendamist.}}",
+  "synced": "Sünkroonitud",
+  "syncedSongs": "{n, plural, one {# sünkroonitud lugu} other {# sünkroonitud lugu}}",
+  "how": "{how, select, before {peatus enne heli} after {peatus pärast mängima hakkamist} other {selle silte ei saanud lugeda}}",
+  "now": "{now, select, gone {vahepeal kustutatud} other {vahepeal asendatud}}",
+  "picture": "{p, select, folder {kausta pilt} other {loo sees olev pilt}}",
+  "frozeFile": "{format}-fail, {size}",
+  "songs": "{n, plural, one {# lugu} other {# lugu}}",
+  "songsNamed": "{n, plural, one {# lugu nimetatud} other {# lugu nimetatud}}",
+  "allOf": "{n, plural, one {selle ainus lugu} other {kõik selle # lugu}}",
+  "ofIts": "{n} selle {total, plural, one {# loost} other {# loost}}",
+  "more": {
+   "songs": "{n, plural, one {Näita veel # lugu} other {Näita veel # lugu}}",
+   "files": "{n, plural, one {Näita veel # faili} other {Näita veel # faili}}",
+   "albums": "{n, plural, one {Näita veel # albumit} other {Näita veel # albumit}}",
+   "pictures": "{n, plural, one {Näita veel # pilti} other {Näita veel # pilti}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod nimetab korraga vaid mõnda lugu, seega veel # ebaõnnestunud esitusel pole nime.} other {iPod nimetab korraga vaid mõnda lugu, seega veel # ebaõnnestunud esitusel pole nime.}}",
+   "albums": "{total, plural, one {iPod nimetas {n} # albumist. Üks uuesti loomine parandab selle.} other {iPod nimetas # albumist esimesed {n}. Üks uuesti loomine parandab need kõik.}}",
+   "some": "{total, plural, one {iPod nimetas {n} #-st. Ta nimetab korraga vaid mõnda. Paranda need ja väljuta iPod. Kui ta on muusikakogu uuendanud, ühenda ta uuesti, et näha järgmisi.} other {iPod nimetas {n} #-st. Ta nimetab korraga vaid mõnda. Paranda need ja väljuta iPod. Kui ta on muusikakogu uuendanud, ühenda ta uuesti, et näha järgmisi.}}",
+   "list": "{total, plural, one {iPodi loend nimetab {n} #-st. Kui oled need parandanud, loetleb järgmine muusikakogu uuendamine ülejäänud.} other {iPodi loend nimetab {n} #-st. Kui oled need parandanud, loetleb järgmine muusikakogu uuendamine ülejäänud.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Muusikakogust välja jäetud lood",
+    "text": "{n, plural, one {iPod ei suuda selle silte lugeda ega näita seda seetõttu menüüs Muusika. See kopeeriti iPodi ilma sünkroonimiseta.} other {iPod ei suuda nende silte lugeda ega näita neid seetõttu menüüs Muusika. Need kopeeriti iPodi ilma sünkroonimiseta.}}",
+    "advice": "Pane selle asemele terve koopia või kustuta fail. iPod loeb selle uuesti järgmisel muusikakogu uuendamisel."
+   },
+   "not_played": {
+    "title": "Lood, mida ei mängitud",
+    "text": "{n, plural, one {iPod ei saanud seda mängida, sest failis on viga.} other {iPod ei saanud neid mängida, sest failides on vigu.}}",
+    "advice": {
+     "mac": "{has, select, synced {Mängi lugu rakenduses Music selles Macis. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see rakenduses Music ja sünkrooni. Kui mängib, saada iPodi logid.} sideloaded {Pane selle asemele terve koopia või kustuta fail.} other {Mängi sünkroonitud lugu rakenduses Music selles Macis. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see rakenduses Music ja sünkrooni. Kui mängib, saada iPodi logid. Asenda käsitsi lisatud fail terve koopiaga või kustuta see.}}",
+     "windows": "{has, select, synced {Mängi lugu iTunesis selles arvutis. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see iTunesis ja sünkrooni. Kui mängib, saada iPodi logid.} sideloaded {Pane selle asemele terve koopia või kustuta fail.} other {Mängi sünkroonitud lugu iTunesis selles arvutis. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see iTunesis ja sünkrooni. Kui mängib, saada iPodi logid. Asenda käsitsi lisatud fail terve koopiaga või kustuta see.}}",
+     "linux": "{has, select, synced {Mängi lugu rakenduses, millega sünkroonid. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see seal ja sünkrooni. Kui mängib, saada iPodi logid.} sideloaded {Pane selle asemele terve koopia või kustuta fail.} other {Mängi sünkroonitud lugu rakenduses, millega sünkroonid. Kui see ka seal ei mängi, on lugu ise kahjustatud, seega asenda see seal ja sünkrooni. Kui mängib, saada iPodi logid. Asenda käsitsi lisatud fail terve koopiaga või kustuta see.}}"
+    }
+   },
+   "froze": {
+    "title": "Failid, millega iPod hangus",
+    "text": "{n, plural, one {iPod hangus või taaskäivitus, kui luges selle faili silte. Nüüd jätab ta faili muusikakogust välja, kuni fail muutub.} other {iPod hangus või taaskäivitus, kui luges nende failide silte. Nüüd jätab ta need muusikakogust välja, kuni need muutuvad.}}",
+    "advice": "Pane selle asemele terve koopia või kustuta fail."
+   },
+   "noise": {
+    "title": "Albumid, mille sünkroonitud kaaned on kahjustatud",
+    "text": "{n, plural, one {Osa sellele albumile iPodi sünkroonitud kaantest on kahjustatud. iPod näitab kaanest teist tervet koopiat, kui tal see on, ja muidu kaant üldse ei näita.} other {Osa nendele albumitele iPodi sünkroonitud kaantest on kahjustatud. iPod näitab kaanest teist tervet koopiat, kui tal see on, ja muidu kaant üldse ei näita.}}",
+    "advice": "Vali iPodis „Loo sünkroonitud kaaned uuesti” ja sünkrooni. See sünkroonimine kopeerib iga kaane uuesti ja võib võtta aega."
+   },
+   "cant_show": {
+    "title": "Kaaned, mida iPod ei suuda näidata",
+    "text": "{n, plural, one {Selle käsitsi lisatud loo pilt on PNG või progressiivne JPEG ja iPod ei suuda selliseid näidata.} other {Nende käsitsi lisatud lugude pildid on PNG või progressiivne JPEG ja iPod ei suuda selliseid näidata.}}",
+    "advice": "RockWheel saab teha koopiad, mida iPod suudab näidata."
+   },
+   "pictures": {
+    "title": "Pildid, mida iPod ei suuda lugeda",
+    "text": "{n, plural, one {See käsitsi lisatud loo pilt on kahjustatud või vormingus, mida iPod ei loe.} other {Need käsitsi lisatud lugude pildid on kahjustatud või vormingus, mida iPod ei loe.}}",
+    "advice": "Ava pilt pilditöötlusprogrammis ja salvesta see uuesti JPEG-vormingus."
+   }
+  },
+  "unplugged": "{n, plural, one {iPod ühendati üks kord lahti väljutamata pärast seda, kui arvuti oli sinna kirjutanud. Väljuta see enne lahtiühendamist, sest fail, mida veel kirjutatakse, võib kahjustuda.} other {iPod ühendati # korda lahti väljutamata pärast seda, kui arvuti oli sinna kirjutanud. Väljuta see enne lahtiühendamist, sest fail, mida veel kirjutatakse, võib kahjustuda.}}",
+  "limits": "Selles loendis on ainult see, mida iPod märkas. MP3 mängib kahjustatud kohast üle ja teisi kahjustatud lugusid leiab iPod alles siis, kui neid mängib."
+ },
  "lastfm": {
   "send": "Saada minu kuulamised Last.fm-i",
   "text": {
-   "mac": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon menüüribal.",
-   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, näitab seda ikoon teavitusalal."
+   "mac": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, hoiab RockWheel ikooni menüüribal.",
+   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu Last.fm-i kontole. Kuni see on sees, hoiab RockWheel ikooni teavitusalal."
   },
   "signingIn": "Luba RockWheel brauseris Last.fm-i lehel ja tule siis siia tagasi.",
   "openPage": "Ava leht uuesti",
@@ -664,7 +808,7 @@ I18N.add("et", {
   "version": "Rakenduse versioon {version}",
   "line": "{version} · {system}",
   "licence": "Vaba tarkvara: võid seda jagada ja muuta GNU üldise avaliku litsentsi versiooni 3 või hilisema alusel. Selle lähtekood on GPL-i versiooni 2 või hilisema all; rakendus on ehitatud Tauri aknateegiga, mis on Apache'i litsentsi 2.0 all, seega on rakendus tervikuna versiooni 3 või hilisema all.",
-  "network": "Avamisel küsib see GitHubilt uusimat RockWheeli väljalaset ja selle rakenduse uusimat versiooni. See laadib alla ainult selle väljalaske failid ja rakenduse uue versiooni, kui valid Uuenda. Sinust, sellest arvutist ega sinu iPodist ei saadeta midagi. Kui „Saada minu kuulamised Last.fm-i“ on sees, lähevad sinu iPodis mängitud lood sinu Last.fm-i kontole.",
+  "network": "Avamisel küsib see GitHubilt uusimat RockWheeli väljalaset ja selle rakenduse uusimat versiooni. See laadib alla ainult selle väljalaske failid ja rakenduse uue versiooni, kui valid Uuenda. RockWheel ise ei saada sinust, sellest arvutist ega sinu iPodist midagi. Kui valid „Saada logid”, salvestab see iPodi logid zip-failina kausta Allalaadimised ning avab e-kirja või GitHubi issue, milles on sinu märkus, iPodi mudel, iPodi RockWheeli ja selle rakenduse versioonid ning selle arvuti operatsioonisüsteem. Saadad selle ise. Kui „Saada minu kuulamised Last.fm-i“ on sees, lähevad sinu iPodis mängitud lood sinu Last.fm-i kontole.",
   "close": "Sulge"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("et", {
   "menu_window": "Aken",
   "menu_minimize": "Minimeeri",
   "menu_zoom": "Suumi",
-  "menu_help": "Abi"
+  "menu_help": "Abi",
+  "menu_send_logs": "Saada iPodi logid…"
  },
  "eject": {
   "button": "Väljasta iPod",

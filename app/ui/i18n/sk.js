@@ -7,6 +7,12 @@ I18N.add("sk", {
  "fromFolder": "Inštalovať z priečinka…",
  "footChecks": "Pri otvorení hľadá nové verzie",
  "about": "O aplikácii",
+ "sendLogs": "Odoslať protokoly…",
+ "showIn": {
+  "mac": "Zobraziť vo Finderi",
+  "windows": "Zobraziť v Prieskumníkovi",
+  "linux": "Zobraziť v priečinku"
+ },
  "download": "Stiahnutie {mb} MB",
  "searching": "Hľadá sa váš iPod…",
  "connectHead": "Pripojte svoj iPod",
@@ -73,7 +79,7 @@ I18N.add("sk", {
   "install": "RockWheel {to} sa dá nainštalovať. Vaša hudba zostane na iPode, pôvodný firmvér tiež.",
   "rockbox": "Rockbox. Jeho nastavenia by sa uchovali v priečinku s názvom .rockbox-old.",
   "update": "Je dostupná aktualizácia {from} → {to}. Vaše nastavenia, knižnica a počty prehratí zostanú, ako sú.",
-  "up_to_date": "Aktuálne: {version} je najnovšia verzia.",
+  "up_to_date": "iPod má najnovšiu verziu, {version}.",
   "newer": "{version} je novšia ako najnovšia vydaná verzia, {latest}.",
   "development_build": "Vývojová verzia: sama osebe nedostáva ponuku žiadnej verzie.",
   "unknown_version": "RockWheel, ale jeho verziu nemožno prečítať.",
@@ -478,8 +484,8 @@ I18N.add("sk", {
     "windows": "iTunes nesynchronizuje priečinky playlistov do tohto iPodu. Preneste ich z iTunes a zobrazia sa po ďalšej synchronizácii."
    },
    "more": {
-    "mac": "Zmenili ste priečinky? Preneste ich znova. Na iPod idú len názvy priečinkov a to, ktoré playlisty sú v nich, a nič neopúšťa tento Mac.",
-    "windows": "Zmenili ste priečinky? Preneste ich znova. Na iPod idú len názvy priečinkov a to, ktoré playlisty sú v nich, a nič neopúšťa tento počítač."
+    "mac": "Keď priečinky zmeníte, preneste ich znova. Na iPod idú len názvy priečinkov a to, ktoré playlisty sú v nich.",
+    "windows": "Keď priečinky zmeníte, preneste ich znova. Na iPod idú len názvy priečinkov a to, ktoré playlisty sú v nich."
    },
    "hint": {
     "mac": "macOS sa raz spýta, či môže RockWheel čítať vaše playlisty v Hudbe.",
@@ -498,7 +504,7 @@ I18N.add("sk", {
     "mac": "Hudba nemá žiadne priečinky playlistov, takže sa nič nezapísalo: iPod si nechá priečinky, ktoré má. Ak sa Hudba práve otvorila, počkajte, kým sa načíta knižnica, a skúste to znova.",
     "windows": "iTunes nemá žiadne priečinky playlistov, takže sa nič nezapísalo: iPod si nechá priečinky, ktoré má. Ak sa iTunes práve otvoril, počkajte, kým sa načíta knižnica, a skúste to znova."
    },
-   "needsRockWheel": "Najprv nainštalujte RockWheel: priečinky idú do jeho vlastného priečinka na iPode.",
+   "needsRockWheel": "Najprv nainštalujte RockWheel, pretože priečinky idú do jeho vlastného priečinka na iPode.",
    "openAutomation": "Otvoriť nastavenia",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("sk", {
    "line": {
     "awaitingSync": "Obaly ešte nie sú synchronizované. Synchronizujte iPod.",
     "waiting": "{n, plural, one {# obal ešte nie je synchronizovaný. Synchronizujte znova.} few {# obaly ešte nie sú synchronizované. Synchronizujte znova.} many {Zatiaľ nesynchronizované obaly: #. Synchronizujte znova.} other {# obalov ešte nie je synchronizovaných. Synchronizujte znova.}}",
-    "cantShow": "{n, plural, one {# obal sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.} few {# obaly sa nedajú zobraziť na iPode. Opraví to „Urobiť obaly“.} many {# obalu sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.} other {# obalov sa nedá zobraziť na iPode. Opraví to „Urobiť obaly“.}}",
+    "cantShow": "{n, plural, one {# obal sa nedá zobraziť na iPode. Kliknite na tlačidlo nižšie a urobte kópiu, ktorú zobrazí.} few {# obaly sa nedajú zobraziť na iPode. Kliknite na tlačidlo nižšie a urobte kópie, ktoré zobrazí.} many {# obalu sa nedá zobraziť na iPode. Kliknite na tlačidlo nižšie a urobte kópie, ktoré zobrazí.} other {# obalov sa nedá zobraziť na iPode. Kliknite na tlačidlo nižšie a urobte kópie, ktoré zobrazí.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# skladba nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} few {# skladby nemajú obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} many {# skladby nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.} other {# skladieb nemá obal v Hudbe. Pridajte ho v Hudbe a synchronizujte.}}",
      "windows": "{n, plural, one {# skladba nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.} few {# skladby nemajú obal v iTunes. Pridajte ho v iTunes a synchronizujte.} many {# skladby nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.} other {# skladieb nemá obal v iTunes. Pridajte ho v iTunes a synchronizujte.}}",
@@ -556,7 +562,7 @@ I18N.add("sk", {
    "making": "Robia sa obaly… {done} z {total}",
    "writing": "Obaly sa zapisujú na iPod…",
    "done": "{n, plural, one {# obal išiel na iPod.} few {# obaly išli na iPod.} many {# obalu išlo na iPod.} other {# obalov išlo na iPod.}}",
-   "leftOut": "{n, plural, one {# sa nezmestil: iPod ho urobí sám, ak to dokáže.} few {# sa nezmestili: iPod sám urobí tie, ktoré dokáže.} many {# sa nezmestilo: iPod sám urobí tie, ktoré dokáže.} other {# sa nezmestilo: iPod sám urobí tie, ktoré dokáže.}}",
+   "leftOut": "{n, plural, one {# sa nezmestil. iPod ho urobí sám, ak to dokáže.} few {# sa nezmestili. iPod sám urobí tie, ktoré dokáže.} many {# sa nezmestilo. iPod sám urobí tie, ktoré dokáže.} other {# sa nezmestilo. iPod sám urobí tie, ktoré dokáže.}}",
    "clashing": "{n, plural, one {# obrázok zostal na iPod: začína a končí ako iný a iPod by si ich pomýlil.} few {# obrázky zostali na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.} many {# obrázka zostalo na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.} other {# obrázkov zostalo na iPod: každý začína a končí ako iný a iPod by si ich pomýlil.}}",
    "undecodable": "{n, plural, one {# obrázok sa nepodarilo prečítať.} few {# obrázky sa nepodarilo prečítať.} many {# obrázka sa nepodarilo prečítať.} other {# obrázkov sa nepodarilo prečítať.}}",
    "eject": "Vysuňte ho a objavia sa, keď iPod aktualizuje knižnicu.",
@@ -566,7 +572,7 @@ I18N.add("sk", {
    "unreadable": "Obrázky týchto skladieb sa nepodarilo prečítať. Nič sa nezapísalo.",
    "noRoom": "Na iPode nie je na obaly miesto. Uvoľnite miesto a skúste to znova. Nič sa nezapísalo.",
    "stopped": "Zastavené. Nič sa nezapísalo.",
-   "needsRockWheel": "Najprv nainštalujte RockWheel: obaly idú do jeho vlastného priečinka na iPode.",
+   "needsRockWheel": "Najprv nainštalujte RockWheel, pretože obaly idú do jeho vlastného priečinka na iPode.",
    "errors": {
     "older": "Najprv aktualizujte RockWheel: verzia na tomto iPode neprijíma obaly z počítača. Nič sa nezapísalo.",
     "read": "Skladby na iPode sa nepodarilo prečítať. Znova ho pripojte a skúste to znova. Nič sa nezapísalo.",
@@ -575,16 +581,154 @@ I18N.add("sk", {
     "write": "Obaly sa nepodarilo zapísať na iPod. Znova ho pripojte a skúste to znova."
    }
   },
+  "damaged": {
+   "title": "Poškodené súbory",
+   "none": "iPod si nevšimol žiadne poškodené súbory.",
+   "songs": "{n, plural, one {# skladba je poškodená.} few {# skladby sú poškodené.} many {# skladby je poškodených.} other {# skladieb je poškodených.}}",
+   "albums": "{n, plural, one {Obaly # albumu sú poškodené.} few {Obaly # albumov sú poškodené.} many {Obaly # albumu sú poškodené.} other {Obaly # albumov sú poškodené.}}",
+   "both": "{songs, plural, one {# skladba} few {# skladby} many {# skladby} other {# skladieb}} a {albums, plural, one {obaly # albumu} few {obaly # albumov} many {obaly # albumu} other {obaly # albumov}} sú poškodené.",
+   "pictures": "{n, plural, one {iPod nedokáže prečítať # obrázok.} few {iPod nedokáže prečítať # obrázky.} many {iPod nedokáže prečítať # obrázka.} other {iPod nedokáže prečítať # obrázkov.}}",
+   "review": "Prezrieť…",
+   "under": {
+    "mac": "RockWheel hľadá poškodené súbory v protokoloch, ktoré iPod zapisuje pri každom pripojení. Zoznam zostáva na tomto Macu.",
+    "windows": "RockWheel hľadá poškodené súbory v protokoloch, ktoré iPod zapisuje pri každom pripojení. Zoznam zostáva na tomto počítači.",
+    "linux": "RockWheel hľadá poškodené súbory v protokoloch, ktoré iPod zapisuje pri každom pripojení. Zoznam zostáva na tomto počítači."
+   }
+  },
   "language": {
    "title": "Jazyk",
    "automatic": "Automaticky: {language}"
   }
  },
+ "logs": {
+  "head": "Odoslať protokoly iPodu",
+  "sub": "RockWheel dá tieto súbory z iPodu do jedného zipu v priečinku Stiahnuté súbory. Zip odošlete sami, e-mailom alebo cez GitHub.",
+  "what": {
+   "health": "chyby, batéria, spánok a rýchlosti procesora",
+   "crash": "pády a zamrznutia",
+   "accessory": "správy medzi iPodom a autom, dokom alebo diaľkovým ovládačom",
+   "drive": "model a funkcie disku, bez sériového čísla",
+   "older": "staršie záznamy z {name}"
+  },
+  "tooBig": "nad 1 MB, vynechané",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "asi {size}",
+  "hide": "Vynechať názvy skladieb a cesty",
+  "named": "{n, plural, =0 {Žiadny riadok neobsahuje názov skladby, albumu ani súboru.} one {# riadok obsahuje názov skladby, albumu alebo súboru. Namiesto neho bude <song 1>, <album 1> alebo podobne.} few {# riadky obsahujú názvy skladieb, albumov alebo súborov. Namiesto nich budú <song 1>, <album 1> a tak ďalej.} many {# riadka obsahuje názvy skladieb, albumov alebo súborov. Namiesto nich budú <song 1>, <album 1> a tak ďalej.} other {# riadkov obsahuje názvy skladieb, albumov alebo súborov. Namiesto nich budú <song 1>, <album 1> a tak ďalej.}}",
+  "car": "Názvy v správach medzi iPodom a autom sa tiež vynechávajú.",
+  "githubHides": "Pre GitHub sa názvy skladieb a cesty vždy vynechávajú.",
+  "note": "Čo sa stalo? (nepovinné)",
+  "notePublic": "Na GitHube je vaša poznámka verejná. Stane sa názvom a textom nahlásenia.",
+  "placeholder": "Napríklad: iPod zamrzol po otvorení Cover Flow.",
+  "preview": "Zobraziť, čo sa odošle",
+  "legend": "Zvýraznené slová nahrádzajú názvy. Zvyšok je presne tak, ako ho iPod zapísal.",
+  "legendRaw": "Toto je presne tak, ako to iPod zapísal.",
+  "ways": "E-mail dostane len autor RockWheel. Nahlásenie problému na GitHube aj protokoly v ňom si môže prečítať ktokoľvek.",
+  "cancel": "Zrušiť",
+  "github": "Otvoriť nahlásenie na GitHube",
+  "email": "Vytvoriť e-mail",
+  "done": "Hotovo",
+  "reading": "Čítajú sa protokoly na iPode…",
+  "busy": "Počkajte, kým RockWheel s iPodom skončí, a skúste to znova.",
+  "readFailed": "Protokoly z iPodu sa nepodarilo prečítať. Pripojte ho znova a skúste to ešte raz.",
+  "none": "Tento iPod zatiaľ nemá žiadne protokoly.",
+  "saveFailed": "Zip sa nepodarilo uložiť do priečinka Stiahnuté súbory.",
+  "saved": "{hidden, select, yes {{zip} je v Stiahnutých súboroch, bez názvov skladieb a ciest.} other {{zip} je v Stiahnutých súboroch, s protokolmi presne tak, ako ich iPod zapísal.}}",
+  "mail": {
+   "head": "Váš e-mail je pripravený",
+   "composed": {
+    "mac": "V Maile je nová správa pre autora RockWheel so zipom a vašou poznámkou. Skontrolujte správu a v Maile kliknite na Odoslať.",
+    "windows": "Vo vašom poštovom programe je nová správa pre autora RockWheel so zipom a vašou poznámkou. Skontrolujte správu a odošlite ju."
+   },
+   "composedNote": "Vo vašom poštovom programe je nová správa pre autora RockWheel s vašou poznámkou. Skontrolujte správu a odošlite ju.",
+   "ifMissing": "Ak zip v správe nie je, presuňte ho do nej z priečinka Stiahnuté súbory.",
+   "dragIn": "Presuňte zip do správy z priečinka Stiahnuté súbory.",
+   "anyAccount": "Zip môžete poslať aj z akéhokoľvek e-mailového účtu na adresu {address}.",
+   "noApp": "Neotvoril sa žiadny poštový program. Pošlite zip z akéhokoľvek e-mailového účtu na adresu {address}."
+  },
+  "issue": {
+   "head": "Dokončite nahlásenie na GitHube",
+   "opened": "V prehliadači je otvorené nové nahlásenie. Vaša poznámka, model iPodu a obe verzie sú už vyplnené.",
+   "noBrowser": "Prehliadač sa neotvoril. Vytvorte nahlásenie na adrese {address} a potom do jeho textu presuňte zip.",
+   "steps": [
+    "Ak o to GitHub požiada, prihláste sa.",
+    "Presuňte zip z priečinka Stiahnuté súbory do textu nahlásenia.",
+    "Kliknite na Create."
+   ],
+   "publicHead": "Nahlásenie je verejné.",
+   "public": "Prečítať si ho aj protokoly môže ktokoľvek, a preto sa pre GitHub názvy skladieb a cesty vždy vynechávajú."
+  }
+ },
+ "report": {
+  "head": "Poškodené súbory na iPode",
+  "sub": "{since, select, none {Opravený súbor z tohto zoznamu zmizne po ďalšej aktualizácii knižnice na iPode.} other {iPod ich nachádza od {since}. Opravený súbor z tohto zoznamu zmizne po ďalšej aktualizácii knižnice na iPode.}}",
+  "synced": "Synchronizovaná",
+  "syncedSongs": "{n, plural, one {# synchronizovaná skladba} few {# synchronizované skladby} many {# synchronizovanej skladby} other {# synchronizovaných skladieb}}",
+  "how": "{how, select, before {zastavila sa pred prvým zvukom} after {zastavila sa, keď už hrala} other {jej tagy sa nedali prečítať}}",
+  "now": "{now, select, gone {medzitým zmazaná} other {medzitým nahradená}}",
+  "picture": "{p, select, folder {obrázok priečinka} other {obrázok v skladbe}}",
+  "frozeFile": "Súbor {format} s veľkosťou {size}",
+  "songs": "{n, plural, one {# skladba} few {# skladby} many {# skladby} other {# skladieb}}",
+  "songsNamed": "{n, plural, one {# skladba menovite} few {# skladby menovite} many {# skladby menovite} other {# skladieb menovite}}",
+  "allOf": "{n, plural, one {jediná skladba priečinka} few {všetky # skladby priečinka} many {všetkých # skladby priečinka} other {všetkých # skladieb priečinka}}",
+  "ofIts": "{n} z {total, plural, one {# skladby priečinka} few {# skladieb priečinka} many {# skladby priečinka} other {# skladieb priečinka}}",
+  "more": {
+   "songs": "{n, plural, one {Zobraziť ešte # skladbu} few {Zobraziť ešte # skladby} many {Zobraziť ešte # skladby} other {Zobraziť ešte # skladieb}}",
+   "files": "{n, plural, one {Zobraziť ešte # súbor} few {Zobraziť ešte # súbory} many {Zobraziť ešte # súboru} other {Zobraziť ešte # súborov}}",
+   "albums": "{n, plural, one {Zobraziť ešte # album} few {Zobraziť ešte # albumy} many {Zobraziť ešte # albumu} other {Zobraziť ešte # albumov}}",
+   "pictures": "{n, plural, one {Zobraziť ešte # obrázok} few {Zobraziť ešte # obrázky} many {Zobraziť ešte # obrázka} other {Zobraziť ešte # obrázkov}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod menuje len niekoľko skladieb naraz, takže # ďalšie neúspešné prehranie nemá názov.} few {iPod menuje len niekoľko skladieb naraz, takže # ďalšie neúspešné prehrania nemajú názov.} many {iPod menuje len niekoľko skladieb naraz, takže # ďalšieho neúspešného prehrania nemá názov.} other {iPod menuje len niekoľko skladieb naraz, takže # ďalších neúspešných prehraní nemá názov.}}",
+   "albums": "{total, plural, one {iPod vymenoval {n} z # albumu. Jedno obnovenie obalov ho opraví.} few {iPod vymenoval prvých {n} z # albumov. Jedno obnovenie obalov opraví všetky.} many {iPod vymenoval prvých {n} z # albumu. Jedno obnovenie obalov opraví všetky.} other {iPod vymenoval prvých {n} z # albumov. Jedno obnovenie obalov opraví všetky.}}",
+   "some": "{total, plural, one {iPod vymenoval {n} z #. Naraz menuje len niekoľko. Opravte tieto a vysuňte iPod. Po aktualizácii knižnice ho pripojte znova a uvidíte ďalšie.} few {iPod vymenoval {n} z #. Naraz menuje len niekoľko. Opravte tieto a vysuňte iPod. Po aktualizácii knižnice ho pripojte znova a uvidíte ďalšie.} many {iPod vymenoval {n} z #. Naraz menuje len niekoľko. Opravte tieto a vysuňte iPod. Po aktualizácii knižnice ho pripojte znova a uvidíte ďalšie.} other {iPod vymenoval {n} z #. Naraz menuje len niekoľko. Opravte tieto a vysuňte iPod. Po aktualizácii knižnice ho pripojte znova a uvidíte ďalšie.}}",
+   "list": "{total, plural, one {Zoznam iPodu menuje {n} z #. Keď tieto opravíte, ďalšia aktualizácia knižnice ukáže zvyšok.} few {Zoznam iPodu menuje {n} z #. Keď tieto opravíte, ďalšia aktualizácia knižnice ukáže zvyšok.} many {Zoznam iPodu menuje {n} z #. Keď tieto opravíte, ďalšia aktualizácia knižnice ukáže zvyšok.} other {Zoznam iPodu menuje {n} z #. Keď tieto opravíte, ďalšia aktualizácia knižnice ukáže zvyšok.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Skladby vynechané z knižnice",
+    "text": "{n, plural, one {iPod nedokáže prečítať jej tagy, a preto ju neukazuje v Hudbe. Bola na iPod skopírovaná bez synchronizácie.} few {iPod nedokáže prečítať ich tagy, a preto ich neukazuje v Hudbe. Boli na iPod skopírované bez synchronizácie.} many {iPod nedokáže prečítať ich tagy, a preto ich neukazuje v Hudbe. Boli na iPod skopírované bez synchronizácie.} other {iPod nedokáže prečítať ich tagy, a preto ich neukazuje v Hudbe. Boli na iPod skopírované bez synchronizácie.}}",
+    "advice": "Dajte na jej miesto dobrú kópiu, alebo súbor zmažte. iPod ho znova prečíta pri ďalšej aktualizácii knižnice."
+   },
+   "not_played": {
+    "title": "Skladby, ktoré sa neprehrali",
+    "text": "{n, plural, one {iPod ju nemohol prehrať pre chybu v súbore.} few {iPod ich nemohol prehrať pre chyby v súboroch.} many {iPod ich nemohol prehrať pre chyby v súboroch.} other {iPod ich nemohol prehrať pre chyby v súboroch.}}",
+    "advice": {
+     "mac": "{has, select, synced {Prehrajte skladbu v Hudbe na tomto Macu. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju v Hudbe nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu.} sideloaded {Dajte na jej miesto dobrú kópiu, alebo súbor zmažte.} other {Prehrajte synchronizovanú skladbu v Hudbe na tomto Macu. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju v Hudbe nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu. Ručne pridaný súbor nahraďte dobrou kópiou, alebo ho zmažte.}}",
+     "windows": "{has, select, synced {Prehrajte skladbu v iTunes na tomto počítači. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju v iTunes nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu.} sideloaded {Dajte na jej miesto dobrú kópiu, alebo súbor zmažte.} other {Prehrajte synchronizovanú skladbu v iTunes na tomto počítači. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju v iTunes nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu. Ručne pridaný súbor nahraďte dobrou kópiou, alebo ho zmažte.}}",
+     "linux": "{has, select, synced {Prehrajte skladbu v aplikácii, s ktorou synchronizujete. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju tam nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu.} sideloaded {Dajte na jej miesto dobrú kópiu, alebo súbor zmažte.} other {Prehrajte synchronizovanú skladbu v aplikácii, s ktorou synchronizujete. Ak sa neprehrá ani tam, je poškodená samotná skladba, takže ju tam nahraďte a synchronizujte. Ak sa prehrá, pošlite protokoly iPodu. Ručne pridaný súbor nahraďte dobrou kópiou, alebo ho zmažte.}}"
+    }
+   },
+   "froze": {
+    "title": "Súbory, na ktorých iPod zamrzol",
+    "text": "{n, plural, one {iPod zamrzol alebo sa reštartoval, keď čítal tagy tohto súboru. Teraz ho vynecháva z knižnice, kým sa súbor nezmení.} few {iPod zamrzol alebo sa reštartoval, keď čítal tagy týchto súborov. Teraz ich vynecháva z knižnice, kým sa nezmenia.} many {iPod zamrzol alebo sa reštartoval, keď čítal tagy týchto súborov. Teraz ich vynecháva z knižnice, kým sa nezmenia.} other {iPod zamrzol alebo sa reštartoval, keď čítal tagy týchto súborov. Teraz ich vynecháva z knižnice, kým sa nezmenia.}}",
+    "advice": "Dajte na jeho miesto dobrú kópiu, alebo súbor zmažte."
+   },
+   "noise": {
+    "title": "Albumy s poškodenými synchronizovanými obalmi",
+    "text": "{n, plural, one {Niektoré obaly synchronizované na iPod pre tento album sú poškodené. iPod ukáže inú dobrú kópiu obalu, ak ju má, inak žiadny obal.} few {Niektoré obaly synchronizované na iPod pre tieto albumy sú poškodené. iPod ukáže inú dobrú kópiu obalu, ak ju má, inak žiadny obal.} many {Niektoré obaly synchronizované na iPod pre tieto albumy sú poškodené. iPod ukáže inú dobrú kópiu obalu, ak ju má, inak žiadny obal.} other {Niektoré obaly synchronizované na iPod pre tieto albumy sú poškodené. iPod ukáže inú dobrú kópiu obalu, ak ju má, inak žiadny obal.}}",
+    "advice": "Na iPode zvoľte „Obnoviť synchronizované obaly“ a potom synchronizujte. Táto synchronizácia znova skopíruje každý obal a môže chvíľu trvať."
+   },
+   "cant_show": {
+    "title": "Obaly, ktoré iPod nedokáže ukázať",
+    "text": "{n, plural, one {Táto ručne pridaná skladba má obrázok vo formáte PNG alebo progresívny JPEG, a tie iPod ukázať nedokáže.} few {Tieto ručne pridané skladby majú obrázky vo formáte PNG alebo progresívny JPEG, a tie iPod ukázať nedokáže.} many {Tieto ručne pridané skladby majú obrázky vo formáte PNG alebo progresívny JPEG, a tie iPod ukázať nedokáže.} other {Tieto ručne pridané skladby majú obrázky vo formáte PNG alebo progresívny JPEG, a tie iPod ukázať nedokáže.}}",
+    "advice": "RockWheel vie urobiť kópie, ktoré iPod ukáže."
+   },
+   "pictures": {
+    "title": "Obrázky, ktoré iPod nedokáže prečítať",
+    "text": "{n, plural, one {Tento obrázok ručne pridanej skladby je poškodený alebo vo formáte, ktorý iPod nečíta.} few {Tieto obrázky ručne pridaných skladieb sú poškodené alebo vo formáte, ktorý iPod nečíta.} many {Tieto obrázky ručne pridaných skladieb sú poškodené alebo vo formáte, ktorý iPod nečíta.} other {Tieto obrázky ručne pridaných skladieb sú poškodené alebo vo formáte, ktorý iPod nečíta.}}",
+    "advice": "Otvorte obrázok v editore obrázkov a uložte ho znova ako JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {iPod bol raz odpojený bez vysunutia potom, čo naň počítač zapisoval. Pred odpojením ho vysuňte, pretože súbor, ktorý sa ešte zapisuje, sa môže poškodiť.} few {iPod bol #-krát odpojený bez vysunutia potom, čo naň počítač zapisoval. Pred odpojením ho vysuňte, pretože súbor, ktorý sa ešte zapisuje, sa môže poškodiť.} many {iPod bol #-krát odpojený bez vysunutia potom, čo naň počítač zapisoval. Pred odpojením ho vysuňte, pretože súbor, ktorý sa ešte zapisuje, sa môže poškodiť.} other {iPod bol #-krát odpojený bez vysunutia potom, čo naň počítač zapisoval. Pred odpojením ho vysuňte, pretože súbor, ktorý sa ešte zapisuje, sa môže poškodiť.}}",
+  "limits": "V tomto zozname je len to, čo si iPod všimol. MP3 hrá ďalej aj cez poškodenú časť a ďalšie poškodené skladby iPod nájde, až keď ich prehrá."
+ },
  "lastfm": {
   "send": "Posielať moje prehrávania na Last.fm",
   "text": {
-   "mac": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona na lište ponúk.",
-   "windows": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, ukazuje to ikona v oblasti oznámení."
+   "mac": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, má RockWheel ikonu na lište ponúk.",
+   "windows": "Keď pripojíte iPod s RockWheel, skladby, ktoré prehral, idú do vášho účtu Last.fm. Kým je to zapnuté, má RockWheel ikonu v oblasti oznámení."
   },
   "signingIn": "Povoľte RockWheel na stránke Last.fm v prehliadači a potom sa sem vráťte.",
   "openPage": "Otvoriť stránku znova",
@@ -664,7 +808,7 @@ I18N.add("sk", {
   "version": "Verzia aplikácie {version}",
   "line": "{version} · {system}",
   "licence": "Slobodný softvér: môžete ho šíriť a meniť podľa GNU General Public License, verzia 3 alebo novšia. Jeho zdrojový kód je pod GPL verzie 2 alebo novšej; aplikácia je zostavená s okennou knižnicou Tauri, ktorá je pod licenciou Apache 2.0, takže aplikácia ako celok je pod verziou 3 alebo novšou.",
-  "network": "Pri otvorení sa spýta GitHubu na najnovšiu verziu RockWheel a na najnovšiu verziu tejto aplikácie. Stiahne len súbory tejto verzie a novú verziu aplikácie, keď zvolíte Aktualizovať. Nič o vás, tomto počítači ani vašom iPode sa neodosiela. So zapnutým „Posielať moje prehrávania na Last.fm“ idú skladby prehrané na vašom iPode do vášho účtu Last.fm.",
+  "network": "Pri otvorení sa spýta GitHubu na najnovšiu verziu RockWheel a na najnovšiu verziu tejto aplikácie. Stiahne len súbory tejto verzie a novú verziu aplikácie, keď zvolíte Aktualizovať. Sám RockWheel o vás, tomto počítači ani vašom iPode nič neodosiela. Keď zvolíte Odoslať protokoly, uloží protokoly iPodu ako zip do Stiahnutých súborov a otvorí e-mail alebo nahlásenie na GitHube s vašou poznámkou, modelom iPodu, verziami RockWheel v iPode a tejto aplikácie a operačným systémom tohto počítača. Odošlete ich sami. So zapnutým „Posielať moje prehrávania na Last.fm“ idú skladby prehrané na vašom iPode do vášho účtu Last.fm.",
   "close": "Zavrieť"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("sk", {
   "menu_window": "Okno",
   "menu_minimize": "Minimalizovať",
   "menu_zoom": "Zväčšiť/zmenšiť",
-  "menu_help": "Pomoc"
+  "menu_help": "Pomoc",
+  "menu_send_logs": "Odoslať protokoly iPodu…"
  },
  "eject": {
   "button": "Vysunúť iPod",

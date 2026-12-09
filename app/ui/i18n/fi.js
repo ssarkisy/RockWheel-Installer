@@ -7,6 +7,12 @@ I18N.add("fi", {
  "fromFolder": "Asenna kansiosta…",
  "footChecks": "Etsii uudet versiot, kun avaat sen",
  "about": "Tietoja",
+ "sendLogs": "Lähetä lokit…",
+ "showIn": {
+  "mac": "Näytä Finderissa",
+  "windows": "Näytä Resurssienhallinnassa",
+  "linux": "Näytä kansiossa"
+ },
  "download": "{mb} Mt:n lataus",
  "searching": "Etsitään iPodia…",
  "connectHead": "Liitä iPod",
@@ -73,7 +79,7 @@ I18N.add("fi", {
   "install": "RockWheel {to} voidaan asentaa. Musiikkisi jää iPodiin, samoin alkuperäinen laiteohjelmisto.",
   "rockbox": "Rockbox. Sen asetukset säilytettäisiin kansiossa .rockbox-old.",
   "update": "Päivitys {from} → {to} saatavilla. Asetuksesi, kirjastosi ja toistokerrat säilyvät ennallaan.",
-  "up_to_date": "Ajan tasalla: {version} on uusin versio.",
+  "up_to_date": "iPodissa on uusin versio, {version}.",
   "newer": "{version} on uudempi kuin uusin versio, {latest}.",
   "development_build": "Kehitysversio: sille ei tarjota versiota itsestään.",
   "unknown_version": "RockWheel, mutta sen versiota ei voi lukea.",
@@ -478,8 +484,8 @@ I18N.add("fi", {
     "windows": "iTunes ei synkronoi soittolistakansioita tähän iPodiin. Siirrä ne iTunesista, niin ne näkyvät seuraavan synkronoinnin jälkeen."
    },
    "more": {
-    "mac": "Muutitko kansioita? Siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat, eikä mitään lähde tältä Macilta.",
-    "windows": "Muutitko kansioita? Siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat, eikä mitään lähde tältä PC:ltä."
+    "mac": "Kun muutat kansioitasi, siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat.",
+    "windows": "Kun muutat kansioitasi, siirrä ne uudelleen. iPodiin menevät vain kansioiden nimet ja se, mitkä soittolistat niissä ovat."
    },
    "hint": {
     "mac": "macOS kysyy kerran, saako RockWheel lukea soittolistasi Musiikissa.",
@@ -498,7 +504,7 @@ I18N.add("fi", {
     "mac": "Musiikissa ei ole soittolistakansioita, joten mitään ei kirjoitettu: iPodiin jäävät sen omat kansiot. Jos Musiikki avautui juuri, odota kirjaston latautumista ja yritä uudelleen.",
     "windows": "iTunesissa ei ole soittolistakansioita, joten mitään ei kirjoitettu: iPodiin jäävät sen omat kansiot. Jos iTunes avautui juuri, odota kirjaston latautumista ja yritä uudelleen."
    },
-   "needsRockWheel": "Asenna ensin RockWheel: kansiot tallennetaan sen omaan kansioon iPodissa.",
+   "needsRockWheel": "Asenna ensin RockWheel, koska kansiot tallennetaan sen omaan kansioon iPodissa.",
    "openAutomation": "Avaa Tietosuoja ja suojaus",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("fi", {
    "line": {
     "awaitingSync": "Kansia ei ole vielä synkronoitu. Synkronoi iPodisi.",
     "waiting": "{n, plural, one {# kansi ei ole vielä synkronoitu. Synkronoi uudelleen.} other {# kantta ei ole vielä synkronoitu. Synkronoi uudelleen.}}",
-    "cantShow": "{n, plural, one {# kantta ei voi näyttää iPodissa. ”Tee kannet” korjaa sen.} other {# kantta ei voi näyttää iPodissa. ”Tee kannet” korjaa ne.}}",
+    "cantShow": "{n, plural, one {# kantta ei voi näyttää iPodissa. Osoita alla olevaa painiketta, niin siitä tehdään kopio, jonka iPod pystyy näyttämään.} other {# kantta ei voi näyttää iPodissa. Osoita alla olevaa painiketta, niin niistä tehdään kopiot, jotka iPod pystyy näyttämään.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# kappaleella ei ole kantta Musiikissa. Lisää se Musiikissa ja synkronoi sitten.} other {# kappaleella ei ole kantta Musiikissa. Lisää se Musiikissa ja synkronoi sitten.}}",
      "windows": "{n, plural, one {# kappaleella ei ole kantta iTunesissa. Lisää se iTunesissa ja synkronoi sitten.} other {# kappaleella ei ole kantta iTunesissa. Lisää se iTunesissa ja synkronoi sitten.}}",
@@ -556,7 +562,7 @@ I18N.add("fi", {
    "making": "Tehdään kansia… {done}/{total}",
    "writing": "Kirjoitetaan kansia iPodiin…",
    "done": "{n, plural, one {# kansi siirtyi iPodiin.} other {# kantta siirtyi iPodiin.}}",
-   "leftOut": "{n, plural, one {# ei mahtunut: iPod tekee sen itse, jos pystyy.} other {# ei mahtunut: iPod tekee itse ne, jotka pystyy.}}",
+   "leftOut": "{n, plural, one {# ei mahtunut. iPod tekee sen itse, jos pystyy.} other {# ei mahtunut. iPod tekee itse ne, jotka pystyy.}}",
    "clashing": "{n, plural, one {# kuva jäi iPodin tehtäväksi: se alkaa ja loppuu kuin toinen, ja iPod sekoittaisi ne.} other {# kuvaa jäi iPodin tehtäväksi: kukin alkaa ja loppuu kuin jokin toinen, ja iPod sekoittaisi ne.}}",
    "undecodable": "{n, plural, one {# kuvaa ei voitu lukea.} other {# kuvaa ei voitu lukea.}}",
    "eject": "Poista se, niin kannet näkyvät, kun iPod on päivittänyt kirjastonsa.",
@@ -566,7 +572,7 @@ I18N.add("fi", {
    "unreadable": "Näiden kappaleiden kuvia ei voitu lukea. Mitään ei kirjoitettu.",
    "noRoom": "iPodissa ei ole tilaa kansille. Vapauta tilaa ja yritä uudelleen. Mitään ei kirjoitettu.",
    "stopped": "Pysäytetty. Mitään ei kirjoitettu.",
-   "needsRockWheel": "Asenna ensin RockWheel: kannet tallennetaan sen omaan kansioon iPodissa.",
+   "needsRockWheel": "Asenna ensin RockWheel, koska kannet tallennetaan sen omaan kansioon iPodissa.",
    "errors": {
     "older": "Päivitä ensin RockWheel: tämän iPodin versio ei ota kansia tietokoneelta. Mitään ei kirjoitettu.",
     "read": "iPodin kappaleita ei voitu lukea. Liitä se uudelleen ja yritä uudelleen. Mitään ei kirjoitettu.",
@@ -575,16 +581,154 @@ I18N.add("fi", {
     "write": "Kansia ei voitu kirjoittaa iPodiin. Liitä se uudelleen ja yritä uudelleen."
    }
   },
+  "damaged": {
+   "title": "Vioittuneet tiedostot",
+   "none": "iPod ei ole huomannut vioittuneita tiedostoja.",
+   "songs": "{n, plural, one {# kappale on vioittunut.} other {# kappaletta on vioittunut.}}",
+   "albums": "{n, plural, one {# albumin kannet ovat vioittuneet.} other {# albumin kannet ovat vioittuneet.}}",
+   "both": "{songs, plural, one {# kappale} other {# kappaletta}} ja {albums, plural, one {# albumin kannet} other {# albumin kannet}} ovat vioittuneet.",
+   "pictures": "{n, plural, one {iPod ei pysty lukemaan # kuvaa.} other {iPod ei pysty lukemaan # kuvaa.}}",
+   "review": "Tarkastele…",
+   "under": {
+    "mac": "RockWheel löytää vioittuneet tiedostot lokeista, jotka iPod kirjoittaa aina, kun liität sen. Luettelo pysyy tällä Macilla.",
+    "windows": "RockWheel löytää vioittuneet tiedostot lokeista, jotka iPod kirjoittaa aina, kun liität sen. Luettelo pysyy tällä PC:llä.",
+    "linux": "RockWheel löytää vioittuneet tiedostot lokeista, jotka iPod kirjoittaa aina, kun liität sen. Luettelo pysyy tällä tietokoneella."
+   }
+  },
   "language": {
    "title": "Kieli",
    "automatic": "Automaattinen: {language}"
   }
  },
+ "logs": {
+  "head": "Lähetä iPodin lokit",
+  "sub": "RockWheel kokoaa nämä iPodin tiedostot yhdeksi zipiksi Lataukset-kansioon. Zipin lähetät itse, sähköpostilla tai GitHubissa.",
+  "what": {
+   "health": "virheet, akku, lepotila ja suorittimen nopeudet",
+   "crash": "kaatumiset ja jumiutumiset",
+   "accessory": "viestit iPodin ja auton, telakan tai kaukosäätimen välillä",
+   "drive": "levyn malli ja ominaisuudet ilman sarjanumeroa",
+   "older": "tiedoston {name} aiemmat rivit"
+  },
+  "tooBig": "yli 1 Mt, jätetään pois",
+  "kb": "{n} kt",
+  "mb": "{n} Mt",
+  "about": "noin {size}",
+  "hide": "Jätä pois kappaleiden nimet ja polut",
+  "named": "{n, plural, =0 {Millään rivillä ei ole kappaleen, albumin tai tiedoston nimeä.} one {# rivillä on kappaleen, albumin tai tiedoston nimi. Nimen tilalle tulee <song 1>, <album 1> tai vastaava.} other {# rivillä on kappaleiden, albumien tai tiedostojen nimiä. Nimien tilalle tulee <song 1>, <album 1> ja niin edelleen.}}",
+  "car": "Myös iPodin ja auton välisten viestien nimet jätetään pois.",
+  "githubHides": "GitHubiin lähetettäessä kappaleiden nimet ja polut jätetään aina pois.",
+  "note": "Mitä tapahtui? (valinnainen)",
+  "notePublic": "GitHubissa muistiinpanosi on julkinen. Siitä tulee issuen otsikko ja teksti.",
+  "placeholder": "Esimerkiksi: iPod jumiutui, kun avasin Cover Flow’n.",
+  "preview": "Näytä, mitä lähetetään",
+  "legend": "Korostetut sanat ovat nimien tilalla. Muu on täsmälleen niin kuin iPod sen kirjoitti.",
+  "legendRaw": "Tämä on täsmälleen niin kuin iPod sen kirjoitti.",
+  "ways": "Sähköposti menee vain RockWheelin tekijälle. GitHubin issuen ja sen lokit voi lukea kuka tahansa.",
+  "cancel": "Kumoa",
+  "github": "Avaa issue GitHubissa",
+  "email": "Luo sähköposti",
+  "done": "Valmis",
+  "reading": "Luetaan iPodin lokeja…",
+  "busy": "Odota, että RockWheel on valmis iPodin kanssa, ja yritä sitten uudelleen.",
+  "readFailed": "Lokeja ei voitu lukea iPodista. Liitä se uudelleen ja yritä sitten uudelleen.",
+  "none": "Tässä iPodissa ei ole vielä lokeja.",
+  "saveFailed": "Zipiä ei voitu tallentaa Lataukset-kansioon.",
+  "saved": "{hidden, select, yes {{zip} on Lataukset-kansiossa ilman kappaleiden nimiä ja polkuja.} other {{zip} on Lataukset-kansiossa, ja lokit ovat siinä täsmälleen niin kuin iPod ne kirjoitti.}}",
+  "mail": {
+   "head": "Sähköpostisi on valmis",
+   "composed": {
+    "mac": "Mailissa on uusi viesti RockWheelin tekijälle, ja siinä on zip ja muistiinpanosi. Tarkista viesti ja osoita sitten Mailissa Lähetä.",
+    "windows": "Sähköpostiohjelmassasi on uusi viesti RockWheelin tekijälle, ja siinä on zip ja muistiinpanosi. Tarkista viesti ja lähetä se."
+   },
+   "composedNote": "Sähköpostiohjelmassasi on uusi viesti RockWheelin tekijälle, ja siinä on muistiinpanosi. Tarkista viesti ja lähetä se.",
+   "ifMissing": "Jos zip ei ole viestissä, vedä se viestiin Lataukset-kansiosta.",
+   "dragIn": "Vedä zip viestiin Lataukset-kansiosta.",
+   "anyAccount": "Voit myös lähettää zipin mistä tahansa sähköpostitilistä osoitteeseen {address}.",
+   "noApp": "Sähköpostiohjelma ei avautunut. Lähetä zip mistä tahansa sähköpostitilistä osoitteeseen {address}."
+  },
+  "issue": {
+   "head": "Viimeistele issue GitHubissa",
+   "opened": "Selaimessa on auki uusi issue. Muistiinpanosi, iPodin malli ja molemmat versiot on jo täytetty.",
+   "noBrowser": "Selain ei avautunut. Luo issue osoitteessa {address} ja vedä zip sen tekstiin.",
+   "steps": [
+    "Kirjaudu GitHubiin, jos se pyytää.",
+    "Vedä zip Lataukset-kansiosta issuen tekstiin.",
+    "Osoita Create."
+   ],
+   "publicHead": "Issue on julkinen.",
+   "public": "Kuka tahansa voi lukea sen ja lokit, joten GitHubiin kappaleiden nimet ja polut jätetään aina pois."
+  }
+ },
+ "report": {
+  "head": "Vioittuneet tiedostot iPodissa",
+  "sub": "{since, select, none {Kun korjaat tiedoston, se poistuu luettelosta iPodin seuraavan kirjaston päivityksen jälkeen.} other {iPod on löytänyt nämä {since} alkaen. Kun korjaat tiedoston, se poistuu luettelosta iPodin seuraavan kirjaston päivityksen jälkeen.}}",
+  "synced": "Synkronoitu",
+  "syncedSongs": "{n, plural, one {# synkronoitu kappale} other {# synkronoitua kappaletta}}",
+  "how": "{how, select, before {pysähtyi ennen ääntä} after {pysähtyi alettuaan soida} other {sen tageja ei voitu lukea}}",
+  "now": "{now, select, gone {poistettu sen jälkeen} other {vaihdettu sen jälkeen}}",
+  "picture": "{p, select, folder {kansion kuva} other {kappaleen sisällä oleva kuva}}",
+  "frozeFile": "{format}-tiedosto, {size}",
+  "songs": "{n, plural, one {# kappale} other {# kappaletta}}",
+  "songsNamed": "{n, plural, one {# kappale nimetty} other {# kappaletta nimetty}}",
+  "allOf": "{n, plural, one {sen ainoa kappale} other {kaikki sen # kappaletta}}",
+  "ofIts": "{n}/{total, plural, one {# kappaleesta} other {# kappaleesta}}",
+  "more": {
+   "songs": "{n, plural, one {Näytä # kappale lisää} other {Näytä # kappaletta lisää}}",
+   "files": "{n, plural, one {Näytä # tiedosto lisää} other {Näytä # tiedostoa lisää}}",
+   "albums": "{n, plural, one {Näytä # albumi lisää} other {Näytä # albumia lisää}}",
+   "pictures": "{n, plural, one {Näytä # kuva lisää} other {Näytä # kuvaa lisää}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod nimeää vain muutaman kappaleen kerrallaan, joten # epäonnistuneella toistolla lisää ei ole nimeä.} other {iPod nimeää vain muutaman kappaleen kerrallaan, joten # epäonnistuneella toistolla lisää ei ole nimeä.}}",
+   "albums": "{total, plural, one {iPod nimesi {n}/# albumista. Yksi uudelleenluonti korjaa sen.} other {iPod nimesi ensimmäiset {n} albumia #:stä. Yksi uudelleenluonti korjaa ne kaikki.}}",
+   "some": "{total, plural, one {iPod nimesi {n}/#. Se nimeää vain muutaman kerrallaan. Korjaa nämä ja poista iPod. Kun se on päivittänyt kirjastonsa, liitä se uudelleen nähdäksesi seuraavat.} other {iPod nimesi {n}/#. Se nimeää vain muutaman kerrallaan. Korjaa nämä ja poista iPod. Kun se on päivittänyt kirjastonsa, liitä se uudelleen nähdäksesi seuraavat.}}",
+   "list": "{total, plural, one {iPodin luettelo nimeää {n}/#. Kun olet korjannut nämä, seuraava kirjaston päivitys luettelee loput.} other {iPodin luettelo nimeää {n}/#. Kun olet korjannut nämä, seuraava kirjaston päivitys luettelee loput.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Kirjaston ulkopuolelle jätetyt kappaleet",
+    "text": "{n, plural, one {iPod ei pysty lukemaan sen tageja, joten se ei näytä kappaletta Musiikissa. Se kopioitiin iPodiin ilman synkronointia.} other {iPod ei pysty lukemaan niiden tageja, joten se ei näytä niitä Musiikissa. Ne kopioitiin iPodiin ilman synkronointia.}}",
+    "advice": "Laita tilalle ehjä kopio tai poista tiedosto. iPod lukee sen uudelleen seuraavassa kirjaston päivityksessä."
+   },
+   "not_played": {
+    "title": "Kappaleet, jotka eivät soineet",
+    "text": "{n, plural, one {iPod ei pystynyt toistamaan sitä tiedoston virheen vuoksi.} other {iPod ei pystynyt toistamaan niitä tiedostojen virheiden vuoksi.}}",
+    "advice": {
+     "mac": "{has, select, synced {Toista kappale Musiikissa tällä Macilla. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se Musiikissa ja synkronoi. Jos se soi, lähetä iPodin lokit.} sideloaded {Laita tilalle ehjä kopio tai poista tiedosto.} other {Toista synkronoitu kappale Musiikissa tällä Macilla. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se Musiikissa ja synkronoi. Jos se soi, lähetä iPodin lokit. Vaihda käsin lisätyn tiedoston tilalle ehjä kopio tai poista se.}}",
+     "windows": "{has, select, synced {Toista kappale iTunesissa tällä PC:llä. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se iTunesissa ja synkronoi. Jos se soi, lähetä iPodin lokit.} sideloaded {Laita tilalle ehjä kopio tai poista tiedosto.} other {Toista synkronoitu kappale iTunesissa tällä PC:llä. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se iTunesissa ja synkronoi. Jos se soi, lähetä iPodin lokit. Vaihda käsin lisätyn tiedoston tilalle ehjä kopio tai poista se.}}",
+     "linux": "{has, select, synced {Toista kappale sovelluksessa, jolla synkronoit. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se siellä ja synkronoi. Jos se soi, lähetä iPodin lokit.} sideloaded {Laita tilalle ehjä kopio tai poista tiedosto.} other {Toista synkronoitu kappale sovelluksessa, jolla synkronoit. Jos se ei soi sielläkään, itse kappale on vioittunut, joten vaihda se siellä ja synkronoi. Jos se soi, lähetä iPodin lokit. Vaihda käsin lisätyn tiedoston tilalle ehjä kopio tai poista se.}}"
+    }
+   },
+   "froze": {
+    "title": "Tiedostot, joihin iPod jumiutui",
+    "text": "{n, plural, one {iPod jumiutui tai käynnistyi uudelleen lukiessaan tämän tiedoston tageja. Nyt se jättää tiedoston kirjaston ulkopuolelle, kunnes tiedosto muuttuu.} other {iPod jumiutui tai käynnistyi uudelleen lukiessaan näiden tiedostojen tageja. Nyt se jättää ne kirjaston ulkopuolelle, kunnes ne muuttuvat.}}",
+    "advice": "Laita tilalle ehjä kopio tai poista tiedosto."
+   },
+   "noise": {
+    "title": "Albumit, joiden synkronoidut kannet ovat vioittuneet",
+    "text": "{n, plural, one {Osa tälle albumille iPodiin synkronoiduista kansista on vioittunut. iPod näyttää kannesta toisen ehjän kopion, jos sillä on sellainen, ja muuten ei kantta lainkaan.} other {Osa näille albumeille iPodiin synkronoiduista kansista on vioittunut. iPod näyttää kannesta toisen ehjän kopion, jos sillä on sellainen, ja muuten ei kantta lainkaan.}}",
+    "advice": "Valitse iPodissa ”Luo synkronoidut kannet uudelleen” ja synkronoi sitten. Se synkronointi kopioi jokaisen kannen uudelleen ja voi kestää hetken."
+   },
+   "cant_show": {
+    "title": "Kannet, joita iPod ei pysty näyttämään",
+    "text": "{n, plural, one {Tämän käsin lisätyn kappaleen kuva on PNG tai progressiivinen JPEG, eikä iPod pysty näyttämään niitä.} other {Näiden käsin lisättyjen kappaleiden kuvat ovat PNG- tai progressiivisia JPEG-kuvia, eikä iPod pysty näyttämään niitä.}}",
+    "advice": "RockWheel voi tehdä niistä kopiot, jotka iPod pystyy näyttämään."
+   },
+   "pictures": {
+    "title": "Kuvat, joita iPod ei pysty lukemaan",
+    "text": "{n, plural, one {Tämä käsin lisätyn kappaleen kuva on vioittunut tai muodossa, jota iPod ei lue.} other {Nämä käsin lisättyjen kappaleiden kuvat ovat vioittuneita tai muodossa, jota iPod ei lue.}}",
+    "advice": "Avaa kuva kuvankäsittelyohjelmassa ja tallenna se uudelleen JPEG-muodossa."
+   }
+  },
+  "unplugged": "{n, plural, one {iPod irrotettiin kerran ilman poistamista sen jälkeen, kun tietokone oli kirjoittanut siihen. Poista se ennen kuin irrotat sen, koska vielä kirjoitettava tiedosto voi vioittua.} other {iPod irrotettiin # kertaa ilman poistamista sen jälkeen, kun tietokone oli kirjoittanut siihen. Poista se ennen kuin irrotat sen, koska vielä kirjoitettava tiedosto voi vioittua.}}",
+  "limits": "Tässä luettelossa on vain se, mitä iPod on huomannut. MP3 soi vioittuneen kohdan yli, ja muut vioittuneet kappaleet iPod löytää vasta, kun se toistaa ne."
+ },
  "lastfm": {
   "send": "Lähetä kuuntelemani kappaleet Last.fm:ään",
   "text": {
-   "mac": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, valikkorivin kuvake näyttää sen.",
-   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, ilmaisinalueen kuvake näyttää sen."
+   "mac": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, RockWheel pitää kuvaketta valikkorivillä.",
+   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät Last.fm-tilillesi. Kun tämä on päällä, RockWheel pitää kuvaketta ilmaisinalueella."
   },
   "signingIn": "Salli RockWheel Last.fm:n sivulla selaimessasi ja palaa sitten tänne.",
   "openPage": "Avaa sivu uudelleen",
@@ -664,7 +808,7 @@ I18N.add("fi", {
   "version": "Sovelluksen versio {version}",
   "line": "{version} · {system}",
   "licence": "Vapaa ohjelmisto: voit jakaa ja muuttaa sitä GNU General Public Licensen version 3 tai myöhemmän ehdoin. Sen lähdekoodi on GPL:n version 2 tai myöhemmän alainen; sovellus on tehty Taurin ikkunakirjastolla, joka on Apache License 2.0:n alainen, joten sovellus kokonaisuutena on version 3 tai myöhemmän alainen.",
-  "network": "Avautuessaan se kysyy GitHubilta RockWheelin uusinta versiota ja tämän apin uusinta versiota. Se lataa vain sen version tiedostot ja apin uuden version, kun valitset Päivitä. Mitään sinusta, tästä tietokoneesta tai iPodistasi ei lähetetä. Kun ”Lähetä kuuntelemani kappaleet Last.fm:ään” on päällä, iPodilla soitetut kappaleet menevät Last.fm-tilillesi.",
+  "network": "Avautuessaan se kysyy GitHubilta RockWheelin uusinta versiota ja tämän apin uusinta versiota. Se lataa vain sen version tiedostot ja apin uuden version, kun valitset Päivitä. RockWheel itse ei lähetä mitään sinusta, tästä tietokoneesta tai iPodistasi. Kun valitset ”Lähetä lokit”, se tallentaa iPodin lokit zipiksi Lataukset-kansioon ja avaa sähköpostin tai GitHubin issuen, jossa ovat muistiinpanosi, iPodin malli, iPodin RockWheelin ja tämän apin versiot sekä tämän tietokoneen käyttöjärjestelmä. Lähetät sen itse. Kun ”Lähetä kuuntelemani kappaleet Last.fm:ään” on päällä, iPodilla soitetut kappaleet menevät Last.fm-tilillesi.",
   "close": "Sulje"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("fi", {
   "menu_window": "Ikkuna",
   "menu_minimize": "Pienennä",
   "menu_zoom": "Zoomaa",
-  "menu_help": "Ohjeet"
+  "menu_help": "Ohjeet",
+  "menu_send_logs": "Lähetä iPodin lokit…"
  },
  "eject": {
   "button": "Poista iPod",

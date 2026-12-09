@@ -7,6 +7,12 @@ I18N.add("eu", {
  "fromFolder": "Instalatu karpeta batetik…",
  "footChecks": "Bertsio berriak bilatzen ditu irekitzean",
  "about": "Honi buruz",
+ "sendLogs": "Bidali erregistroak…",
+ "showIn": {
+  "mac": "Erakutsi Finder-en",
+  "windows": "Erakutsi Fitxategi-arakatzailean",
+  "linux": "Erakutsi karpetan"
+ },
  "download": "{mb} MB deskargatzeko",
  "searching": "iPoda bilatzen…",
  "connectHead": "Konektatu iPoda",
@@ -73,7 +79,7 @@ I18N.add("eu", {
   "install": "RockWheel {to} instala daiteke. Zure musika iPodean geratzen da, eta jatorrizko firmwarea ere bai.",
   "rockbox": "Rockbox. Haren ezarpenak .rockbox-old izeneko karpeta batean gordeko lirateke.",
   "update": "{from} → {to} eguneratzea eskuragarri. Zure ezarpenak, liburutegia eta erreprodukzio-kontuak dauden bezala geratzen dira.",
-  "up_to_date": "Eguneratuta: {version} da azken bertsioa.",
+  "up_to_date": "iPodak azken bertsioa du, {version}.",
   "newer": "{version} azken bertsio argitaratua ({latest}) baino berriagoa da.",
   "development_build": "Garapen-bertsio bat: ez zaio bertsiorik eskaintzen berez.",
   "unknown_version": "RockWheel, baina ezin da haren bertsioa irakurri.",
@@ -478,8 +484,8 @@ I18N.add("eu", {
     "windows": "iTunes-ek ez ditu zerrenden karpetak sinkronizatzen iPod honekin. Ekarri itzazu iTunes-etik, eta hurrengo sinkronizazioaren ondoren agertuko dira."
    },
    "more": {
-    "mac": "Karpetak aldatu dituzu? Ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera, eta ezer ez da Mac honetatik ateratzen.",
-    "windows": "Karpetak aldatu dituzu? Ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera, eta ezer ez da PC honetatik ateratzen."
+    "mac": "Karpetak aldatzen dituzunean, ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera.",
+    "windows": "Karpetak aldatzen dituzunean, ekarri berriro. Karpeten izenak eta haietan dauden zerrendak bakarrik doaz iPodera."
    },
    "hint": {
     "mac": "macOS-ek behin galdetzen du RockWheel-ek zure zerrendak Music aplikazioan irakur ditzakeen.",
@@ -498,7 +504,7 @@ I18N.add("eu", {
     "mac": "Music aplikazioak ez du zerrenden karpetarik; beraz, ez da ezer idatzi: iPodak dituen karpetak gordetzen ditu. Music ireki berria bada, itxaron liburutegia kargatu arte, eta saiatu berriro.",
     "windows": "iTunes-ek ez du zerrenden karpetarik; beraz, ez da ezer idatzi: iPodak dituen karpetak gordetzen ditu. iTunes ireki berria bada, itxaron liburutegia kargatu arte, eta saiatu berriro."
    },
-   "needsRockWheel": "Instalatu RockWheel lehenik: karpetak iPodeko bere karpetara doaz.",
+   "needsRockWheel": "Instalatu RockWheel lehenik, karpetak iPodeko bere karpetara doazelako.",
    "openAutomation": "Ireki ezarpenak",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("eu", {
    "line": {
     "awaitingSync": "Azalak ez dira oraindik sinkronizatu. Sinkronizatu iPoda.",
     "waiting": "{n, plural, one {# azal ez da oraindik sinkronizatu. Sinkronizatu berriro.} other {# azal ez dira oraindik sinkronizatu. Sinkronizatu berriro.}}",
-    "cantShow": "{n, plural, one {# azal ezin da iPodean erakutsi. Beheko botoiak konpontzen du.} other {# azal ezin dira iPodean erakutsi. Beheko botoiak konpontzen ditu.}}",
+    "cantShow": "{n, plural, one {# azal ezin da iPodean erakutsi. Egin klik beheko botoian iPodak erakuts dezakeen kopia bat egiteko.} other {# azal ezin dira iPodean erakutsi. Egin klik beheko botoian iPodak erakuts ditzakeen kopiak egiteko.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# abestik ez du azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.} other {# abestik ez dute azalik Music aplikazioan. Gehitu azala Music aplikazioan eta sinkronizatu.}}",
      "windows": "{n, plural, one {# abestik ez du azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.} other {# abestik ez dute azalik iTunes-en. Gehitu azala iTunes-en eta sinkronizatu.}}",
@@ -556,7 +562,7 @@ I18N.add("eu", {
    "making": "Azalak egiten… {done}/{total}",
    "writing": "Azalak iPodean idazten…",
    "done": "{n, plural, one {# azal joan da iPodera.} other {# azal joan dira iPodera.}}",
-   "leftOut": "{n, plural, one {# ez da sartu: iPodak berak egingo du, ahal badu.} other {# ez dira sartu: iPodak berak egingo ditu ahal dituenak.}}",
+   "leftOut": "{n, plural, one {# ez da sartu. iPodak berak egingo du, ahal badu.} other {# ez dira sartu. iPodak berak egingo ditu ahal dituenak.}}",
    "clashing": "{n, plural, one {# irudi iPodak egiteko utzi da: beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.} other {# irudi iPodak egiteko utzi dira: bakoitza beste baten antzera hasi eta amaitzen da, eta iPodak nahastu egingo lituzke.}}",
    "undecodable": "{n, plural, one {Ezin izan da # irudi irakurri.} other {Ezin izan dira # irudi irakurri.}}",
    "eject": "Egotzi, eta azalak agertuko dira bere liburutegia eguneratu ondoren.",
@@ -566,7 +572,7 @@ I18N.add("eu", {
    "unreadable": "Ezin izan dira abesti hauen irudiak irakurri. Ez da ezer idatzi.",
    "noRoom": "Ez dago lekurik iPodean azalentzat. Egin lekua, eta saiatu berriro. Ez da ezer idatzi.",
    "stopped": "Gelditu da. Ez da ezer idatzi.",
-   "needsRockWheel": "Instalatu RockWheel lehenik: azalak iPodeko bere karpetara doaz.",
+   "needsRockWheel": "Instalatu RockWheel lehenik, azalak iPodeko bere karpetara doazelako.",
    "errors": {
     "older": "Eguneratu RockWheel lehenik: iPod honetako bertsioak ez ditu ordenagailuko azalak hartzen. Ez da ezer idatzi.",
     "read": "Ezin izan dira iPodeko abestiak irakurri. Konektatu berriro, eta saiatu berriro. Ez da ezer idatzi.",
@@ -575,16 +581,154 @@ I18N.add("eu", {
     "write": "Ezin izan dira azalak iPodean idatzi. Konektatu berriro, eta saiatu berriro."
    }
   },
+  "damaged": {
+   "title": "Fitxategi kaltetuak",
+   "none": "iPodak ez du kaltetutako fitxategirik antzeman.",
+   "songs": "{n, plural, one {# abesti kaltetuta dago.} other {# abesti kaltetuta daude.}}",
+   "albums": "{n, plural, one {# albumen azalak kaltetuta daude.} other {# albumen azalak kaltetuta daude.}}",
+   "both": "{songs, plural, one {# abesti} other {# abesti}} eta {albums, plural, one {# albumen azalak} other {# albumen azalak}} kaltetuta daude.",
+   "pictures": "{n, plural, one {iPodak ezin du # irudi irakurri.} other {iPodak ezin ditu # irudi irakurri.}}",
+   "review": "Berrikusi…",
+   "under": {
+    "mac": "RockWheel-ek iPodak konektatzen duzun bakoitzean idazten dituen erregistroetan aurkitzen ditu fitxategi kaltetuak. Zerrenda Mac honetan geratzen da.",
+    "windows": "RockWheel-ek iPodak konektatzen duzun bakoitzean idazten dituen erregistroetan aurkitzen ditu fitxategi kaltetuak. Zerrenda PC honetan geratzen da.",
+    "linux": "RockWheel-ek iPodak konektatzen duzun bakoitzean idazten dituen erregistroetan aurkitzen ditu fitxategi kaltetuak. Zerrenda ordenagailu honetan geratzen da."
+   }
+  },
   "language": {
    "title": "Hizkuntza",
    "automatic": "Automatikoa: {language}"
   }
  },
+ "logs": {
+  "head": "Bidali iPodaren erregistroak",
+  "sub": "RockWheel-ek iPodeko fitxategi hauek zip bakar batean jartzen ditu Deskargak karpetan. Zip-a zuk zeuk bidaltzen duzu, posta elektronikoz edo GitHub-en.",
+  "what": {
+   "health": "erroreak, bateria, loa eta prozesadorearen abiadurak",
+   "crash": "hutsegiteak eta blokeoak",
+   "accessory": "iPodaren eta auto, oinarri edo urruneko kontrol baten arteko mezuak",
+   "drive": "diskoaren modeloa eta ezaugarriak, serie-zenbakirik gabe",
+   "older": "{name} fitxategiko sarrera zaharragoak"
+  },
+  "tooBig": "1 MB baino gehiago, kanpoan utzita",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "{size} inguru",
+  "hide": "Utzi kanpoan abestien izenak eta bideak",
+  "named": "{n, plural, =0 {Ez dago abesti, album edo fitxategi baten izena duen lerrorik.} one {# lerrok abesti, album edo fitxategi baten izena du. Izenaren ordez <song 1>, <album 1> edo antzekoa egongo da.} other {# lerrok abesti, album edo fitxategien izenak dituzte. Izenen ordez <song 1>, <album 1> eta abar egongo dira.}}",
+  "car": "iPodaren eta autoaren arteko mezuetako izenak ere kanpoan uzten dira.",
+  "githubHides": "GitHub-erako abestien izenak eta bideak beti uzten dira kanpoan.",
+  "note": "Zer gertatu da? (aukerakoa)",
+  "notePublic": "GitHub-en zure oharra publikoa da. Issue-aren izenburu eta testu bihurtzen da.",
+  "placeholder": "Adibidez: iPoda blokeatu egin zen Cover Flow ireki nuenean.",
+  "preview": "Erakutsi zer bidaltzen den",
+  "legend": "Nabarmendutako hitzak izenen ordez daude. Gainerakoa iPodak idatzi zuen bezala dago.",
+  "legendRaw": "Hau iPodak idatzi zuen bezala dago.",
+  "ways": "Mezu elektronikoa RockWheel-en egileari bakarrik iristen zaio. GitHub-eko issue bat eta bertako erregistroak edonork irakur ditzake.",
+  "cancel": "Utzi",
+  "github": "Ireki issue bat GitHub-en",
+  "email": "Sortu mezu elektronikoa",
+  "done": "Eginda",
+  "reading": "iPodeko erregistroak irakurtzen…",
+  "busy": "Itxaron RockWheel-ek iPodarekin amaitu arte, eta saiatu berriro.",
+  "readFailed": "Ezin izan dira iPodeko erregistroak irakurri. Konektatu berriro, eta saiatu berriro.",
+  "none": "iPod honek ez du erregistrorik oraindik.",
+  "saveFailed": "Ezin izan da zip-a Deskargak karpetan gorde.",
+  "saved": "{hidden, select, yes {{zip} Deskargak karpetan dago, abestien izenik eta biderik gabe.} other {{zip} Deskargak karpetan dago, erregistroak iPodak idatzi zituen bezala.}}",
+  "mail": {
+   "head": "Zure mezu elektronikoa prest dago",
+   "composed": {
+    "mac": "Mail-ek mezu berri bat du RockWheel-en egilearentzat, zip-arekin eta zure oharrarekin. Begiratu mezua, eta egin klik Bidali botoian Mail-en.",
+    "windows": "Zure posta-programak mezu berri bat du RockWheel-en egilearentzat, zip-arekin eta zure oharrarekin. Begiratu mezua, eta bidali."
+   },
+   "composedNote": "Zure posta-programak mezu berri bat du RockWheel-en egilearentzat, zure oharrarekin. Begiratu mezua, eta bidali.",
+   "ifMissing": "Zip-a mezuan ez badago, arrastatu Deskargak karpetatik mezura.",
+   "dragIn": "Arrastatu zip-a mezura Deskargak karpetatik.",
+   "anyAccount": "Zip-a edozein posta-kontutatik ere bidal dezakezu {address} helbidera.",
+   "noApp": "Ez da posta-programarik ireki. Bidali zip-a edozein posta-kontutatik {address} helbidera."
+  },
+  "issue": {
+   "head": "Amaitu issue-a GitHub-en",
+   "opened": "Issue berri bat irekita dago arakatzailean. Zure oharra, iPodaren modeloa eta bi bertsioak beteta daude jada.",
+   "noBrowser": "Arakatzailea ez da ireki. Sortu issue bat {address} helbidean, eta arrastatu zip-a haren testura.",
+   "steps": [
+    "Hasi saioa GitHub-en eskatzen badu.",
+    "Arrastatu zip-a Deskargak karpetatik issue-aren testura.",
+    "Egin klik Create botoian."
+   ],
+   "publicHead": "Issue-a publikoa da.",
+   "public": "Edonork irakur ditzake hura eta erregistroak, eta horregatik GitHub-erako abestien izenak eta bideak beti uzten dira kanpoan."
+  }
+ },
+ "report": {
+  "head": "iPodeko fitxategi kaltetuak",
+  "sub": "{since, select, none {Fitxategi bat konpontzen duzunean, zerrenda honetatik aterako da iPodak liburutegia hurrengoz eguneratu ondoren.} other {iPodak {since} geroztik aurkitu ditu. Fitxategi bat konpontzen duzunean, zerrenda honetatik aterako da iPodak liburutegia hurrengoz eguneratu ondoren.}}",
+  "synced": "Sinkronizatua",
+  "syncedSongs": "{n, plural, one {# abesti sinkronizatu} other {# abesti sinkronizatu}}",
+  "how": "{how, select, before {gelditu egin zen soinurik egin aurretik} after {gelditu egin zen jotzen hasi ondoren} other {ezin izan ziren haren etiketak irakurri}}",
+  "now": "{now, select, gone {geroztik ezabatua} other {geroztik ordeztua}}",
+  "picture": "{p, select, folder {karpetaren irudia} other {abestiaren barruko irudia}}",
+  "frozeFile": "{size} {format} fitxategi bat",
+  "songs": "{n, plural, one {# abesti} other {# abesti}}",
+  "songsNamed": "{n, plural, one {# abesti izenez} other {# abesti izenez}}",
+  "allOf": "{n, plural, one {karpetako abesti bakarra} other {karpetako # abesti guztiak}}",
+  "ofIts": "{n}, karpetako {total, plural, one {# abestitik} other {# abestietatik}}",
+  "more": {
+   "songs": "{n, plural, one {Erakutsi beste # abesti} other {Erakutsi beste # abesti}}",
+   "files": "{n, plural, one {Erakutsi beste # fitxategi} other {Erakutsi beste # fitxategi}}",
+   "albums": "{n, plural, one {Erakutsi beste # album} other {Erakutsi beste # album}}",
+   "pictures": "{n, plural, one {Erakutsi beste # irudi} other {Erakutsi beste # irudi}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPodak abesti gutxi batzuk bakarrik izendatzen ditu aldi bakoitzean, eta beraz huts egindako beste # erreprodukzio batek ez du izenik.} other {iPodak abesti gutxi batzuk bakarrik izendatzen ditu aldi bakoitzean, eta beraz huts egindako beste # erreprodukziok ez dute izenik.}}",
+   "albums": "{total, plural, one {iPodak # albumetik {n} izendatu ditu. Berregite batek konpontzen du.} other {iPodak # albumetatik lehenengo {n} izendatu ditu. Berregite batek guztiak konpontzen ditu.}}",
+   "some": "{total, plural, one {iPodak # guztietatik {n} izendatu ditu. Aldi bakoitzean gutxi batzuk bakarrik izendatzen ditu. Konpondu hauek eta egotzi iPoda. Liburutegia eguneratu ondoren, konektatu berriro hurrengoak ikusteko.} other {iPodak # guztietatik {n} izendatu ditu. Aldi bakoitzean gutxi batzuk bakarrik izendatzen ditu. Konpondu hauek eta egotzi iPoda. Liburutegia eguneratu ondoren, konektatu berriro hurrengoak ikusteko.}}",
+   "list": "{total, plural, one {iPodaren zerrendak # guztietatik {n} izendatzen ditu. Hauek konpontzen dituzunean, liburutegiaren hurrengo eguneratzeak gainerakoak erakutsiko ditu.} other {iPodaren zerrendak # guztietatik {n} izendatzen ditu. Hauek konpontzen dituzunean, liburutegiaren hurrengo eguneratzeak gainerakoak erakutsiko ditu.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Liburutegitik kanpo geratu diren abestiak",
+    "text": "{n, plural, one {iPodak ezin ditu haren etiketak irakurri, eta beraz ez du Musika atalean erakusten. iPodera sinkronizatu gabe kopiatu zen.} other {iPodak ezin ditu haien etiketak irakurri, eta beraz ez ditu Musika atalean erakusten. iPodera sinkronizatu gabe kopiatu ziren.}}",
+    "advice": "Jarri kopia on bat haren lekuan, edo ezabatu fitxategia. iPodak berriro irakurriko du liburutegiaren hurrengo eguneratzean."
+   },
+   "not_played": {
+    "title": "Jo ez diren abestiak",
+    "text": "{n, plural, one {iPodak ezin izan zuen jo, fitxategiko errore bat zela eta.} other {iPodak ezin izan zituen jo, fitxategietako erroreak zirela eta.}}",
+    "advice": {
+     "mac": "{has, select, synced {Jo abestia Music aplikazioan Mac honetan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu Music aplikazioan eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak.} sideloaded {Jarri kopia on bat haren lekuan, edo ezabatu fitxategia.} other {Jo abesti sinkronizatu bat Music aplikazioan Mac honetan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu Music aplikazioan eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak. Eskuz gehitutako fitxategi bat ordeztu kopia on batekin, edo ezabatu.}}",
+     "windows": "{has, select, synced {Jo abestia iTunes-en PC honetan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu iTunes-en eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak.} sideloaded {Jarri kopia on bat haren lekuan, edo ezabatu fitxategia.} other {Jo abesti sinkronizatu bat iTunes-en PC honetan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu iTunes-en eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak. Eskuz gehitutako fitxategi bat ordeztu kopia on batekin, edo ezabatu.}}",
+     "linux": "{has, select, synced {Jo abestia sinkronizatzeko erabiltzen duzun aplikazioan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu han eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak.} sideloaded {Jarri kopia on bat haren lekuan, edo ezabatu fitxategia.} other {Jo abesti sinkronizatu bat sinkronizatzeko erabiltzen duzun aplikazioan. Han ere jotzen ez bada, abestia bera dago kaltetuta, eta beraz ordeztu han eta sinkronizatu. Jotzen bada, bidali iPodaren erregistroak. Eskuz gehitutako fitxategi bat ordeztu kopia on batekin, edo ezabatu.}}"
+    }
+   },
+   "froze": {
+    "title": "iPoda blokeatu zuten fitxategiak",
+    "text": "{n, plural, one {iPoda blokeatu edo berrabiarazi egin zen fitxategi honen etiketak irakurtzen ari zela. Orain liburutegitik kanpo uzten du, fitxategia aldatu arte.} other {iPoda blokeatu edo berrabiarazi egin zen fitxategi hauen etiketak irakurtzen ari zela. Orain liburutegitik kanpo uzten ditu, aldatu arte.}}",
+    "advice": "Jarri kopia on bat haren lekuan, edo ezabatu fitxategia."
+   },
+   "noise": {
+    "title": "Azal sinkronizatu kaltetuak dituzten albumak",
+    "text": "{n, plural, one {Album honetarako iPodera sinkronizatutako azal batzuk kaltetuta daude. iPodak azal baten beste kopia on bat erakusten du baldin badu, eta bestela ez du azalik erakusten.} other {Album hauetarako iPodera sinkronizatutako azal batzuk kaltetuta daude. iPodak azal baten beste kopia on bat erakusten du baldin badu, eta bestela ez du azalik erakusten.}}",
+    "advice": "Aukeratu «Berregin sinkronizatutako azalak» iPodean, eta gero sinkronizatu. Sinkronizazio horrek azal guztiak berriro kopiatzen ditu, eta denbora pixka bat behar dezake."
+   },
+   "cant_show": {
+    "title": "iPodak erakutsi ezin dituen azalak",
+    "text": "{n, plural, one {Eskuz gehitutako abesti honen irudia PNG edo JPEG progresiboa da, eta iPodak ezin ditu horiek erakutsi.} other {Eskuz gehitutako abesti hauen irudiak PNG edo JPEG progresiboak dira, eta iPodak ezin ditu horiek erakutsi.}}",
+    "advice": "RockWheel-ek iPodak erakuts ditzakeen kopiak egin ditzake."
+   },
+   "pictures": {
+    "title": "iPodak irakurri ezin dituen irudiak",
+    "text": "{n, plural, one {Eskuz gehitutako abesti baten irudi hau kaltetuta dago, edo iPodak irakurtzen ez duen formatu batean dago.} other {Eskuz gehitutako abestien irudi hauek kaltetuta daude, edo iPodak irakurtzen ez duen formatu batean daude.}}",
+    "advice": "Ireki irudia irudi-editore batean, eta gorde berriro JPEG gisa."
+   }
+  },
+  "unplugged": "{n, plural, one {iPoda behin deskonektatu zen egotzi gabe, ordenagailuak bertan idatzi ondoren. Egotzi deskonektatu aurretik, oraindik idazten ari den fitxategi bat kaltetu daitekeelako.} other {iPoda # aldiz deskonektatu zen egotzi gabe, ordenagailuak bertan idatzi ondoren. Egotzi deskonektatu aurretik, oraindik idazten ari den fitxategi bat kaltetu daitekeelako.}}",
+  "limits": "Zerrenda honetan iPodak antzemandakoa bakarrik dago. MP3 batek jotzen jarraitzen du zati kaltetu baten ondoren, eta iPodak beste abesti kaltetuak jotzen dituenean bakarrik aurkitzen ditu."
+ },
  "lastfm": {
   "send": "Bidali nire erreprodukzioak Last.fm-ra",
   "text": {
-   "mac": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, menu-barrako ikono batek erakusten du.",
-   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, jakinarazpen-eremuko ikono batek erakusten du."
+   "mac": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, RockWheel-ek ikono bat izaten du menu-barran.",
+   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure Last.fm kontura doaz. Hau aktibatuta dagoen bitartean, RockWheel-ek ikono bat izaten du jakinarazpen-eremuan."
   },
   "signingIn": "Baimendu RockWheel Last.fm-ren orrian, nabigatzailean, eta itzuli hona.",
   "openPage": "Ireki orria berriro",
@@ -664,7 +808,7 @@ I18N.add("eu", {
   "version": "Aplikazioaren bertsioa: {version}",
   "line": "{version} · {system}",
   "licence": "Software librea: partekatu eta alda dezakezu GNU Lizentzia Publiko Orokorraren 3. bertsioaren edo ondorengo baten arabera. Haren iturburu-kodea GPLren 2. bertsioaren edo ondorengo baten pean dago; aplikazioa Tauri-ren leiho-liburutegiarekin eraikitzen da, Apache 2.0 Lizentziaren pean dagoena; beraz, aplikazioa osotasunean 3. bertsioaren edo ondorengo baten pean dago.",
-  "network": "Irekitzean, GitHub-i galdetzen dio zein den RockWheel-en azken bertsioa eta aplikazio honen bertsio berriena. Bertsio horren fitxategiak bakarrik deskargatzen ditu, eta aplikazioaren bertsio berri bat Eguneratu aukeratzen duzunean. Ez da ezer bidaltzen zuri, ordenagailu honi edo zure iPodari buruz. «Bidali nire erreprodukzioak Last.fm-ra» aktibatuta dagoenean, zure iPod-ak erreproduzitutako abestiak zure Last.fm kontura doaz.",
+  "network": "Irekitzean, GitHub-i galdetzen dio zein den RockWheel-en azken bertsioa eta aplikazio honen bertsio berriena. Bertsio horren fitxategiak bakarrik deskargatzen ditu, eta aplikazioaren bertsio berri bat Eguneratu aukeratzen duzunean. RockWheel-ek berak ez du ezer bidaltzen zuri, ordenagailu honi edo zure iPodari buruz. «Bidali erregistroak» aukeratzen duzunean, iPodaren erregistroak zip gisa gordetzen ditu Deskargak karpetan, eta mezu elektroniko bat edo GitHub-eko issue bat irekitzen du zure oharrarekin, iPodaren modeloarekin, iPodeko RockWheel-en eta aplikazio honen bertsioekin eta ordenagailu honen sistema eragilearekin. Zuk zeuk bidaltzen duzu. «Bidali nire erreprodukzioak Last.fm-ra» aktibatuta dagoenean, zure iPod-ak erreproduzitutako abestiak zure Last.fm kontura doaz.",
   "close": "Itxi"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("eu", {
   "menu_window": "Leihoa",
   "menu_minimize": "Minimizatu",
   "menu_zoom": "Zooma",
-  "menu_help": "Laguntza"
+  "menu_help": "Laguntza",
+  "menu_send_logs": "Bidali iPodaren erregistroak…"
  },
  "eject": {
   "button": "Egotzi iPoda",

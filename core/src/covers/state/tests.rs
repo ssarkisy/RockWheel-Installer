@@ -457,6 +457,61 @@ fn pictures_only_the_apps_covers_mend() {
 }
 
 #[test]
+fn pictures_the_ipod_cant_read_each_once() {
+    let covers = covers_dat(3);
+    let r = |path, pic_size, source, crc, word| R { path, pic_size, source, crc, adler: 7, word };
+    let records = [
+        r(1, 4000, 0, 12, UNREADABLE),
+        // the same picture in another song: once
+        r(2, 4000, 0, 12, UNREADABLE),
+        // a folder's image, of two songs
+        r(3, 0, 77, 0, UNREADABLE),
+        r(4, 0, 77, 0, UNREADABLE),
+        // a song's own, never summed
+        r(5, 0, 0, 0, UNREADABLE),
+        // not shown for its format: the other count's
+        r(6, 5000, 0, 11, PROGRESSIVE),
+        // changed since, or a synced song's
+        r(9, 4000, 0, 14, UNREADABLE | 0x40 << 24),
+        r(10, 4000, 0, 15, UNREADABLE),
+    ];
+    let synced: HashSet<u64> = [10].into();
+    let d = songs_dat(&records, &covers);
+    assert_eq!(unreadable(&d, Some(&covers), &synced, None), [(1, 0), (3, 77), (5, 0)]);
+    assert_eq!(cant_show(&d, Some(&covers), &synced, None), 1);
+    // a record that doesn't go with covers.dat: none
+    assert_eq!(unreadable(&d, Some(&covers_dat(4)), &synced, None), []);
+
+    // on a volume: each by a song the walk found, a song gone left out
+    let stop = AtomicBool::new(false);
+    let root = scratch("unreadable");
+    put(&root, "Music/A/01.mp3", b"ID3");
+    put(&root, "Music/A/02.mp3", b"ID3");
+    let h = |p: &str| path_hash(p);
+    let records = [r(h("/Music/A/01.mp3"), 0, 77, 0, UNREADABLE), r(h("/Music/A/02.mp3"), 0, 0, 0, UNREADABLE), r(h("/Music/Gone.mp3"), 0, 0, 0, UNREADABLE)];
+    put(&root, COVERS_INDEX, &covers);
+    put(&root, COVERS_SONGS, &songs_dat(&records, &covers));
+    let st = read_as(&root, Some(Model::Video), &stop).unwrap();
+    assert_eq!(
+        st.unreadable,
+        [Picture { song: "/Music/A/01.mp3".into(), folder: true }, Picture { song: "/Music/A/02.mp3".into(), folder: false }]
+    );
+    fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn synced_songs_titles() {
+    let db = itunesdb(&[t(":iPod_Control:Music:F00:X.mp3", 0), T { path: None, ..t("", 0) }]);
+    let n = named(&db).unwrap();
+    assert_eq!(
+        n,
+        [Named { path: path_hash("/iPod_Control/Music/F00/X.mp3"), title: "Title".into(), artist: String::new(), album: "Album".into(), bytes: 0 }]
+    );
+    // not read whole: none
+    assert_eq!(named(&db[..db.len() - 10]), None);
+}
+
+#[test]
 fn covers_dat_of_either_version_of_its_layout() {
     // version 4, which firmware with slides of 128 and 88 writes at its first
     // making, has version 3's header and entries: the songs' record bound
@@ -519,11 +574,11 @@ fn a_volume_read_whole() {
     let root = scratch("volume");
     // never synced, nothing beside: no song at all
     let st = read_as(&root, Some(Model::Video), &stop).unwrap();
-    assert_eq!(st, CoversState { status: Some(Status::Empty), sideloaded: 0 });
+    assert_eq!((st.status, st.sideloaded), (Some(Status::Empty), 0));
     put(&root, "Music/Album/01.mp3", b"ID3");
     put(&root, "iPod_Control/Music/F00/X.mp3", b"ID3");
     let st = read_as(&root, Some(Model::Video), &stop).unwrap();
-    assert_eq!(st, CoversState { status: Some(Status::AllFine), sideloaded: 1 });
+    assert_eq!((st.status, st.sideloaded, st.songs.as_slice()), (Some(Status::AllFine), 1, &["/Music/Album/01.mp3".to_string()][..]));
     put(&root, ITUNESDB, &itunesdb(&[t(":iPod_Control:Music:F00:X.mp3", 1), t(":iPod_Control:Music:F00:Y.mp3", 2)]));
     put(&root, ARTWORKDB, &artworkdb(&[mhii(1, 0, &[small(1029, 200, 0), menu(0)]), mhii(2, 0, &[small(1029, 200, 80000), menu(153600)])]));
     // the frames' files: the second image's not written yet
@@ -559,7 +614,8 @@ fn a_volume_read_whole() {
     // an iTunesDB cut short: no line, the songs beside still counted
     let db = fs::read(root.join(ITUNESDB)).unwrap();
     put(&root, ITUNESDB, &db[..db.len() - 10]);
-    assert_eq!(read_as(&root, Some(Model::Video), &stop).unwrap(), CoversState { status: None, sideloaded: 1 });
+    let st = read_as(&root, Some(Model::Video), &stop).unwrap();
+    assert_eq!((st.status, st.sideloaded), (None, 1));
     fs::remove_dir_all(&root).unwrap();
 }
 

@@ -7,6 +7,12 @@ I18N.add("eo", {
  "fromFolder": "Instali el dosierujo…",
  "footChecks": "Serĉas novajn versiojn, kiam ĝi malfermiĝas",
  "about": "Pri",
+ "sendLogs": "Sendi protokolojn…",
+ "showIn": {
+  "mac": "Montri en Finder",
+  "windows": "Montri en Dosieresplorilo",
+  "linux": "Montri en dosierujo"
+ },
  "download": "Elŝuto de {mb} MB",
  "searching": "Serĉante vian iPod-on…",
  "connectHead": "Konektu vian iPod-on",
@@ -73,7 +79,7 @@ I18N.add("eo", {
   "install": "RockWheel {to} instaleblas. Via muziko restas sur la iPod, kaj ankaŭ la originala mikroprogramo.",
   "rockbox": "Rockbox. Ĝiaj agordoj estus konservitaj en dosierujo nomata .rockbox-old.",
   "update": "Ĝisdatigo {from} → {to} havebla. Viaj agordoj, biblioteko kaj ludnombroj restas kiel ili estas.",
-  "up_to_date": "Ĝisdata: {version} estas la plej nova eldono.",
+  "up_to_date": "La iPod havas la plej novan eldonon, {version}.",
   "newer": "{version} estas pli nova ol la plej nova eldono, {latest}.",
   "development_build": "Programista versio: neniu eldono estas proponata por ĝi per si mem.",
   "unknown_version": "RockWheel, sed ĝia versio ne legeblas.",
@@ -478,8 +484,8 @@ I18N.add("eo", {
     "windows": "iTunes ne sinkronigas dosierujojn de ludlistoj al ĉi tiu iPod. Transportu ilin el iTunes, kaj ili aperos post via venonta sinkronigo."
    },
    "more": {
-    "mac": "Ĉu vi ŝanĝis viajn dosierujojn? Transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod, kaj nenio forlasas ĉi tiun Mac.",
-    "windows": "Ĉu vi ŝanĝis viajn dosierujojn? Transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod, kaj nenio forlasas ĉi tiun komputilon."
+    "mac": "Kiam vi ŝanĝas viajn dosierujojn, transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod.",
+    "windows": "Kiam vi ŝanĝas viajn dosierujojn, transportu ilin denove. Nur la nomoj de la dosierujoj kaj kiuj ludlistoj estas en ili iras al la iPod."
    },
    "hint": {
     "mac": "macOS demandas unu fojon, ĉu RockWheel rajtas legi viajn ludlistojn en Music.",
@@ -498,7 +504,7 @@ I18N.add("eo", {
     "mac": "Music havas neniujn dosierujojn de ludlistoj, do nenio estis skribita: la iPod konservas siajn dosierujojn. Se Music ĵus malfermiĝis, atendu, ĝis via biblioteko ŝargiĝos, kaj reprovu.",
     "windows": "iTunes havas neniujn dosierujojn de ludlistoj, do nenio estis skribita: la iPod konservas siajn dosierujojn. Se iTunes ĵus malfermiĝis, atendu, ĝis via biblioteko ŝargiĝos, kaj reprovu."
    },
-   "needsRockWheel": "Unue instalu RockWheel: la dosierujoj iras en ĝian propran dosierujon sur la iPod.",
+   "needsRockWheel": "Unue instalu RockWheel, ĉar la dosierujoj iras en ĝian propran dosierujon sur la iPod.",
    "openAutomation": "Malfermi agordojn",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("eo", {
    "line": {
     "awaitingSync": "Kovriloj ankoraŭ ne estas sinkronigitaj. Sinkronigu vian iPod-on.",
     "waiting": "{n, plural, one {# kovrilo ankoraŭ ne estas sinkronigita. Sinkronigu denove.} other {# kovriloj ankoraŭ ne estas sinkronigitaj. Sinkronigu denove.}}",
-    "cantShow": "{n, plural, one {# kovrilo ne montreblas sur la iPod. «Fari kovrilojn» riparas ĝin.} other {# kovriloj ne montreblas sur la iPod. «Fari kovrilojn» riparas ilin.}}",
+    "cantShow": "{n, plural, one {# kovrilo ne montreblas sur la iPod. Alklaku la butonon sube por fari kopion, kiun ĝi povas montri.} other {# kovriloj ne montreblas sur la iPod. Alklaku la butonon sube por fari kopiojn, kiujn ĝi povas montri.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# kanto ne havas kovrilon en Music. Aldonu ĝin en Music, poste sinkronigu.} other {# kantoj ne havas kovrilon en Music. Aldonu ĝin en Music, poste sinkronigu.}}",
      "windows": "{n, plural, one {# kanto ne havas kovrilon en iTunes. Aldonu ĝin en iTunes, poste sinkronigu.} other {# kantoj ne havas kovrilon en iTunes. Aldonu ĝin en iTunes, poste sinkronigu.}}",
@@ -556,7 +562,7 @@ I18N.add("eo", {
    "making": "Farante kovrilojn… {done} el {total}",
    "writing": "Skribante la kovrilojn al la iPod…",
    "done": "{n, plural, one {# kovrilo iris al la iPod.} other {# kovriloj iris al la iPod.}}",
-   "leftOut": "{n, plural, one {# ne havis lokon: la iPod mem faras ĝin, se ĝi povas.} other {# ne havis lokon: la iPod mem faras tiujn, kiujn ĝi povas.}}",
+   "leftOut": "{n, plural, one {# ne havis lokon. La iPod mem faras ĝin, se ĝi povas.} other {# ne havis lokon. La iPod mem faras tiujn, kiujn ĝi povas.}}",
    "clashing": "{n, plural, one {# bildo restas por la iPod: ĝi komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.} other {# bildoj restas por la iPod: ĉiu komenciĝas kaj finiĝas kiel alia, kaj la iPod konfuzus ilin.}}",
    "undecodable": "{n, plural, one {# bildo ne legeblis.} other {# bildoj ne legeblis.}}",
    "eject": "Elĵetu ĝin, kaj ili aperos, kiam ĝi ĝisdatigis sian bibliotekon.",
@@ -566,7 +572,7 @@ I18N.add("eo", {
    "unreadable": "Ne eblis legi la bildojn de ĉi tiuj kantoj. Nenio estis skribita.",
    "noRoom": "Mankas loko sur la iPod por la kovriloj. Liberigu iom da loko, kaj reprovu. Nenio estis skribita.",
    "stopped": "Haltigite. Nenio estis skribita.",
-   "needsRockWheel": "Unue instalu RockWheel: la kovriloj iras en ĝian propran dosierujon sur la iPod.",
+   "needsRockWheel": "Unue instalu RockWheel, ĉar la kovriloj iras en ĝian propran dosierujon sur la iPod.",
    "errors": {
     "older": "Unue ĝisdatigu RockWheel: la versio sur ĉi tiu iPod ne akceptas kovrilojn de la komputilo. Nenio estis skribita.",
     "read": "Ne eblis legi la kantojn sur la iPod. Rekonektu ĝin, kaj reprovu. Nenio estis skribita.",
@@ -575,16 +581,154 @@ I18N.add("eo", {
     "write": "Ne eblis skribi la kovrilojn al la iPod. Rekonektu ĝin, kaj reprovu."
    }
   },
+  "damaged": {
+   "title": "Difektitaj dosieroj",
+   "none": "La iPod rimarkis neniujn difektitajn dosierojn.",
+   "songs": "{n, plural, one {# kanto estas difektita.} other {# kantoj estas difektitaj.}}",
+   "albums": "{n, plural, one {La kovriloj de # albumo estas difektitaj.} other {La kovriloj de # albumoj estas difektitaj.}}",
+   "both": "{songs, plural, one {# kanto} other {# kantoj}} kaj {albums, plural, one {la kovriloj de # albumo} other {la kovriloj de # albumoj}} estas difektitaj.",
+   "pictures": "{n, plural, one {La iPod ne povas legi # bildon.} other {La iPod ne povas legi # bildojn.}}",
+   "review": "Revizii…",
+   "under": {
+    "mac": "RockWheel trovas difektitajn dosierojn en la protokoloj, kiujn la iPod skribas ĉiufoje, kiam vi konektas ĝin. La listo restas en ĉi tiu Mac.",
+    "windows": "RockWheel trovas difektitajn dosierojn en la protokoloj, kiujn la iPod skribas ĉiufoje, kiam vi konektas ĝin. La listo restas en ĉi tiu komputilo.",
+    "linux": "RockWheel trovas difektitajn dosierojn en la protokoloj, kiujn la iPod skribas ĉiufoje, kiam vi konektas ĝin. La listo restas en ĉi tiu komputilo."
+   }
+  },
   "language": {
    "title": "Lingvo",
    "automatic": "Aŭtomate: {language}"
   }
  },
+ "logs": {
+  "head": "Sendi la protokolojn de la iPod",
+  "sub": "RockWheel metas ĉi tiujn dosierojn de la iPod en unu zip-dosieron en via dosierujo Elŝutoj. Vi mem sendas la zip-dosieron, retpoŝte aŭ ĉe GitHub.",
+  "what": {
+   "health": "eraroj, baterio, dormo kaj rapidoj de la procesoro",
+   "crash": "kraŝoj kaj frostiĝoj",
+   "accessory": "mesaĝoj inter la iPod kaj aŭto, doko aŭ teleregilo",
+   "drive": "la modelo kaj funkcioj de la disko, sen ĝia seria numero",
+   "older": "pli fruaj eroj de {name}"
+  },
+  "tooBig": "pli ol 1 MB, preterlasita",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "ĉirkaŭ {size}",
+  "hide": "Preterlasi nomojn de kantoj kaj vojojn",
+  "named": "{n, plural, =0 {Neniu linio havas nomon de kanto, albumo aŭ dosiero.} one {# linio havas nomon de kanto, albumo aŭ dosiero. La nomo fariĝas <song 1>, <album 1> aŭ simile.} other {# linioj havas nomojn de kantoj, albumoj aŭ dosieroj. La nomoj fariĝas <song 1>, <album 1> kaj tiel plu.}}",
+  "car": "Ankaŭ nomoj en la mesaĝoj inter la iPod kaj aŭto estas preterlasitaj.",
+  "githubHides": "Por GitHub nomoj de kantoj kaj vojoj estas ĉiam preterlasitaj.",
+  "note": "Kio okazis? (nedeviga)",
+  "notePublic": "Ĉe GitHub via noto estas publika. Ĝi fariĝas la titolo kaj teksto de la cimraporto.",
+  "placeholder": "Ekzemple: la iPod frostiĝis, kiam mi malfermis Cover Flow.",
+  "preview": "Montri, kio estas sendata",
+  "legend": "Emfazitaj vortoj anstataŭas nomojn. La resto estas ĝuste kiel la iPod skribis ĝin.",
+  "legendRaw": "Ĉi tio estas ĝuste kiel la iPod skribis ĝin.",
+  "ways": "Retmesaĝo iras nur al la aŭtoro de RockWheel. Cimraporton ĉe GitHub kaj la protokolojn en ĝi ĉiu povas legi.",
+  "cancel": "Nuligi",
+  "github": "Malfermi cimraporton ĉe GitHub",
+  "email": "Krei retmesaĝon",
+  "done": "Farite",
+  "reading": "Legante la protokolojn en la iPod…",
+  "busy": "Atendu, ĝis RockWheel finos kun la iPod, poste reprovu.",
+  "readFailed": "La protokoloj ne legeblis de la iPod. Rekonektu ĝin, poste reprovu.",
+  "none": "Ĉi tiu iPod ankoraŭ ne havas protokolojn.",
+  "saveFailed": "La zip-dosiero ne konserveblis en via dosierujo Elŝutoj.",
+  "saved": "{hidden, select, yes {{zip} estas en Elŝutoj, sen nomoj de kantoj kaj vojoj.} other {{zip} estas en Elŝutoj, kun la protokoloj ĝuste kiel la iPod skribis ilin.}}",
+  "mail": {
+   "head": "Via retmesaĝo estas preta",
+   "composed": {
+    "mac": "Mail havas novan mesaĝon al la aŭtoro de RockWheel, kun la zip-dosiero kaj via noto. Kontrolu la mesaĝon, poste alklaku Sendi en Mail.",
+    "windows": "Via retpoŝta programo havas novan mesaĝon al la aŭtoro de RockWheel, kun la zip-dosiero kaj via noto. Kontrolu la mesaĝon, poste sendu ĝin."
+   },
+   "composedNote": "Via retpoŝta programo havas novan mesaĝon al la aŭtoro de RockWheel, kun via noto. Kontrolu la mesaĝon, poste sendu ĝin.",
+   "ifMissing": "Se la zip-dosiero ne estas en la mesaĝo, trenu ĝin en ĝin el la dosierujo Elŝutoj.",
+   "dragIn": "Trenu la zip-dosieron en la mesaĝon el la dosierujo Elŝutoj.",
+   "anyAccount": "Vi ankaŭ povas sendi la zip-dosieron de iu ajn retpoŝta konto al {address}.",
+   "noApp": "Neniu retpoŝta programo malfermiĝis. Sendu la zip-dosieron de iu ajn retpoŝta konto al {address}."
+  },
+  "issue": {
+   "head": "Finu la cimraporton ĉe GitHub",
+   "opened": "Nova cimraporto estas malfermita en via retumilo. Via noto, la modelo de la iPod kaj ambaŭ versioj jam estas plenigitaj.",
+   "noBrowser": "La retumilo ne malfermiĝis. Kreu cimraporton ĉe {address}, poste trenu la zip-dosieron en ĝian tekston.",
+   "steps": [
+    "Ensalutu en GitHub, se ĝi petas.",
+    "Trenu la zip-dosieron el la dosierujo Elŝutoj en la tekston de la cimraporto.",
+    "Alklaku Create."
+   ],
+   "publicHead": "La cimraporto estas publika.",
+   "public": "Ĉiu povas legi ĝin kaj la protokolojn, do por GitHub nomoj de kantoj kaj vojoj estas ĉiam preterlasitaj."
+  }
+ },
+ "report": {
+  "head": "Difektitaj dosieroj en la iPod",
+  "sub": "{since, select, none {Kiam vi riparas dosieron, ĝi forlasas ĉi tiun liston post la sekva ĝisdatigo de biblioteko en la iPod.} other {Trovitaj de la iPod ekde {since}. Kiam vi riparas dosieron, ĝi forlasas ĉi tiun liston post la sekva ĝisdatigo de biblioteko en la iPod.}}",
+  "synced": "Sinkronigita",
+  "syncedSongs": "{n, plural, one {# sinkronigita kanto} other {# sinkronigitaj kantoj}}",
+  "how": "{how, select, before {haltis antaŭ ia ajn sono} after {haltis post kiam ĝi komencis ludi} other {ĝiaj etikedoj ne legeblis}}",
+  "now": "{now, select, gone {poste forigita} other {poste anstataŭigita}}",
+  "picture": "{p, select, folder {la bildo de la dosierujo} other {la bildo en la kanto}}",
+  "frozeFile": "{format}-dosiero de {size}",
+  "songs": "{n, plural, one {# kanto} other {# kantoj}}",
+  "songsNamed": "{n, plural, one {# kanto nomita} other {# kantoj nomitaj}}",
+  "allOf": "{n, plural, one {ĝia sola kanto} other {ĉiuj # kantoj}}",
+  "ofIts": "{n} el ĝiaj {total, plural, one {# kanto} other {# kantoj}}",
+  "more": {
+   "songs": "{n, plural, one {Montri # pluan kanton} other {Montri # pluajn kantojn}}",
+   "files": "{n, plural, one {Montri # pluan dosieron} other {Montri # pluajn dosierojn}}",
+   "albums": "{n, plural, one {Montri # pluan albumon} other {Montri # pluajn albumojn}}",
+   "pictures": "{n, plural, one {Montri # pluan bildon} other {Montri # pluajn bildojn}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {La iPod nomas nur kelkajn kantojn samtempe, do # plia malsukcesa ludo ne havas nomon.} other {La iPod nomas nur kelkajn kantojn samtempe, do # pliaj malsukcesaj ludoj ne havas nomon.}}",
+   "albums": "{total, plural, one {La iPod nomis {n} el # albumo. Unu refaro riparas ĝin.} other {La iPod nomis la unuajn {n} el la # albumoj. Unu refaro riparas ĉiujn.}}",
+   "some": "{total, plural, one {La iPod nomis {n} el #. Ĝi nomas nur kelkajn samtempe. Riparu ĉi tiujn kaj elĵetu la iPod-on. Post ĝia ĝisdatigo de biblioteko, rekonektu ĝin por vidi la sekvajn.} other {La iPod nomis {n} el la #. Ĝi nomas nur kelkajn samtempe. Riparu ĉi tiujn kaj elĵetu la iPod-on. Post ĝia ĝisdatigo de biblioteko, rekonektu ĝin por vidi la sekvajn.}}",
+   "list": "{total, plural, one {La listo de la iPod nomas {n} el #. Post kiam vi riparos ĉi tiujn, la sekva ĝisdatigo de biblioteko listigos la ceterajn.} other {La listo de la iPod nomas {n} el la #. Post kiam vi riparos ĉi tiujn, la sekva ĝisdatigo de biblioteko listigos la ceterajn.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Kantoj ekster la biblioteko",
+    "text": "{n, plural, one {La iPod ne povas legi ĝiajn etikedojn, do ĝi ne montras ĝin en Muziko. Ĝi estis kopiita al la iPod sen sinkronigo.} other {La iPod ne povas legi iliajn etikedojn, do ĝi ne montras ilin en Muziko. Ili estis kopiitaj al la iPod sen sinkronigo.}}",
+    "advice": "Metu bonan kopion anstataŭe, aŭ forigu la dosieron. La iPod relegas ĝin ĉe la sekva ĝisdatigo de biblioteko."
+   },
+   "not_played": {
+    "title": "Kantoj, kiuj ne ludiĝis",
+    "text": "{n, plural, one {La iPod ne povis ludi ĝin pro eraro en la dosiero.} other {La iPod ne povis ludi ilin pro eraroj en la dosieroj.}}",
+    "advice": {
+     "mac": "{has, select, synced {Ludu la kanton en Music en ĉi tiu Mac. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin en Music kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod.} sideloaded {Metu bonan kopion anstataŭe, aŭ forigu la dosieron.} other {Ludu sinkronigitan kanton en Music en ĉi tiu Mac. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin en Music kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod. Anstataŭigu mane aldonitan dosieron per bona kopio, aŭ forigu ĝin.}}",
+     "windows": "{has, select, synced {Ludu la kanton en iTunes en ĉi tiu komputilo. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin en iTunes kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod.} sideloaded {Metu bonan kopion anstataŭe, aŭ forigu la dosieron.} other {Ludu sinkronigitan kanton en iTunes en ĉi tiu komputilo. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin en iTunes kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod. Anstataŭigu mane aldonitan dosieron per bona kopio, aŭ forigu ĝin.}}",
+     "linux": "{has, select, synced {Ludu la kanton en la aplikaĵo, per kiu vi sinkronigas. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin tie kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod.} sideloaded {Metu bonan kopion anstataŭe, aŭ forigu la dosieron.} other {Ludu sinkronigitan kanton en la aplikaĵo, per kiu vi sinkronigas. Se ĝi ankaŭ tie ne ludiĝas, la kanto mem estas difektita, do anstataŭigu ĝin tie kaj sinkronigu. Se ĝi ludiĝas, sendu la protokolojn de la iPod. Anstataŭigu mane aldonitan dosieron per bona kopio, aŭ forigu ĝin.}}"
+    }
+   },
+   "froze": {
+    "title": "Dosieroj, ĉe kiuj la iPod frostiĝis",
+    "text": "{n, plural, one {La iPod frostiĝis aŭ restartis, dum ĝi legis la etikedojn de ĉi tiu dosiero. Nun ĝi lasas la dosieron ekster la biblioteko, ĝis la dosiero ŝanĝiĝos.} other {La iPod frostiĝis aŭ restartis, dum ĝi legis la etikedojn de ĉi tiuj dosieroj. Nun ĝi lasas ilin ekster la biblioteko, ĝis ili ŝanĝiĝos.}}",
+    "advice": "Metu bonan kopion anstataŭe, aŭ forigu la dosieron."
+   },
+   "noise": {
+    "title": "Albumoj kun difektitaj sinkronigitaj kovriloj",
+    "text": "{n, plural, one {Kelkaj el la kovriloj sinkronigitaj al la iPod por ĉi tiu albumo estas difektitaj. La iPod montras alian bonan kopion de kovrilo, se ĝi havas tian, kaj alie neniun kovrilon.} other {Kelkaj el la kovriloj sinkronigitaj al la iPod por ĉi tiuj albumoj estas difektitaj. La iPod montras alian bonan kopion de kovrilo, se ĝi havas tian, kaj alie neniun kovrilon.}}",
+    "advice": "Elektu «Refari sinkronigitajn kovrilojn» en la iPod, poste sinkronigu. Tiu sinkronigo kopias ĉiun kovrilon denove kaj povas daŭri iom."
+   },
+   "cant_show": {
+    "title": "Kovriloj, kiujn la iPod ne povas montri",
+    "text": "{n, plural, one {Ĉi tiu mane aldonita kanto havas sian bildon kiel PNG aŭ progresivan JPEG, kaj tiajn la iPod ne povas montri.} other {Ĉi tiuj mane aldonitaj kantoj havas siajn bildojn kiel PNG aŭ progresivan JPEG, kaj tiajn la iPod ne povas montri.}}",
+    "advice": "RockWheel povas fari kopiojn, kiujn la iPod povas montri."
+   },
+   "pictures": {
+    "title": "Bildoj, kiujn la iPod ne povas legi",
+    "text": "{n, plural, one {Ĉi tiu bildo de mane aldonita kanto estas difektita aŭ en formato, kiun la iPod ne legas.} other {Ĉi tiuj bildoj de mane aldonitaj kantoj estas difektitaj aŭ en formato, kiun la iPod ne legas.}}",
+    "advice": "Malfermu la bildon en bildredaktilo kaj konservu ĝin denove kiel JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {La iPod estis malkonektita unufoje sen elĵeto, post kiam la komputilo skribis al ĝi. Elĵetu ĝin antaŭ ol malkonekti ĝin, ĉar dosiero ankoraŭ skribata povas difektiĝi.} other {La iPod estis malkonektita # fojojn sen elĵeto, post kiam la komputilo skribis al ĝi. Elĵetu ĝin antaŭ ol malkonekti ĝin, ĉar dosiero ankoraŭ skribata povas difektiĝi.}}",
+  "limits": "Ĉi tiu listo havas nur tion, kion la iPod rimarkis. MP3 plu ludas preter difektita parto, kaj aliajn difektitajn kantojn la iPod trovas nur kiam ĝi ludas ilin."
+ },
  "lastfm": {
   "send": "Sendi miajn aŭskultojn al Last.fm",
   "text": {
-   "mac": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la menubreto montras ĝin.",
-   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, piktogramo en la sciiga areo montras ĝin."
+   "mac": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, RockWheel tenas piktogramon en la menubreto.",
+   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe Last.fm. Dum tio estas ŝaltita, RockWheel tenas piktogramon en la sciiga areo."
   },
   "signingIn": "Permesu RockWheel ĉe la paĝo de Last.fm en via retumilo, poste revenu ĉi tien.",
   "openPage": "Remalfermi la paĝon",
@@ -664,7 +808,7 @@ I18N.add("eo", {
   "version": "Versio de la aplikaĵo {version}",
   "line": "{version} · {system}",
   "licence": "Libera programaro: vi rajtas disdoni kaj ŝanĝi ĝin laŭ la Ĝenerala Publika Permesilo de GNU, versio 3 aŭ posta. Ĝia fontkodo estas sub GPL versio 2 aŭ posta; la aplikaĵo estas konstruita per la fenestra biblioteko de Tauri, kiu estas sub la Permesilo Apache 2.0, do la aplikaĵo entute estas sub versio 3 aŭ posta.",
-  "network": "Kiam ĝi malfermiĝas, ĝi demandas GitHub pri la plej nova eldono de RockWheel kaj pri la plej nova versio de ĉi tiu aplikaĵo. Ĝi elŝutas nur la dosierojn de tiu eldono, kaj novan version de la aplikaĵo, kiam vi elektas Ĝisdatigi. Nenio pri vi, ĉi tiu komputilo aŭ via iPod estas sendata. Kun «Sendi miajn aŭskultojn al Last.fm» ŝaltita, la kantoj, kiujn via iPod ludis, iras al via konto ĉe Last.fm.",
+  "network": "Kiam ĝi malfermiĝas, ĝi demandas GitHub pri la plej nova eldono de RockWheel kaj pri la plej nova versio de ĉi tiu aplikaĵo. Ĝi elŝutas nur la dosierojn de tiu eldono, kaj novan version de la aplikaĵo, kiam vi elektas Ĝisdatigi. RockWheel mem sendas nenion pri vi, ĉi tiu komputilo aŭ via iPod. Kiam vi elektas «Sendi protokolojn», ĝi konservas la protokolojn de la iPod kiel zip-dosieron en Elŝutoj kaj malfermas retmesaĝon aŭ cimraporton ĉe GitHub kun via noto, la modelo de la iPod, la versioj de RockWheel en la iPod kaj de ĉi tiu aplikaĵo, kaj la operaciumo de ĉi tiu komputilo. Vi mem sendas ĝin. Kun «Sendi miajn aŭskultojn al Last.fm» ŝaltita, la kantoj, kiujn via iPod ludis, iras al via konto ĉe Last.fm.",
   "close": "Fermi"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("eo", {
   "menu_window": "Fenestro",
   "menu_minimize": "Minimumigi",
   "menu_zoom": "Zomi",
-  "menu_help": "Helpo"
+  "menu_help": "Helpo",
+  "menu_send_logs": "Sendi protokolojn de iPod…"
  },
  "eject": {
   "button": "Elĵeti iPod",

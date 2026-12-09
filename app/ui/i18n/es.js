@@ -7,6 +7,12 @@ I18N.add("es", {
  "fromFolder": "Instalar desde una carpeta…",
  "footChecks": "Busca nuevas versiones al abrirse",
  "about": "Acerca de",
+ "sendLogs": "Enviar registros…",
+ "showIn": {
+  "mac": "Mostrar en el Finder",
+  "windows": "Mostrar en el Explorador de archivos",
+  "linux": "Mostrar en la carpeta"
+ },
  "download": "Descarga de {mb} MB",
  "searching": "Buscando tu iPod…",
  "connectHead": "Conecta tu iPod",
@@ -73,7 +79,7 @@ I18N.add("es", {
   "install": "Se puede instalar RockWheel {to}. Tu música se queda en el iPod, y el firmware original también.",
   "rockbox": "Rockbox. Sus ajustes se guardarían en una carpeta llamada .rockbox-old.",
   "update": "Actualización {from} → {to} disponible. Tus ajustes, tu biblioteca y tus reproducciones se quedan como están.",
-  "up_to_date": "Al día: {version} es la versión más reciente.",
+  "up_to_date": "El iPod tiene la versión más reciente, {version}.",
   "newer": "{version} es más reciente que la última versión publicada, {latest}.",
   "development_build": "Una versión de desarrollo: no se le ofrece ninguna versión por sí sola.",
   "unknown_version": "RockWheel, pero no se puede leer su versión.",
@@ -478,8 +484,8 @@ I18N.add("es", {
     "windows": "iTunes no sincroniza las carpetas de listas con este iPod. Pásalas desde iTunes y aparecerán tras tu próxima sincronización."
    },
    "more": {
-    "mac": "¿Has cambiado tus carpetas? Vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas, y nada sale de este Mac.",
-    "windows": "¿Has cambiado tus carpetas? Vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas, y nada sale de este PC."
+    "mac": "Cuando cambies tus carpetas, vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas.",
+    "windows": "Cuando cambies tus carpetas, vuelve a pasarlas. Al iPod solo van los nombres de las carpetas y qué listas hay en ellas."
    },
    "hint": {
     "mac": "macOS te pregunta una vez si RockWheel puede leer tus listas en Música.",
@@ -498,7 +504,7 @@ I18N.add("es", {
     "mac": "Música no tiene carpetas de listas, así que no se ha escrito nada: el iPod conserva las carpetas que tiene. Si Música se acaba de abrir, espera a que se cargue tu biblioteca y vuelve a intentarlo.",
     "windows": "iTunes no tiene carpetas de listas, así que no se ha escrito nada: el iPod conserva las carpetas que tiene. Si iTunes se acaba de abrir, espera a que se cargue tu biblioteca y vuelve a intentarlo."
    },
-   "needsRockWheel": "Instala RockWheel primero: las carpetas van a su propia carpeta en el iPod.",
+   "needsRockWheel": "Instala RockWheel primero, porque las carpetas van a su propia carpeta en el iPod.",
    "openAutomation": "Abrir Privacidad y seguridad",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("es", {
    "line": {
     "awaitingSync": "Las portadas aún no se han sincronizado. Sincroniza tu iPod.",
     "waiting": "{n, plural, one {# portada aún no se ha sincronizado. Vuelve a sincronizar.} many {# portadas aún no se han sincronizado. Vuelve a sincronizar.} other {# portadas aún no se han sincronizado. Vuelve a sincronizar.}}",
-    "cantShow": "{n, plural, one {# portada no se puede mostrar en el iPod. «Hacer portadas» lo arregla.} many {# portadas no se pueden mostrar en el iPod. «Hacer portadas» lo arregla.} other {# portadas no se pueden mostrar en el iPod. «Hacer portadas» lo arregla.}}",
+    "cantShow": "{n, plural, one {# portada no se puede mostrar en el iPod. Haz clic en el botón de abajo para hacer una copia que pueda mostrar.} many {# portadas no se pueden mostrar en el iPod. Haz clic en el botón de abajo para hacer copias que pueda mostrar.} other {# portadas no se pueden mostrar en el iPod. Haz clic en el botón de abajo para hacer copias que pueda mostrar.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# canción no tiene portada en Música. Añade la portada en Música y luego sincroniza.} many {# canciones no tienen portada en Música. Añade la portada en Música y luego sincroniza.} other {# canciones no tienen portada en Música. Añade la portada en Música y luego sincroniza.}}",
      "windows": "{n, plural, one {# canción no tiene portada en iTunes. Añade la portada en iTunes y luego sincroniza.} many {# canciones no tienen portada en iTunes. Añade la portada en iTunes y luego sincroniza.} other {# canciones no tienen portada en iTunes. Añade la portada en iTunes y luego sincroniza.}}",
@@ -556,7 +562,7 @@ I18N.add("es", {
    "making": "Haciendo portadas… {done} de {total}",
    "writing": "Escribiendo las portadas en el iPod…",
    "done": "{n, plural, one {# portada ha ido al iPod.} many {# portadas han ido al iPod.} other {# portadas han ido al iPod.}}",
-   "leftOut": "{n, plural, one {# no cabía: el iPod la hace él mismo si puede.} many {# no cabían: el iPod hace él mismo las que puede.} other {# no cabían: el iPod hace él mismo las que puede.}}",
+   "leftOut": "{n, plural, one {# no cabía. El iPod la hace él mismo si puede.} many {# no cabían. El iPod hace él mismo las que puede.} other {# no cabían. El iPod hace él mismo las que puede.}}",
    "clashing": "{n, plural, one {# imagen se ha dejado para el iPod: empieza y acaba como otra, y el iPod las confundiría.} many {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.} other {# imágenes se han dejado para el iPod: cada una empieza y acaba como otra, y el iPod las confundiría.}}",
    "undecodable": "{n, plural, one {No se pudo leer # imagen.} many {No se pudieron leer # imágenes.} other {No se pudieron leer # imágenes.}}",
    "eject": "Expúlsalo y aparecerán cuando haya actualizado su biblioteca.",
@@ -566,7 +572,7 @@ I18N.add("es", {
    "unreadable": "No se pudieron leer las imágenes de estas canciones. No se ha escrito nada.",
    "noRoom": "No hay espacio en el iPod para las portadas. Libera espacio y vuelve a intentarlo. No se ha escrito nada.",
    "stopped": "Detenido. No se ha escrito nada.",
-   "needsRockWheel": "Instala RockWheel primero: las portadas van a su propia carpeta en el iPod.",
+   "needsRockWheel": "Instala RockWheel primero, porque las portadas van a su propia carpeta en el iPod.",
    "errors": {
     "older": "Actualiza RockWheel primero: la versión de este iPod no acepta portadas del ordenador. No se ha escrito nada.",
     "read": "No se pudieron leer las canciones del iPod. Vuelve a conectarlo y vuelve a intentarlo. No se ha escrito nada.",
@@ -575,16 +581,154 @@ I18N.add("es", {
     "write": "No se pudieron escribir las portadas en el iPod. Vuelve a conectarlo y vuelve a intentarlo."
    }
   },
+  "damaged": {
+   "title": "Archivos dañados",
+   "none": "El iPod no ha notado ningún archivo dañado.",
+   "songs": "{n, plural, one {# canción está dañada.} many {# canciones están dañadas.} other {# canciones están dañadas.}}",
+   "albums": "{n, plural, one {Las portadas de # álbum están dañadas.} many {Las portadas de # álbumes están dañadas.} other {Las portadas de # álbumes están dañadas.}}",
+   "both": "{songs, plural, one {# canción} many {# canciones} other {# canciones}} y {albums, plural, one {las portadas de # álbum} many {las portadas de # álbumes} other {las portadas de # álbumes}} están dañadas.",
+   "pictures": "{n, plural, one {El iPod no puede leer # imagen.} many {El iPod no puede leer # imágenes.} other {El iPod no puede leer # imágenes.}}",
+   "review": "Revisar…",
+   "under": {
+    "mac": "RockWheel encuentra los archivos dañados en los registros que el iPod escribe cada vez que lo conectas. La lista se queda en este Mac.",
+    "windows": "RockWheel encuentra los archivos dañados en los registros que el iPod escribe cada vez que lo conectas. La lista se queda en este PC.",
+    "linux": "RockWheel encuentra los archivos dañados en los registros que el iPod escribe cada vez que lo conectas. La lista se queda en este ordenador."
+   }
+  },
   "language": {
    "title": "Idioma",
    "automatic": "Automático: {language}"
   }
  },
+ "logs": {
+  "head": "Enviar los registros del iPod",
+  "sub": "RockWheel pone estos archivos del iPod en un solo zip en tu carpeta Descargas. El zip lo envías tú, por correo o en GitHub.",
+  "what": {
+   "health": "errores, batería, reposo y velocidades del procesador",
+   "crash": "fallos y bloqueos",
+   "accessory": "mensajes entre el iPod y un coche, una base o un mando",
+   "drive": "modelo y funciones del disco, sin su número de serie",
+   "older": "entradas anteriores de {name}"
+  },
+  "tooBig": "más de 1 MB, se deja fuera",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "unos {size}",
+  "hide": "Quitar nombres de canciones y rutas",
+  "named": "{n, plural, =0 {Ninguna línea tiene el nombre de una canción, un álbum o un archivo.} one {# línea tiene el nombre de una canción, un álbum o un archivo. El nombre pasa a ser <song 1>, <album 1> o similar.} many {# líneas tienen nombres de canciones, álbumes o archivos. Los nombres pasan a ser <song 1>, <album 1>, etc.} other {# líneas tienen nombres de canciones, álbumes o archivos. Los nombres pasan a ser <song 1>, <album 1>, etc.}}",
+  "car": "Los nombres en los mensajes entre el iPod y un coche también se quitan.",
+  "githubHides": "Para GitHub siempre se quitan los nombres de canciones y las rutas.",
+  "note": "¿Qué pasó? (opcional)",
+  "notePublic": "En GitHub tu nota es pública. Pasa a ser el título y el texto de la issue.",
+  "placeholder": "Por ejemplo: el iPod se bloqueó al abrir Cover Flow.",
+  "preview": "Mostrar lo que se envía",
+  "legend": "Las palabras resaltadas sustituyen a nombres. El resto está tal como lo escribió el iPod.",
+  "legendRaw": "Esto está tal como lo escribió el iPod.",
+  "ways": "Un correo solo le llega al autor de RockWheel. Una issue de GitHub y los registros que contiene los puede leer cualquiera.",
+  "cancel": "Cancelar",
+  "github": "Abrir issue en GitHub",
+  "email": "Crear correo",
+  "done": "Hecho",
+  "reading": "Leyendo los registros del iPod…",
+  "busy": "Espera a que RockWheel termine con el iPod y vuelve a intentarlo.",
+  "readFailed": "No se pudieron leer los registros del iPod. Vuelve a conectarlo e inténtalo de nuevo.",
+  "none": "Este iPod aún no tiene registros.",
+  "saveFailed": "No se pudo guardar el zip en tu carpeta Descargas.",
+  "saved": "{hidden, select, yes {{zip} está en Descargas, sin nombres de canciones ni rutas.} other {{zip} está en Descargas, con los registros tal como los escribió el iPod.}}",
+  "mail": {
+   "head": "Tu correo está listo",
+   "composed": {
+    "mac": "Mail tiene un mensaje nuevo para el autor de RockWheel, con el zip y tu nota. Revisa el mensaje y haz clic en Enviar en Mail.",
+    "windows": "Tu programa de correo tiene un mensaje nuevo para el autor de RockWheel, con el zip y tu nota. Revisa el mensaje y envíalo."
+   },
+   "composedNote": "Tu programa de correo tiene un mensaje nuevo para el autor de RockWheel, con tu nota. Revisa el mensaje y envíalo.",
+   "ifMissing": "Si el zip no está en el mensaje, arrástralo desde la carpeta Descargas.",
+   "dragIn": "Arrastra el zip al mensaje desde la carpeta Descargas.",
+   "anyAccount": "También puedes enviar el zip desde cualquier cuenta de correo a {address}.",
+   "noApp": "No se abrió ningún programa de correo. Envía el zip desde cualquier cuenta de correo a {address}."
+  },
+  "issue": {
+   "head": "Termina la issue en GitHub",
+   "opened": "Hay una issue nueva abierta en tu navegador. Tu nota, el modelo del iPod y las dos versiones ya están escritos.",
+   "noBrowser": "El navegador no se abrió. Crea una issue en {address} y arrastra el zip a su texto.",
+   "steps": [
+    "Inicia sesión en GitHub si te lo pide.",
+    "Arrastra el zip desde la carpeta Descargas al texto de la issue.",
+    "Haz clic en Create."
+   ],
+   "publicHead": "La issue es pública.",
+   "public": "Cualquiera puede leerla, y también los registros, así que para GitHub siempre se quitan los nombres de canciones y las rutas."
+  }
+ },
+ "report": {
+  "head": "Archivos dañados en el iPod",
+  "sub": "{since, select, none {Cuando arreglas un archivo, sale de esta lista tras la siguiente actualización de la biblioteca del iPod.} other {Encontrados por el iPod desde el {since}. Cuando arreglas un archivo, sale de esta lista tras la siguiente actualización de la biblioteca del iPod.}}",
+  "synced": "Sincronizada",
+  "syncedSongs": "{n, plural, one {# canción sincronizada} many {# canciones sincronizadas} other {# canciones sincronizadas}}",
+  "how": "{how, select, before {se paró antes de sonar} after {se paró después de empezar a sonar} other {sus etiquetas no se pudieron leer}}",
+  "now": "{now, select, gone {eliminado desde entonces} other {sustituido desde entonces}}",
+  "picture": "{p, select, folder {la imagen de la carpeta} other {la imagen dentro de la canción}}",
+  "frozeFile": "Un archivo {format} de {size}",
+  "songs": "{n, plural, one {# canción} many {# canciones} other {# canciones}}",
+  "songsNamed": "{n, plural, one {# canción nombrada} many {# canciones nombradas} other {# canciones nombradas}}",
+  "allOf": "{n, plural, one {su única canción} many {todas sus # canciones} other {todas sus # canciones}}",
+  "ofIts": "{n} de sus {total, plural, one {# canción} many {# canciones} other {# canciones}}",
+  "more": {
+   "songs": "{n, plural, one {Mostrar # canción más} many {Mostrar # canciones más} other {Mostrar # canciones más}}",
+   "files": "{n, plural, one {Mostrar # archivo más} many {Mostrar # archivos más} other {Mostrar # archivos más}}",
+   "albums": "{n, plural, one {Mostrar # álbum más} many {Mostrar # álbumes más} other {Mostrar # álbumes más}}",
+   "pictures": "{n, plural, one {Mostrar # imagen más} many {Mostrar # imágenes más} other {Mostrar # imágenes más}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {El iPod nombra solo unas pocas canciones a la vez, así que # reproducción fallida más no tiene nombre.} many {El iPod nombra solo unas pocas canciones a la vez, así que # reproducciones fallidas más no tienen nombre.} other {El iPod nombra solo unas pocas canciones a la vez, así que # reproducciones fallidas más no tienen nombre.}}",
+   "albums": "{total, plural, one {El iPod nombró {n} de # álbum. Una reconstrucción lo repara.} many {El iPod nombró los {n} primeros de los # álbumes. Una reconstrucción los repara todos.} other {El iPod nombró los {n} primeros de los # álbumes. Una reconstrucción los repara todos.}}",
+   "some": "{total, plural, one {El iPod nombró {n} de #. Solo nombra unos pocos a la vez. Arregla estos y expulsa el iPod. Tras su actualización de la biblioteca, vuelve a conectarlo para ver los siguientes.} many {El iPod nombró {n} de los #. Solo nombra unos pocos a la vez. Arregla estos y expulsa el iPod. Tras su actualización de la biblioteca, vuelve a conectarlo para ver los siguientes.} other {El iPod nombró {n} de los #. Solo nombra unos pocos a la vez. Arregla estos y expulsa el iPod. Tras su actualización de la biblioteca, vuelve a conectarlo para ver los siguientes.}}",
+   "list": "{total, plural, one {La lista del iPod nombra {n} de #. Cuando arregles estos, la siguiente actualización de la biblioteca mostrará el resto.} many {La lista del iPod nombra {n} de los #. Cuando arregles estos, la siguiente actualización de la biblioteca mostrará el resto.} other {La lista del iPod nombra {n} de los #. Cuando arregles estos, la siguiente actualización de la biblioteca mostrará el resto.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Canciones fuera de la biblioteca",
+    "text": "{n, plural, one {El iPod no puede leer sus etiquetas, así que no la muestra en Música. Se copió al iPod sin sincronizar.} many {El iPod no puede leer sus etiquetas, así que no las muestra en Música. Se copiaron al iPod sin sincronizar.} other {El iPod no puede leer sus etiquetas, así que no las muestra en Música. Se copiaron al iPod sin sincronizar.}}",
+    "advice": "Pon una copia en buen estado en su lugar o borra el archivo. El iPod lo vuelve a leer en la siguiente actualización de la biblioteca."
+   },
+   "not_played": {
+    "title": "Canciones que no sonaron",
+    "text": "{n, plural, one {El iPod no pudo reproducirla por un error en el archivo.} many {El iPod no pudo reproducirlas por errores en los archivos.} other {El iPod no pudo reproducirlas por errores en los archivos.}}",
+    "advice": {
+     "mac": "{has, select, synced {Reproduce la canción en Música en este Mac. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela en Música y sincroniza. Si suena, envía los registros del iPod.} sideloaded {Pon una copia en buen estado en su lugar o borra el archivo.} other {Reproduce una canción sincronizada en Música en este Mac. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela en Música y sincroniza. Si suena, envía los registros del iPod. Sustituye un archivo añadido manualmente por una copia en buen estado o bórralo.}}",
+     "windows": "{has, select, synced {Reproduce la canción en iTunes en este PC. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela en iTunes y sincroniza. Si suena, envía los registros del iPod.} sideloaded {Pon una copia en buen estado en su lugar o borra el archivo.} other {Reproduce una canción sincronizada en iTunes en este PC. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela en iTunes y sincroniza. Si suena, envía los registros del iPod. Sustituye un archivo añadido manualmente por una copia en buen estado o bórralo.}}",
+     "linux": "{has, select, synced {Reproduce la canción en la app con la que sincronizas. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela allí y sincroniza. Si suena, envía los registros del iPod.} sideloaded {Pon una copia en buen estado en su lugar o borra el archivo.} other {Reproduce una canción sincronizada en la app con la que sincronizas. Si tampoco suena ahí, la canción en sí está dañada, así que sustitúyela allí y sincroniza. Si suena, envía los registros del iPod. Sustituye un archivo añadido manualmente por una copia en buen estado o bórralo.}}"
+    }
+   },
+   "froze": {
+    "title": "Archivos en los que se bloqueó el iPod",
+    "text": "{n, plural, one {El iPod se bloqueó o se reinició mientras leía las etiquetas de este archivo. Ahora deja el archivo fuera de la biblioteca hasta que cambie.} many {El iPod se bloqueó o se reinició mientras leía las etiquetas de estos archivos. Ahora los deja fuera de la biblioteca hasta que cambien.} other {El iPod se bloqueó o se reinició mientras leía las etiquetas de estos archivos. Ahora los deja fuera de la biblioteca hasta que cambien.}}",
+    "advice": "Pon una copia en buen estado en su lugar o borra el archivo."
+   },
+   "noise": {
+    "title": "Álbumes con portadas sincronizadas dañadas",
+    "text": "{n, plural, one {Algunas de las portadas sincronizadas en el iPod para este álbum están dañadas. El iPod muestra otra copia en buen estado de una portada si la tiene y, si no, ninguna portada.} many {Algunas de las portadas sincronizadas en el iPod para estos álbumes están dañadas. El iPod muestra otra copia en buen estado de una portada si la tiene y, si no, ninguna portada.} other {Algunas de las portadas sincronizadas en el iPod para estos álbumes están dañadas. El iPod muestra otra copia en buen estado de una portada si la tiene y, si no, ninguna portada.}}",
+    "advice": "Elige «Rehacer portadas sincronizadas» en el iPod y luego sincroniza. Esa sincronización vuelve a copiar todas las portadas y puede tardar un rato."
+   },
+   "cant_show": {
+    "title": "Portadas que el iPod no puede mostrar",
+    "text": "{n, plural, one {Esta canción añadida manualmente tiene su imagen en PNG o JPEG progresivo, y el iPod no puede mostrarlos.} many {Estas canciones añadidas manualmente tienen sus imágenes en PNG o JPEG progresivo, y el iPod no puede mostrarlos.} other {Estas canciones añadidas manualmente tienen sus imágenes en PNG o JPEG progresivo, y el iPod no puede mostrarlos.}}",
+    "advice": "RockWheel puede hacer copias que el iPod sí muestra."
+   },
+   "pictures": {
+    "title": "Imágenes que el iPod no puede leer",
+    "text": "{n, plural, one {Esta imagen de una canción añadida manualmente está dañada o en un formato que el iPod no lee.} many {Estas imágenes de canciones añadidas manualmente están dañadas o en un formato que el iPod no lee.} other {Estas imágenes de canciones añadidas manualmente están dañadas o en un formato que el iPod no lee.}}",
+    "advice": "Abre la imagen en un editor de imágenes y vuelve a guardarla como JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {El iPod se desconectó una vez sin expulsarlo después de que el ordenador escribiera en él. Expúlsalo antes de desconectarlo, porque un archivo que aún se está escribiendo puede dañarse.} many {El iPod se desconectó # veces sin expulsarlo después de que el ordenador escribiera en él. Expúlsalo antes de desconectarlo, porque un archivo que aún se está escribiendo puede dañarse.} other {El iPod se desconectó # veces sin expulsarlo después de que el ordenador escribiera en él. Expúlsalo antes de desconectarlo, porque un archivo que aún se está escribiendo puede dañarse.}}",
+  "limits": "Esta lista solo tiene lo que el iPod notó. Un MP3 sigue sonando más allá de una parte dañada, y el iPod encuentra otras canciones dañadas solo cuando las reproduce."
+ },
  "lastfm": {
   "send": "Enviar mis reproducciones a Last.fm",
   "text": {
-   "mac": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, lo indica un icono en la barra de menús.",
-   "windows": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, lo indica un icono en el área de notificación."
+   "mac": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, RockWheel muestra un icono en la barra de menús.",
+   "windows": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de Last.fm. Mientras esté activado, RockWheel muestra un icono en el área de notificación."
   },
   "signingIn": "Permite RockWheel en la página de Last.fm en tu navegador y luego vuelve aquí.",
   "openPage": "Volver a abrir la página",
@@ -664,7 +808,7 @@ I18N.add("es", {
   "version": "Versión de la app {version}",
   "line": "{version} · {system}",
   "licence": "Software libre: puedes compartirlo y modificarlo bajo la Licencia Pública General de GNU, versión 3 o posterior. Su código fuente está bajo la GPL versión 2 o posterior; la app se compila con la biblioteca de ventanas de Tauri, que está bajo la Licencia Apache 2.0, así que la app en su conjunto está bajo la versión 3 o posterior.",
-  "network": "Al abrirse, pregunta a GitHub cuál es la versión más reciente de RockWheel y la versión más nueva de esta app. Solo descarga los archivos de esa versión, y una versión nueva de la app cuando eliges Actualizar. No se envía nada sobre ti, este ordenador o tu iPod. Con «Enviar mis reproducciones a Last.fm» activado, las canciones que ha reproducido tu iPod van a tu cuenta de Last.fm.",
+  "network": "Al abrirse, pregunta a GitHub cuál es la versión más reciente de RockWheel y la versión más nueva de esta app. Solo descarga los archivos de esa versión, y una versión nueva de la app cuando eliges Actualizar. RockWheel no envía por sí mismo nada sobre ti, este ordenador o tu iPod. Cuando eliges «Enviar registros», guarda los registros del iPod en un zip en Descargas y abre un correo o una issue de GitHub con tu nota, el modelo del iPod, las versiones de RockWheel del iPod y de esta app, y el sistema operativo de este ordenador. El envío lo haces tú. Con «Enviar mis reproducciones a Last.fm» activado, las canciones que ha reproducido tu iPod van a tu cuenta de Last.fm.",
   "close": "Cerrar"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("es", {
   "menu_window": "Ventana",
   "menu_minimize": "Minimizar",
   "menu_zoom": "Zoom",
-  "menu_help": "Ayuda"
+  "menu_help": "Ayuda",
+  "menu_send_logs": "Enviar registros del iPod…"
  },
  "eject": {
   "button": "Expulsar iPod",

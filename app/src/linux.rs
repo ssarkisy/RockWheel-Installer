@@ -81,8 +81,42 @@ pub fn without_appdir(list: &str, appdir: &str) -> String {
 
 /// `xdg-open <url>`, with the AppImage's variables taken off
 pub fn open_url(url: &str) -> Result<(), String> {
-    let mut c = Command::new("xdg-open");
+    let mut c = outside("xdg-open");
     c.arg(url);
+    c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+    let mut child = c.spawn().map_err(|e| format!("xdg-open: {e}"))?;
+    // reaped in the background: xdg-open ends once the browser has the link
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+    Ok(())
+}
+
+/// A program of the system's run with `args`, its exit waited for `wait`
+/// at most, on a thread of its own: Some(it succeeded), or None when it
+/// still runs then, as xdg-open and xdg-email do while a program they
+/// started themselves runs; it is reaped in the background. Err when it
+/// can't be started.
+pub fn run_for<I, S>(program: &str, args: I, wait: std::time::Duration) -> Result<Option<bool>, String>
+where
+    I: IntoIterator<Item = S>,
+    S: AsRef<std::ffi::OsStr>,
+{
+    let mut c = outside(program);
+    c.args(args);
+    c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+    let mut child = c.spawn().map_err(|e| format!("{program}: {e}"))?;
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(child.wait().is_ok_and(|s| s.success()));
+    });
+    Ok(rx.recv_timeout(wait).ok())
+}
+
+/// A program of the system's (xdg-open, xdg-email), run without the
+/// AppImage's variables, which would give it the AppImage's libraries
+pub fn outside(program: &str) -> Command {
+    let mut c = Command::new(program);
     if let Some(appdir) = std::env::var_os("APPDIR").map(|a| a.to_string_lossy().into_owned()).filter(|a| a.len() > 1) {
         for k in APPIMAGE_VARS {
             c.env_remove(k);
@@ -93,13 +127,7 @@ pub fn open_url(url: &str) -> Result<(), String> {
             }
         }
     }
-    c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-    let mut child = c.spawn().map_err(|e| format!("xdg-open: {e}"))?;
-    // reaped in the background: xdg-open ends once the browser has the link
-    std::thread::spawn(move || {
-        let _ = child.wait();
-    });
-    Ok(())
+    c
 }
 
 #[cfg(test)]
@@ -125,5 +153,20 @@ mod tests {
         // a folder whose name only begins like it stays
         assert_eq!(without_appdir("/tmp/.mount_RockWhABCD/x:/usr/share", a), "/tmp/.mount_RockWhABCD/x:/usr/share");
         assert_eq!(without_appdir("", a), "");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_hand_off_is_waited_for_a_while_only() {
+        use std::time::{Duration, Instant};
+        let wait = Duration::from_secs(2);
+        assert_eq!(run_for("true", [""; 0], wait), Ok(Some(true)));
+        assert_eq!(run_for("false", [""; 0], wait), Ok(Some(false)));
+        // one that stays, as xdg-email with a Thunderbird it started: taken
+        // as handed over once the wait is up, not waited for to its end
+        let at = Instant::now();
+        assert_eq!(run_for("sleep", ["3"], Duration::from_millis(300)), Ok(None));
+        assert!(at.elapsed() < Duration::from_secs(2));
+        assert!(run_for("/no/such/program", [""; 0], wait).is_err());
     }
 }

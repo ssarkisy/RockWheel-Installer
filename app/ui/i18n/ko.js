@@ -7,6 +7,12 @@ I18N.add("ko", {
  "fromFolder": "폴더에서 설치…",
  "footChecks": "열 때 새 버전을 확인합니다",
  "about": "정보",
+ "sendLogs": "로그 보내기…",
+ "showIn": {
+  "mac": "Finder에서 보기",
+  "windows": "파일 탐색기에서 보기",
+  "linux": "폴더에서 보기"
+ },
  "download": "{mb}MB 다운로드",
  "searching": "iPod을 찾는 중…",
  "connectHead": "iPod을 연결하세요",
@@ -73,7 +79,7 @@ I18N.add("ko", {
   "install": "RockWheel {to}을(를) 설치할 수 있습니다. 음악은 iPod에 그대로 남고, 기본 펌웨어도 남습니다.",
   "rockbox": "Rockbox입니다. 설정은 .rockbox-old라는 폴더에 보관됩니다.",
   "update": "{from} → {to} 업데이트를 사용할 수 있습니다. 설정, 보관함, 재생 횟수는 그대로 유지됩니다.",
-  "up_to_date": "최신 상태입니다. {version}이(가) 최신 릴리스입니다.",
+  "up_to_date": "iPod에 최신 릴리스인 {version}이(가) 있습니다.",
   "newer": "{version}은(는) 최신 릴리스 {latest}보다 새로운 버전입니다.",
   "development_build": "개발 빌드입니다. 이 빌드에는 릴리스가 따로 제안되지 않습니다.",
   "unknown_version": "RockWheel이지만 버전을 읽을 수 없습니다.",
@@ -478,8 +484,8 @@ I18N.add("ko", {
     "windows": "iTunes는 플레이리스트 폴더를 이 iPod에 동기화하지 않습니다. iTunes에서 가져오면 다음 동기화 후에 나타납니다."
    },
    "more": {
-    "mac": "폴더를 바꾸셨나요? 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 가며, 이 Mac 밖으로 나가는 것은 없습니다.",
-    "windows": "폴더를 바꾸셨나요? 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 가며, 이 PC 밖으로 나가는 것은 없습니다."
+    "mac": "폴더를 바꾸면 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 갑니다.",
+    "windows": "폴더를 바꾸면 다시 가져오세요. 폴더 이름과 그 안의 플레이리스트만 iPod으로 갑니다."
    },
    "hint": {
     "mac": "macOS가 RockWheel이 음악 앱의 플레이리스트를 읽어도 되는지 한 번 묻습니다.",
@@ -498,7 +504,7 @@ I18N.add("ko", {
     "mac": "음악 앱에 플레이리스트 폴더가 없어서 아무것도 쓰지 않았습니다. iPod은 기존 폴더를 그대로 유지합니다. 음악 앱을 방금 열었다면 보관함을 불러올 때까지 기다린 다음 다시 시도하세요.",
     "windows": "iTunes에 플레이리스트 폴더가 없어서 아무것도 쓰지 않았습니다. iPod은 기존 폴더를 그대로 유지합니다. iTunes를 방금 열었다면 보관함을 불러올 때까지 기다린 다음 다시 시도하세요."
    },
-   "needsRockWheel": "먼저 RockWheel을 설치하세요. 폴더는 iPod의 RockWheel 폴더로 들어갑니다.",
+   "needsRockWheel": "폴더는 iPod의 RockWheel 폴더로 들어가므로, 먼저 RockWheel을 설치하세요.",
    "openAutomation": "시스템 설정 열기",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("ko", {
    "line": {
     "awaitingSync": "앨범 표지가 아직 동기화되지 않았습니다. iPod을 동기화하세요.",
     "waiting": "{n, plural, other {앨범 표지 #개가 아직 동기화되지 않았습니다. 다시 동기화하세요.}}",
-    "cantShow": "{n, plural, other {앨범 표지 #개를 iPod에서 표시할 수 없습니다. 아래 버튼으로 해결됩니다.}}",
+    "cantShow": "{n, plural, =1 {앨범 표지 1개를 iPod에서 표시할 수 없습니다. 아래 버튼을 클릭하면 iPod이 표시할 수 있는 사본을 만듭니다.} other {앨범 표지 #개를 iPod에서 표시할 수 없습니다. 아래 버튼을 클릭하면 iPod이 표시할 수 있는 사본을 만듭니다.}}",
     "noArtwork": {
      "mac": "{n, plural, other {노래 #곡에 음악 앱의 앨범 표지가 없습니다. 음악 앱에서 앨범 표지를 추가한 다음 동기화하세요.}}",
      "windows": "{n, plural, other {노래 #곡에 iTunes의 앨범 표지가 없습니다. iTunes에서 앨범 표지를 추가한 다음 동기화하세요.}}",
@@ -566,7 +572,7 @@ I18N.add("ko", {
    "unreadable": "이 노래들의 그림을 읽지 못했습니다. 아무것도 쓰지 않았습니다.",
    "noRoom": "iPod에 앨범 표지를 넣을 공간이 없습니다. 공간을 확보한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
    "stopped": "중단했습니다. 아무것도 쓰지 않았습니다.",
-   "needsRockWheel": "먼저 RockWheel을 설치하세요. 앨범 표지는 iPod의 RockWheel 폴더로 들어갑니다.",
+   "needsRockWheel": "앨범 표지는 iPod의 RockWheel 폴더로 들어가므로, 먼저 RockWheel을 설치하세요.",
    "errors": {
     "older": "먼저 RockWheel을 업데이트하세요. 이 iPod의 버전은 컴퓨터에서 앨범 표지를 받지 않습니다. 아무것도 쓰지 않았습니다.",
     "read": "iPod의 노래를 읽지 못했습니다. 다시 연결한 다음 다시 시도하세요. 아무것도 쓰지 않았습니다.",
@@ -575,16 +581,154 @@ I18N.add("ko", {
     "write": "앨범 표지를 iPod에 쓰지 못했습니다. 다시 연결한 다음 다시 시도하세요."
    }
   },
+  "damaged": {
+   "title": "손상된 파일",
+   "none": "iPod이 손상된 파일을 발견하지 않았습니다.",
+   "songs": "{n, plural, other {노래 #곡이 손상되었습니다.}}",
+   "albums": "{n, plural, other {앨범 #개의 앨범 표지가 손상되었습니다.}}",
+   "both": "{songs, plural, other {노래 #곡}}과 {albums, plural, other {앨범 #개의 앨범 표지}}가 손상되었습니다.",
+   "pictures": "{n, plural, other {iPod이 그림 #개를 읽을 수 없습니다.}}",
+   "review": "검토…",
+   "under": {
+    "mac": "RockWheel은 iPod이 연결될 때마다 쓰는 로그에서 손상된 파일을 찾습니다. 목록은 이 Mac에 남습니다.",
+    "windows": "RockWheel은 iPod이 연결될 때마다 쓰는 로그에서 손상된 파일을 찾습니다. 목록은 이 PC에 남습니다.",
+    "linux": "RockWheel은 iPod이 연결될 때마다 쓰는 로그에서 손상된 파일을 찾습니다. 목록은 이 컴퓨터에 남습니다."
+   }
+  },
   "language": {
    "title": "언어",
    "automatic": "자동: {language}"
   }
  },
+ "logs": {
+  "head": "iPod 로그 보내기",
+  "sub": "RockWheel이 iPod의 이 파일들을 다운로드 폴더의 zip 하나에 담습니다. zip은 이메일이나 GitHub으로 직접 보내세요.",
+  "what": {
+   "health": "오류, 배터리, 잠자기, 프로세서 속도",
+   "crash": "충돌과 멈춤",
+   "accessory": "iPod과 자동차, 독 또는 리모컨 사이의 메시지",
+   "drive": "디스크의 모델과 기능(일련번호 제외)",
+   "older": "{name}의 이전 기록"
+  },
+  "tooBig": "1MB 초과, 제외됨",
+  "kb": "{n}KB",
+  "mb": "{n}MB",
+  "about": "약 {size}",
+  "hide": "노래 이름과 경로 제외",
+  "named": "{n, plural, =0 {노래, 앨범 또는 파일 이름이 있는 줄이 없습니다.} =1 {1줄에 노래, 앨범 또는 파일 이름이 있습니다. 이름은 <song 1>, <album 1> 등으로 바뀝니다.} other {#줄에 노래, 앨범 또는 파일 이름이 있습니다. 이름은 <song 1>, <album 1> 등으로 바뀝니다.}}",
+  "car": "iPod과 자동차 사이의 메시지에 있는 이름도 제외됩니다.",
+  "githubHides": "GitHub로 보낼 때는 노래 이름과 경로를 항상 제외합니다.",
+  "note": "무슨 일이 있었나요? (선택 사항)",
+  "notePublic": "GitHub에서는 메모가 공개됩니다. 메모가 이슈의 제목과 본문이 됩니다.",
+  "placeholder": "예: Cover Flow를 열었더니 iPod이 멈췄습니다.",
+  "preview": "보낼 내용 보기",
+  "legend": "강조된 단어는 이름을 대신합니다. 나머지는 iPod이 쓴 그대로입니다.",
+  "legendRaw": "iPod이 쓴 그대로입니다.",
+  "ways": "이메일은 RockWheel 제작자에게만 갑니다. GitHub 이슈와 그 안의 로그는 누구나 읽을 수 있습니다.",
+  "cancel": "취소",
+  "github": "GitHub 이슈 열기",
+  "email": "이메일 만들기",
+  "done": "완료",
+  "reading": "iPod의 로그를 읽는 중…",
+  "busy": "RockWheel이 iPod 작업을 마칠 때까지 기다린 다음 다시 시도하세요.",
+  "readFailed": "iPod에서 로그를 읽을 수 없었습니다. 다시 연결한 다음 다시 시도하세요.",
+  "none": "이 iPod에는 아직 로그가 없습니다.",
+  "saveFailed": "다운로드 폴더에 zip을 저장할 수 없었습니다.",
+  "saved": "{hidden, select, yes {{zip}이(가) 다운로드에 있습니다. 노래 이름과 경로는 제외했습니다.} other {{zip}이(가) 다운로드에 있습니다. 로그는 iPod이 쓴 그대로입니다.}}",
+  "mail": {
+   "head": "이메일이 준비되었습니다",
+   "composed": {
+    "mac": "Mail에 RockWheel 제작자에게 보내는 새 메시지가 있으며, zip과 메모가 들어 있습니다. 메시지를 확인한 다음 Mail에서 보내기를 클릭하세요.",
+    "windows": "메일 프로그램에 RockWheel 제작자에게 보내는 새 메시지가 있으며, zip과 메모가 들어 있습니다. 메시지를 확인한 다음 보내세요."
+   },
+   "composedNote": "메일 프로그램에 RockWheel 제작자에게 보내는 새 메시지가 있으며, 메모가 들어 있습니다. 메시지를 확인한 다음 보내세요.",
+   "ifMissing": "메시지에 zip이 없으면 다운로드 폴더에서 끌어다 넣으세요.",
+   "dragIn": "다운로드 폴더에서 zip을 메시지로 끌어다 넣으세요.",
+   "anyAccount": "어떤 이메일 계정에서든 zip을 {address}(으)로 보낼 수도 있습니다.",
+   "noApp": "메일 프로그램이 열리지 않았습니다. 어떤 이메일 계정에서든 zip을 {address}(으)로 보내세요."
+  },
+  "issue": {
+   "head": "GitHub에서 이슈를 마무리하세요",
+   "opened": "브라우저에 새 이슈가 열려 있습니다. 메모, iPod 모델, 두 버전이 이미 채워져 있습니다.",
+   "noBrowser": "브라우저가 열리지 않았습니다. {address}에서 이슈를 만든 다음 본문에 zip을 끌어다 넣으세요.",
+   "steps": [
+    "요청하면 GitHub에 로그인합니다.",
+    "다운로드 폴더에서 이슈 본문으로 zip을 끌어다 넣습니다.",
+    "Create를 클릭합니다."
+   ],
+   "publicHead": "이슈는 공개됩니다.",
+   "public": "이슈와 로그는 누구나 읽을 수 있으므로, GitHub용에서는 노래 이름과 경로를 항상 제외합니다."
+  }
+ },
+ "report": {
+  "head": "iPod의 손상된 파일",
+  "sub": "{since, select, none {파일을 고치면 iPod의 다음 보관함 업데이트 후에 이 목록에서 사라집니다.} other {{since} 이후 iPod이 찾은 파일입니다. 파일을 고치면 iPod의 다음 보관함 업데이트 후에 이 목록에서 사라집니다.}}",
+  "synced": "동기화됨",
+  "syncedSongs": "{n, plural, other {동기화된 노래 #곡}}",
+  "how": "{how, select, before {소리가 나기 전에 멈춤} after {재생이 시작된 후 멈춤} other {태그를 읽을 수 없음}}",
+  "now": "{now, select, gone {이후 삭제됨} other {이후 교체됨}}",
+  "picture": "{p, select, folder {폴더의 그림} other {노래 안의 그림}}",
+  "frozeFile": "{size} {format} 파일",
+  "songs": "{n, plural, other {#곡}}",
+  "songsNamed": "{n, plural, other {이름이 나온 #곡}}",
+  "allOf": "{n, plural, =1 {폴더의 유일한 노래} other {폴더의 #곡 전부}}",
+  "ofIts": "폴더의 {total, plural, other {#곡}} 중 {n}곡",
+  "more": {
+   "songs": "{n, plural, other {#곡 더 보기}}",
+   "files": "{n, plural, other {파일 #개 더 보기}}",
+   "albums": "{n, plural, other {앨범 #개 더 보기}}",
+   "pictures": "{n, plural, other {그림 #개 더 보기}}"
+  },
+  "named": {
+   "plays": "{n, plural, other {iPod은 한 번에 몇 곡만 이름을 알려 주므로, 실패한 재생 #회는 이름이 없습니다.}}",
+   "albums": "{total, plural, =1 {iPod이 앨범 #개 중 {n}개의 이름을 알려 주었습니다. 한 번 다시 만들면 해결됩니다.} other {iPod이 앨범 #개 중 처음 {n}개의 이름을 알려 주었습니다. 한 번 다시 만들면 모두 해결됩니다.}}",
+   "some": "{total, plural, other {iPod이 #개 중 {n}개의 이름을 알려 주었습니다. 한 번에 몇 개만 알려 줍니다. 이것들을 고치고 iPod을 추출하세요. iPod이 보관함을 업데이트한 후 다시 연결하면 다음 것들이 보입니다.}}",
+   "list": "{total, plural, other {iPod의 목록에는 #개 중 {n}개의 이름이 있습니다. 이것들을 고치면 다음 보관함 업데이트에서 나머지가 목록에 나옵니다.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "보관함에서 빠진 노래",
+    "text": "{n, plural, =1 {iPod이 이 노래의 태그를 읽을 수 없어서 음악에 표시하지 않습니다. 이 노래는 동기화 없이 iPod에 복사되었습니다.} other {iPod이 이 노래들의 태그를 읽을 수 없어서 음악에 표시하지 않습니다. 이 노래들은 동기화 없이 iPod에 복사되었습니다.}}",
+    "advice": "정상적인 사본으로 바꾸거나 파일을 삭제하세요. iPod은 다음 보관함 업데이트 때 다시 읽습니다."
+   },
+   "not_played": {
+    "title": "재생되지 않은 노래",
+    "text": "{n, plural, =1 {파일에 오류가 있어 iPod이 이 노래를 재생할 수 없었습니다.} other {파일에 오류가 있어 iPod이 이 노래들을 재생할 수 없었습니다.}}",
+    "advice": {
+     "mac": "{has, select, synced {이 Mac의 음악 앱에서 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, 음악 앱에서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요.} sideloaded {정상적인 사본으로 바꾸거나 파일을 삭제하세요.} other {이 Mac의 음악 앱에서 동기화된 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, 음악 앱에서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요. 직접 추가한 파일은 정상적인 사본으로 바꾸거나 삭제하세요.}}",
+     "windows": "{has, select, synced {이 PC의 iTunes에서 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, iTunes에서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요.} sideloaded {정상적인 사본으로 바꾸거나 파일을 삭제하세요.} other {이 PC의 iTunes에서 동기화된 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, iTunes에서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요. 직접 추가한 파일은 정상적인 사본으로 바꾸거나 삭제하세요.}}",
+     "linux": "{has, select, synced {동기화에 쓰는 앱에서 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, 거기서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요.} sideloaded {정상적인 사본으로 바꾸거나 파일을 삭제하세요.} other {동기화에 쓰는 앱에서 동기화된 노래를 재생해 보세요. 거기서도 재생되지 않으면 노래 자체가 손상된 것이므로, 거기서 바꾼 다음 동기화하세요. 재생된다면 iPod의 로그를 보내 주세요. 직접 추가한 파일은 정상적인 사본으로 바꾸거나 삭제하세요.}}"
+    }
+   },
+   "froze": {
+    "title": "iPod이 멈춘 파일",
+    "text": "{n, plural, =1 {iPod이 이 파일의 태그를 읽다가 멈추거나 재시동되었습니다. 이제 파일이 바뀔 때까지 보관함에서 뺍니다.} other {iPod이 이 파일들의 태그를 읽다가 멈추거나 재시동되었습니다. 이제 파일이 바뀔 때까지 보관함에서 뺍니다.}}",
+    "advice": "정상적인 사본으로 바꾸거나 파일을 삭제하세요."
+   },
+   "noise": {
+    "title": "동기화된 앨범 표지가 손상된 앨범",
+    "text": "{n, plural, =1 {이 앨범을 위해 iPod에 동기화된 앨범 표지 일부가 손상되었습니다. iPod은 정상적인 다른 사본이 있으면 그것을 보여 주고, 없으면 앨범 표지를 보여 주지 않습니다.} other {이 앨범들을 위해 iPod에 동기화된 앨범 표지 일부가 손상되었습니다. iPod은 정상적인 다른 사본이 있으면 그것을 보여 주고, 없으면 앨범 표지를 보여 주지 않습니다.}}",
+    "advice": "iPod에서 ‘동기화된 앨범 표지 다시 만들기’를 선택한 다음 동기화하세요. 그 동기화는 모든 앨범 표지를 다시 복사하므로 시간이 걸릴 수 있습니다."
+   },
+   "cant_show": {
+    "title": "iPod이 표시할 수 없는 앨범 표지",
+    "text": "{n, plural, =1 {직접 추가한 이 노래의 그림은 PNG나 프로그레시브 JPEG이며, iPod은 이런 그림을 표시할 수 없습니다.} other {직접 추가한 이 노래들의 그림은 PNG나 프로그레시브 JPEG이며, iPod은 이런 그림을 표시할 수 없습니다.}}",
+    "advice": "RockWheel이 iPod에서 표시할 수 있는 사본을 만들 수 있습니다."
+   },
+   "pictures": {
+    "title": "iPod이 읽을 수 없는 그림",
+    "text": "{n, plural, =1 {직접 추가한 노래의 이 그림은 손상되었거나 iPod이 읽지 않는 형식입니다.} other {직접 추가한 노래들의 이 그림들은 손상되었거나 iPod이 읽지 않는 형식입니다.}}",
+    "advice": "이미지 편집기에서 그림을 연 다음 JPEG로 다시 저장하세요."
+   }
+  },
+  "unplugged": "{n, plural, =1 {컴퓨터가 iPod에 쓴 후 iPod을 추출하지 않고 1번 뽑았습니다. 아직 쓰는 중인 파일이 손상될 수 있으므로, 뽑기 전에 추출하세요.} other {컴퓨터가 iPod에 쓴 후 iPod을 추출하지 않고 #번 뽑았습니다. 아직 쓰는 중인 파일이 손상될 수 있으므로, 뽑기 전에 추출하세요.}}",
+  "limits": "이 목록에는 iPod이 알아챈 것만 있습니다. MP3는 손상된 부분을 지나서도 계속 재생되며, iPod은 다른 손상된 노래를 재생할 때만 찾아냅니다."
+ },
  "lastfm": {
   "send": "내 재생 기록을 Last.fm으로 보내기",
   "text": {
-   "mac": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 메뉴 막대의 아이콘이 이를 보여 줍니다.",
-   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 알림 영역의 아이콘이 이를 보여 줍니다."
+   "mac": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 RockWheel이 메뉴 막대에 아이콘을 표시합니다.",
+   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다. 켜져 있는 동안 RockWheel이 알림 영역에 아이콘을 표시합니다."
   },
   "signingIn": "브라우저의 Last.fm 페이지에서 RockWheel을 허용한 다음 여기로 돌아오십시오.",
   "openPage": "페이지 다시 열기",
@@ -664,7 +808,7 @@ I18N.add("ko", {
   "version": "앱 버전 {version}",
   "line": "{version} · {system}",
   "licence": "자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 버전 3 이상에 따라 공유하고 수정할 수 있습니다. 소스 코드는 GPL 버전 2 이상을 따르며, 앱은 Apache License 2.0을 따르는 Tauri의 윈도우 라이브러리로 빌드되므로 앱 전체는 버전 3 이상을 따릅니다.",
-  "network": "열 때 GitHub에 최신 RockWheel 릴리스와 이 앱의 최신 버전을 묻습니다. 그 릴리스의 파일만 다운로드하며, 업데이트를 선택하면 앱의 새 버전도 다운로드합니다. 사용자, 이 컴퓨터, iPod에 대한 정보는 전송되지 않습니다. ‘내 재생 기록을 Last.fm으로 보내기’가 켜져 있으면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다.",
+  "network": "열 때 GitHub에 최신 RockWheel 릴리스와 이 앱의 최신 버전을 묻습니다. 그 릴리스의 파일만 다운로드하며, 업데이트를 선택하면 앱의 새 버전도 다운로드합니다. RockWheel 자체는 사용자, 이 컴퓨터, iPod에 대한 정보를 전송하지 않습니다. 로그 보내기를 선택하면 iPod의 로그를 zip으로 다운로드에 저장하고, 메모, iPod 모델, iPod의 RockWheel 버전과 이 앱의 버전, 이 컴퓨터의 운영 체제가 담긴 이메일이나 GitHub 이슈를 엽니다. 보내는 것은 사용자가 직접 합니다. ‘내 재생 기록을 Last.fm으로 보내기’가 켜져 있으면 iPod에서 재생한 노래가 Last.fm 계정으로 갑니다.",
   "close": "닫기"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("ko", {
   "menu_window": "윈도우",
   "menu_minimize": "최소화",
   "menu_zoom": "확대/축소",
-  "menu_help": "도움말"
+  "menu_help": "도움말",
+  "menu_send_logs": "iPod 로그 보내기…"
  },
  "eject": {
   "button": "iPod 추출",

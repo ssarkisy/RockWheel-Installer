@@ -7,6 +7,12 @@ I18N.add("is", {
  "fromFolder": "Setja upp úr möppu…",
  "footChecks": "Leitar að nýjum útgáfum þegar það er opnað",
  "about": "Um",
+ "sendLogs": "Senda atvikaskrár…",
+ "showIn": {
+  "mac": "Sýna í Finder",
+  "windows": "Sýna í Skráarkönnuði",
+  "linux": "Sýna í möppu"
+ },
  "download": "{mb} MB niðurhal",
  "searching": "Leita að iPodnum…",
  "connectHead": "Tengdu iPodinn",
@@ -73,7 +79,7 @@ I18N.add("is", {
   "install": "Hægt er að setja upp RockWheel {to}. Tónlistin þín verður áfram á iPodnum, og upprunalegi fastbúnaðurinn líka.",
   "rockbox": "Rockbox. Stillingar þess yrðu geymdar í möppu sem heitir .rockbox-old.",
   "update": "Uppfærsla {from} → {to} í boði. Stillingar, safn og spilunartölur þínar haldast óbreyttar.",
-  "up_to_date": "Uppfært: {version} er nýjasta útgáfan.",
+  "up_to_date": "iPodinn er með nýjustu útgáfuna, {version}.",
   "newer": "{version} er nýrri en nýjasta útgáfan, {latest}.",
   "development_build": "Þróunarútgáfa: henni er ekki boðin nein útgáfa af sjálfu sér.",
   "unknown_version": "RockWheel, en ekki er hægt að lesa útgáfuna.",
@@ -478,8 +484,8 @@ I18N.add("is", {
     "windows": "iTunes samstillir ekki spilunarlistamöppur við þennan iPod. Sæktu þær úr iTunes og þær birtast eftir næstu samstillingu."
    },
    "more": {
-    "mac": "Breyttirðu möppunum? Sæktu þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn, og ekkert fer frá þessari Mac-tölvu.",
-    "windows": "Breyttirðu möppunum? Sæktu þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn, og ekkert fer frá þessari tölvu."
+    "mac": "Þegar þú breytir möppunum skaltu sækja þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn.",
+    "windows": "Þegar þú breytir möppunum skaltu sækja þær aftur. Aðeins nöfn möppanna og hvaða spilunarlistar eru í þeim fara á iPodinn."
    },
    "hint": {
     "mac": "macOS spyr einu sinni hvort RockWheel megi lesa spilunarlistana þína í Music.",
@@ -498,7 +504,7 @@ I18N.add("is", {
     "mac": "Music er ekki með neinar spilunarlistamöppur, svo ekkert var skrifað: iPodinn heldur möppunum sem hann er með. Ef Music var að opnast skaltu bíða þar til safnið hefur hlaðist og reyna aftur.",
     "windows": "iTunes er ekki með neinar spilunarlistamöppur, svo ekkert var skrifað: iPodinn heldur möppunum sem hann er með. Ef iTunes var að opnast skaltu bíða þar til safnið hefur hlaðist og reyna aftur."
    },
-   "needsRockWheel": "Settu fyrst upp RockWheel: möppurnar fara í eigin möppu þess á iPodnum.",
+   "needsRockWheel": "Settu fyrst upp RockWheel, því möppurnar fara í eigin möppu þess á iPodnum.",
    "openAutomation": "Opna stillingar",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("is", {
    "line": {
     "awaitingSync": "Umslögin eru ekki enn samstillt. Samstilltu iPodinn.",
     "waiting": "{n, plural, one {# umslag er ekki enn samstillt. Samstilltu aftur.} other {# umslög eru ekki enn samstillt. Samstilltu aftur.}}",
-    "cantShow": "{n, plural, one {Ekki er hægt að sýna # umslag á iPodnum. „Gera umslög“ lagar það.} other {Ekki er hægt að sýna # umslög á iPodnum. „Gera umslög“ lagar þau.}}",
+    "cantShow": "{n, plural, one {Ekki er hægt að sýna # umslag á iPodnum. Smelltu á hnappinn hér fyrir neðan til að búa til afrit sem hann getur sýnt.} other {Ekki er hægt að sýna # umslög á iPodnum. Smelltu á hnappinn hér fyrir neðan til að búa til afrit sem hann getur sýnt.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# lag er ekki með umslag í Music. Bættu því við í Music og samstilltu svo.} other {# lög eru ekki með umslag í Music. Bættu því við í Music og samstilltu svo.}}",
      "windows": "{n, plural, one {# lag er ekki með umslag í iTunes. Bættu því við í iTunes og samstilltu svo.} other {# lög eru ekki með umslag í iTunes. Bættu því við í iTunes og samstilltu svo.}}",
@@ -556,7 +562,7 @@ I18N.add("is", {
    "making": "Gerir umslög… {done} af {total}",
    "writing": "Skrifar umslögin á iPodinn…",
    "done": "{n, plural, one {# umslag fór á iPodinn.} other {# umslög fóru á iPodinn.}}",
-   "leftOut": "{n, plural, one {# komst ekki fyrir: iPodinn gerir það sjálfur ef hann getur.} other {# komust ekki fyrir: iPodinn gerir sjálfur þau sem hann getur.}}",
+   "leftOut": "{n, plural, one {# komst ekki fyrir. iPodinn gerir það sjálfur ef hann getur.} other {# komust ekki fyrir. iPodinn gerir sjálfur þau sem hann getur.}}",
    "clashing": "{n, plural, one {# mynd var látin iPodnum eftir: hún byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.} other {# myndir voru látnar iPodnum eftir: hver byrjar og endar eins og önnur og iPodinn myndi rugla þeim saman.}}",
    "undecodable": "{n, plural, one {Ekki tókst að lesa # mynd.} other {Ekki tókst að lesa # myndir.}}",
    "eject": "Taktu hann út og umslögin birtast þegar hann hefur uppfært safnið sitt.",
@@ -566,7 +572,7 @@ I18N.add("is", {
    "unreadable": "Ekki tókst að lesa myndir þessara laga. Ekkert var skrifað.",
    "noRoom": "Það er ekki pláss á iPodnum fyrir umslögin. Losaðu pláss og reyndu aftur. Ekkert var skrifað.",
    "stopped": "Stöðvað. Ekkert var skrifað.",
-   "needsRockWheel": "Settu fyrst upp RockWheel: umslögin fara í eigin möppu þess á iPodnum.",
+   "needsRockWheel": "Settu fyrst upp RockWheel, því umslögin fara í eigin möppu þess á iPodnum.",
    "errors": {
     "older": "Uppfærðu fyrst RockWheel: útgáfan á þessum iPod tekur ekki við umslögum úr tölvunni. Ekkert var skrifað.",
     "read": "Ekki tókst að lesa lögin á iPodnum. Tengdu hann aftur og reyndu aftur. Ekkert var skrifað.",
@@ -575,16 +581,154 @@ I18N.add("is", {
     "write": "Ekki tókst að skrifa umslögin á iPodinn. Tengdu hann aftur og reyndu aftur."
    }
   },
+  "damaged": {
+   "title": "Skemmdar skrár",
+   "none": "iPodinn hefur ekki tekið eftir neinum skemmdum skrám.",
+   "songs": "{n, plural, one {# lag er skemmt.} other {# lög eru skemmd.}}",
+   "albums": "{n, plural, one {Umslög # plötu eru skemmd.} other {Umslög # platna eru skemmd.}}",
+   "both": "{songs, plural, one {# lag} other {# lög}} og {albums, plural, one {umslög # plötu} other {umslög # platna}} eru skemmd.",
+   "pictures": "{n, plural, one {iPodinn getur ekki lesið # mynd.} other {iPodinn getur ekki lesið # myndir.}}",
+   "review": "Skoða…",
+   "under": {
+    "mac": "RockWheel finnur skemmdar skrár í atvikaskránum sem iPodinn skrifar í hvert sinn sem þú tengir hann. Listinn helst á þessum Mac.",
+    "windows": "RockWheel finnur skemmdar skrár í atvikaskránum sem iPodinn skrifar í hvert sinn sem þú tengir hann. Listinn helst á þessari tölvu.",
+    "linux": "RockWheel finnur skemmdar skrár í atvikaskránum sem iPodinn skrifar í hvert sinn sem þú tengir hann. Listinn helst á þessari tölvu."
+   }
+  },
   "language": {
    "title": "Tungumál",
    "automatic": "Sjálfvirkt: {language}"
   }
  },
+ "logs": {
+  "head": "Senda atvikaskrár iPodsins",
+  "sub": "RockWheel setur þessar skrár af iPodnum í eina zip-skrá í möppunni Niðurhal. Zip-skrána sendir þú sjálf(ur), með tölvupósti eða á GitHub.",
+  "what": {
+   "health": "villur, rafhlaða, svefn og hraði örgjörva",
+   "crash": "hrun og frost",
+   "accessory": "skilaboð milli iPodsins og bíls, vöggu eða fjarstýringar",
+   "drive": "gerð og eiginleikar disksins, án raðnúmers",
+   "older": "eldri færslur í {name}"
+  },
+  "tooBig": "yfir 1 MB, sleppt",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "um {size}",
+  "hide": "Sleppa nöfnum laga og slóðum",
+  "named": "{n, plural, =0 {Engin lína er með nafn lags, plötu eða skráar.} one {# lína er með nafn lags, plötu eða skráar. Í stað nafnanna kemur <song 1>, <album 1> og svo framvegis.} other {# línur eru með nöfn laga, platna eða skráa. Í stað nafnanna kemur <song 1>, <album 1> og svo framvegis.}}",
+  "car": "Nöfnum í skilaboðum milli iPodsins og bíls er líka sleppt.",
+  "githubHides": "Fyrir GitHub er nöfnum laga og slóðum alltaf sleppt.",
+  "note": "Hvað gerðist? (valfrjálst)",
+  "notePublic": "Á GitHub er athugasemdin þín opinber. Hún verður titill og texti málsins.",
+  "placeholder": "Til dæmis: iPodinn fraus þegar ég opnaði Cover Flow.",
+  "preview": "Sýna það sem er sent",
+  "legend": "Auðkennd orð koma í stað nafna. Hitt er nákvæmlega eins og iPodinn skrifaði það.",
+  "legendRaw": "Þetta er nákvæmlega eins og iPodinn skrifaði það.",
+  "ways": "Tölvupóstur fer aðeins til höfundar RockWheel. Allir geta lesið mál á GitHub og atvikaskrárnar í því.",
+  "cancel": "Hætta við",
+  "github": "Opna mál á GitHub",
+  "email": "Búa til tölvupóst",
+  "done": "Lokið",
+  "reading": "Les atvikaskrárnar á iPodnum…",
+  "busy": "Bíddu þar til RockWheel er búið með iPodinn og reyndu svo aftur.",
+  "readFailed": "Ekki tókst að lesa atvikaskrárnar af iPodnum. Tengdu hann aftur og reyndu svo aftur.",
+  "none": "Þessi iPod er ekki með neinar atvikaskrár enn.",
+  "saveFailed": "Ekki tókst að vista zip-skrána í möppunni Niðurhal.",
+  "saved": "{hidden, select, yes {{zip} er í Niðurhal, án nafna laga og slóða.} other {{zip} er í Niðurhal, með atvikaskránum nákvæmlega eins og iPodinn skrifaði þær.}}",
+  "mail": {
+   "head": "Tölvupósturinn þinn er tilbúinn",
+   "composed": {
+    "mac": "Mail er með ný skilaboð til höfundar RockWheel, með zip-skránni og athugasemdinni þinni. Skoðaðu skilaboðin og smelltu svo á Senda í Mail.",
+    "windows": "Póstforritið þitt er með ný skilaboð til höfundar RockWheel, með zip-skránni og athugasemdinni þinni. Skoðaðu skilaboðin og sendu þau svo."
+   },
+   "composedNote": "Póstforritið þitt er með ný skilaboð til höfundar RockWheel, með athugasemdinni þinni. Skoðaðu skilaboðin og sendu þau svo.",
+   "ifMissing": "Ef zip-skráin er ekki í skilaboðunum skaltu draga hana inn úr möppunni Niðurhal.",
+   "dragIn": "Dragðu zip-skrána inn í skilaboðin úr möppunni Niðurhal.",
+   "anyAccount": "Þú getur líka sent zip-skrána af hvaða netfangi sem er á {address}.",
+   "noApp": "Ekkert póstforrit opnaðist. Sendu zip-skrána af hvaða netfangi sem er á {address}."
+  },
+  "issue": {
+   "head": "Kláraðu málið á GitHub",
+   "opened": "Nýtt mál er opið í vafranum. Athugasemdin þín, gerð iPodsins og báðar útgáfurnar eru þegar fylltar inn.",
+   "noBrowser": "Vafrinn opnaðist ekki. Stofnaðu mál á {address} og dragðu svo zip-skrána inn í texta þess.",
+   "steps": [
+    "Skráðu þig inn á GitHub ef beðið er um það.",
+    "Dragðu zip-skrána úr möppunni Niðurhal inn í texta málsins.",
+    "Smelltu á Create."
+   ],
+   "publicHead": "Málið er opinbert.",
+   "public": "Allir geta lesið það og atvikaskrárnar, svo nöfnum laga og slóðum er alltaf sleppt fyrir GitHub."
+  }
+ },
+ "report": {
+  "head": "Skemmdar skrár á iPodnum",
+  "sub": "{since, select, none {Þegar þú lagar skrá hverfur hún af listanum eftir næstu uppfærslu safnsins á iPodnum.} other {iPodinn hefur fundið þær síðan {since}. Þegar þú lagar skrá hverfur hún af listanum eftir næstu uppfærslu safnsins á iPodnum.}}",
+  "synced": "Samstillt",
+  "syncedSongs": "{n, plural, one {# samstillt lag} other {# samstillt lög}}",
+  "how": "{how, select, before {stöðvaðist áður en hljóð kom} after {stöðvaðist eftir að það byrjaði að spilast} other {ekki tókst að lesa merki þess}}",
+  "now": "{now, select, gone {eytt síðan} other {skipt út síðan}}",
+  "picture": "{p, select, folder {mynd möppunnar} other {myndin í laginu}}",
+  "frozeFile": "{format}-skrá, {size}",
+  "songs": "{n, plural, one {# lag} other {# lög}}",
+  "songsNamed": "{n, plural, one {# lag nefnt} other {# lög nefnd}}",
+  "allOf": "{n, plural, =1 {eina lagið í möppunni} one {öll # lögin í möppunni} other {öll # lögin í möppunni}}",
+  "ofIts": "{n} af {total, plural, one {# lagi} other {# lögum}} í möppunni",
+  "more": {
+   "songs": "{n, plural, one {Sýna # lag í viðbót} other {Sýna # lög í viðbót}}",
+   "files": "{n, plural, one {Sýna # skrá í viðbót} other {Sýna # skrár í viðbót}}",
+   "albums": "{n, plural, one {Sýna # plötu í viðbót} other {Sýna # plötur í viðbót}}",
+   "pictures": "{n, plural, one {Sýna # mynd í viðbót} other {Sýna # myndir í viðbót}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPodinn nefnir aðeins fá lög í einu, svo # misheppnuð spilun í viðbót er án nafns.} other {iPodinn nefnir aðeins fá lög í einu, svo # misheppnaðar spilanir í viðbót eru án nafns.}}",
+   "albums": "{total, plural, one {iPodinn nefndi {n} af # plötu. Ein endurgerð lagar allt.} other {iPodinn nefndi fyrstu {n} af # plötum. Ein endurgerð lagar þær allar.}}",
+   "some": "{total, plural, one {iPodinn nefndi {n} af #. Hann nefnir aðeins fá í einu. Lagaðu þessi og aftengdu iPodinn. Tengdu hann aftur eftir að hann hefur uppfært safnið til að sjá þau næstu.} other {iPodinn nefndi {n} af #. Hann nefnir aðeins fá í einu. Lagaðu þessi og aftengdu iPodinn. Tengdu hann aftur eftir að hann hefur uppfært safnið til að sjá þau næstu.}}",
+   "list": "{total, plural, one {Listi iPodsins nefnir {n} af #. Þegar þú hefur lagað þessi sýnir næsta uppfærsla safnsins restina.} other {Listi iPodsins nefnir {n} af #. Þegar þú hefur lagað þessi sýnir næsta uppfærsla safnsins restina.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Lög sem eru utan safnsins",
+    "text": "{n, plural, =1 {iPodinn getur ekki lesið merki lagsins og sýnir það því ekki í Tónlist. Það var afritað á iPodinn án samstillingar.} one {iPodinn getur ekki lesið merki þeirra og sýnir þau því ekki í Tónlist. Þau voru afrituð á iPodinn án samstillingar.} other {iPodinn getur ekki lesið merki þeirra og sýnir þau því ekki í Tónlist. Þau voru afrituð á iPodinn án samstillingar.}}",
+    "advice": "Settu heilt afrit í staðinn eða eyddu skránni. iPodinn les hana aftur við næstu uppfærslu safnsins."
+   },
+   "not_played": {
+    "title": "Lög sem spiluðust ekki",
+    "text": "{n, plural, =1 {iPodinn gat ekki spilað það vegna villu í skránni.} one {iPodinn gat ekki spilað þau vegna villna í skránum.} other {iPodinn gat ekki spilað þau vegna villna í skránum.}}",
+    "advice": {
+     "mac": "{has, select, synced {Spilaðu lagið í Music á þessum Mac. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út í Music og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins.} sideloaded {Settu heilt afrit í staðinn eða eyddu skránni.} other {Spilaðu samstillt lag í Music á þessum Mac. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út í Music og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins. Skiptu skrá sem bætt var við handvirkt út fyrir heilt afrit eða eyddu henni.}}",
+     "windows": "{has, select, synced {Spilaðu lagið í iTunes á þessari tölvu. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út í iTunes og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins.} sideloaded {Settu heilt afrit í staðinn eða eyddu skránni.} other {Spilaðu samstillt lag í iTunes á þessari tölvu. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út í iTunes og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins. Skiptu skrá sem bætt var við handvirkt út fyrir heilt afrit eða eyddu henni.}}",
+     "linux": "{has, select, synced {Spilaðu lagið í forritinu sem þú samstillir með. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út þar og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins.} sideloaded {Settu heilt afrit í staðinn eða eyddu skránni.} other {Spilaðu samstillt lag í forritinu sem þú samstillir með. Ef það spilast ekki heldur þar er lagið sjálft skemmt, svo skiptu því út þar og samstilltu. Ef það spilast skaltu senda atvikaskrár iPodsins. Skiptu skrá sem bætt var við handvirkt út fyrir heilt afrit eða eyddu henni.}}"
+    }
+   },
+   "froze": {
+    "title": "Skrár sem iPodinn fraus á",
+    "text": "{n, plural, =1 {iPodinn fraus eða endurræsti sig meðan hann las merki þessarar skráar. Nú heldur hann skránni utan safnsins þar til hún breytist.} one {iPodinn fraus eða endurræsti sig meðan hann las merki þessara skráa. Nú heldur hann þeim utan safnsins þar til þær breytast.} other {iPodinn fraus eða endurræsti sig meðan hann las merki þessara skráa. Nú heldur hann þeim utan safnsins þar til þær breytast.}}",
+    "advice": "Settu heilt afrit í staðinn eða eyddu skránni."
+   },
+   "noise": {
+    "title": "Plötur með skemmdum samstilltum umslögum",
+    "text": "{n, plural, =1 {Sum umslaganna sem voru samstillt á iPodinn fyrir þessa plötu eru skemmd. iPodinn sýnir annað heilt afrit af umslagi ef hann á það, annars ekkert umslag.} one {Sum umslaganna sem voru samstillt á iPodinn fyrir þessar plötur eru skemmd. iPodinn sýnir annað heilt afrit af umslagi ef hann á það, annars ekkert umslag.} other {Sum umslaganna sem voru samstillt á iPodinn fyrir þessar plötur eru skemmd. iPodinn sýnir annað heilt afrit af umslagi ef hann á það, annars ekkert umslag.}}",
+    "advice": "Veldu „Endurgera samstillt umslög“ á iPodnum og samstilltu svo. Sú samstilling afritar hvert umslag aftur og getur tekið nokkra stund."
+   },
+   "cant_show": {
+    "title": "Umslög sem iPodinn getur ekki sýnt",
+    "text": "{n, plural, =1 {Mynd þessa lags, sem bætt var við handvirkt, er PNG eða stigvaxandi JPEG og iPodinn getur ekki sýnt slíkar.} one {Myndir þessara laga, sem bætt var við handvirkt, eru PNG eða stigvaxandi JPEG og iPodinn getur ekki sýnt slíkar.} other {Myndir þessara laga, sem bætt var við handvirkt, eru PNG eða stigvaxandi JPEG og iPodinn getur ekki sýnt slíkar.}}",
+    "advice": "RockWheel getur búið til afrit sem iPodinn getur sýnt."
+   },
+   "pictures": {
+    "title": "Myndir sem iPodinn getur ekki lesið",
+    "text": "{n, plural, =1 {Þessi mynd lags sem bætt var við handvirkt er skemmd eða á sniði sem iPodinn les ekki.} one {Þessar myndir laga sem bætt var við handvirkt eru skemmdar eða á sniði sem iPodinn les ekki.} other {Þessar myndir laga sem bætt var við handvirkt eru skemmdar eða á sniði sem iPodinn les ekki.}}",
+    "advice": "Opnaðu myndina í myndvinnsluforriti og vistaðu hana aftur sem JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {iPodinn var tekinn úr sambandi einu sinni án þess að vera aftengdur eftir að tölvan skrifaði á hann. Aftengdu hann áður en þú tekur hann úr sambandi, því skrá sem enn er verið að skrifa getur skemmst.} one {iPodinn var tekinn úr sambandi # sinni án þess að vera aftengdur eftir að tölvan skrifaði á hann. Aftengdu hann áður en þú tekur hann úr sambandi, því skrá sem enn er verið að skrifa getur skemmst.} other {iPodinn var tekinn úr sambandi # sinnum án þess að vera aftengdur eftir að tölvan skrifaði á hann. Aftengdu hann áður en þú tekur hann úr sambandi, því skrá sem enn er verið að skrifa getur skemmst.}}",
+  "limits": "Á þessum lista er aðeins það sem iPodinn tók eftir. MP3 spilast áfram fram hjá skemmdum hluta og iPodinn finnur önnur skemmd lög aðeins þegar hann spilar þau."
+ },
  "lastfm": {
   "send": "Senda hlustunina mína á Last.fm",
   "text": {
-   "mac": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn í valmyndastikunni það.",
-   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir tákn á tilkynningasvæðinu það."
+   "mac": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir RockWheel tákn í valmyndastikunni.",
+   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á Last.fm-reikninginn þinn. Meðan kveikt er á þessu sýnir RockWheel tákn á tilkynningasvæðinu."
   },
   "signingIn": "Leyfðu RockWheel á síðu Last.fm í vafranum og komdu svo aftur hingað.",
   "openPage": "Opna síðuna aftur",
@@ -664,7 +808,7 @@ I18N.add("is", {
   "version": "Útgáfa forrits {version}",
   "line": "{version} · {system}",
   "licence": "Frjáls hugbúnaður: þú mátt deila honum og breyta samkvæmt GNU General Public License, útgáfu 3 eða nýrri. Frumkóði hans er undir GPL útgáfu 2 eða nýrri; forritið er smíðað með gluggasafni Tauri, sem er undir Apache License 2.0, svo forritið í heild er undir útgáfu 3 eða nýrri.",
-  "network": "Þegar það er opnað spyr það GitHub um nýjustu útgáfu RockWheel og nýjustu útgáfu þessa forrits. Það sækir aðeins skrár þeirrar útgáfu, og nýja útgáfu forritsins þegar þú velur Uppfæra. Ekkert um þig, þessa tölvu eða iPodinn þinn er sent. Þegar kveikt er á „Senda hlustanir mínar á Last.fm“ fara lögin sem iPod-inn þinn spilaði á Last.fm-reikninginn þinn.",
+  "network": "Þegar það er opnað spyr það GitHub um nýjustu útgáfu RockWheel og nýjustu útgáfu þessa forrits. Það sækir aðeins skrár þeirrar útgáfu, og nýja útgáfu forritsins þegar þú velur Uppfæra. RockWheel sjálft sendir ekkert um þig, þessa tölvu eða iPodinn þinn. Þegar þú velur „Senda atvikaskrár“ vistar það atvikaskrár iPodsins sem zip-skrá í Niðurhal og opnar tölvupóst eða mál á GitHub með athugasemdinni þinni, gerð iPodsins, útgáfum RockWheel á iPodinum og þessa forrits og stýrikerfi þessarar tölvu. Þú sendir það sjálf(ur). Þegar kveikt er á „Senda hlustanir mínar á Last.fm“ fara lögin sem iPod-inn þinn spilaði á Last.fm-reikninginn þinn.",
   "close": "Loka"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("is", {
   "menu_window": "Gluggi",
   "menu_minimize": "Lágmarka",
   "menu_zoom": "Aðdráttur",
-  "menu_help": "Hjálp"
+  "menu_help": "Hjálp",
+  "menu_send_logs": "Senda atvikaskrár iPods…"
  },
  "eject": {
   "button": "Aftengja iPod",

@@ -4,6 +4,7 @@
 //! the bootloader for a first install, the copy, the check of the copy, and
 //! the eject (plan §3.3). The Options column chooses the extra games for the
 //! next run and brings playlist folders over from Music or iTunes (§6).
+//! Send Logs and Options › Damaged files read the iPod's own logs (logs.rs).
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -14,6 +15,7 @@ mod flow;
 mod lastfm;
 #[cfg(any(target_os = "linux", test))]
 mod linux;
+mod logs;
 #[cfg(target_os = "macos")]
 mod menu;
 mod prepare;
@@ -812,6 +814,16 @@ fn main() {
         .manage(covers::CoversSeen::default())
         .manage(BringingFolders::default())
         .manage(lastfm::SigningIn::default())
+        .manage(logs::LogsSeen::default())
+        // Help › Send iPod Logs…: the window opens its sheet
+        .on_menu_event(|app, event| {
+            #[cfg(target_os = "macos")]
+            if event.id().as_ref() == menu::SEND_LOGS {
+                let _ = app.emit("send-logs", ());
+            }
+            #[cfg(not(target_os = "macos"))]
+            let _ = (app, event);
+        })
         .setup(|app| {
             #[cfg(feature = "test-release-source")]
             updater::test_auto_update(app.handle());
@@ -832,6 +844,10 @@ fn main() {
             covers::start_covers,
             covers::stop_covers,
             covers::covers_state,
+            logs::logs_preview,
+            logs::logs_send,
+            logs::logs_reveal,
+            logs::damaged_state,
             system_languages,
             set_texts,
             test_source,

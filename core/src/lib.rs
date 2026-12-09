@@ -15,6 +15,8 @@
 //!   [`sysinfo`], [`itunesdb`].
 //! - Covers for the songs outside Finder, made for the firmware to take:
 //!   [`covers`].
+//! - Send Logs and the damaged files' report, from the iPod's own logs:
+//!   [`logs`].
 
 pub mod archive;
 #[cfg(all(target_os = "macos", feature = "authopen"))]
@@ -32,6 +34,8 @@ pub mod fwpart;
 pub mod inspect;
 pub mod install;
 pub mod itunesdb;
+#[cfg(feature = "covers")]
+pub mod logs;
 #[cfg(all(target_os = "linux", feature = "udisks"))]
 pub mod linux_disk;
 pub mod model;

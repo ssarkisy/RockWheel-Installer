@@ -712,7 +712,7 @@ fn free_old_name(vol: &dyn Volume, stamp: &str) -> io::Result<String> {
 }
 
 /// The local time, as the fields the scripts' `date +%Y%m%d-%H%M%S` uses
-fn local_now() -> (i32, u32, u32, u32, u32, u32) {
+pub(crate) fn local_now() -> (i32, u32, u32, u32, u32, u32) {
     #[cfg(unix)]
     {
         let t = std::time::SystemTime::now()

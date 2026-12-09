@@ -7,6 +7,12 @@ I18N.add("tr", {
  "fromFolder": "Klasörden Yükle…",
  "footChecks": "Açılırken yeni sürümleri denetler",
  "about": "Hakkında",
+ "sendLogs": "Günlükleri Gönder…",
+ "showIn": {
+  "mac": "Finder'da Göster",
+  "windows": "Dosya Gezgini'nde Göster",
+  "linux": "Klasörde Göster"
+ },
  "download": "{mb} MB indirme",
  "searching": "iPod'unuz aranıyor…",
  "connectHead": "iPod'unuzu bağlayın",
@@ -73,7 +79,7 @@ I18N.add("tr", {
   "install": "RockWheel {to} yüklenebilir. Müzikleriniz iPod'da kalır, orijinal yazılım da kalır.",
   "rockbox": "Rockbox. Ayarları .rockbox-old adlı bir klasörde saklanır.",
   "update": "{from} → {to} güncellemesi var. Ayarlarınız, arşiviniz ve çalma sayılarınız olduğu gibi kalır.",
-  "up_to_date": "Güncel: {version} en yeni sürüm.",
+  "up_to_date": "iPod'da en yeni sürüm olan {version} var.",
   "newer": "{version}, en yeni sürüm olan {latest} sürümünden daha yeni.",
   "development_build": "Bir geliştirme sürümü: kendiliğinden ona hiçbir sürüm önerilmez.",
   "unknown_version": "RockWheel, ancak sürümü okunamıyor.",
@@ -478,8 +484,8 @@ I18N.add("tr", {
     "windows": "iTunes çalma listesi klasörlerini bu iPod'a eşzamanlamaz. Onları iTunes'tan aktarın; bir sonraki eşzamanlamanızdan sonra görünürler."
    },
    "more": {
-    "mac": "Klasörlerinizi mi değiştirdiniz? Onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider; bu Mac'ten hiçbir şey çıkmaz.",
-    "windows": "Klasörlerinizi mi değiştirdiniz? Onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider; bu bilgisayardan hiçbir şey çıkmaz."
+    "mac": "Klasörlerinizi değiştirdiğinizde onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider.",
+    "windows": "Klasörlerinizi değiştirdiğinizde onları yeniden aktarın. iPod'a yalnızca klasörlerin adları ve içlerinde hangi çalma listelerinin olduğu gider."
    },
    "hint": {
     "mac": "macOS, RockWheel'in Müzik'teki çalma listelerinizi okumasına izin verip vermediğinizi bir kez sorar.",
@@ -498,7 +504,7 @@ I18N.add("tr", {
     "mac": "Müzik'te çalma listesi klasörü yok, bu yüzden hiçbir şey yazılmadı: iPod mevcut klasörlerini korur. Müzik yeni açıldıysa arşivinizin yüklenmesini bekleyin ve yeniden deneyin.",
     "windows": "iTunes'ta çalma listesi klasörü yok, bu yüzden hiçbir şey yazılmadı: iPod mevcut klasörlerini korur. iTunes yeni açıldıysa arşivinizin yüklenmesini bekleyin ve yeniden deneyin."
    },
-   "needsRockWheel": "Önce RockWheel'i yükleyin: klasörler iPod'da onun kendi klasörüne gider.",
+   "needsRockWheel": "Önce RockWheel'i yükleyin, çünkü klasörler iPod'da onun kendi klasörüne gider.",
    "openAutomation": "Ayarları Aç",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("tr", {
    "line": {
     "awaitingSync": "Kapaklar henüz eşzamanlanmadı. iPod'unuzu eşzamanlayın.",
     "waiting": "{n, plural, one {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.} other {# kapak henüz eşzamanlanmadı. Yeniden eşzamanlayın.}}",
-    "cantShow": "{n, plural, one {# kapak iPod'da gösterilemiyor. Aşağıdaki düğme bunu düzeltir.} other {# kapak iPod'da gösterilemiyor. Aşağıdaki düğme bunu düzeltir.}}",
+    "cantShow": "{n, plural, one {# kapak iPod'da gösterilemiyor. iPod'un gösterebileceği bir kopya yapmak için aşağıdaki düğmeyi tıklayın.} other {# kapak iPod'da gösterilemiyor. iPod'un gösterebileceği kopyalar yapmak için aşağıdaki düğmeyi tıklayın.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.} other {# şarkının Müzik'te kapağı yok. Kapağı Müzik'te ekleyin, sonra eşzamanlayın.}}",
      "windows": "{n, plural, one {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.} other {# şarkının iTunes'ta kapağı yok. Kapağı iTunes'ta ekleyin, sonra eşzamanlayın.}}",
@@ -556,7 +562,7 @@ I18N.add("tr", {
    "making": "Kapaklar yapılıyor… {done}/{total}",
    "writing": "Kapaklar iPod'a yazılıyor…",
    "done": "{n, plural, one {# kapak iPod'a gitti.} other {# kapak iPod'a gitti.}}",
-   "leftOut": "{n, plural, one {# tanesi sığmadı: iPod yapabilirse kendisi yapar.} other {# tanesi sığmadı: iPod yapabildiklerini kendisi yapar.}}",
+   "leftOut": "{n, plural, one {# tanesi sığmadı. iPod yapabilirse kendisi yapar.} other {# tanesi sığmadı. iPod yapabildiklerini kendisi yapar.}}",
    "clashing": "{n, plural, one {# görüntü iPod'a bırakıldı: başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.} other {# görüntü iPod'a bırakıldı: her birinin başı ve sonu bir başkasıyla aynı ve iPod onları karıştırırdı.}}",
    "undecodable": "{n, plural, one {# görüntü okunamadı.} other {# görüntü okunamadı.}}",
    "eject": "Çıkarın; iPod arşivini güncelleyince kapaklar görünür.",
@@ -566,7 +572,7 @@ I18N.add("tr", {
    "unreadable": "Bu şarkıların görüntüleri okunamadı. Hiçbir şey yazılmadı.",
    "noRoom": "iPod'da kapaklar için yer yok. Biraz yer açın, sonra yeniden deneyin. Hiçbir şey yazılmadı.",
    "stopped": "Durduruldu. Hiçbir şey yazılmadı.",
-   "needsRockWheel": "Önce RockWheel'i yükleyin: kapaklar iPod'da onun kendi klasörüne gider.",
+   "needsRockWheel": "Önce RockWheel'i yükleyin, çünkü kapaklar iPod'da onun kendi klasörüne gider.",
    "errors": {
     "older": "Önce RockWheel'i güncelleyin: bu iPod'daki sürüm bilgisayardan kapak almıyor. Hiçbir şey yazılmadı.",
     "read": "iPod'daki şarkılar okunamadı. Yeniden bağlayın ve yeniden deneyin. Hiçbir şey yazılmadı.",
@@ -575,16 +581,154 @@ I18N.add("tr", {
     "write": "Kapaklar iPod'a yazılamadı. Yeniden bağlayın ve yeniden deneyin."
    }
   },
+  "damaged": {
+   "title": "Hasarlı dosyalar",
+   "none": "iPod hasarlı bir dosya fark etmedi.",
+   "songs": "{n, plural, one {# şarkı hasarlı.} other {# şarkı hasarlı.}}",
+   "albums": "{n, plural, one {# albümün kapakları hasarlı.} other {# albümün kapakları hasarlı.}}",
+   "both": "{songs, plural, one {# şarkı} other {# şarkı}} ve {albums, plural, one {# albümün kapakları} other {# albümün kapakları}} hasarlı.",
+   "pictures": "{n, plural, one {iPod # görüntüyü okuyamıyor.} other {iPod # görüntüyü okuyamıyor.}}",
+   "review": "Gözden Geçir…",
+   "under": {
+    "mac": "RockWheel hasarlı dosyaları, iPod'un her bağlayışınızda yazdığı günlüklerde bulur. Liste bu Mac'te kalır.",
+    "windows": "RockWheel hasarlı dosyaları, iPod'un her bağlayışınızda yazdığı günlüklerde bulur. Liste bu bilgisayarda kalır.",
+    "linux": "RockWheel hasarlı dosyaları, iPod'un her bağlayışınızda yazdığı günlüklerde bulur. Liste bu bilgisayarda kalır."
+   }
+  },
   "language": {
    "title": "Dil",
    "automatic": "Otomatik: {language}"
   }
  },
+ "logs": {
+  "head": "iPod'un günlüklerini gönderin",
+  "sub": "RockWheel bu dosyaları iPod'dan alıp İndirilenler klasöründe tek bir zip dosyasına koyar. Zip dosyasını e-postayla ya da GitHub'da kendiniz gönderirsiniz.",
+  "what": {
+   "health": "hatalar, pil, uyku ve işlemci hızları",
+   "crash": "çökmeler ve donmalar",
+   "accessory": "iPod ile bir araba, dock ya da uzaktan kumanda arasındaki mesajlar",
+   "drive": "diskin modeli ve özellikleri, seri numarası olmadan",
+   "older": "{name} dosyasının eski kayıtları"
+  },
+  "tooBig": "1 MB'tan büyük, dışarıda bırakıldı",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "yaklaşık {size}",
+  "hide": "Şarkı adlarını ve yolları dışarıda bırak",
+  "named": "{n, plural, =0 {Hiçbir satırda şarkı, albüm ya da dosya adı yok.} one {# satırda şarkı, albüm ya da dosya adı var. Adın yerine <song 1>, <album 1> ya da benzeri gelir.} other {# satırda şarkı, albüm ya da dosya adları var. Adların yerine <song 1>, <album 1> ve benzerleri gelir.}}",
+  "car": "iPod ile araba arasındaki mesajlardaki adlar da dışarıda bırakılır.",
+  "githubHides": "GitHub için şarkı adları ve yollar her zaman dışarıda bırakılır.",
+  "note": "Ne oldu? (isteğe bağlı)",
+  "notePublic": "GitHub'da notunuz herkese açıktır. Issue'nun başlığı ve metni olur.",
+  "placeholder": "Örneğin: Cover Flow'u açtığımda iPod dondu.",
+  "preview": "Gönderileni Göster",
+  "legend": "Vurgulanan sözcükler adların yerini tutar. Gerisi tam olarak iPod'un yazdığı gibidir.",
+  "legendRaw": "Bu, tam olarak iPod'un yazdığı gibidir.",
+  "ways": "E-posta yalnızca RockWheel'in yazarına gider. GitHub'daki bir issue'yu ve içindeki günlükleri herkes okuyabilir.",
+  "cancel": "Vazgeç",
+  "github": "GitHub'da Issue Aç",
+  "email": "E-posta Oluştur",
+  "done": "Bitti",
+  "reading": "iPod'daki günlükler okunuyor…",
+  "busy": "RockWheel iPod'la işini bitirene kadar bekleyin, sonra yeniden deneyin.",
+  "readFailed": "Günlükler iPod'dan okunamadı. Yeniden bağlayın, sonra tekrar deneyin.",
+  "none": "Bu iPod'da henüz günlük yok.",
+  "saveFailed": "Zip dosyası İndirilenler klasörüne kaydedilemedi.",
+  "saved": "{hidden, select, yes {{zip} İndirilenler'de, şarkı adları ve yollar dışarıda bırakılmış olarak.} other {{zip} İndirilenler'de, günlükler tam olarak iPod'un yazdığı gibi.}}",
+  "mail": {
+   "head": "E-postanız hazır",
+   "composed": {
+    "mac": "Mail'de RockWheel'in yazarına giden, zip dosyasını ve notunuzu içeren yeni bir ileti var. İletiyi kontrol edin, sonra Mail'de Gönder'i tıklayın.",
+    "windows": "E-posta programınızda RockWheel'in yazarına giden, zip dosyasını ve notunuzu içeren yeni bir ileti var. İletiyi kontrol edin, sonra gönderin."
+   },
+   "composedNote": "E-posta programınızda RockWheel'in yazarına giden, notunuzu içeren yeni bir ileti var. İletiyi kontrol edin, sonra gönderin.",
+   "ifMissing": "Zip dosyası iletide yoksa, İndirilenler klasöründen iletinin içine sürükleyin.",
+   "dragIn": "Zip dosyasını İndirilenler klasöründen iletiye sürükleyin.",
+   "anyAccount": "Zip dosyasını herhangi bir e-posta hesabından {address} adresine de gönderebilirsiniz.",
+   "noApp": "Hiçbir e-posta programı açılmadı. Zip dosyasını herhangi bir e-posta hesabından {address} adresine gönderin."
+  },
+  "issue": {
+   "head": "Issue'yu GitHub'da tamamlayın",
+   "opened": "Tarayıcınızda yeni bir issue açık. Notunuz, iPod'un modeli ve iki sürüm zaten doldurulmuş durumda.",
+   "noBrowser": "Tarayıcı açılmadı. {address} adresinde bir issue oluşturun, sonra zip dosyasını metnine sürükleyin.",
+   "steps": [
+    "GitHub isterse oturum açın.",
+    "Zip dosyasını İndirilenler klasöründen issue'nun metnine sürükleyin.",
+    "Create'i tıklayın."
+   ],
+   "publicHead": "Issue herkese açıktır.",
+   "public": "Onu ve günlükleri herkes okuyabilir, bu yüzden GitHub için şarkı adları ve yollar her zaman dışarıda bırakılır."
+  }
+ },
+ "report": {
+  "head": "iPod'daki hasarlı dosyalar",
+  "sub": "{since, select, none {Bir dosyayı düzelttiğinizde, iPod'un bir sonraki arşiv güncellemesinden sonra bu listeden çıkar.} other {iPod bunları {since} tarihinden beri buluyor. Bir dosyayı düzelttiğinizde, iPod'un bir sonraki arşiv güncellemesinden sonra bu listeden çıkar.}}",
+  "synced": "Eşzamanlı",
+  "syncedSongs": "{n, plural, one {# eşzamanlı şarkı} other {# eşzamanlı şarkı}}",
+  "how": "{how, select, before {hiç ses çıkmadan durdu} after {çalmaya başladıktan sonra durdu} other {etiketleri okunamadı}}",
+  "now": "{now, select, gone {o zamandan beri silinmiş} other {o zamandan beri değiştirilmiş}}",
+  "picture": "{p, select, folder {klasörün görüntüsü} other {şarkının içindeki görüntü}}",
+  "frozeFile": "{size} boyutunda bir {format} dosyası",
+  "songs": "{n, plural, one {# şarkı} other {# şarkı}}",
+  "songsNamed": "{n, plural, one {adı verilen # şarkı} other {adı verilen # şarkı}}",
+  "allOf": "{n, plural, one {klasörün tek şarkısı} other {klasörün # şarkısının tümü}}",
+  "ofIts": "klasörün {total, plural, one {# şarkısından} other {# şarkısından}} {n} tanesi",
+  "more": {
+   "songs": "{n, plural, one {# Şarkı Daha Göster} other {# Şarkı Daha Göster}}",
+   "files": "{n, plural, one {# Dosya Daha Göster} other {# Dosya Daha Göster}}",
+   "albums": "{n, plural, one {# Albüm Daha Göster} other {# Albüm Daha Göster}}",
+   "pictures": "{n, plural, one {# Görüntü Daha Göster} other {# Görüntü Daha Göster}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod bir seferde yalnızca birkaç şarkının adını verir, bu yüzden # başarısız çalmanın daha adı yok.} other {iPod bir seferde yalnızca birkaç şarkının adını verir, bu yüzden # başarısız çalmanın daha adı yok.}}",
+   "albums": "{total, plural, one {iPod # albümden {n} tanesinin adını verdi. Tek bir yenileme bunu düzeltir.} other {iPod # albümden ilk {n} tanesinin adını verdi. Tek bir yenileme hepsini düzeltir.}}",
+   "some": "{total, plural, one {iPod toplam # tanenin {n} tanesinin adını verdi. Bir seferde yalnızca birkaçının adını verir. Bunları düzeltin ve iPod'u çıkarın. Arşivini güncelledikten sonra, sonrakileri görmek için yeniden bağlayın.} other {iPod toplam # tanenin {n} tanesinin adını verdi. Bir seferde yalnızca birkaçının adını verir. Bunları düzeltin ve iPod'u çıkarın. Arşivini güncelledikten sonra, sonrakileri görmek için yeniden bağlayın.}}",
+   "list": "{total, plural, one {iPod'un listesi toplam # tanenin {n} tanesinin adını veriyor. Bunları düzelttikten sonra bir sonraki arşiv güncellemesi gerisini listeler.} other {iPod'un listesi toplam # tanenin {n} tanesinin adını veriyor. Bunları düzelttikten sonra bir sonraki arşiv güncellemesi gerisini listeler.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Arşivin dışında kalan şarkılar",
+    "text": "{n, plural, one {iPod etiketlerini okuyamadığı için onu Müzik'te göstermiyor. iPod'a eşzamanlama olmadan kopyalanmış.} other {iPod etiketlerini okuyamadığı için onları Müzik'te göstermiyor. iPod'a eşzamanlama olmadan kopyalanmışlar.}}",
+    "advice": "Yerine sağlam bir kopya koyun ya da dosyayı silin. iPod onu bir sonraki arşiv güncellemesinde yeniden okur."
+   },
+   "not_played": {
+    "title": "Çalmayan şarkılar",
+    "text": "{n, plural, one {iPod dosyadaki bir hata yüzünden onu çalamadı.} other {iPod dosyalardaki hatalar yüzünden onları çalamadı.}}",
+    "advice": {
+     "mac": "{has, select, synced {Şarkıyı bu Mac'teki Müzik'te çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu Müzik'te değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin.} sideloaded {Yerine sağlam bir kopya koyun ya da dosyayı silin.} other {Eşzamanlı bir şarkıyı bu Mac'teki Müzik'te çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu Müzik'te değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin. Elle eklenen bir dosyayı sağlam bir kopyayla değiştirin ya da silin.}}",
+     "windows": "{has, select, synced {Şarkıyı bu bilgisayardaki iTunes'ta çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu iTunes'ta değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin.} sideloaded {Yerine sağlam bir kopya koyun ya da dosyayı silin.} other {Eşzamanlı bir şarkıyı bu bilgisayardaki iTunes'ta çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu iTunes'ta değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin. Elle eklenen bir dosyayı sağlam bir kopyayla değiştirin ya da silin.}}",
+     "linux": "{has, select, synced {Şarkıyı eşzamanlama yaptığınız uygulamada çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu orada değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin.} sideloaded {Yerine sağlam bir kopya koyun ya da dosyayı silin.} other {Eşzamanlı bir şarkıyı eşzamanlama yaptığınız uygulamada çalın. Orada da çalmıyorsa şarkının kendisi hasarlıdır, bu yüzden onu orada değiştirip eşzamanlayın. Çalıyorsa iPod'un günlüklerini gönderin. Elle eklenen bir dosyayı sağlam bir kopyayla değiştirin ya da silin.}}"
+    }
+   },
+   "froze": {
+    "title": "iPod'un donduğu dosyalar",
+    "text": "{n, plural, one {iPod bu dosyanın etiketlerini okurken dondu ya da yeniden başladı. Artık dosya değişene kadar onu arşivin dışında tutuyor.} other {iPod bu dosyaların etiketlerini okurken dondu ya da yeniden başladı. Artık onlar değişene kadar onları arşivin dışında tutuyor.}}",
+    "advice": "Yerine sağlam bir kopya koyun ya da dosyayı silin."
+   },
+   "noise": {
+    "title": "Eşzamanlı kapakları hasarlı albümler",
+    "text": "{n, plural, one {Bu albüm için iPod'a eşzamanlanan kapakların bazıları hasarlı. iPod varsa bir kapağın başka bir sağlam kopyasını gösterir, yoksa hiç kapak göstermez.} other {Bu albümler için iPod'a eşzamanlanan kapakların bazıları hasarlı. iPod varsa bir kapağın başka bir sağlam kopyasını gösterir, yoksa hiç kapak göstermez.}}",
+    "advice": "iPod'da “Eşzamanlı Kapakları Yenile”yi seçin, sonra eşzamanlayın. Bu eşzamanlama her kapağı yeniden kopyalar ve biraz sürebilir."
+   },
+   "cant_show": {
+    "title": "iPod'un gösteremediği kapaklar",
+    "text": "{n, plural, one {Elle eklenen bu şarkının görüntüsü PNG ya da aşamalı JPEG ve iPod bunları gösteremez.} other {Elle eklenen bu şarkıların görüntüleri PNG ya da aşamalı JPEG ve iPod bunları gösteremez.}}",
+    "advice": "RockWheel, iPod'un gösterebileceği kopyalar yapabilir."
+   },
+   "pictures": {
+    "title": "iPod'un okuyamadığı görüntüler",
+    "text": "{n, plural, one {Elle eklenen bir şarkının bu görüntüsü hasarlı ya da iPod'un okumadığı bir biçimde.} other {Elle eklenen şarkıların bu görüntüleri hasarlı ya da iPod'un okumadığı bir biçimde.}}",
+    "advice": "Görüntüyü bir görüntü düzenleyicide açın ve JPEG olarak yeniden kaydedin."
+   }
+  },
+  "unplugged": "{n, plural, one {Bilgisayar iPod'a yazdıktan sonra iPod bir kez çıkarılmadan çekildi. Çekmeden önce çıkarın, çünkü hâlâ yazılan bir dosya hasar görebilir.} other {Bilgisayar iPod'a yazdıktan sonra iPod # kez çıkarılmadan çekildi. Çekmeden önce çıkarın, çünkü hâlâ yazılan bir dosya hasar görebilir.}}",
+  "limits": "Bu listede yalnızca iPod'un fark ettikleri var. Bir MP3 hasarlı bir bölümü geçip çalmaya devam eder ve iPod diğer hasarlı şarkıları yalnızca onları çaldığında bulur."
+ },
  "lastfm": {
   "send": "Dinlediklerimi Last.fm’e gönder",
   "text": {
-   "mac": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece menü çubuğundaki bir simge bunu gösterir.",
-   "windows": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece bildirim alanındaki bir simge bunu gösterir."
+   "mac": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece RockWheel menü çubuğunda bir simge tutar.",
+   "windows": "RockWheel’li bir iPod bağladığınızda, onda çalınan şarkılar Last.fm hesabınıza gider. Bu açık olduğu sürece RockWheel bildirim alanında bir simge tutar."
   },
   "signingIn": "Tarayıcınızdaki Last.fm sayfasında RockWheel’e izin verin, sonra buraya dönün.",
   "openPage": "Sayfayı Yeniden Aç",
@@ -664,7 +808,7 @@ I18N.add("tr", {
   "version": "Uygulama sürümü {version}",
   "line": "{version} · {system}",
   "licence": "Özgür yazılım: GNU Genel Kamu Lisansı'nın 3. sürümü ya da sonrası koşullarında paylaşabilir ve değiştirebilirsiniz. Kaynak kodu GPL'nin 2. sürümü ya da sonrası altındadır; uygulama, Apache Lisansı 2.0 altındaki Tauri pencere kitaplığıyla derlenir, bu yüzden uygulamanın tamamı 3. sürüm ya da sonrası altındadır.",
-  "network": "Açılırken GitHub'a en yeni RockWheel sürümünü ve bu uygulamanın en yeni sürümünü sorar. Yalnızca o sürümün dosyalarını, Güncelle'yi seçtiğinizde de uygulamanın yeni sürümünü indirir. Sizin, bu bilgisayarın ya da iPod'unuzun hakkında hiçbir şey gönderilmez. “Dinlediklerimi Last.fm’e gönder” açıkken iPod’unuzda çalınan şarkılar Last.fm hesabınıza gider.",
+  "network": "Açılırken GitHub'a en yeni RockWheel sürümünü ve bu uygulamanın en yeni sürümünü sorar. Yalnızca o sürümün dosyalarını, Güncelle'yi seçtiğinizde de uygulamanın yeni sürümünü indirir. RockWheel kendiliğinden sizin, bu bilgisayarın ya da iPod'unuzun hakkında hiçbir şey göndermez. Günlükleri Gönder'i seçtiğinizde iPod'un günlüklerini İndirilenler'e bir zip olarak kaydeder ve notunuzu, iPod'un modelini, iPod'daki RockWheel ile bu uygulamanın sürümlerini ve bu bilgisayarın işletim sistemini içeren bir e-posta ya da GitHub'da bir issue açar. Göndermeyi siz yaparsınız. “Dinlediklerimi Last.fm’e gönder” açıkken iPod’unuzda çalınan şarkılar Last.fm hesabınıza gider.",
   "close": "Kapat"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("tr", {
   "menu_window": "Pencere",
   "menu_minimize": "Küçült",
   "menu_zoom": "Büyüt/Küçült",
-  "menu_help": "Yardım"
+  "menu_help": "Yardım",
+  "menu_send_logs": "iPod Günlüklerini Gönder…"
  },
  "eject": {
   "button": "iPod'u çıkar",

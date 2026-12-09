@@ -7,6 +7,12 @@ I18N.add("en-US", {
  "fromFolder": "Install from a Folder…",
  "footChecks": "Checks for new versions when you open it",
  "about": "About",
+ "sendLogs": "Send Logs…",
+ "showIn": {
+  "mac": "Show in Finder",
+  "windows": "Show in File Explorer",
+  "linux": "Show in Folder"
+ },
  "download": "{mb} MB download",
  "searching": "Looking for your iPod…",
  "connectHead": "Connect your iPod",
@@ -73,7 +79,7 @@ I18N.add("en-US", {
   "install": "RockWheel {to} can be installed. Your music stays on the iPod. The stock firmware stays too.",
   "rockbox": "Rockbox. Its settings would be kept in a folder named .rockbox-old.",
   "update": "Update {from} → {to} available. Your settings, library and play counts stay as they are.",
-  "up_to_date": "Up to date: {version} is the latest release.",
+  "up_to_date": "The iPod has the latest release, {version}.",
   "newer": "{version} is newer than the latest release, {latest}.",
   "development_build": "A development build: no release is offered for it by itself.",
   "unknown_version": "RockWheel, but its version can’t be read.",
@@ -478,8 +484,8 @@ I18N.add("en-US", {
     "windows": "iTunes doesn’t sync playlist folders to this iPod. Bring them over from iTunes, and they appear after your next sync."
    },
    "more": {
-    "mac": "Changed your folders? Bring them over again. Only the folders’ names and which playlists are in them go to the iPod, and nothing leaves this Mac.",
-    "windows": "Changed your folders? Bring them over again. Only the folders’ names and which playlists are in them go to the iPod, and nothing leaves this PC."
+    "mac": "When you change your folders, bring them over again. Only the folders’ names and which playlists are in them go to the iPod.",
+    "windows": "When you change your folders, bring them over again. Only the folders’ names and which playlists are in them go to the iPod."
    },
    "hint": {
     "mac": "macOS asks once to let RockWheel read your playlists in Music.",
@@ -498,7 +504,7 @@ I18N.add("en-US", {
     "mac": "Music has no playlist folders, so nothing was written: the iPod keeps the folders it has. If Music has just opened, wait for your library to load, then try again.",
     "windows": "iTunes has no playlist folders, so nothing was written: the iPod keeps the folders it has. If iTunes has just opened, wait for your library to load, then try again."
    },
-   "needsRockWheel": "Install RockWheel first: the folders go into its own folder on the iPod.",
+   "needsRockWheel": "Install RockWheel first, because the folders go into its own folder on the iPod.",
    "openAutomation": "Open Privacy & Security",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("en-US", {
    "line": {
     "awaitingSync": "Covers haven’t synced yet. Sync your iPod.",
     "waiting": "{n, plural, one {# cover hasn’t synced yet. Sync again.} other {# covers haven’t synced yet. Sync again.}}",
-    "cantShow": "{n, plural, one {# cover can’t be shown on the iPod. Make Covers fixes it.} other {# covers can’t be shown on the iPod. Make Covers fixes them.}}",
+    "cantShow": "{n, plural, one {# cover can’t be shown on the iPod. Click the button below to make a copy it can show.} other {# covers can’t be shown on the iPod. Click the button below to make copies it can show.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# song has no artwork in Music. Add it in Music, then sync.} other {# songs have no artwork in Music. Add it in Music, then sync.}}",
      "windows": "{n, plural, one {# song has no artwork in iTunes. Add it in iTunes, then sync.} other {# songs have no artwork in iTunes. Add it in iTunes, then sync.}}",
@@ -556,7 +562,7 @@ I18N.add("en-US", {
    "making": "Making covers… {done} of {total}",
    "writing": "Writing the covers to the iPod…",
    "done": "{n, plural, one {# cover went to the iPod.} other {# covers went to the iPod.}}",
-   "leftOut": "{n, plural, one {# didn’t fit: the iPod makes it itself if it can.} other {# didn’t fit: the iPod makes those it can itself.}}",
+   "leftOut": "{n, plural, one {# didn’t fit. The iPod makes it itself if it can.} other {# didn’t fit. The iPod makes those it can itself.}}",
    "clashing": "{n, plural, one {# picture was left for the iPod to make: it begins and ends like another, and the iPod would mix them up.} other {# pictures were left for the iPod to make: each begins and ends like another, and the iPod would mix them up.}}",
    "undecodable": "{n, plural, one {# picture couldn’t be read.} other {# pictures couldn’t be read.}}",
    "eject": "Eject it, and they appear once it has updated its library.",
@@ -566,7 +572,7 @@ I18N.add("en-US", {
    "unreadable": "The pictures of these songs couldn’t be read. Nothing was written.",
    "noRoom": "There isn’t room on the iPod for the covers. Free up some space, then try again. Nothing was written.",
    "stopped": "Stopped. Nothing was written.",
-   "needsRockWheel": "Install RockWheel first: the covers go into its own folder on the iPod.",
+   "needsRockWheel": "Install RockWheel first, because the covers go into its own folder on the iPod.",
    "errors": {
     "older": "Update RockWheel first: the version on this iPod doesn’t take covers from the computer. Nothing was written.",
     "read": "The songs on the iPod couldn’t be read. Reconnect it, then try again. Nothing was written.",
@@ -575,16 +581,154 @@ I18N.add("en-US", {
     "write": "The covers couldn’t be written to the iPod. Reconnect it, then try again."
    }
   },
+  "damaged": {
+   "title": "Damaged files",
+   "none": "The iPod hasn’t noticed any damaged files.",
+   "songs": "{n, plural, one {# song is damaged.} other {# songs are damaged.}}",
+   "albums": "{n, plural, one {The covers of # album are damaged.} other {The covers of # albums are damaged.}}",
+   "both": "{songs, plural, one {# song} other {# songs}} and {albums, plural, one {the covers of # album} other {the covers of # albums}} are damaged.",
+   "pictures": "{n, plural, one {The iPod can’t read # picture.} other {The iPod can’t read # pictures.}}",
+   "review": "Review…",
+   "under": {
+    "mac": "RockWheel finds damaged files in the logs the iPod writes each time you connect it. The list stays on this Mac.",
+    "windows": "RockWheel finds damaged files in the logs the iPod writes each time you connect it. The list stays on this PC.",
+    "linux": "RockWheel finds damaged files in the logs the iPod writes each time you connect it. The list stays on this computer."
+   }
+  },
   "language": {
    "title": "Language",
    "automatic": "Automatic: {language}"
   }
  },
+ "logs": {
+  "head": "Send the iPod’s logs",
+  "sub": "RockWheel puts these files from the iPod into one zip in your Downloads folder. You send the zip yourself, by email or on GitHub.",
+  "what": {
+   "health": "errors, battery, sleep and processor speeds",
+   "crash": "crashes and freezes",
+   "accessory": "messages between the iPod and a car, dock or remote",
+   "drive": "the disk’s model and features, without its serial number",
+   "older": "earlier entries of {name}"
+  },
+  "tooBig": "over 1 MB, left out",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "about {size}",
+  "hide": "Leave out song names and paths",
+  "named": "{n, plural, =0 {No line has a song, album or file name.} one {# line has a song, album or file name. The name becomes <song 1>, <album 1> or the like.} other {# lines have a song, album or file name. The names become <song 1>, <album 1> and so on.}}",
+  "car": "Names in the messages between the iPod and a car are left out too.",
+  "githubHides": "For GitHub, song names and paths are always left out.",
+  "note": "What happened? (optional)",
+  "notePublic": "On GitHub, your note is public. It becomes the issue’s title and text.",
+  "placeholder": "For example: the iPod froze when I opened Cover Flow.",
+  "preview": "Show What’s Sent",
+  "legend": "Highlighted words stand in for names. The rest is exactly as the iPod wrote it.",
+  "legendRaw": "This is exactly as the iPod wrote it.",
+  "ways": "An email goes only to RockWheel’s author. Anyone can read a GitHub issue and the logs in it.",
+  "cancel": "Cancel",
+  "github": "Open GitHub Issue",
+  "email": "Create Email",
+  "done": "Done",
+  "reading": "Reading the logs on the iPod…",
+  "busy": "Wait until RockWheel has finished with the iPod, then try again.",
+  "readFailed": "The logs couldn’t be read from the iPod. Reconnect it, then try again.",
+  "none": "This iPod has no logs yet.",
+  "saveFailed": "The zip couldn’t be saved in your Downloads folder.",
+  "saved": "{hidden, select, yes {{zip} is in Downloads, with song names and paths left out.} other {{zip} is in Downloads, with the logs exactly as the iPod wrote them.}}",
+  "mail": {
+   "head": "Your email is ready",
+   "composed": {
+    "mac": "Mail has a new message to RockWheel’s author, with the zip and your note in it. Check the message, then click Send in Mail.",
+    "windows": "Your mail program has a new message to RockWheel’s author, with the zip and your note in it. Check the message, then send it."
+   },
+   "composedNote": "Your mail program has a new message to RockWheel’s author, with your note in it. Check the message, then send it.",
+   "ifMissing": "If the zip isn’t in the message, drag it in from the Downloads folder.",
+   "dragIn": "Drag the zip into the message from the Downloads folder.",
+   "anyAccount": "You can also send the zip from any email account to {address}.",
+   "noApp": "No mail program opened. Send the zip from any email account to {address}."
+  },
+  "issue": {
+   "head": "Finish the issue on GitHub",
+   "opened": "A new issue is open in your browser. Your note, the iPod’s model and both versions are already filled in.",
+   "noBrowser": "The browser didn’t open. Create an issue at {address}, then drag the zip into its text.",
+   "steps": [
+    "Sign in to GitHub if it asks.",
+    "Drag the zip from the Downloads folder into the issue’s text.",
+    "Click Create."
+   ],
+   "publicHead": "The issue is public.",
+   "public": "Anyone can read it and the logs, so song names and paths are always left out for GitHub."
+  }
+ },
+ "report": {
+  "head": "Damaged files on the iPod",
+  "sub": "{since, select, none {When you fix a file, it leaves this list after the iPod’s next Updating Library.} other {Found by the iPod since {since}. When you fix a file, it leaves this list after the iPod’s next Updating Library.}}",
+  "synced": "Synced",
+  "syncedSongs": "{n, plural, one {# synced song} other {# synced songs}}",
+  "how": "{how, select, before {stopped before any sound} after {stopped after it began to play} other {its tags couldn’t be read}}",
+  "now": "{now, select, gone {deleted since} other {replaced since}}",
+  "picture": "{p, select, folder {the folder’s picture} other {the picture inside the song}}",
+  "frozeFile": "{format} file of {size}",
+  "songs": "{n, plural, one {# song} other {# songs}}",
+  "songsNamed": "{n, plural, one {# song named} other {# songs named}}",
+  "allOf": "{n, plural, one {its only song} other {all # songs}}",
+  "ofIts": "{n} of its {total, plural, one {# song} other {# songs}}",
+  "more": {
+   "songs": "{n, plural, one {Show # More Song} other {Show # More Songs}}",
+   "files": "{n, plural, one {Show # More File} other {Show # More Files}}",
+   "albums": "{n, plural, one {Show # More Album} other {Show # More Albums}}",
+   "pictures": "{n, plural, one {Show # More Picture} other {Show # More Pictures}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {The iPod names only a few songs at a time, so # more failed play has no name.} other {The iPod names only a few songs at a time, so # more failed plays have no name.}}",
+   "albums": "{total, plural, one {The iPod named {n} of # album. One rebuild repairs it.} other {The iPod named the first {n} of the # albums. One rebuild repairs all of them.}}",
+   "some": "{total, plural, one {The iPod named {n} of #. It names only a few at a time. Fix these and eject the iPod. After its Updating Library, connect it again to see the next ones.} other {The iPod named {n} of the #. It names only a few at a time. Fix these and eject the iPod. After its Updating Library, connect it again to see the next ones.}}",
+   "list": "{total, plural, one {The iPod’s list names {n} of #. After you fix these, the next Updating Library lists the rest.} other {The iPod’s list names {n} of the #. After you fix these, the next Updating Library lists the rest.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Songs left out of the library",
+    "text": "{n, plural, one {The iPod can’t read its tags, so it doesn’t show it in Music. It was copied to the iPod without a sync.} other {The iPod can’t read their tags, so it doesn’t show them in Music. They were copied to the iPod without a sync.}}",
+    "advice": "Put a good copy in its place, or delete the file. The iPod reads it again at the next Updating Library."
+   },
+   "not_played": {
+    "title": "Songs that didn’t play",
+    "text": "{n, plural, one {The iPod couldn’t play it because of an error in the file.} other {The iPod couldn’t play them because of errors in the files.}}",
+    "advice": {
+     "mac": "{has, select, synced {Play the song in Music on this Mac. If it doesn’t play there either, the song itself is damaged, so replace it in Music and sync. If it plays, send the iPod’s logs.} sideloaded {Put a good copy in its place, or delete the file.} other {Play a synced song in Music on this Mac. If it doesn’t play there either, the song itself is damaged, so replace it in Music and sync. If it plays, send the iPod’s logs. Replace a sideloaded file with a good copy, or delete it.}}",
+     "windows": "{has, select, synced {Play the song in iTunes on this PC. If it doesn’t play there either, the song itself is damaged, so replace it in iTunes and sync. If it plays, send the iPod’s logs.} sideloaded {Put a good copy in its place, or delete the file.} other {Play a synced song in iTunes on this PC. If it doesn’t play there either, the song itself is damaged, so replace it in iTunes and sync. If it plays, send the iPod’s logs. Replace a sideloaded file with a good copy, or delete it.}}",
+     "linux": "{has, select, synced {Play the song in the app you sync with. If it doesn’t play there either, the song itself is damaged, so replace it there and sync. If it plays, send the iPod’s logs.} sideloaded {Put a good copy in its place, or delete the file.} other {Play a synced song in the app you sync with. If it doesn’t play there either, the song itself is damaged, so replace it there and sync. If it plays, send the iPod’s logs. Replace a sideloaded file with a good copy, or delete it.}}"
+    }
+   },
+   "froze": {
+    "title": "Files the iPod froze on",
+    "text": "{n, plural, one {The iPod froze or restarted while it read this file’s tags. It now leaves the file out of the library until the file changes.} other {The iPod froze or restarted while it read these files’ tags. It now leaves them out of the library until they change.}}",
+    "advice": "Put a good copy in its place, or delete the file."
+   },
+   "noise": {
+    "title": "Albums whose synced covers are damaged",
+    "text": "{n, plural, one {Some of the covers synced to the iPod for this album are damaged. The iPod shows another good copy of a cover if it has one, and no cover otherwise.} other {Some of the covers synced to the iPod for these albums are damaged. The iPod shows another good copy of a cover if it has one, and no cover otherwise.}}",
+    "advice": "Choose Rebuild Synced Covers on the iPod, then sync. That sync copies every cover again and can take a while."
+   },
+   "cant_show": {
+    "title": "Covers the iPod can’t show",
+    "text": "{n, plural, one {This sideloaded song has its picture as PNG or progressive JPEG, and the iPod can’t show those.} other {These sideloaded songs have their pictures as PNG or progressive JPEG, and the iPod can’t show those.}}",
+    "advice": "RockWheel can make copies the iPod can show."
+   },
+   "pictures": {
+    "title": "Pictures the iPod can’t read",
+    "text": "{n, plural, one {This picture of a sideloaded song is damaged, or in a format the iPod doesn’t read.} other {These pictures of sideloaded songs are damaged, or in a format the iPod doesn’t read.}}",
+    "advice": "Open the picture in an image editor and save it again as JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {The iPod was unplugged once without Eject after the computer wrote to it. Eject it before you unplug it, because a file still being written can be damaged.} other {The iPod was unplugged # times without Eject after the computer wrote to it. Eject it before you unplug it, because a file still being written can be damaged.}}",
+  "limits": "This list has only what the iPod noticed. An MP3 plays on past a damaged part, and the iPod finds other damaged songs only when it plays them."
+ },
  "lastfm": {
   "send": "Send my plays to Last.fm",
   "text": {
-   "mac": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the menu bar shows it.",
-   "windows": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, an icon in the notification area shows it."
+   "mac": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, RockWheel keeps an icon in the menu bar.",
+   "windows": "When you connect a RockWheel iPod, the songs it played go to your Last.fm account. While this is on, RockWheel keeps an icon in the notification area."
   },
   "signingIn": "Allow RockWheel on Last.fm’s page in your browser, then come back here.",
   "openPage": "Open the Page Again",
@@ -664,7 +808,7 @@ I18N.add("en-US", {
   "version": "App version {version}",
   "line": "{version} · {system}",
   "licence": "Free software: you may share and change it under the GNU General Public License, version 3 or later. Its source code is under the GPL version 2 or later; the app is built with Tauri’s window library, which is under the Apache License 2.0, so the app as a whole is under version 3 or later.",
-  "network": "When it opens, it asks GitHub for the latest RockWheel release and for the newest version of this app. It downloads only that release’s files, and a new version of the app when you choose Update. Nothing about you, this computer or your iPod is sent. With “Send my plays to Last.fm” on, the songs your iPod played go to your Last.fm account.",
+  "network": "When it opens, it asks GitHub for the latest RockWheel release and for the newest version of this app. It downloads only that release’s files, and a new version of the app when you choose Update. RockWheel itself sends nothing about you, this computer or your iPod. When you choose Send Logs, it saves the iPod’s logs as a zip in Downloads and opens an email or a GitHub issue with your note, the iPod’s model, the versions of RockWheel on the iPod and of this app, and this computer’s operating system. You send it yourself. With “Send my plays to Last.fm” on, the songs your iPod played go to your Last.fm account.",
   "close": "Close"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("en-US", {
   "menu_window": "Window",
   "menu_minimize": "Minimize",
   "menu_zoom": "Zoom",
-  "menu_help": "Help"
+  "menu_help": "Help",
+  "menu_send_logs": "Send iPod Logs…"
  },
  "eject": {
   "button": "Eject iPod",

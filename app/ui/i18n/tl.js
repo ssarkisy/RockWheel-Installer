@@ -7,6 +7,12 @@ I18N.add("tl", {
  "fromFolder": "I-install mula sa Folder…",
  "footChecks": "Naghahanap ng bagong bersyon tuwing bubuksan",
  "about": "Tungkol",
+ "sendLogs": "Ipadala ang Logs…",
+ "showIn": {
+  "mac": "Ipakita sa Finder",
+  "windows": "Ipakita sa File Explorer",
+  "linux": "Ipakita sa Folder"
+ },
  "download": "{mb} MB na ida-download",
  "searching": "Hinahanap ang iyong iPod…",
  "connectHead": "Ikonekta ang iyong iPod",
@@ -73,7 +79,7 @@ I18N.add("tl", {
   "install": "Puwedeng i-install ang RockWheel {to}. Mananatili sa iPod ang iyong musika, at pati ang orihinal na firmware.",
   "rockbox": "Rockbox. Itatabi ang mga setting nito sa folder na .rockbox-old.",
   "update": "May update na {from} → {to}. Mananatili ang iyong mga setting, aklatan at bilang ng pagpapatugtog.",
-  "up_to_date": "Updated: {version} ang pinakabagong release.",
+  "up_to_date": "Nasa iPod na ang pinakabagong release, {version}.",
   "newer": "Mas bago ang {version} kaysa sa pinakabagong release, {latest}.",
   "development_build": "Isang development build: walang release na kusang iniaalok para dito.",
   "unknown_version": "RockWheel, pero hindi mabasa ang bersyon nito.",
@@ -478,8 +484,8 @@ I18N.add("tl", {
     "windows": "Hindi sini-sync ng iTunes ang mga folder ng playlist sa iPod na ito. Dalhin ang mga ito mula sa iTunes, at lalabas ang mga ito pagkatapos ng susunod mong sync."
    },
    "more": {
-    "mac": "Binago mo ang iyong mga folder? Dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod, at walang lumalabas sa Mac na ito.",
-    "windows": "Binago mo ang iyong mga folder? Dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod, at walang lumalabas sa PC na ito."
+    "mac": "Kapag binago mo ang iyong mga folder, dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod.",
+    "windows": "Kapag binago mo ang iyong mga folder, dalhin ulit ang mga ito. Ang mga pangalan lang ng folder at kung aling mga playlist ang nasa loob ang napupunta sa iPod."
    },
    "hint": {
     "mac": "Magtatanong nang isang beses ang macOS kung puwedeng basahin ng RockWheel ang iyong mga playlist sa Music.",
@@ -498,7 +504,7 @@ I18N.add("tl", {
     "mac": "Walang folder ng playlist sa Music, kaya walang isinulat: mananatili sa iPod ang mga folder na mayroon ito. Kung kabubukas lang ng Music, hintaying mag-load ang iyong aklatan, saka subukan ulit.",
     "windows": "Walang folder ng playlist sa iTunes, kaya walang isinulat: mananatili sa iPod ang mga folder na mayroon ito. Kung kabubukas lang ng iTunes, hintaying mag-load ang iyong aklatan, saka subukan ulit."
    },
-   "needsRockWheel": "I-install muna ang RockWheel: napupunta ang mga folder sa sarili nitong folder sa iPod.",
+   "needsRockWheel": "I-install muna ang RockWheel, dahil napupunta ang mga folder sa sarili nitong folder sa iPod.",
    "openAutomation": "Buksan ang Settings",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("tl", {
    "line": {
     "awaitingSync": "Hindi pa naka-sync ang mga pabalat. I-sync ang iyong iPod.",
     "waiting": "{n, plural, one {# pabalat ang hindi pa naka-sync. Mag-sync muli.} other {# pabalat ang hindi pa naka-sync. Mag-sync muli.}}",
-    "cantShow": "{n, plural, one {# pabalat ang hindi maipakita sa iPod. Inaayos ito ng Gumawa ng pabalat.} other {# pabalat ang hindi maipakita sa iPod. Inaayos ito ng Gumawa ng pabalat.}}",
+    "cantShow": "{n, plural, =1 {1 pabalat ang hindi maipakita sa iPod. I-click ang button sa ibaba para gumawa ng kopyang maipapakita nito.} one {# pabalat ang hindi maipakita sa iPod. I-click ang button sa ibaba para gumawa ng mga kopyang maipapakita nito.} other {# pabalat ang hindi maipakita sa iPod. I-click ang button sa ibaba para gumawa ng mga kopyang maipapakita nito.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# kanta ang walang pabalat sa Music. Idagdag ito sa Music, saka mag-sync.} other {# kanta ang walang pabalat sa Music. Idagdag ito sa Music, saka mag-sync.}}",
      "windows": "{n, plural, one {# kanta ang walang pabalat sa iTunes. Idagdag ito sa iTunes, saka mag-sync.} other {# kanta ang walang pabalat sa iTunes. Idagdag ito sa iTunes, saka mag-sync.}}",
@@ -556,7 +562,7 @@ I18N.add("tl", {
    "making": "Ginagawa ang mga pabalat… {done} sa {total}",
    "writing": "Isinusulat ang mga pabalat sa iPod…",
    "done": "{n, plural, one {# pabalat ang napunta sa iPod.} other {# pabalat ang napunta sa iPod.}}",
-   "leftOut": "{n, plural, one {# ang hindi nagkasya: gagawin ito ng iPod nang mag-isa kung kaya nito.} other {# ang hindi nagkasya: gagawin ng iPod nang mag-isa ang mga kaya nito.}}",
+   "leftOut": "{n, plural, one {# ang hindi nagkasya. Gagawin ito ng iPod nang mag-isa kung kaya nito.} other {# ang hindi nagkasya. Gagawin ng iPod nang mag-isa ang mga kaya nito.}}",
    "clashing": "{n, plural, one {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ito gaya ng iba, at mapagpapalit ng iPod ang mga ito.} other {# larawan ang iniwan sa iPod: nagsisimula at nagtatapos ang bawat isa gaya ng iba, at mapagpapalit ng iPod ang mga ito.}}",
    "undecodable": "{n, plural, one {Hindi mabasa ang # larawan.} other {Hindi mabasa ang # larawan.}}",
    "eject": "I-eject ito, at lalabas ang mga ito kapag na-update na nito ang library.",
@@ -566,7 +572,7 @@ I18N.add("tl", {
    "unreadable": "Hindi mabasa ang mga larawan ng mga kantang ito. Walang isinulat.",
    "noRoom": "Walang espasyo sa iPod para sa mga pabalat. Magbakante ng espasyo, saka subukan ulit. Walang isinulat.",
    "stopped": "Itinigil. Walang isinulat.",
-   "needsRockWheel": "I-install muna ang RockWheel: napupunta ang mga pabalat sa sarili nitong folder sa iPod.",
+   "needsRockWheel": "I-install muna ang RockWheel, dahil napupunta ang mga pabalat sa sarili nitong folder sa iPod.",
    "errors": {
     "older": "I-update muna ang RockWheel: hindi tumatanggap ng pabalat mula sa computer ang bersyon sa iPod na ito. Walang isinulat.",
     "read": "Hindi mabasa ang mga kanta sa iPod. Ikonekta ito ulit, saka subukan ulit. Walang isinulat.",
@@ -575,16 +581,154 @@ I18N.add("tl", {
     "write": "Hindi maisulat sa iPod ang mga pabalat. Ikonekta ito ulit, saka subukan ulit."
    }
   },
+  "damaged": {
+   "title": "Mga sirang file",
+   "none": "Walang napansing sirang file ang iPod.",
+   "songs": "{n, plural, =1 {1 kanta ang sira.} one {# kanta ang sira.} other {# kanta ang sira.}}",
+   "albums": "{n, plural, =1 {Sira ang mga pabalat ng 1 album.} one {Sira ang mga pabalat ng # album.} other {Sira ang mga pabalat ng # album.}}",
+   "both": "Sira ang {songs, plural, one {# kanta} other {# kanta}} at ang mga pabalat ng {albums, plural, one {# album} other {# album}}.",
+   "pictures": "{n, plural, one {Hindi mabasa ng iPod ang # larawan.} other {Hindi mabasa ng iPod ang # larawan.}}",
+   "review": "Suriin…",
+   "under": {
+    "mac": "Hinahanap ng RockWheel ang mga sirang file sa logs na isinusulat ng iPod tuwing ikinokonekta mo ito. Nananatili ang listahan sa Mac na ito.",
+    "windows": "Hinahanap ng RockWheel ang mga sirang file sa logs na isinusulat ng iPod tuwing ikinokonekta mo ito. Nananatili ang listahan sa PC na ito.",
+    "linux": "Hinahanap ng RockWheel ang mga sirang file sa logs na isinusulat ng iPod tuwing ikinokonekta mo ito. Nananatili ang listahan sa computer na ito."
+   }
+  },
   "language": {
    "title": "Wika",
    "automatic": "Awtomatiko: {language}"
   }
  },
+ "logs": {
+  "head": "Ipadala ang logs ng iPod",
+  "sub": "Inilalagay ng RockWheel ang mga file na ito mula sa iPod sa iisang zip sa iyong Downloads folder. Ikaw mismo ang magpapadala ng zip, sa email o sa GitHub.",
+  "what": {
+   "health": "mga error, baterya, sleep at bilis ng processor",
+   "crash": "mga crash at pag-freeze",
+   "accessory": "mga mensahe sa pagitan ng iPod at ng kotse, dock o remote",
+   "drive": "ang modelo at mga feature ng disk, nang walang serial number nito",
+   "older": "mga naunang entry ng {name}"
+  },
+  "tooBig": "lampas 1 MB, hindi isinama",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "mga {size}",
+  "hide": "Huwag isama ang mga pangalan ng kanta at path",
+  "named": "{n, plural, =0 {Walang linyang may pangalan ng kanta, album o file.} =1 {1 linya ang may pangalan ng kanta, album o file. Papalitan ang pangalan ng <song 1>, <album 1> o katulad.} one {# linya ang may mga pangalan ng kanta, album o file. Papalitan ang mga pangalan ng <song 1>, <album 1> at iba pa.} other {# linya ang may mga pangalan ng kanta, album o file. Papalitan ang mga pangalan ng <song 1>, <album 1> at iba pa.}}",
+  "car": "Hindi rin isinasama ang mga pangalan sa mga mensahe sa pagitan ng iPod at ng kotse.",
+  "githubHides": "Para sa GitHub, laging hindi isinasama ang mga pangalan ng kanta at path.",
+  "note": "Ano ang nangyari? (opsyonal)",
+  "notePublic": "Sa GitHub, pampubliko ang iyong tala. Ito ang magiging pamagat at teksto ng issue.",
+  "placeholder": "Halimbawa: nag-freeze ang iPod nang buksan ko ang Cover Flow.",
+  "preview": "Ipakita ang Ipapadala",
+  "legend": "Ang mga naka-highlight na salita ay pumapalit sa mga pangalan. Ang iba ay eksaktong gaya ng isinulat ng iPod.",
+  "legendRaw": "Eksakto itong gaya ng isinulat ng iPod.",
+  "ways": "Ang email ay napupunta lang sa gumawa ng RockWheel. Mababasa ng kahit sino ang isang GitHub issue at ang logs na nasa loob nito.",
+  "cancel": "Kanselahin",
+  "github": "Magbukas ng GitHub Issue",
+  "email": "Gumawa ng Email",
+  "done": "Tapos na",
+  "reading": "Binabasa ang logs sa iPod…",
+  "busy": "Hintaying matapos ang RockWheel sa iPod, saka subukan ulit.",
+  "readFailed": "Hindi mabasa ang logs mula sa iPod. Ikonekta itong muli, saka subukan ulit.",
+  "none": "Wala pang logs ang iPod na ito.",
+  "saveFailed": "Hindi ma-save ang zip sa iyong Downloads folder.",
+  "saved": "{hidden, select, yes {Nasa Downloads ang {zip}, nang walang mga pangalan ng kanta at path.} other {Nasa Downloads ang {zip}, kasama ang logs na eksaktong gaya ng isinulat ng iPod.}}",
+  "mail": {
+   "head": "Handa na ang iyong email",
+   "composed": {
+    "mac": "May bagong mensahe sa Mail para sa gumawa ng RockWheel, kasama ang zip at ang iyong tala. Suriin ang mensahe, saka i-click ang Send sa Mail.",
+    "windows": "May bagong mensahe sa iyong mail program para sa gumawa ng RockWheel, kasama ang zip at ang iyong tala. Suriin ang mensahe, saka ipadala ito."
+   },
+   "composedNote": "May bagong mensahe sa iyong mail program para sa gumawa ng RockWheel, kasama ang iyong tala. Suriin ang mensahe, saka ipadala ito.",
+   "ifMissing": "Kung wala ang zip sa mensahe, i-drag ito papasok mula sa Downloads folder.",
+   "dragIn": "I-drag ang zip sa mensahe mula sa Downloads folder.",
+   "anyAccount": "Puwede mo ring ipadala ang zip mula sa kahit anong email account sa {address}.",
+   "noApp": "Walang nabuksang mail program. Ipadala ang zip mula sa kahit anong email account sa {address}."
+  },
+  "issue": {
+   "head": "Tapusin ang issue sa GitHub",
+   "opened": "May bagong issue na bukas sa iyong browser. Nakalagay na ang iyong tala, ang modelo ng iPod at ang dalawang bersyon.",
+   "noBrowser": "Hindi nabuksan ang browser. Gumawa ng issue sa {address}, saka i-drag ang zip sa text nito.",
+   "steps": [
+    "Mag-sign in sa GitHub kung hihingin nito.",
+    "I-drag ang zip mula sa Downloads folder papunta sa text ng issue.",
+    "I-click ang Create."
+   ],
+   "publicHead": "Pampubliko ang issue.",
+   "public": "Mababasa ito ng kahit sino, pati ang logs, kaya laging hindi isinasama ang mga pangalan ng kanta at path para sa GitHub."
+  }
+ },
+ "report": {
+  "head": "Mga sirang file sa iPod",
+  "sub": "{since, select, none {Kapag inayos mo ang isang file, aalis ito sa listahang ito pagkatapos ng susunod na pag-update ng aklatan ng iPod.} other {Nakita ng iPod mula noong {since}. Kapag inayos mo ang isang file, aalis ito sa listahang ito pagkatapos ng susunod na pag-update ng aklatan ng iPod.}}",
+  "synced": "Naka-sync",
+  "syncedSongs": "{n, plural, one {# naka-sync na kanta} other {# naka-sync na kanta}}",
+  "how": "{how, select, before {huminto bago pa may tunog} after {huminto matapos magsimulang tumugtog} other {hindi mabasa ang mga tag nito}}",
+  "now": "{now, select, gone {nabura na mula noon} other {napalitan na mula noon}}",
+  "picture": "{p, select, folder {ang larawan ng folder} other {ang larawan sa loob ng kanta}}",
+  "frozeFile": "Isang {format} file na {size}",
+  "songs": "{n, plural, one {# kanta} other {# kanta}}",
+  "songsNamed": "{n, plural, one {# kantang pinangalanan} other {# kantang pinangalanan}}",
+  "allOf": "{n, plural, =1 {ang nag-iisang kanta nito} one {lahat ng # kanta nito} other {lahat ng # kanta nito}}",
+  "ofIts": "{n} sa {total, plural, one {# kanta nito} other {# kanta nito}}",
+  "more": {
+   "songs": "{n, plural, one {Ipakita ang # Pang Kanta} other {Ipakita ang # Pang Kanta}}",
+   "files": "{n, plural, one {Ipakita ang # Pang File} other {Ipakita ang # Pang File}}",
+   "albums": "{n, plural, one {Ipakita ang # Pang Album} other {Ipakita ang # Pang Album}}",
+   "pictures": "{n, plural, one {Ipakita ang # Pang Larawan} other {Ipakita ang # Pang Larawan}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {Iilang kanta lang ang pinapangalanan ng iPod sa bawat pagkakataon, kaya walang pangalan ang # pang nabigong pagtugtog.} other {Iilang kanta lang ang pinapangalanan ng iPod sa bawat pagkakataon, kaya walang pangalan ang # pang nabigong pagtugtog.}}",
+   "albums": "{total, plural, =1 {Pinangalanan ng iPod ang {n} sa # album. Isang rebuild lang ang aayos dito.} one {Pinangalanan ng iPod ang unang {n} sa # album. Isang rebuild lang ang aayos sa lahat.} other {Pinangalanan ng iPod ang unang {n} sa # album. Isang rebuild lang ang aayos sa lahat.}}",
+   "some": "{total, plural, one {Pinangalanan ng iPod ang {n} sa #. Iilan lang ang pinapangalanan nito sa bawat pagkakataon. Ayusin ang mga ito at i-eject ang iPod. Pagkatapos ng pag-update nito ng aklatan, ikonekta itong muli para makita ang mga susunod.} other {Pinangalanan ng iPod ang {n} sa #. Iilan lang ang pinapangalanan nito sa bawat pagkakataon. Ayusin ang mga ito at i-eject ang iPod. Pagkatapos ng pag-update nito ng aklatan, ikonekta itong muli para makita ang mga susunod.}}",
+   "list": "{total, plural, one {Pinangangalanan ng listahan ng iPod ang {n} sa #. Kapag naayos mo na ang mga ito, ililista ng susunod na pag-update ng aklatan ang iba pa.} other {Pinangangalanan ng listahan ng iPod ang {n} sa #. Kapag naayos mo na ang mga ito, ililista ng susunod na pag-update ng aklatan ang iba pa.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Mga kantang hindi kasama sa aklatan",
+    "text": "{n, plural, =1 {Hindi mabasa ng iPod ang mga tag nito, kaya hindi ito ipinapakita sa Musika. Kinopya ito sa iPod nang walang sync.} one {Hindi mabasa ng iPod ang mga tag ng mga ito, kaya hindi ipinapakita ang mga ito sa Musika. Kinopya ang mga ito sa iPod nang walang sync.} other {Hindi mabasa ng iPod ang mga tag ng mga ito, kaya hindi ipinapakita ang mga ito sa Musika. Kinopya ang mga ito sa iPod nang walang sync.}}",
+    "advice": "Maglagay ng maayos na kopya sa lugar nito, o burahin ang file. Babasahin ulit ito ng iPod sa susunod na pag-update ng aklatan."
+   },
+   "not_played": {
+    "title": "Mga kantang hindi tumugtog",
+    "text": "{n, plural, =1 {Hindi ito matugtog ng iPod dahil sa error sa file.} one {Hindi matugtog ng iPod ang mga ito dahil sa mga error sa mga file.} other {Hindi matugtog ng iPod ang mga ito dahil sa mga error sa mga file.}}",
+    "advice": {
+     "mac": "{has, select, synced {Patugtugin ang kanta sa Music sa Mac na ito. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito sa Music at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod.} sideloaded {Maglagay ng maayos na kopya sa lugar nito, o burahin ang file.} other {Patugtugin ang isang naka-sync na kanta sa Music sa Mac na ito. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito sa Music at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod. Palitan ng maayos na kopya ang file na idinagdag nang mano-mano, o burahin ito.}}",
+     "windows": "{has, select, synced {Patugtugin ang kanta sa iTunes sa PC na ito. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito sa iTunes at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod.} sideloaded {Maglagay ng maayos na kopya sa lugar nito, o burahin ang file.} other {Patugtugin ang isang naka-sync na kanta sa iTunes sa PC na ito. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito sa iTunes at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod. Palitan ng maayos na kopya ang file na idinagdag nang mano-mano, o burahin ito.}}",
+     "linux": "{has, select, synced {Patugtugin ang kanta sa app na ginagamit mo sa pag-sync. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito roon at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod.} sideloaded {Maglagay ng maayos na kopya sa lugar nito, o burahin ang file.} other {Patugtugin ang isang naka-sync na kanta sa app na ginagamit mo sa pag-sync. Kung hindi rin ito tumutugtog doon, sira mismo ang kanta, kaya palitan ito roon at mag-sync. Kung tumutugtog ito, ipadala ang logs ng iPod. Palitan ng maayos na kopya ang file na idinagdag nang mano-mano, o burahin ito.}}"
+    }
+   },
+   "froze": {
+    "title": "Mga file na ikina-freeze ng iPod",
+    "text": "{n, plural, =1 {Nag-freeze o nag-restart ang iPod habang binabasa ang mga tag ng file na ito. Hindi na nito isinasama ang file sa aklatan hangga't hindi nagbabago ang file.} one {Nag-freeze o nag-restart ang iPod habang binabasa ang mga tag ng mga file na ito. Hindi na nito isinasama ang mga ito sa aklatan hangga't hindi nagbabago ang mga ito.} other {Nag-freeze o nag-restart ang iPod habang binabasa ang mga tag ng mga file na ito. Hindi na nito isinasama ang mga ito sa aklatan hangga't hindi nagbabago ang mga ito.}}",
+    "advice": "Maglagay ng maayos na kopya sa lugar nito, o burahin ang file."
+   },
+   "noise": {
+    "title": "Mga album na may sirang naka-sync na pabalat",
+    "text": "{n, plural, =1 {Sira ang ilan sa mga pabalat na na-sync sa iPod para sa album na ito. Nagpapakita ang iPod ng ibang maayos na kopya ng pabalat kung mayroon ito, at walang pabalat kung wala.} one {Sira ang ilan sa mga pabalat na na-sync sa iPod para sa mga album na ito. Nagpapakita ang iPod ng ibang maayos na kopya ng pabalat kung mayroon ito, at walang pabalat kung wala.} other {Sira ang ilan sa mga pabalat na na-sync sa iPod para sa mga album na ito. Nagpapakita ang iPod ng ibang maayos na kopya ng pabalat kung mayroon ito, at walang pabalat kung wala.}}",
+    "advice": "Piliin ang “Gawing Muli ang Naka-sync na Pabalat” sa iPod, saka mag-sync. Kinokopya ulit ng sync na iyon ang bawat pabalat at maaaring matagalan."
+   },
+   "cant_show": {
+    "title": "Mga pabalat na hindi maipakita ng iPod",
+    "text": "{n, plural, =1 {PNG o progressive JPEG ang larawan ng kantang ito na idinagdag nang mano-mano, at hindi iyon maipakita ng iPod.} one {PNG o progressive JPEG ang mga larawan ng mga kantang ito na idinagdag nang mano-mano, at hindi iyon maipakita ng iPod.} other {PNG o progressive JPEG ang mga larawan ng mga kantang ito na idinagdag nang mano-mano, at hindi iyon maipakita ng iPod.}}",
+    "advice": "Makagagawa ang RockWheel ng mga kopyang maipapakita ng iPod."
+   },
+   "pictures": {
+    "title": "Mga larawang hindi mabasa ng iPod",
+    "text": "{n, plural, =1 {Sira ang larawang ito ng kantang idinagdag nang mano-mano, o nasa format na hindi binabasa ng iPod.} one {Sira ang mga larawang ito ng mga kantang idinagdag nang mano-mano, o nasa format na hindi binabasa ng iPod.} other {Sira ang mga larawang ito ng mga kantang idinagdag nang mano-mano, o nasa format na hindi binabasa ng iPod.}}",
+    "advice": "Buksan ang larawan sa isang image editor at i-save itong muli bilang JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {Minsang na-unplug ang iPod nang hindi na-eject matapos itong sulatan ng computer. I-eject ito bago i-unplug, dahil maaaring masira ang file na isinusulat pa.} one {# beses na na-unplug ang iPod nang hindi na-eject matapos itong sulatan ng computer. I-eject ito bago i-unplug, dahil maaaring masira ang file na isinusulat pa.} other {# beses na na-unplug ang iPod nang hindi na-eject matapos itong sulatan ng computer. I-eject ito bago i-unplug, dahil maaaring masira ang file na isinusulat pa.}}",
+  "limits": "Ang nasa listahang ito ay ang mga napansin lang ng iPod. Tumutuloy ang MP3 lampas sa sirang bahagi, at nakikita lang ng iPod ang ibang sirang kanta kapag pinapatugtog nito ang mga iyon."
+ },
  "lastfm": {
   "send": "Ipadala sa Last.fm ang mga pinatugtog ko",
   "text": {
-   "mac": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa menu bar na nagpapakita nito.",
-   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon sa notification area na nagpapakita nito."
+   "mac": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon ang RockWheel sa menu bar.",
+   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong Last.fm account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon ang RockWheel sa notification area."
   },
   "signingIn": "Payagan ang RockWheel sa page ng Last.fm sa iyong browser, saka bumalik dito.",
   "openPage": "Buksan Ulit ang Page",
@@ -664,7 +808,7 @@ I18N.add("tl", {
   "version": "Bersyon ng app {version}",
   "line": "{version} · {system}",
   "licence": "Libreng software: puwede mo itong ibahagi at baguhin sa ilalim ng GNU General Public License, bersyon 3 o mas bago. Nasa ilalim ng GPL bersyon 2 o mas bago ang source code nito; ginawa ang app gamit ang window library ng Tauri, na nasa ilalim ng Apache License 2.0, kaya ang buong app ay nasa ilalim ng bersyon 3 o mas bago.",
-  "network": "Kapag binuksan ito, nagtatanong ito sa GitHub ng pinakabagong release ng RockWheel at ng pinakabagong bersyon ng app na ito. Ang mga file lang ng release na iyon ang dina-download nito, at isang bagong bersyon ng app kapag pinili mo ang I-update. Walang ipinapadalang anuman tungkol sa iyo, sa computer na ito o sa iyong iPod. Kapag naka-on ang “Ipadala sa Last.fm ang mga pinatugtog ko,” mapupunta sa iyong Last.fm account ang mga kantang pinatugtog ng iyong iPod.",
+  "network": "Kapag binuksan ito, nagtatanong ito sa GitHub ng pinakabagong release ng RockWheel at ng pinakabagong bersyon ng app na ito. Ang mga file lang ng release na iyon ang dina-download nito, at isang bagong bersyon ng app kapag pinili mo ang I-update. Walang ipinapadala ang RockWheel mismo tungkol sa iyo, sa computer na ito o sa iyong iPod. Kapag pinili mo ang Ipadala ang Logs, sine-save nito ang logs ng iPod bilang zip sa Downloads at nagbubukas ito ng email o GitHub issue na naglalaman ng iyong tala, ng modelo ng iPod, ng mga bersyon ng RockWheel sa iPod at ng app na ito, at ng operating system ng computer na ito. Ikaw mismo ang magpapadala nito. Kapag naka-on ang “Ipadala sa Last.fm ang mga pinatugtog ko,” mapupunta sa iyong Last.fm account ang mga kantang pinatugtog ng iyong iPod.",
   "close": "Isara"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("tl", {
   "menu_window": "Window",
   "menu_minimize": "I-minimize",
   "menu_zoom": "Zoom",
-  "menu_help": "Tulong"
+  "menu_help": "Tulong",
+  "menu_send_logs": "Ipadala ang Logs ng iPod…"
  },
  "eject": {
   "button": "I-eject ang iPod",

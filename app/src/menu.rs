@@ -3,11 +3,16 @@
 //! window's catalog (`system.menu_*`, texts.rs's MENU). The window sends
 //! them with each change of language, and the menu is built again; until
 //! then it is in English. The items are the system's own (About, Hide,
-//! Quit, Cut, Copy, Paste…), so their shortcuts and actions stay macOS's.
+//! Quit, Cut, Copy, Paste…), so their shortcuts and actions stay macOS's;
+//! Help has the app's one, Send iPod Logs…, which the window opens
+//! (main.rs on_menu_event, the "send-logs" event).
 
 use crate::texts::{text, MENU};
-use tauri::menu::{AboutMetadata, Menu, PredefinedMenuItem, Submenu, HELP_SUBMENU_ID, WINDOW_SUBMENU_ID};
+use tauri::menu::{AboutMetadata, Menu, MenuItem, PredefinedMenuItem, Submenu, HELP_SUBMENU_ID, WINDOW_SUBMENU_ID};
 use tauri::{AppHandle, Runtime};
+
+/// Help › Send iPod Logs…'s id
+pub const SEND_LOGS: &str = "send_logs";
 
 fn t(key: &str) -> String {
     let english = MENU.iter().find(|(k, _)| *k == key).map(|(_, e)| *e).unwrap_or(key);
@@ -72,7 +77,8 @@ pub fn apply<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             &PredefinedMenuItem::close_window(app, Some(&t("menu_close_window")))?,
         ],
     )?;
-    let help = Submenu::with_id_and_items(app, HELP_SUBMENU_ID, t("menu_help"), true, &[])?;
+    let send_logs = MenuItem::with_id(app, SEND_LOGS, t("menu_send_logs"), true, None::<&str>)?;
+    let help = Submenu::with_id_and_items(app, HELP_SUBMENU_ID, t("menu_help"), true, &[&send_logs])?;
     app.set_menu(Menu::with_items(app, &[&app_menu, &file, &edit, &view, &window, &help])?)?;
     Ok(())
 }

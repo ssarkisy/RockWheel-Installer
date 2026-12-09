@@ -7,6 +7,12 @@ I18N.add("ca", {
  "fromFolder": "Instal·la des d’una carpeta…",
  "footChecks": "Busca versions noves en obrir-se",
  "about": "Quant a",
+ "sendLogs": "Envia els registres…",
+ "showIn": {
+  "mac": "Mostra al Finder",
+  "windows": "Mostra a l’Explorador de fitxers",
+  "linux": "Mostra a la carpeta"
+ },
  "download": "Baixada de {mb} MB",
  "searching": "S’està buscant l’iPod…",
  "connectHead": "Connecteu l’iPod",
@@ -73,7 +79,7 @@ I18N.add("ca", {
   "install": "Es pot instal·lar RockWheel {to}. La música es queda a l’iPod, i el microprogramari original també.",
   "rockbox": "Rockbox. La seva configuració es guardaria en una carpeta anomenada .rockbox-old.",
   "update": "Actualització {from} → {to} disponible. La configuració, la biblioteca i els recomptes de reproduccions es queden tal com estan.",
-  "up_to_date": "Al dia: {version} és la versió més recent.",
+  "up_to_date": "L’iPod té la versió més recent, {version}.",
   "newer": "{version} és més recent que la darrera versió publicada, {latest}.",
   "development_build": "Una versió de desenvolupament: no se li ofereix cap versió per si sola.",
   "unknown_version": "RockWheel, però no se’n pot llegir la versió.",
@@ -478,8 +484,8 @@ I18N.add("ca", {
     "windows": "L’iTunes no sincronitza les carpetes de llistes amb aquest iPod. Porteu-les des de l’iTunes i apareixeran després de la propera sincronització."
    },
    "more": {
-    "mac": "Heu canviat les carpetes? Torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen, i res no surt d’aquest Mac.",
-    "windows": "Heu canviat les carpetes? Torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen, i res no surt d’aquest PC."
+    "mac": "Quan canvieu les carpetes, torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen.",
+    "windows": "Quan canvieu les carpetes, torneu-les a portar. A l’iPod només hi van els noms de les carpetes i quines llistes contenen."
    },
    "hint": {
     "mac": "El macOS pregunta una vegada si RockWheel pot llegir les llistes de Música.",
@@ -498,7 +504,7 @@ I18N.add("ca", {
     "mac": "Música no té carpetes de llistes, així que no s’ha escrit res: l’iPod conserva les carpetes que té. Si Música s’acaba d’obrir, espereu que es carregui la biblioteca i torneu-ho a provar.",
     "windows": "L’iTunes no té carpetes de llistes, així que no s’ha escrit res: l’iPod conserva les carpetes que té. Si l’iTunes s’acaba d’obrir, espereu que es carregui la biblioteca i torneu-ho a provar."
    },
-   "needsRockWheel": "Instal·leu RockWheel primer: les carpetes van a la seva pròpia carpeta de l’iPod.",
+   "needsRockWheel": "Instal·leu RockWheel primer, perquè les carpetes van a la seva pròpia carpeta de l’iPod.",
    "openAutomation": "Obre Privadesa i seguretat",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("ca", {
    "line": {
     "awaitingSync": "Les caràtules encara no s’han sincronitzat. Sincronitzeu l’iPod.",
     "waiting": "{n, plural, one {# caràtula encara no s’ha sincronitzat. Torneu a sincronitzar.} many {# caràtules encara no s’han sincronitzat. Torneu a sincronitzar.} other {# caràtules encara no s’han sincronitzat. Torneu a sincronitzar.}}",
-    "cantShow": "{n, plural, one {# caràtula no es pot mostrar a l’iPod. «Fes les caràtules» ho arregla.} many {# caràtules no es poden mostrar a l’iPod. «Fes les caràtules» ho arregla.} other {# caràtules no es poden mostrar a l’iPod. «Fes les caràtules» ho arregla.}}",
+    "cantShow": "{n, plural, one {# caràtula no es pot mostrar a l’iPod. Feu clic al botó de sota per fer-ne una còpia que pugui mostrar.} many {# caràtules no es poden mostrar a l’iPod. Feu clic al botó de sota per fer-ne còpies que pugui mostrar.} other {# caràtules no es poden mostrar a l’iPod. Feu clic al botó de sota per fer-ne còpies que pugui mostrar.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# cançó no té caràtula a Música. Afegiu-la a Música i després sincronitzeu.} many {# cançons no tenen caràtula a Música. Afegiu-la a Música i després sincronitzeu.} other {# cançons no tenen caràtula a Música. Afegiu-la a Música i després sincronitzeu.}}",
      "windows": "{n, plural, one {# cançó no té caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.} many {# cançons no tenen caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.} other {# cançons no tenen caràtula a l’iTunes. Afegiu-la a l’iTunes i després sincronitzeu.}}",
@@ -556,7 +562,7 @@ I18N.add("ca", {
    "making": "S’estan fent les caràtules… {done} de {total}",
    "writing": "S’estan escrivint les caràtules a l’iPod…",
    "done": "{n, plural, one {# caràtula ha anat a l’iPod.} many {# caràtules han anat a l’iPod.} other {# caràtules han anat a l’iPod.}}",
-   "leftOut": "{n, plural, one {# no hi cabia: l’iPod la fa ell mateix si pot.} many {# no hi cabien: l’iPod fa ell mateix les que pot.} other {# no hi cabien: l’iPod fa ell mateix les que pot.}}",
+   "leftOut": "{n, plural, one {# no hi cabia. L’iPod la fa ell mateix si pot.} many {# no hi cabien. L’iPod fa ell mateix les que pot.} other {# no hi cabien. L’iPod fa ell mateix les que pot.}}",
    "clashing": "{n, plural, one {# imatge s’ha deixat perquè la faci l’iPod: comença i acaba com una altra, i l’iPod les confondria.} many {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.} other {# imatges s’han deixat perquè les faci l’iPod: cadascuna comença i acaba com una altra, i l’iPod les confondria.}}",
    "undecodable": "{n, plural, one {No s’ha pogut llegir # imatge.} many {No s’han pogut llegir # imatges.} other {No s’han pogut llegir # imatges.}}",
    "eject": "Expulseu-lo i apareixeran quan hagi actualitzat la biblioteca.",
@@ -566,7 +572,7 @@ I18N.add("ca", {
    "unreadable": "No s’han pogut llegir les imatges d’aquestes cançons. No s’ha escrit res.",
    "noRoom": "No hi ha espai a l’iPod per a les caràtules. Allibereu espai i torneu-ho a provar. No s’ha escrit res.",
    "stopped": "S’ha aturat. No s’ha escrit res.",
-   "needsRockWheel": "Instal·leu RockWheel primer: les caràtules van a la seva pròpia carpeta de l’iPod.",
+   "needsRockWheel": "Instal·leu RockWheel primer, perquè les caràtules van a la seva pròpia carpeta de l’iPod.",
    "errors": {
     "older": "Actualitzeu RockWheel primer: la versió d’aquest iPod no accepta caràtules de l’ordinador. No s’ha escrit res.",
     "read": "No s’han pogut llegir les cançons de l’iPod. Torneu-lo a connectar i torneu-ho a provar. No s’ha escrit res.",
@@ -575,16 +581,154 @@ I18N.add("ca", {
     "write": "No s’han pogut escriure les caràtules a l’iPod. Torneu-lo a connectar i torneu-ho a provar."
    }
   },
+  "damaged": {
+   "title": "Fitxers malmesos",
+   "none": "L’iPod no ha detectat cap fitxer malmès.",
+   "songs": "{n, plural, one {# cançó està malmesa.} many {# cançons estan malmeses.} other {# cançons estan malmeses.}}",
+   "albums": "{n, plural, one {Les caràtules d’# àlbum estan malmeses.} many {Les caràtules de # àlbums estan malmeses.} other {Les caràtules de # àlbums estan malmeses.}}",
+   "both": "{songs, plural, one {# cançó} many {# cançons} other {# cançons}} i {albums, plural, one {les caràtules d’# àlbum} many {les caràtules de # àlbums} other {les caràtules de # àlbums}} estan malmeses.",
+   "pictures": "{n, plural, one {L’iPod no pot llegir # imatge.} many {L’iPod no pot llegir # imatges.} other {L’iPod no pot llegir # imatges.}}",
+   "review": "Revisa…",
+   "under": {
+    "mac": "El RockWheel troba els fitxers malmesos als registres que l’iPod escriu cada cop que el connecteu. La llista es queda en aquest Mac.",
+    "windows": "El RockWheel troba els fitxers malmesos als registres que l’iPod escriu cada cop que el connecteu. La llista es queda en aquest PC.",
+    "linux": "El RockWheel troba els fitxers malmesos als registres que l’iPod escriu cada cop que el connecteu. La llista es queda en aquest ordinador."
+   }
+  },
   "language": {
    "title": "Idioma",
    "automatic": "Automàtic: {language}"
   }
  },
+ "logs": {
+  "head": "Envia els registres de l’iPod",
+  "sub": "El RockWheel posa aquests fitxers de l’iPod en un sol zip a la carpeta Baixades. El zip l’envieu vosaltres, per correu electrònic o a GitHub.",
+  "what": {
+   "health": "errors, bateria, repòs i velocitats del processador",
+   "crash": "fallades i bloquejos",
+   "accessory": "missatges entre l’iPod i un cotxe, una base o un comandament",
+   "drive": "el model i les funcions del disc, sense el número de sèrie",
+   "older": "entrades anteriors de {name}"
+  },
+  "tooBig": "més d’1 MB, s’omet",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "uns {size}",
+  "hide": "Omet els noms de les cançons i els camins",
+  "named": "{n, plural, =0 {Cap línia té el nom d’una cançó, un àlbum o un fitxer.} one {# línia té el nom d’una cançó, un àlbum o un fitxer. El nom es converteix en <song 1>, <album 1> o similar.} many {# línies tenen noms de cançons, àlbums o fitxers. Els noms es converteixen en <song 1>, <album 1> i així successivament.} other {# línies tenen noms de cançons, àlbums o fitxers. Els noms es converteixen en <song 1>, <album 1> i així successivament.}}",
+  "car": "Els noms dels missatges entre l’iPod i un cotxe també s’ometen.",
+  "githubHides": "Per a GitHub, els noms de les cançons i els camins sempre s’ometen.",
+  "note": "Què ha passat? (opcional)",
+  "notePublic": "A GitHub, la vostra nota és pública. Es converteix en el títol i el text de la incidència.",
+  "placeholder": "Per exemple: l’iPod s’ha bloquejat en obrir Cover Flow.",
+  "preview": "Mostra què s’envia",
+  "legend": "Les paraules ressaltades substitueixen noms. La resta és exactament com l’ha escrit l’iPod.",
+  "legendRaw": "Això és exactament com ho ha escrit l’iPod.",
+  "ways": "Un correu només arriba a l’autor del RockWheel. Una incidència a GitHub, i els registres que conté, la pot llegir qualsevol.",
+  "cancel": "Cancel·la",
+  "github": "Obre una incidència a GitHub",
+  "email": "Crea un correu",
+  "done": "Fet",
+  "reading": "S’estan llegint els registres de l’iPod…",
+  "busy": "Espereu que el RockWheel acabi amb l’iPod i torneu-ho a provar.",
+  "readFailed": "No s’han pogut llegir els registres de l’iPod. Torneu-lo a connectar i proveu-ho de nou.",
+  "none": "Aquest iPod encara no té registres.",
+  "saveFailed": "No s’ha pogut desar el zip a la carpeta Baixades.",
+  "saved": "{hidden, select, yes {{zip} és a Baixades, sense noms de cançons ni camins.} other {{zip} és a Baixades, amb els registres exactament com els ha escrit l’iPod.}}",
+  "mail": {
+   "head": "El vostre correu està a punt",
+   "composed": {
+    "mac": "El Mail té un missatge nou per a l’autor del RockWheel, amb el zip i la vostra nota. Reviseu el missatge i feu clic a Envia al Mail.",
+    "windows": "El vostre programa de correu té un missatge nou per a l’autor del RockWheel, amb el zip i la vostra nota. Reviseu el missatge i envieu-lo."
+   },
+   "composedNote": "El vostre programa de correu té un missatge nou per a l’autor del RockWheel, amb la vostra nota. Reviseu el missatge i envieu-lo.",
+   "ifMissing": "Si el zip no és al missatge, arrossegueu-l’hi des de la carpeta Baixades.",
+   "dragIn": "Arrossegueu el zip al missatge des de la carpeta Baixades.",
+   "anyAccount": "També podeu enviar el zip des de qualsevol compte de correu a {address}.",
+   "noApp": "No s’ha obert cap programa de correu. Envieu el zip des de qualsevol compte de correu a {address}."
+  },
+  "issue": {
+   "head": "Acabeu la incidència a GitHub",
+   "opened": "Hi ha una incidència nova oberta al navegador. La vostra nota, el model de l’iPod i les dues versions ja hi són.",
+   "noBrowser": "El navegador no s’ha obert. Creeu una incidència a {address} i arrossegueu el zip al seu text.",
+   "steps": [
+    "Inicieu la sessió a GitHub si us ho demana.",
+    "Arrossegueu el zip de la carpeta Baixades al text de la incidència.",
+    "Feu clic a Create."
+   ],
+   "publicHead": "La incidència és pública.",
+   "public": "Qualsevol la pot llegir, i també els registres, així que per a GitHub els noms de les cançons i els camins sempre s’ometen."
+  }
+ },
+ "report": {
+  "head": "Fitxers malmesos a l’iPod",
+  "sub": "{since, select, none {Quan arregleu un fitxer, surt d’aquesta llista després de la següent actualització de la biblioteca de l’iPod.} other {L’iPod els ha trobat des del {since}. Quan arregleu un fitxer, surt d’aquesta llista després de la següent actualització de la biblioteca de l’iPod.}}",
+  "synced": "Sincronitzada",
+  "syncedSongs": "{n, plural, one {# cançó sincronitzada} many {# cançons sincronitzades} other {# cançons sincronitzades}}",
+  "how": "{how, select, before {s’ha aturat abans de sonar} after {s’ha aturat després de començar a sonar} other {no se n’han pogut llegir les etiquetes}}",
+  "now": "{now, select, gone {esborrada des de llavors} other {substituïda des de llavors}}",
+  "picture": "{p, select, folder {la imatge de la carpeta} other {la imatge dins la cançó}}",
+  "frozeFile": "Un fitxer {format} de {size}",
+  "songs": "{n, plural, one {# cançó} many {# cançons} other {# cançons}}",
+  "songsNamed": "{n, plural, one {# cançó amb nom} many {# cançons amb nom} other {# cançons amb nom}}",
+  "allOf": "{n, plural, one {l’única cançó de la carpeta} many {totes les # cançons de la carpeta} other {totes les # cançons de la carpeta}}",
+  "ofIts": "{n} de {total, plural, one {# cançó de la carpeta} many {les # cançons de la carpeta} other {les # cançons de la carpeta}}",
+  "more": {
+   "songs": "{n, plural, one {Mostra # cançó més} many {Mostra # cançons més} other {Mostra # cançons més}}",
+   "files": "{n, plural, one {Mostra # fitxer més} many {Mostra # fitxers més} other {Mostra # fitxers més}}",
+   "albums": "{n, plural, one {Mostra # àlbum més} many {Mostra # àlbums més} other {Mostra # àlbums més}}",
+   "pictures": "{n, plural, one {Mostra # imatge més} many {Mostra # imatges més} other {Mostra # imatges més}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {L’iPod només anomena unes quantes cançons cada vegada, així que # reproducció fallida més no té nom.} many {L’iPod només anomena unes quantes cançons cada vegada, així que # reproduccions fallides més no tenen nom.} other {L’iPod només anomena unes quantes cançons cada vegada, així que # reproduccions fallides més no tenen nom.}}",
+   "albums": "{total, plural, one {L’iPod n’ha anomenat {n} d’# àlbum. Una sola refeta ho arregla.} many {L’iPod ha anomenat els primers {n} dels # àlbums. Una sola refeta els arregla tots.} other {L’iPod ha anomenat els primers {n} dels # àlbums. Una sola refeta els arregla tots.}}",
+   "some": "{total, plural, one {L’iPod n’ha anomenat {n} d’#. N’anomena només uns quants cada vegada. Arregleu aquests i expulseu l’iPod. Després de la seva actualització de la biblioteca, torneu-lo a connectar per veure els següents.} many {L’iPod n’ha anomenat {n} dels #. N’anomena només uns quants cada vegada. Arregleu aquests i expulseu l’iPod. Després de la seva actualització de la biblioteca, torneu-lo a connectar per veure els següents.} other {L’iPod n’ha anomenat {n} dels #. N’anomena només uns quants cada vegada. Arregleu aquests i expulseu l’iPod. Després de la seva actualització de la biblioteca, torneu-lo a connectar per veure els següents.}}",
+   "list": "{total, plural, one {La llista de l’iPod n’anomena {n} d’#. Quan hàgiu arreglat aquests, la següent actualització de la biblioteca mostrarà la resta.} many {La llista de l’iPod n’anomena {n} dels #. Quan hàgiu arreglat aquests, la següent actualització de la biblioteca mostrarà la resta.} other {La llista de l’iPod n’anomena {n} dels #. Quan hàgiu arreglat aquests, la següent actualització de la biblioteca mostrarà la resta.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Cançons que han quedat fora de la biblioteca",
+    "text": "{n, plural, one {L’iPod no en pot llegir les etiquetes, així que no la mostra a Música. Es va copiar a l’iPod sense sincronitzar.} many {L’iPod no en pot llegir les etiquetes, així que no les mostra a Música. Es van copiar a l’iPod sense sincronitzar.} other {L’iPod no en pot llegir les etiquetes, així que no les mostra a Música. Es van copiar a l’iPod sense sincronitzar.}}",
+    "advice": "Poseu-hi una còpia bona al seu lloc o esborreu el fitxer. L’iPod el torna a llegir a la següent actualització de la biblioteca."
+   },
+   "not_played": {
+    "title": "Cançons que no s’han reproduït",
+    "text": "{n, plural, one {L’iPod no l’ha pogut reproduir per un error al fitxer.} many {L’iPod no les ha pogut reproduir per errors als fitxers.} other {L’iPod no les ha pogut reproduir per errors als fitxers.}}",
+    "advice": {
+     "mac": "{has, select, synced {Reproduïu la cançó a Música en aquest Mac. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la a Música i sincronitzeu. Si sona, envieu els registres de l’iPod.} sideloaded {Poseu-hi una còpia bona al seu lloc o esborreu el fitxer.} other {Reproduïu una cançó sincronitzada a Música en aquest Mac. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la a Música i sincronitzeu. Si sona, envieu els registres de l’iPod. Substituïu un fitxer afegit manualment per una còpia bona, o esborreu-lo.}}",
+     "windows": "{has, select, synced {Reproduïu la cançó a l’iTunes en aquest PC. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la a l’iTunes i sincronitzeu. Si sona, envieu els registres de l’iPod.} sideloaded {Poseu-hi una còpia bona al seu lloc o esborreu el fitxer.} other {Reproduïu una cançó sincronitzada a l’iTunes en aquest PC. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la a l’iTunes i sincronitzeu. Si sona, envieu els registres de l’iPod. Substituïu un fitxer afegit manualment per una còpia bona, o esborreu-lo.}}",
+     "linux": "{has, select, synced {Reproduïu la cançó a l’aplicació amb què sincronitzeu. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la allà i sincronitzeu. Si sona, envieu els registres de l’iPod.} sideloaded {Poseu-hi una còpia bona al seu lloc o esborreu el fitxer.} other {Reproduïu una cançó sincronitzada a l’aplicació amb què sincronitzeu. Si tampoc no sona allà, la cançó mateixa està malmesa, així que substituïu-la allà i sincronitzeu. Si sona, envieu els registres de l’iPod. Substituïu un fitxer afegit manualment per una còpia bona, o esborreu-lo.}}"
+    }
+   },
+   "froze": {
+    "title": "Fitxers en què l’iPod s’ha bloquejat",
+    "text": "{n, plural, one {L’iPod s’ha bloquejat o reiniciat mentre llegia les etiquetes d’aquest fitxer. Ara el deixa fora de la biblioteca fins que el fitxer canviï.} many {L’iPod s’ha bloquejat o reiniciat mentre llegia les etiquetes d’aquests fitxers. Ara els deixa fora de la biblioteca fins que canviïn.} other {L’iPod s’ha bloquejat o reiniciat mentre llegia les etiquetes d’aquests fitxers. Ara els deixa fora de la biblioteca fins que canviïn.}}",
+    "advice": "Poseu-hi una còpia bona al seu lloc o esborreu el fitxer."
+   },
+   "noise": {
+    "title": "Àlbums amb caràtules sincronitzades malmeses",
+    "text": "{n, plural, one {Algunes de les caràtules sincronitzades a l’iPod per a aquest àlbum estan malmeses. L’iPod mostra una altra còpia bona d’una caràtula si en té, i si no, cap caràtula.} many {Algunes de les caràtules sincronitzades a l’iPod per a aquests àlbums estan malmeses. L’iPod mostra una altra còpia bona d’una caràtula si en té, i si no, cap caràtula.} other {Algunes de les caràtules sincronitzades a l’iPod per a aquests àlbums estan malmeses. L’iPod mostra una altra còpia bona d’una caràtula si en té, i si no, cap caràtula.}}",
+    "advice": "Trieu «Refés les caràtules sincronitzades» a l’iPod i després sincronitzeu. Aquesta sincronització torna a copiar totes les caràtules i pot trigar una estona."
+   },
+   "cant_show": {
+    "title": "Caràtules que l’iPod no pot mostrar",
+    "text": "{n, plural, one {Aquesta cançó afegida manualment té la imatge en PNG o JPEG progressiu, i l’iPod no les pot mostrar.} many {Aquestes cançons afegides manualment tenen les imatges en PNG o JPEG progressiu, i l’iPod no les pot mostrar.} other {Aquestes cançons afegides manualment tenen les imatges en PNG o JPEG progressiu, i l’iPod no les pot mostrar.}}",
+    "advice": "El RockWheel pot fer còpies que l’iPod pot mostrar."
+   },
+   "pictures": {
+    "title": "Imatges que l’iPod no pot llegir",
+    "text": "{n, plural, one {Aquesta imatge d’una cançó afegida manualment està malmesa o en un format que l’iPod no llegeix.} many {Aquestes imatges de cançons afegides manualment estan malmeses o en un format que l’iPod no llegeix.} other {Aquestes imatges de cançons afegides manualment estan malmeses o en un format que l’iPod no llegeix.}}",
+    "advice": "Obriu la imatge en un editor d’imatges i torneu-la a desar com a JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {L’iPod s’ha desconnectat una vegada sense expulsar-lo després que l’ordinador hi escrivís. Expulseu-lo abans de desconnectar-lo, perquè un fitxer que encara s’està escrivint es pot malmetre.} many {L’iPod s’ha desconnectat # vegades sense expulsar-lo després que l’ordinador hi escrivís. Expulseu-lo abans de desconnectar-lo, perquè un fitxer que encara s’està escrivint es pot malmetre.} other {L’iPod s’ha desconnectat # vegades sense expulsar-lo després que l’ordinador hi escrivís. Expulseu-lo abans de desconnectar-lo, perquè un fitxer que encara s’està escrivint es pot malmetre.}}",
+  "limits": "Aquesta llista només té el que l’iPod ha detectat. Un MP3 continua sonant més enllà d’una part malmesa, i l’iPod només troba altres cançons malmeses quan les reprodueix."
+ },
  "lastfm": {
   "send": "Envia les meves reproduccions a Last.fm",
   "text": {
-   "mac": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, ho mostra una icona a la barra de menús.",
-   "windows": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, ho mostra una icona a l’àrea de notificació."
+   "mac": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, el RockWheel té una icona a la barra de menús.",
+   "windows": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de Last.fm. Mentre estigui activat, el RockWheel té una icona a l’àrea de notificació."
   },
   "signingIn": "Permeteu RockWheel a la pàgina de Last.fm al navegador i després torneu aquí.",
   "openPage": "Torna a obrir la pàgina",
@@ -664,7 +808,7 @@ I18N.add("ca", {
   "version": "Versió de l’app {version}",
   "line": "{version} · {system}",
   "licence": "Programari lliure: podeu compartir-lo i modificar-lo sota la Llicència Pública General de GNU, versió 3 o posterior. El seu codi font està sota la GPL versió 2 o posterior; l’app es compila amb la biblioteca de finestres de Tauri, que està sota la Llicència Apache 2.0, així que l’app en conjunt està sota la versió 3 o posterior.",
-  "network": "En obrir-se, pregunta a GitHub quina és la versió més recent de RockWheel i la versió més nova d’aquesta aplicació. Només baixa els fitxers d’aquesta versió, i una versió nova de l’aplicació quan trieu Actualitza. No s’envia res sobre vós, aquest ordinador o l’iPod. Amb «Envia les meves reproduccions a Last.fm» activat, les cançons que ha reproduït el vostre iPod van al vostre compte de Last.fm.",
+  "network": "En obrir-se, pregunta a GitHub quina és la versió més recent de RockWheel i la versió més nova d’aquesta aplicació. Només baixa els fitxers d’aquesta versió, i una versió nova de l’aplicació quan trieu Actualitza. El RockWheel no envia res per si mateix sobre vós, aquest ordinador o l’iPod. Quan trieu «Envia els registres», desa els registres de l’iPod en un zip a Baixades i obre un correu o una incidència a GitHub amb la vostra nota, el model de l’iPod, les versions del RockWheel de l’iPod i d’aquesta aplicació, i el sistema operatiu d’aquest ordinador. L’envieu vosaltres. Amb «Envia les meves reproduccions a Last.fm» activat, les cançons que ha reproduït el vostre iPod van al vostre compte de Last.fm.",
   "close": "Tanca"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("ca", {
   "menu_window": "Finestra",
   "menu_minimize": "Minimitza",
   "menu_zoom": "Zoom",
-  "menu_help": "Ajuda"
+  "menu_help": "Ajuda",
+  "menu_send_logs": "Envia els registres de l’iPod…"
  },
  "eject": {
   "button": "Expulsa l’iPod",

@@ -81,6 +81,14 @@ struct Known {
     settling: Option<Stamps>,
 }
 
+/// The card's last reading of that disk's volume, if it was read whole: the
+/// damaged files' report takes its pictures and its walk's songs (logs.rs)
+pub(crate) fn last_reading(app: &AppHandle, disk: &str, mount: &std::path::Path) -> Option<CoversState> {
+    let seen = app.try_state::<CoversSeen>()?;
+    let known = seen.known.lock().unwrap_or_else(|p| p.into_inner());
+    known.as_ref().filter(|k| k.disk == disk && k.mount == mount).and_then(|k| k.state.clone())
+}
+
 /// A reading under way stops at its next file or folder: an install, Make
 /// Covers, Bring Over or an eject is starting. Its last reading stays.
 pub(crate) fn stop_reading(app: &AppHandle) {

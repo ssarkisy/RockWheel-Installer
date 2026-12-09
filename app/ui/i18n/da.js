@@ -7,6 +7,12 @@ I18N.add("da", {
  "fromFolder": "Installer fra en mappe…",
  "footChecks": "Søger efter nye versioner, når den åbnes",
  "about": "Om",
+ "sendLogs": "Send logfiler…",
+ "showIn": {
+  "mac": "Vis i Finder",
+  "windows": "Vis i Stifinder",
+  "linux": "Vis i mappen"
+ },
  "download": "Hentning på {mb} MB",
  "searching": "Leder efter din iPod…",
  "connectHead": "Tilslut din iPod",
@@ -73,7 +79,7 @@ I18N.add("da", {
   "install": "RockWheel {to} kan installeres. Din musik bliver på iPod'en. Det gør den originale firmware også.",
   "rockbox": "Rockbox. Dens indstillinger ville blive gemt i en mappe ved navn .rockbox-old.",
   "update": "Opdatering {from} → {to} tilgængelig. Dine indstillinger, dit bibliotek og dine afspilningstal forbliver, som de er.",
-  "up_to_date": "Opdateret: {version} er den nyeste version.",
+  "up_to_date": "iPod'en har den nyeste version, {version}.",
   "newer": "{version} er nyere end den nyeste udgivne version, {latest}.",
   "development_build": "En udviklerversion: der tilbydes ingen version til den af sig selv.",
   "unknown_version": "RockWheel, men dens version kan ikke læses.",
@@ -478,8 +484,8 @@ I18N.add("da", {
     "windows": "iTunes synkroniserer ikke playlistemapper til denne iPod. Hent dem over fra iTunes, så vises de efter din næste synkronisering."
    },
    "more": {
-    "mac": "Har du ændret dine mapper? Hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en, og intet forlader denne Mac.",
-    "windows": "Har du ændret dine mapper? Hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en, og intet forlader denne pc."
+    "mac": "Når du ændrer dine mapper, så hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en.",
+    "windows": "Når du ændrer dine mapper, så hent dem over igen. Kun mappernes navne og hvilke playlister der er i dem, kommer på iPod'en."
    },
    "hint": {
     "mac": "macOS spørger én gang, om RockWheel må læse dine playlister i Musik.",
@@ -498,7 +504,7 @@ I18N.add("da", {
     "mac": "Musik har ingen playlistemapper, så intet blev skrevet: iPod'en beholder de mapper, den har. Hvis Musik lige er åbnet, så vent til dit bibliotek er indlæst, og prøv igen.",
     "windows": "iTunes har ingen playlistemapper, så intet blev skrevet: iPod'en beholder de mapper, den har. Hvis iTunes lige er åbnet, så vent til dit bibliotek er indlæst, og prøv igen."
    },
-   "needsRockWheel": "Installer RockWheel først: mapperne lægges i dens egen mappe på iPod'en.",
+   "needsRockWheel": "Installer RockWheel først, for mapperne lægges i dens egen mappe på iPod'en.",
    "openAutomation": "Åbn Anonymitet og sikkerhed",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("da", {
    "line": {
     "awaitingSync": "Covere er ikke synkroniseret endnu. Synkroniser din iPod.",
     "waiting": "{n, plural, one {# cover er ikke synkroniseret endnu. Synkroniser igen.} other {# covere er ikke synkroniseret endnu. Synkroniser igen.}}",
-    "cantShow": "{n, plural, one {# cover kan ikke vises på iPod'en. \"Lav covere\" retter det.} other {# covere kan ikke vises på iPod'en. \"Lav covere\" retter dem.}}",
+    "cantShow": "{n, plural, one {# cover kan ikke vises på iPod'en. Klik på knappen nedenfor for at lave en kopi, den kan vise.} other {# covere kan ikke vises på iPod'en. Klik på knappen nedenfor for at lave kopier, den kan vise.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# sang har intet cover i Musik. Tilføj det i Musik, og synkroniser så.} other {# sange har intet cover i Musik. Tilføj det i Musik, og synkroniser så.}}",
      "windows": "{n, plural, one {# sang har intet cover i iTunes. Tilføj det i iTunes, og synkroniser så.} other {# sange har intet cover i iTunes. Tilføj det i iTunes, og synkroniser så.}}",
@@ -556,7 +562,7 @@ I18N.add("da", {
    "making": "Laver covere… {done} af {total}",
    "writing": "Skriver coverne til iPod'en…",
    "done": "{n, plural, one {# cover kom over på iPod'en.} other {# covere kom over på iPod'en.}}",
-   "leftOut": "{n, plural, one {# var der ikke plads til: iPod'en laver det selv, hvis den kan.} other {# var der ikke plads til: iPod'en laver selv dem, den kan.}}",
+   "leftOut": "{n, plural, one {# var der ikke plads til. iPod'en laver det selv, hvis den kan.} other {# var der ikke plads til. iPod'en laver selv dem, den kan.}}",
    "clashing": "{n, plural, one {# billede er overladt til iPod'en: det begynder og slutter som et andet, og iPod'en ville forveksle dem.} other {# billeder er overladt til iPod'en: hvert begynder og slutter som et andet, og iPod'en ville forveksle dem.}}",
    "undecodable": "{n, plural, one {# billede kunne ikke læses.} other {# billeder kunne ikke læses.}}",
    "eject": "Skub den ud, så vises de, når den har opdateret sit bibliotek.",
@@ -566,7 +572,7 @@ I18N.add("da", {
    "unreadable": "Billederne i disse sange kunne ikke læses. Intet blev skrevet.",
    "noRoom": "Der er ikke plads på iPod'en til coverne. Frigør noget plads, og prøv igen. Intet blev skrevet.",
    "stopped": "Stoppet. Intet blev skrevet.",
-   "needsRockWheel": "Installer RockWheel først: coverne lægges i dens egen mappe på iPod'en.",
+   "needsRockWheel": "Installer RockWheel først, for coverne lægges i dens egen mappe på iPod'en.",
    "errors": {
     "older": "Opdater RockWheel først: versionen på denne iPod tager ikke covere fra computeren. Intet blev skrevet.",
     "read": "Sangene på iPod'en kunne ikke læses. Tilslut den igen, og prøv igen. Intet blev skrevet.",
@@ -575,16 +581,154 @@ I18N.add("da", {
     "write": "Coverne kunne ikke skrives til iPod'en. Tilslut den igen, og prøv igen."
    }
   },
+  "damaged": {
+   "title": "Beskadigede filer",
+   "none": "iPod'en har ikke bemærket nogen beskadigede filer.",
+   "songs": "{n, plural, one {# sang er beskadiget.} other {# sange er beskadigede.}}",
+   "albums": "{n, plural, one {Coverne til # album er beskadigede.} other {Coverne til # albums er beskadigede.}}",
+   "both": "{songs, plural, one {# sang} other {# sange}} og {albums, plural, one {coverne til # album} other {coverne til # albums}} er beskadigede.",
+   "pictures": "{n, plural, one {iPod'en kan ikke læse # billede.} other {iPod'en kan ikke læse # billeder.}}",
+   "review": "Gennemse…",
+   "under": {
+    "mac": "RockWheel finder beskadigede filer i de logfiler, iPod'en skriver, hver gang du tilslutter den. Listen bliver på denne Mac.",
+    "windows": "RockWheel finder beskadigede filer i de logfiler, iPod'en skriver, hver gang du tilslutter den. Listen bliver på denne pc.",
+    "linux": "RockWheel finder beskadigede filer i de logfiler, iPod'en skriver, hver gang du tilslutter den. Listen bliver på denne computer."
+   }
+  },
   "language": {
    "title": "Sprog",
    "automatic": "Automatisk: {language}"
   }
  },
+ "logs": {
+  "head": "Send iPod'ens logfiler",
+  "sub": "RockWheel lægger disse filer fra iPod'en i én zip i mappen Overførsler. Zip-filen sender du selv, med e-mail eller på GitHub.",
+  "what": {
+   "health": "fejl, batteri, dvale og processorhastigheder",
+   "crash": "nedbrud og frysninger",
+   "accessory": "beskeder mellem iPod'en og en bil, dock eller fjernbetjening",
+   "drive": "diskens model og funktioner, uden serienummer",
+   "older": "tidligere linjer i {name}"
+  },
+  "tooBig": "over 1 MB, udeladt",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "ca. {size}",
+  "hide": "Udelad sangnavne og stier",
+  "named": "{n, plural, =0 {Ingen linje har navnet på en sang, et album eller en fil.} one {# linje har navnet på en sang, et album eller en fil. Navnet bliver til <song 1>, <album 1> eller lignende.} other {# linjer har navne på sange, albums eller filer. Navnene bliver til <song 1>, <album 1> og så videre.}}",
+  "car": "Navne i beskederne mellem iPod'en og en bil udelades også.",
+  "githubHides": "For GitHub udelades sangnavne og stier altid.",
+  "note": "Hvad skete der? (valgfrit)",
+  "notePublic": "På GitHub er din note offentlig. Den bliver sagens titel og tekst.",
+  "placeholder": "For eksempel: iPod'en frøs, da jeg åbnede Cover Flow.",
+  "preview": "Vis, hvad der sendes",
+  "legend": "Fremhævede ord står i stedet for navne. Resten er præcis, som iPod'en skrev det.",
+  "legendRaw": "Dette er præcis, som iPod'en skrev det.",
+  "ways": "En e-mail går kun til RockWheels udvikler. En sag på GitHub og logfilerne i den kan alle læse.",
+  "cancel": "Annuller",
+  "github": "Åbn sag på GitHub",
+  "email": "Opret e-mail",
+  "done": "Færdig",
+  "reading": "Læser logfilerne på iPod'en…",
+  "busy": "Vent, til RockWheel er færdig med iPod'en, og prøv så igen.",
+  "readFailed": "Logfilerne kunne ikke læses fra iPod'en. Tilslut den igen, og prøv så igen.",
+  "none": "Denne iPod har ingen logfiler endnu.",
+  "saveFailed": "Zip-filen kunne ikke gemmes i mappen Overførsler.",
+  "saved": "{hidden, select, yes {{zip} ligger i Overførsler, uden sangnavne og stier.} other {{zip} ligger i Overførsler, med logfilerne præcis, som iPod'en skrev dem.}}",
+  "mail": {
+   "head": "Din e-mail er klar",
+   "composed": {
+    "mac": "Mail har en ny besked til RockWheels udvikler, med zip-filen og din note. Tjek beskeden, og klik så på Send i Mail.",
+    "windows": "Dit mailprogram har en ny besked til RockWheels udvikler, med zip-filen og din note. Tjek beskeden, og send den så."
+   },
+   "composedNote": "Dit mailprogram har en ny besked til RockWheels udvikler, med din note. Tjek beskeden, og send den så.",
+   "ifMissing": "Hvis zip-filen ikke er i beskeden, så træk den ind fra mappen Overførsler.",
+   "dragIn": "Træk zip-filen ind i beskeden fra mappen Overførsler.",
+   "anyAccount": "Du kan også sende zip-filen fra en hvilken som helst e-mailkonto til {address}.",
+   "noApp": "Intet mailprogram blev åbnet. Send zip-filen fra en hvilken som helst e-mailkonto til {address}."
+  },
+  "issue": {
+   "head": "Gør sagen færdig på GitHub",
+   "opened": "En ny sag er åben i din browser. Din note, iPod'ens model og begge versioner er allerede udfyldt.",
+   "noBrowser": "Browseren blev ikke åbnet. Opret en sag på {address}, og træk så zip-filen ind i dens tekst.",
+   "steps": [
+    "Log ind på GitHub, hvis det beder om det.",
+    "Træk zip-filen fra mappen Overførsler ind i sagens tekst.",
+    "Klik på Create."
+   ],
+   "publicHead": "Sagen er offentlig.",
+   "public": "Alle kan læse den og logfilerne, så sangnavne og stier udelades altid for GitHub."
+  }
+ },
+ "report": {
+  "head": "Beskadigede filer på iPod'en",
+  "sub": "{since, select, none {Når du retter en fil, forsvinder den fra listen efter iPod'ens næste opdatering af biblioteket.} other {Fundet af iPod'en siden {since}. Når du retter en fil, forsvinder den fra listen efter iPod'ens næste opdatering af biblioteket.}}",
+  "synced": "Synkroniseret",
+  "syncedSongs": "{n, plural, one {# synkroniseret sang} other {# synkroniserede sange}}",
+  "how": "{how, select, before {stoppede før der kom lyd} after {stoppede efter at den begyndte at spille} other {dens tags kunne ikke læses}}",
+  "now": "{now, select, gone {slettet siden} other {erstattet siden}}",
+  "picture": "{p, select, folder {mappens billede} other {billedet i sangen}}",
+  "frozeFile": "En {format}-fil på {size}",
+  "songs": "{n, plural, one {# sang} other {# sange}}",
+  "songsNamed": "{n, plural, one {# sang navngivet} other {# sange navngivet}}",
+  "allOf": "{n, plural, one {dens eneste sang} other {alle # sange}}",
+  "ofIts": "{n} af dens {total, plural, one {# sang} other {# sange}}",
+  "more": {
+   "songs": "{n, plural, one {Vis # sang mere} other {Vis # sange mere}}",
+   "files": "{n, plural, one {Vis # fil mere} other {Vis # filer mere}}",
+   "albums": "{n, plural, one {Vis # album mere} other {Vis # albums mere}}",
+   "pictures": "{n, plural, one {Vis # billede mere} other {Vis # billeder mere}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod'en navngiver kun nogle få sange ad gangen, så # mislykket afspilning mere har intet navn.} other {iPod'en navngiver kun nogle få sange ad gangen, så # mislykkede afspilninger mere har intet navn.}}",
+   "albums": "{total, plural, one {iPod'en navngav {n} af # album. Én genopbygning retter det.} other {iPod'en navngav de første {n} af de # albums. Én genopbygning retter dem alle.}}",
+   "some": "{total, plural, one {iPod'en navngav {n} af #. Den navngiver kun nogle få ad gangen. Ret dem, og skub iPod'en ud. Tilslut den igen efter dens opdatering af biblioteket for at se de næste.} other {iPod'en navngav {n} af de #. Den navngiver kun nogle få ad gangen. Ret dem, og skub iPod'en ud. Tilslut den igen efter dens opdatering af biblioteket for at se de næste.}}",
+   "list": "{total, plural, one {iPod'ens liste navngiver {n} af #. Når du har rettet dem, viser næste opdatering af biblioteket resten.} other {iPod'ens liste navngiver {n} af de #. Når du har rettet dem, viser næste opdatering af biblioteket resten.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Sange, der holdes uden for biblioteket",
+    "text": "{n, plural, one {iPod'en kan ikke læse dens tags og viser den derfor ikke i Musik. Den blev kopieret til iPod'en uden synkronisering.} other {iPod'en kan ikke læse deres tags og viser dem derfor ikke i Musik. De blev kopieret til iPod'en uden synkronisering.}}",
+    "advice": "Læg en hel kopi i stedet, eller slet filen. iPod'en læser den igen ved næste opdatering af biblioteket."
+   },
+   "not_played": {
+    "title": "Sange, der ikke spillede",
+    "text": "{n, plural, one {iPod'en kunne ikke afspille den på grund af en fejl i filen.} other {iPod'en kunne ikke afspille dem på grund af fejl i filerne.}}",
+    "advice": {
+     "mac": "{has, select, synced {Afspil sangen i Musik på denne Mac. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den i Musik og synkroniser. Hvis den spiller, så send iPod'ens logfiler.} sideloaded {Læg en hel kopi i stedet, eller slet filen.} other {Afspil en synkroniseret sang i Musik på denne Mac. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den i Musik og synkroniser. Hvis den spiller, så send iPod'ens logfiler. Erstat en manuelt tilføjet fil med en hel kopi, eller slet den.}}",
+     "windows": "{has, select, synced {Afspil sangen i iTunes på denne pc. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den i iTunes og synkroniser. Hvis den spiller, så send iPod'ens logfiler.} sideloaded {Læg en hel kopi i stedet, eller slet filen.} other {Afspil en synkroniseret sang i iTunes på denne pc. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den i iTunes og synkroniser. Hvis den spiller, så send iPod'ens logfiler. Erstat en manuelt tilføjet fil med en hel kopi, eller slet den.}}",
+     "linux": "{has, select, synced {Afspil sangen i den app, du synkroniserer med. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den der og synkroniser. Hvis den spiller, så send iPod'ens logfiler.} sideloaded {Læg en hel kopi i stedet, eller slet filen.} other {Afspil en synkroniseret sang i den app, du synkroniserer med. Hvis den heller ikke spiller der, er selve sangen beskadiget, så erstat den der og synkroniser. Hvis den spiller, så send iPod'ens logfiler. Erstat en manuelt tilføjet fil med en hel kopi, eller slet den.}}"
+    }
+   },
+   "froze": {
+    "title": "Filer, iPod'en frøs på",
+    "text": "{n, plural, one {iPod'en frøs eller genstartede, mens den læste filens tags. Nu holder den filen uden for biblioteket, indtil filen ændres.} other {iPod'en frøs eller genstartede, mens den læste filernes tags. Nu holder den dem uden for biblioteket, indtil de ændres.}}",
+    "advice": "Læg en hel kopi i stedet, eller slet filen."
+   },
+   "noise": {
+    "title": "Albums med beskadigede synkroniserede covere",
+    "text": "{n, plural, one {Nogle af de covere, der er synkroniseret til iPod'en for dette album, er beskadigede. iPod'en viser en anden hel kopi af et cover, hvis den har en, og ellers intet cover.} other {Nogle af de covere, der er synkroniseret til iPod'en for disse albums, er beskadigede. iPod'en viser en anden hel kopi af et cover, hvis den har en, og ellers intet cover.}}",
+    "advice": "Vælg \"Genopbyg synkroniserede covere\" på iPod'en, og synkroniser så. Den synkronisering kopierer hvert cover igen og kan tage et stykke tid."
+   },
+   "cant_show": {
+    "title": "Covere, iPod'en ikke kan vise",
+    "text": "{n, plural, one {Denne manuelt tilføjede sang har sit billede som PNG eller progressiv JPEG, og dem kan iPod'en ikke vise.} other {Disse manuelt tilføjede sange har deres billeder som PNG eller progressiv JPEG, og dem kan iPod'en ikke vise.}}",
+    "advice": "RockWheel kan lave kopier, som iPod'en kan vise."
+   },
+   "pictures": {
+    "title": "Billeder, iPod'en ikke kan læse",
+    "text": "{n, plural, one {Dette billede til en manuelt tilføjet sang er beskadiget eller i et format, iPod'en ikke læser.} other {Disse billeder til manuelt tilføjede sange er beskadigede eller i et format, iPod'en ikke læser.}}",
+    "advice": "Åbn billedet i et billedredigeringsprogram, og gem det igen som JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {iPod'en blev frakoblet én gang uden at blive skubbet ud, efter at computeren havde skrevet til den. Skub den ud, før du frakobler den, for en fil, der stadig skrives, kan blive beskadiget.} other {iPod'en blev frakoblet # gange uden at blive skubbet ud, efter at computeren havde skrevet til den. Skub den ud, før du frakobler den, for en fil, der stadig skrives, kan blive beskadiget.}}",
+  "limits": "Denne liste har kun det, iPod'en har bemærket. En MP3 spiller videre forbi et beskadiget sted, og andre beskadigede sange finder iPod'en først, når den afspiller dem."
+ },
  "lastfm": {
   "send": "Send mine afspilninger til Last.fm",
   "text": {
-   "mac": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser et symbol i menulinjen det.",
-   "windows": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser et ikon i meddelelsesområdet det."
+   "mac": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser RockWheel et symbol i menulinjen.",
+   "windows": "Når du tilslutter en iPod med RockWheel, går de sange, den har spillet, til din Last.fm-konto. Mens det er slået til, viser RockWheel et ikon i meddelelsesområdet."
   },
   "signingIn": "Tillad RockWheel på Last.fm’s side i din browser, og kom så tilbage hertil.",
   "openPage": "Åbn siden igen",
@@ -664,7 +808,7 @@ I18N.add("da", {
   "version": "Appversion {version}",
   "line": "{version} · {system}",
   "licence": "Fri software: du må dele og ændre den under GNU General Public License, version 3 eller senere. Dens kildekode er under GPL version 2 eller senere; appen er bygget med Tauris vinduesbibliotek, som er under Apache License 2.0, så appen som helhed er under version 3 eller senere.",
-  "network": "Når den åbnes, spørger den GitHub om den nyeste RockWheel-version og om den nyeste version af denne app. Den henter kun den versions filer og en ny version af appen, når du vælger Opdater. Intet om dig, denne computer eller din iPod bliver sendt. Med “Send mine afspilninger til Last.fm” slået til går de sange, din iPod har spillet, til din Last.fm-konto.",
+  "network": "Når den åbnes, spørger den GitHub om den nyeste RockWheel-version og om den nyeste version af denne app. Den henter kun den versions filer og en ny version af appen, når du vælger Opdater. RockWheel sender ikke selv noget om dig, denne computer eller din iPod. Når du vælger \"Send logfiler\", gemmer den iPod'ens logfiler som en zip i Overførsler og åbner en e-mail eller en sag på GitHub med din note, iPod'ens model, versionerne af RockWheel på iPod'en og af denne app og denne computers styresystem. Du sender det selv. Med “Send mine afspilninger til Last.fm” slået til går de sange, din iPod har spillet, til din Last.fm-konto.",
   "close": "Luk"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("da", {
   "menu_window": "Vindue",
   "menu_minimize": "Minimer",
   "menu_zoom": "Zoom",
-  "menu_help": "Hjælp"
+  "menu_help": "Hjælp",
+  "menu_send_logs": "Send iPod-logfiler…"
  },
  "eject": {
   "button": "Skub iPod ud",

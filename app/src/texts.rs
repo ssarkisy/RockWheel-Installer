@@ -45,6 +45,7 @@ pub const MENU: &[(&str, &str)] = &[
     ("menu_minimize", "Minimise"),
     ("menu_zoom", "Zoom"),
     ("menu_help", "Help"),
+    ("menu_send_logs", "Send iPod Logs…"),
 ];
 
 /// A text by its key, or `default` (English)

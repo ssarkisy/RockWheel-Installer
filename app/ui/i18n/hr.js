@@ -7,6 +7,12 @@ I18N.add("hr", {
  "fromFolder": "Instaliraj iz mape…",
  "footChecks": "Pri otvaranju traži nove verzije",
  "about": "O aplikaciji",
+ "sendLogs": "Pošalji zapisnike…",
+ "showIn": {
+  "mac": "Prikaži u Finderu",
+  "windows": "Prikaži u Eksploreru za datoteke",
+  "linux": "Prikaži u mapi"
+ },
  "download": "Preuzimanje {mb} MB",
  "searching": "Traženje iPoda…",
  "connectHead": "Spojite svoj iPod",
@@ -73,7 +79,7 @@ I18N.add("hr", {
   "install": "RockWheel {to} može se instalirati. Vaša glazba ostaje na iPodu, a ostaje i izvorni firmver.",
   "rockbox": "Rockbox. Njegove postavke bile bi sačuvane u mapi naziva .rockbox-old.",
   "update": "Dostupno je ažuriranje {from} → {to}. Vaše postavke, knjižnica i brojevi reprodukcija ostaju kakvi jesu.",
-  "up_to_date": "Ažurno: {version} je najnovije izdanje.",
+  "up_to_date": "iPod ima najnovije izdanje, {version}.",
   "newer": "{version} je novija od najnovijeg izdanja, {latest}.",
   "development_build": "Razvojna verzija: sama po sebi ne dobiva ponudu nijednog izdanja.",
   "unknown_version": "RockWheel, ali njegova se verzija ne može pročitati.",
@@ -478,8 +484,8 @@ I18N.add("hr", {
     "windows": "iTunes ne sinkronizira mape playlista na ovaj iPod. Prenesite ih iz iTunesa i pojavit će se nakon sljedeće sinkronizacije."
    },
    "more": {
-    "mac": "Promijenili ste mape? Ponovno ih prenesite. Na iPod idu samo nazivi mapa i koje su playliste u njima, a ništa ne napušta ovaj Mac.",
-    "windows": "Promijenili ste mape? Ponovno ih prenesite. Na iPod idu samo nazivi mapa i koje su playliste u njima, a ništa ne napušta ovo računalo."
+    "mac": "Kad promijenite mape, ponovno ih prenesite. Na iPod idu samo nazivi mapa i koje su playliste u njima.",
+    "windows": "Kad promijenite mape, ponovno ih prenesite. Na iPod idu samo nazivi mapa i koje su playliste u njima."
    },
    "hint": {
     "mac": "macOS jednom pita smije li RockWheel čitati vaše playliste u Glazbi.",
@@ -498,7 +504,7 @@ I18N.add("hr", {
     "mac": "Glazba nema mapa playlista, pa ništa nije zapisano: iPod zadržava mape koje ima. Ako se Glazba upravo otvorila, pričekajte da se knjižnica učita i pokušajte ponovno.",
     "windows": "iTunes nema mapa playlista, pa ništa nije zapisano: iPod zadržava mape koje ima. Ako se iTunes upravo otvorio, pričekajte da se knjižnica učita i pokušajte ponovno."
    },
-   "needsRockWheel": "Najprije instalirajte RockWheel: mape idu u njegovu vlastitu mapu na iPodu.",
+   "needsRockWheel": "Najprije instalirajte RockWheel, jer mape idu u njegovu vlastitu mapu na iPodu.",
    "openAutomation": "Otvori Postavke",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("hr", {
    "line": {
     "awaitingSync": "Omoti još nisu sinkronizirani. Sinkronizirajte iPod.",
     "waiting": "{n, plural, one {# omot još nije sinkroniziran. Sinkronizirajte ponovno.} few {# omota još nisu sinkronizirana. Sinkronizirajte ponovno.} other {# omota još nije sinkronizirano. Sinkronizirajte ponovno.}}",
-    "cantShow": "{n, plural, one {# omot ne može se prikazati na iPodu. „Izradi omote” to popravlja.} few {# omota ne mogu se prikazati na iPodu. „Izradi omote” to popravlja.} other {# omota ne može se prikazati na iPodu. „Izradi omote” to popravlja.}}",
+    "cantShow": "{n, plural, =1 {1 omot ne može se prikazati na iPodu. Kliknite gumb ispod da izradite kopiju koju može prikazati.} one {# omot ne može se prikazati na iPodu. Kliknite gumb ispod da izradite kopije koje može prikazati.} few {# omota ne mogu se prikazati na iPodu. Kliknite gumb ispod da izradite kopije koje može prikazati.} other {# omota ne može se prikazati na iPodu. Kliknite gumb ispod da izradite kopije koje može prikazati.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# pjesma nema omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.} few {# pjesme nemaju omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.} other {# pjesama nema omot u Glazbi. Dodajte ga u Glazbi pa sinkronizirajte.}}",
      "windows": "{n, plural, one {# pjesma nema omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.} few {# pjesme nemaju omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.} other {# pjesama nema omot u iTunesu. Dodajte ga u iTunesu pa sinkronizirajte.}}",
@@ -556,7 +562,7 @@ I18N.add("hr", {
    "making": "Izrada omota… {done} od {total}",
    "writing": "Zapisivanje omota na iPod…",
    "done": "{n, plural, one {# omot otišao je na iPod.} few {# omota otišla su na iPod.} other {# omota otišlo je na iPod.}}",
-   "leftOut": "{n, plural, one {# nije stao: iPod ga izrađuje sam ako može.} few {# nisu stala: iPod sam izrađuje one koje može.} other {# nije stalo: iPod sam izrađuje one koje može.}}",
+   "leftOut": "{n, plural, one {# nije stao. iPod ga izrađuje sam ako može.} few {# nisu stala. iPod sam izrađuje one koje može.} other {# nije stalo. iPod sam izrađuje one koje može.}}",
    "clashing": "{n, plural, one {# slika ostavljena je iPodu: počinje i završava kao druga, a iPod bi ih zamijenio.} few {# slike ostavljene su iPodu: svaka počinje i završava kao neka druga, a iPod bi ih zamijenio.} other {# slika ostavljeno je iPodu: svaka počinje i završava kao neka druga, a iPod bi ih zamijenio.}}",
    "undecodable": "{n, plural, one {# slika nije se mogla pročitati.} few {# slike nisu se mogle pročitati.} other {# slika nije se moglo pročitati.}}",
    "eject": "Izbacite ga i pojavit će se kad ažurira svoju biblioteku.",
@@ -566,7 +572,7 @@ I18N.add("hr", {
    "unreadable": "Slike ovih pjesama nisu se mogle pročitati. Ništa nije zapisano.",
    "noRoom": "Na iPodu nema mjesta za omote. Oslobodite prostor pa pokušajte ponovno. Ništa nije zapisano.",
    "stopped": "Zaustavljeno. Ništa nije zapisano.",
-   "needsRockWheel": "Najprije instalirajte RockWheel: omoti idu u njegovu vlastitu mapu na iPodu.",
+   "needsRockWheel": "Najprije instalirajte RockWheel, jer omoti idu u njegovu vlastitu mapu na iPodu.",
    "errors": {
     "older": "Najprije ažurirajte RockWheel: verzija na ovom iPodu ne prima omote s računala. Ništa nije zapisano.",
     "read": "Pjesme na iPodu nisu se mogle pročitati. Ponovno ga spojite pa pokušajte ponovno. Ništa nije zapisano.",
@@ -575,16 +581,154 @@ I18N.add("hr", {
     "write": "Omoti se nisu mogli zapisati na iPod. Ponovno ga spojite pa pokušajte ponovno."
    }
   },
+  "damaged": {
+   "title": "Oštećene datoteke",
+   "none": "iPod nije primijetio nijednu oštećenu datoteku.",
+   "songs": "{n, plural, one {# pjesma je oštećena.} few {# pjesme su oštećene.} other {# pjesama je oštećeno.}}",
+   "albums": "{n, plural, one {Omoti # albuma su oštećeni.} few {Omoti # albuma su oštećeni.} other {Omoti # albuma su oštećeni.}}",
+   "both": "{songs, plural, one {# pjesma} few {# pjesme} other {# pjesama}} i {albums, plural, one {omoti # albuma} few {omoti # albuma} other {omoti # albuma}} su oštećeni.",
+   "pictures": "{n, plural, one {iPod ne može pročitati # sliku.} few {iPod ne može pročitati # slike.} other {iPod ne može pročitati # slika.}}",
+   "review": "Pregledaj…",
+   "under": {
+    "mac": "RockWheel pronalazi oštećene datoteke u zapisnicima koje iPod piše svaki put kad ga spojite. Popis ostaje na ovom Macu.",
+    "windows": "RockWheel pronalazi oštećene datoteke u zapisnicima koje iPod piše svaki put kad ga spojite. Popis ostaje na ovom računalu.",
+    "linux": "RockWheel pronalazi oštećene datoteke u zapisnicima koje iPod piše svaki put kad ga spojite. Popis ostaje na ovom računalu."
+   }
+  },
   "language": {
    "title": "Jezik",
    "automatic": "Automatski: {language}"
   }
  },
+ "logs": {
+  "head": "Pošalji zapisnike iPoda",
+  "sub": "RockWheel stavlja ove datoteke s iPoda u jedan zip u mapi Preuzimanja. Zip šaljete sami, e-poštom ili na GitHubu.",
+  "what": {
+   "health": "pogreške, baterija, spavanje i brzine procesora",
+   "crash": "rušenja i smrzavanja",
+   "accessory": "poruke između iPoda i automobila, priključne stanice ili daljinskog upravljača",
+   "drive": "model i značajke diska, bez serijskog broja",
+   "older": "stariji unosi iz {name}"
+  },
+  "tooBig": "više od 1 MB, izostavljeno",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "oko {size}",
+  "hide": "Izostavi nazive pjesama i putanje",
+  "named": "{n, plural, =0 {Nijedan redak nema naziv pjesme, albuma ili datoteke.} =1 {1 redak ima naziv pjesme, albuma ili datoteke. Umjesto njega bit će <song 1>, <album 1> ili slično.} one {# redak ima nazive pjesama, albuma ili datoteka. Umjesto njih bit će <song 1>, <album 1> i tako dalje.} few {# retka imaju nazive pjesama, albuma ili datoteka. Umjesto njih bit će <song 1>, <album 1> i tako dalje.} other {# redaka ima nazive pjesama, albuma ili datoteka. Umjesto njih bit će <song 1>, <album 1> i tako dalje.}}",
+  "car": "Nazivi u porukama između iPoda i automobila također se izostavljaju.",
+  "githubHides": "Za GitHub nazivi pjesama i putanje uvijek se izostavljaju.",
+  "note": "Što se dogodilo? (neobavezno)",
+  "notePublic": "Na GitHubu je vaša bilješka javna. Postaje naslov i tekst issuea.",
+  "placeholder": "Na primjer: iPod se smrznuo nakon otvaranja Cover Flowa.",
+  "preview": "Prikaži što se šalje",
+  "legend": "Istaknute riječi stoje umjesto naziva. Ostalo je točno onako kako ga je iPod zapisao.",
+  "legendRaw": "Ovo je točno onako kako ga je iPod zapisao.",
+  "ways": "E-pošta ide samo autoru RockWheela. Issue na GitHubu i zapisnike u njemu može pročitati svatko.",
+  "cancel": "Odustani",
+  "github": "Otvori issue na GitHubu",
+  "email": "Izradi e-poruku",
+  "done": "Gotovo",
+  "reading": "Čitanje zapisnika na iPodu…",
+  "busy": "Pričekajte da RockWheel završi s iPodom, zatim pokušajte ponovno.",
+  "readFailed": "Zapisnici se nisu mogli pročitati s iPoda. Ponovno ga spojite, zatim pokušajte opet.",
+  "none": "Ovaj iPod još nema zapisnika.",
+  "saveFailed": "Zip se nije mogao spremiti u mapu Preuzimanja.",
+  "saved": "{hidden, select, yes {{zip} je u Preuzimanjima, bez naziva pjesama i putanja.} other {{zip} je u Preuzimanjima, sa zapisnicima točno onakvima kako ih je iPod zapisao.}}",
+  "mail": {
+   "head": "Vaša e-poruka je spremna",
+   "composed": {
+    "mac": "Mail ima novu poruku za autora RockWheela, sa zipom i vašom bilješkom. Provjerite poruku, zatim kliknite Pošalji u Mailu.",
+    "windows": "Vaš program za e-poštu ima novu poruku za autora RockWheela, sa zipom i vašom bilješkom. Provjerite poruku, zatim je pošaljite."
+   },
+   "composedNote": "Vaš program za e-poštu ima novu poruku za autora RockWheela, s vašom bilješkom. Provjerite poruku, zatim je pošaljite.",
+   "ifMissing": "Ako zip nije u poruci, povucite ga u nju iz mape Preuzimanja.",
+   "dragIn": "Povucite zip u poruku iz mape Preuzimanja.",
+   "anyAccount": "Zip možete poslati i s bilo kojeg računa e-pošte na {address}.",
+   "noApp": "Nije se otvorio nijedan program za e-poštu. Pošaljite zip s bilo kojeg računa e-pošte na {address}."
+  },
+  "issue": {
+   "head": "Dovršite issue na GitHubu",
+   "opened": "Novi issue otvoren je u pregledniku. Vaša bilješka, model iPoda i obje verzije već su upisani.",
+   "noBrowser": "Preglednik se nije otvorio. Izradite issue na {address}, zatim povucite zip u njegov tekst.",
+   "steps": [
+    "Prijavite se na GitHub ako to zatraži.",
+    "Povucite zip iz mape Preuzimanja u tekst issuea.",
+    "Kliknite Create."
+   ],
+   "publicHead": "Issue je javan.",
+   "public": "Njega i zapisnike može pročitati svatko, pa se za GitHub nazivi pjesama i putanje uvijek izostavljaju."
+  }
+ },
+ "report": {
+  "head": "Oštećene datoteke na iPodu",
+  "sub": "{since, select, none {Kad popravite datoteku, nestaje s ovog popisa nakon sljedećeg ažuriranja knjižnice na iPodu.} other {iPod ih pronalazi od {since}. Kad popravite datoteku, nestaje s ovog popisa nakon sljedećeg ažuriranja knjižnice na iPodu.}}",
+  "synced": "Sinkronizirana",
+  "syncedSongs": "{n, plural, one {# sinkronizirana pjesma} few {# sinkronizirane pjesme} other {# sinkroniziranih pjesama}}",
+  "how": "{how, select, before {zaustavila se prije ikakvog zvuka} after {zaustavila se nakon što je počela svirati} other {njezine oznake nisu se mogle pročitati}}",
+  "now": "{now, select, gone {u međuvremenu izbrisana} other {u međuvremenu zamijenjena}}",
+  "picture": "{p, select, folder {slika mape} other {slika u pjesmi}}",
+  "frozeFile": "Datoteka {format} od {size}",
+  "songs": "{n, plural, one {# pjesma} few {# pjesme} other {# pjesama}}",
+  "songsNamed": "{n, plural, one {# pjesma navedena imenom} few {# pjesme navedene imenom} other {# pjesama navedenih imenom}}",
+  "allOf": "{n, plural, =1 {jedina pjesma mape} one {cijela mapa, # pjesma} few {cijela mapa, # pjesme} other {cijela mapa, # pjesama}}",
+  "ofIts": "{n} od {total, plural, one {# pjesme mape} few {# pjesme mape} other {# pjesama mape}}",
+  "more": {
+   "songs": "{n, plural, one {Prikaži još # pjesmu} few {Prikaži još # pjesme} other {Prikaži još # pjesama}}",
+   "files": "{n, plural, one {Prikaži još # datoteku} few {Prikaži još # datoteke} other {Prikaži još # datoteka}}",
+   "albums": "{n, plural, one {Prikaži još # album} few {Prikaži još # albuma} other {Prikaži još # albuma}}",
+   "pictures": "{n, plural, one {Prikaži još # sliku} few {Prikaži još # slike} other {Prikaži još # slika}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod navodi imenom samo nekoliko pjesama odjednom, pa još # neuspjelo reproduciranje nema naziv.} few {iPod navodi imenom samo nekoliko pjesama odjednom, pa još # neuspjela reproduciranja nemaju naziv.} other {iPod navodi imenom samo nekoliko pjesama odjednom, pa još # neuspjelih reproduciranja nema naziv.}}",
+   "albums": "{total, plural, one {iPod je naveo prvih {n} od # albuma. Jedna ponovna izrada omota popravlja sve.} few {iPod je naveo prvih {n} od # albuma. Jedna ponovna izrada omota popravlja sve.} other {iPod je naveo prvih {n} od # albuma. Jedna ponovna izrada omota popravlja sve.}}",
+   "some": "{total, plural, one {iPod je naveo {n} od #. Odjednom navodi samo nekoliko. Popravite ove i izbacite iPod. Nakon njegova ažuriranja knjižnice ponovno ga spojite da vidite sljedeće.} few {iPod je naveo {n} od #. Odjednom navodi samo nekoliko. Popravite ove i izbacite iPod. Nakon njegova ažuriranja knjižnice ponovno ga spojite da vidite sljedeće.} other {iPod je naveo {n} od #. Odjednom navodi samo nekoliko. Popravite ove i izbacite iPod. Nakon njegova ažuriranja knjižnice ponovno ga spojite da vidite sljedeće.}}",
+   "list": "{total, plural, one {Popis iPoda navodi {n} od #. Kad popravite ove, sljedeće ažuriranje knjižnice navest će ostale.} few {Popis iPoda navodi {n} od #. Kad popravite ove, sljedeće ažuriranje knjižnice navest će ostale.} other {Popis iPoda navodi {n} od #. Kad popravite ove, sljedeće ažuriranje knjižnice navest će ostale.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Pjesme izostavljene iz knjižnice",
+    "text": "{n, plural, =1 {iPod ne može pročitati njezine oznake, pa je ne prikazuje u Glazbi. Kopirana je na iPod bez sinkronizacije.} one {iPod ne može pročitati njihove oznake, pa ih ne prikazuje u Glazbi. Kopirane su na iPod bez sinkronizacije.} few {iPod ne može pročitati njihove oznake, pa ih ne prikazuje u Glazbi. Kopirane su na iPod bez sinkronizacije.} other {iPod ne može pročitati njihove oznake, pa ih ne prikazuje u Glazbi. Kopirane su na iPod bez sinkronizacije.}}",
+    "advice": "Stavite ispravnu kopiju na njezino mjesto ili izbrišite datoteku. iPod je ponovno čita pri sljedećem ažuriranju knjižnice."
+   },
+   "not_played": {
+    "title": "Pjesme koje se nisu reproducirale",
+    "text": "{n, plural, =1 {iPod je nije mogao reproducirati zbog pogreške u datoteci.} one {iPod ih nije mogao reproducirati zbog pogrešaka u datotekama.} few {iPod ih nije mogao reproducirati zbog pogrešaka u datotekama.} other {iPod ih nije mogao reproducirati zbog pogrešaka u datotekama.}}",
+    "advice": {
+     "mac": "{has, select, synced {Reproducirajte pjesmu u Glazbi na ovom Macu. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je zamijenite u Glazbi i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda.} sideloaded {Stavite ispravnu kopiju na njezino mjesto ili izbrišite datoteku.} other {Reproducirajte sinkroniziranu pjesmu u Glazbi na ovom Macu. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je zamijenite u Glazbi i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda. Ručno dodanu datoteku zamijenite ispravnom kopijom ili je izbrišite.}}",
+     "windows": "{has, select, synced {Reproducirajte pjesmu u iTunesu na ovom računalu. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je zamijenite u iTunesu i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda.} sideloaded {Stavite ispravnu kopiju na njezino mjesto ili izbrišite datoteku.} other {Reproducirajte sinkroniziranu pjesmu u iTunesu na ovom računalu. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je zamijenite u iTunesu i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda. Ručno dodanu datoteku zamijenite ispravnom kopijom ili je izbrišite.}}",
+     "linux": "{has, select, synced {Reproducirajte pjesmu u aplikaciji s kojom sinkronizirate. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je ondje zamijenite i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda.} sideloaded {Stavite ispravnu kopiju na njezino mjesto ili izbrišite datoteku.} other {Reproducirajte sinkroniziranu pjesmu u aplikaciji s kojom sinkronizirate. Ako se ni ondje ne reproducira, oštećena je sama pjesma, pa je ondje zamijenite i sinkronizirajte. Ako se reproducira, pošaljite zapisnike iPoda. Ručno dodanu datoteku zamijenite ispravnom kopijom ili je izbrišite.}}"
+    }
+   },
+   "froze": {
+    "title": "Datoteke na kojima se iPod smrznuo",
+    "text": "{n, plural, =1 {iPod se smrznuo ili ponovno pokrenuo dok je čitao oznake ove datoteke. Sada je izostavlja iz knjižnice dok se datoteka ne promijeni.} one {iPod se smrznuo ili ponovno pokrenuo dok je čitao oznake ovih datoteka. Sada ih izostavlja iz knjižnice dok se ne promijene.} few {iPod se smrznuo ili ponovno pokrenuo dok je čitao oznake ovih datoteka. Sada ih izostavlja iz knjižnice dok se ne promijene.} other {iPod se smrznuo ili ponovno pokrenuo dok je čitao oznake ovih datoteka. Sada ih izostavlja iz knjižnice dok se ne promijene.}}",
+    "advice": "Stavite ispravnu kopiju na njezino mjesto ili izbrišite datoteku."
+   },
+   "noise": {
+    "title": "Albumi s oštećenim sinkroniziranim omotima",
+    "text": "{n, plural, =1 {Neki omoti sinkronizirani na iPod za ovaj album su oštećeni. iPod prikazuje drugu ispravnu kopiju omota ako je ima, a inače nikakav omot.} one {Neki omoti sinkronizirani na iPod za ove albume su oštećeni. iPod prikazuje drugu ispravnu kopiju omota ako je ima, a inače nikakav omot.} few {Neki omoti sinkronizirani na iPod za ove albume su oštećeni. iPod prikazuje drugu ispravnu kopiju omota ako je ima, a inače nikakav omot.} other {Neki omoti sinkronizirani na iPod za ove albume su oštećeni. iPod prikazuje drugu ispravnu kopiju omota ako je ima, a inače nikakav omot.}}",
+    "advice": "Na iPodu odaberite „Ponovno izradi sinkronizirane omote”, zatim sinkronizirajte. Ta sinkronizacija ponovno kopira svaki omot i može potrajati."
+   },
+   "cant_show": {
+    "title": "Omoti koje iPod ne može prikazati",
+    "text": "{n, plural, =1 {Ova ručno dodana pjesma ima sliku u formatu PNG ili progresivni JPEG, a takve iPod ne može prikazati.} one {Ove ručno dodane pjesme imaju slike u formatu PNG ili progresivni JPEG, a takve iPod ne može prikazati.} few {Ove ručno dodane pjesme imaju slike u formatu PNG ili progresivni JPEG, a takve iPod ne može prikazati.} other {Ove ručno dodane pjesme imaju slike u formatu PNG ili progresivni JPEG, a takve iPod ne može prikazati.}}",
+    "advice": "RockWheel može izraditi kopije koje iPod može prikazati."
+   },
+   "pictures": {
+    "title": "Slike koje iPod ne može pročitati",
+    "text": "{n, plural, =1 {Ova slika ručno dodane pjesme oštećena je ili u formatu koji iPod ne čita.} one {Ove slike ručno dodanih pjesama oštećene su ili u formatu koji iPod ne čita.} few {Ove slike ručno dodanih pjesama oštećene su ili u formatu koji iPod ne čita.} other {Ove slike ručno dodanih pjesama oštećene su ili u formatu koji iPod ne čita.}}",
+    "advice": "Otvorite sliku u uređivaču slika i ponovno je spremite kao JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {iPod je jednom iskopčan bez izbacivanja nakon što je računalo pisalo na njega. Izbacite ga prije iskopčavanja, jer se datoteka koja se još zapisuje može oštetiti.} one {iPod je # put iskopčan bez izbacivanja nakon što je računalo pisalo na njega. Izbacite ga prije iskopčavanja, jer se datoteka koja se još zapisuje može oštetiti.} few {iPod je # puta iskopčan bez izbacivanja nakon što je računalo pisalo na njega. Izbacite ga prije iskopčavanja, jer se datoteka koja se još zapisuje može oštetiti.} other {iPod je # puta iskopčan bez izbacivanja nakon što je računalo pisalo na njega. Izbacite ga prije iskopčavanja, jer se datoteka koja se još zapisuje može oštetiti.}}",
+  "limits": "Na ovom popisu je samo ono što je iPod primijetio. MP3 svira dalje preko oštećenog dijela, a druge oštećene pjesme iPod pronalazi tek kad ih reproducira."
+ },
  "lastfm": {
   "send": "Šalji moja slušanja na Last.fm",
   "text": {
-   "mac": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona na traci izbornika.",
-   "windows": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, to pokazuje ikona u području obavijesti."
+   "mac": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, RockWheel drži ikonu na traci izbornika.",
+   "windows": "Kad spojite iPod s RockWheelom, pjesme koje je svirao idu na vaš Last.fm račun. Dok je ovo uključeno, RockWheel drži ikonu u području obavijesti."
   },
   "signingIn": "Dopustite RockWheel na stranici Last.fm u pregledniku, a zatim se vratite ovamo.",
   "openPage": "Ponovno otvori stranicu",
@@ -664,7 +808,7 @@ I18N.add("hr", {
   "version": "Verzija aplikacije {version}",
   "line": "{version} · {system}",
   "licence": "Slobodni softver: smijete ga dijeliti i mijenjati prema licenci GNU General Public License, verzija 3 ili novija. Njegov izvorni kod je pod GPL-om verzije 2 ili novije; aplikacija je izgrađena s Taurijevom bibliotekom za prozore, koja je pod licencom Apache 2.0, pa je aplikacija u cjelini pod verzijom 3 ili novijom.",
-  "network": "Pri otvaranju pita GitHub za najnovije izdanje RockWheela i za najnoviju verziju ove aplikacije. Preuzima samo datoteke tog izdanja, a novu verziju aplikacije kad odaberete Ažuriraj. Ništa o vama, ovom računalu ili vašem iPodu ne šalje se. Kad je uključeno „Šalji moja slušanja na Last.fm”, pjesme koje je svirao vaš iPod idu na vaš Last.fm račun.",
+  "network": "Pri otvaranju pita GitHub za najnovije izdanje RockWheela i za najnoviju verziju ove aplikacije. Preuzima samo datoteke tog izdanja, a novu verziju aplikacije kad odaberete Ažuriraj. Sam RockWheel ne šalje ništa o vama, ovom računalu ili vašem iPodu. Kad odaberete „Pošalji zapisnike”, sprema zapisnike iPoda kao zip u Preuzimanja i otvara e-poruku ili issue na GitHubu s vašom bilješkom, modelom iPoda, verzijama RockWheela na iPodu i ove aplikacije te operacijskim sustavom ovog računala. Šaljete ih sami. Kad je uključeno „Šalji moja slušanja na Last.fm”, pjesme koje je svirao vaš iPod idu na vaš Last.fm račun.",
   "close": "Zatvori"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("hr", {
   "menu_window": "Prozor",
   "menu_minimize": "Minimiziraj",
   "menu_zoom": "Zumiraj",
-  "menu_help": "Pomoć"
+  "menu_help": "Pomoć",
+  "menu_send_logs": "Pošalji zapisnike iPoda…"
  },
  "eject": {
   "button": "Izbaci iPod",

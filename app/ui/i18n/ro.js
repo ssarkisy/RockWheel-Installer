@@ -7,6 +7,12 @@ I18N.add("ro", {
  "fromFolder": "Instalează dintr-un dosar…",
  "footChecks": "Caută versiuni noi la deschidere",
  "about": "Despre",
+ "sendLogs": "Trimite jurnalele…",
+ "showIn": {
+  "mac": "Afișează în Finder",
+  "windows": "Afișează în Explorer",
+  "linux": "Afișează în dosar"
+ },
  "download": "Descărcare de {mb} MB",
  "searching": "Se caută iPodul…",
  "connectHead": "Conectează iPodul",
@@ -73,7 +79,7 @@ I18N.add("ro", {
   "install": "Se poate instala RockWheel {to}. Muzica ta rămâne pe iPod, la fel și firmware-ul original.",
   "rockbox": "Rockbox. Configurările sale ar fi păstrate într-un dosar numit .rockbox-old.",
   "update": "Actualizare {from} → {to} disponibilă. Configurările, biblioteca și numărul de redări rămân așa cum sunt.",
-  "up_to_date": "La zi: {version} este cea mai nouă versiune.",
+  "up_to_date": "iPodul are cea mai nouă versiune, {version}.",
   "newer": "{version} este mai nouă decât cea mai nouă versiune publicată, {latest}.",
   "development_build": "O versiune de dezvoltare: nu i se oferă de la sine nicio versiune.",
   "unknown_version": "RockWheel, dar versiunea sa nu poate fi citită.",
@@ -478,8 +484,8 @@ I18N.add("ro", {
     "windows": "iTunes nu sincronizează dosarele de liste de redare pe acest iPod. Adu-le din iTunes și vor apărea după următoarea sincronizare."
    },
    "more": {
-    "mac": "Ți-ai schimbat dosarele? Adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin, și nimic nu părăsește acest Mac.",
-    "windows": "Ți-ai schimbat dosarele? Adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin, și nimic nu părăsește acest PC."
+    "mac": "Când îți schimbi dosarele, adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin.",
+    "windows": "Când îți schimbi dosarele, adu-le din nou. Pe iPod ajung doar numele dosarelor și ce liste conțin."
    },
    "hint": {
     "mac": "macOS te întreabă o dată dacă RockWheel îți poate citi listele de redare din Muzică.",
@@ -498,7 +504,7 @@ I18N.add("ro", {
     "mac": "Muzică nu are dosare de liste de redare, așa că nu s-a scris nimic: iPodul își păstrează dosarele pe care le are. Dacă Muzică tocmai s-a deschis, așteaptă să se încarce biblioteca și încearcă din nou.",
     "windows": "iTunes nu are dosare de liste de redare, așa că nu s-a scris nimic: iPodul își păstrează dosarele pe care le are. Dacă iTunes tocmai s-a deschis, așteaptă să se încarce biblioteca și încearcă din nou."
    },
-   "needsRockWheel": "Instalează mai întâi RockWheel: dosarele ajung în propriul său dosar de pe iPod.",
+   "needsRockWheel": "Instalează mai întâi RockWheel, pentru că dosarele ajung în propriul său dosar de pe iPod.",
    "openAutomation": "Deschide Configurări",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("ro", {
    "line": {
     "awaitingSync": "Copertele nu s-au sincronizat încă. Sincronizează iPodul.",
     "waiting": "{n, plural, one {# copertă nu s-a sincronizat încă. Sincronizează din nou.} few {# coperte nu s-au sincronizat încă. Sincronizează din nou.} other {# de coperte nu s-au sincronizat încă. Sincronizează din nou.}}",
-    "cantShow": "{n, plural, one {# copertă nu poate fi afișată pe iPod. „Fă copertele” o repară.} few {# coperte nu pot fi afișate pe iPod. „Fă copertele” le repară.} other {# de coperte nu pot fi afișate pe iPod. „Fă copertele” le repară.}}",
+    "cantShow": "{n, plural, one {# copertă nu poate fi afișată pe iPod. Fă clic pe butonul de mai jos ca să faci o copie pe care o poate afișa.} few {# coperte nu pot fi afișate pe iPod. Fă clic pe butonul de mai jos ca să faci copii pe care le poate afișa.} other {# de coperte nu pot fi afișate pe iPod. Fă clic pe butonul de mai jos ca să faci copii pe care le poate afișa.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# melodie nu are copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.} few {# melodii nu au copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.} other {# de melodii nu au copertă în Muzică. Adaug-o în Muzică, apoi sincronizează.}}",
      "windows": "{n, plural, one {# melodie nu are copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.} few {# melodii nu au copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.} other {# de melodii nu au copertă în iTunes. Adaug-o în iTunes, apoi sincronizează.}}",
@@ -556,7 +562,7 @@ I18N.add("ro", {
    "making": "Se fac copertele… {done} din {total}",
    "writing": "Se scriu copertele pe iPod…",
    "done": "{n, plural, one {# copertă a ajuns pe iPod.} few {# coperte au ajuns pe iPod.} other {# de coperte au ajuns pe iPod.}}",
-   "leftOut": "{n, plural, one {# nu a mai încăput: iPodul o face singur, dacă poate.} few {# nu au mai încăput: iPodul le face singur pe cele pe care le poate.} other {# nu au mai încăput: iPodul le face singur pe cele pe care le poate.}}",
+   "leftOut": "{n, plural, one {# nu a mai încăput. iPodul o face singur, dacă poate.} few {# nu au mai încăput. iPodul le face singur pe cele pe care le poate.} other {# nu au mai încăput. iPodul le face singur pe cele pe care le poate.}}",
    "clashing": "{n, plural, one {# imagine a rămas pentru iPod: începe și se termină ca alta, iar iPodul le-ar încurca.} few {# imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.} other {# de imagini au rămas pentru iPod: fiecare începe și se termină ca alta, iar iPodul le-ar încurca.}}",
    "undecodable": "{n, plural, one {# imagine nu a putut fi citită.} few {# imagini nu au putut fi citite.} other {# de imagini nu au putut fi citite.}}",
    "eject": "Scoate-l, iar copertele apar după ce își actualizează biblioteca.",
@@ -566,7 +572,7 @@ I18N.add("ro", {
    "unreadable": "Imaginile acestor melodii nu au putut fi citite. Nu s-a scris nimic.",
    "noRoom": "Nu e loc pe iPod pentru coperte. Eliberează spațiu, apoi încearcă din nou. Nu s-a scris nimic.",
    "stopped": "Oprit. Nu s-a scris nimic.",
-   "needsRockWheel": "Instalează mai întâi RockWheel: copertele ajung în propriul său dosar de pe iPod.",
+   "needsRockWheel": "Instalează mai întâi RockWheel, pentru că copertele ajung în propriul său dosar de pe iPod.",
    "errors": {
     "older": "Actualizează mai întâi RockWheel: versiunea de pe acest iPod nu primește coperte de la computer. Nu s-a scris nimic.",
     "read": "Melodiile de pe iPod nu au putut fi citite. Conectează-l din nou, apoi încearcă din nou. Nu s-a scris nimic.",
@@ -575,16 +581,154 @@ I18N.add("ro", {
     "write": "Copertele nu au putut fi scrise pe iPod. Conectează-l din nou, apoi încearcă din nou."
    }
   },
+  "damaged": {
+   "title": "Fișiere deteriorate",
+   "none": "iPodul nu a observat niciun fișier deteriorat.",
+   "songs": "{n, plural, one {# melodie e deteriorată.} few {# melodii sunt deteriorate.} other {# de melodii sunt deteriorate.}}",
+   "albums": "{n, plural, one {Copertele unui album sunt deteriorate.} few {Copertele a # albume sunt deteriorate.} other {Copertele a # de albume sunt deteriorate.}}",
+   "both": "{songs, plural, one {# melodie} few {# melodii} other {# de melodii}} și {albums, plural, one {copertele unui album} few {copertele a # albume} other {copertele a # de albume}} sunt deteriorate.",
+   "pictures": "{n, plural, one {iPodul nu poate citi # imagine.} few {iPodul nu poate citi # imagini.} other {iPodul nu poate citi # de imagini.}}",
+   "review": "Revizuiește…",
+   "under": {
+    "mac": "RockWheel găsește fișierele deteriorate în jurnalele pe care iPodul le scrie de fiecare dată când îl conectezi. Lista rămâne pe acest Mac.",
+    "windows": "RockWheel găsește fișierele deteriorate în jurnalele pe care iPodul le scrie de fiecare dată când îl conectezi. Lista rămâne pe acest PC.",
+    "linux": "RockWheel găsește fișierele deteriorate în jurnalele pe care iPodul le scrie de fiecare dată când îl conectezi. Lista rămâne pe acest computer."
+   }
+  },
   "language": {
    "title": "Limbă",
    "automatic": "Automat: {language}"
   }
  },
+ "logs": {
+  "head": "Trimite jurnalele iPodului",
+  "sub": "RockWheel pune aceste fișiere de pe iPod într-un singur zip în dosarul Descărcări. Zipul îl trimiți tu, prin e-mail sau pe GitHub.",
+  "what": {
+   "health": "erori, baterie, repaus și vitezele procesorului",
+   "crash": "blocări și înghețări",
+   "accessory": "mesaje între iPod și o mașină, un dock sau o telecomandă",
+   "drive": "modelul și funcțiile discului, fără numărul de serie",
+   "older": "intrări mai vechi din {name}"
+  },
+  "tooBig": "peste 1 MB, omis",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "circa {size}",
+  "hide": "Omite numele melodiilor și căile",
+  "named": "{n, plural, =0 {Niciun rând nu are numele unei melodii, al unui album sau al unui fișier.} one {# rând are numele unei melodii, al unui album sau al unui fișier. Numele devine <song 1>, <album 1> sau ceva asemănător.} few {# rânduri au nume de melodii, albume sau fișiere. Numele devin <song 1>, <album 1> și așa mai departe.} other {# de rânduri au nume de melodii, albume sau fișiere. Numele devin <song 1>, <album 1> și așa mai departe.}}",
+  "car": "Numele din mesajele dintre iPod și mașină sunt omise și ele.",
+  "githubHides": "Pentru GitHub, numele melodiilor și căile sunt omise mereu.",
+  "note": "Ce s-a întâmplat? (opțional)",
+  "notePublic": "Pe GitHub, nota ta este publică. Devine titlul și textul issue-ului.",
+  "placeholder": "De exemplu: iPodul s-a blocat când am deschis Cover Flow.",
+  "preview": "Arată ce se trimite",
+  "legend": "Cuvintele evidențiate țin locul numelor. Restul e exact cum l-a scris iPodul.",
+  "legendRaw": "Acesta e exact cum l-a scris iPodul.",
+  "ways": "Un e-mail ajunge doar la autorul RockWheel. Un issue pe GitHub și jurnalele din el le poate citi oricine.",
+  "cancel": "Anulează",
+  "github": "Deschide un issue pe GitHub",
+  "email": "Creează e-mail",
+  "done": "Gata",
+  "reading": "Se citesc jurnalele de pe iPod…",
+  "busy": "Așteaptă până termină RockWheel cu iPodul, apoi încearcă din nou.",
+  "readFailed": "Jurnalele nu au putut fi citite de pe iPod. Reconectează-l, apoi încearcă din nou.",
+  "none": "Acest iPod nu are încă jurnale.",
+  "saveFailed": "Zipul nu a putut fi salvat în dosarul Descărcări.",
+  "saved": "{hidden, select, yes {{zip} e în Descărcări, fără numele melodiilor și căi.} other {{zip} e în Descărcări, cu jurnalele exact cum le-a scris iPodul.}}",
+  "mail": {
+   "head": "E-mailul tău e gata",
+   "composed": {
+    "mac": "Mail are un mesaj nou către autorul RockWheel, cu zipul și nota ta. Verifică mesajul, apoi fă clic pe Trimite în Mail.",
+    "windows": "Programul tău de e-mail are un mesaj nou către autorul RockWheel, cu zipul și nota ta. Verifică mesajul, apoi trimite-l."
+   },
+   "composedNote": "Programul tău de e-mail are un mesaj nou către autorul RockWheel, cu nota ta. Verifică mesajul, apoi trimite-l.",
+   "ifMissing": "Dacă zipul nu e în mesaj, trage-l înăuntru din dosarul Descărcări.",
+   "dragIn": "Trage zipul în mesaj din dosarul Descărcări.",
+   "anyAccount": "Poți trimite zipul și din orice cont de e-mail la {address}.",
+   "noApp": "Nu s-a deschis niciun program de e-mail. Trimite zipul din orice cont de e-mail la {address}."
+  },
+  "issue": {
+   "head": "Termină issue-ul pe GitHub",
+   "opened": "Un issue nou e deschis în browser. Nota ta, modelul iPodului și ambele versiuni sunt deja completate.",
+   "noBrowser": "Browserul nu s-a deschis. Creează un issue la {address}, apoi trage zipul în textul lui.",
+   "steps": [
+    "Conectează-te la GitHub dacă îți cere.",
+    "Trage zipul din dosarul Descărcări în textul issue-ului.",
+    "Fă clic pe Create."
+   ],
+   "publicHead": "Issue-ul e public.",
+   "public": "Oricine îl poate citi, împreună cu jurnalele, așa că pentru GitHub numele melodiilor și căile sunt omise mereu."
+  }
+ },
+ "report": {
+  "head": "Fișiere deteriorate pe iPod",
+  "sub": "{since, select, none {Când repari un fișier, el dispare din listă după următoarea actualizare a bibliotecii pe iPod.} other {Găsite de iPod din {since}. Când repari un fișier, el dispare din listă după următoarea actualizare a bibliotecii pe iPod.}}",
+  "synced": "Sincronizată",
+  "syncedSongs": "{n, plural, one {# melodie sincronizată} few {# melodii sincronizate} other {# de melodii sincronizate}}",
+  "how": "{how, select, before {s-a oprit înainte de orice sunet} after {s-a oprit după ce a început să cânte} other {etichetele ei nu au putut fi citite}}",
+  "now": "{now, select, gone {ștearsă între timp} other {înlocuită între timp}}",
+  "picture": "{p, select, folder {imaginea dosarului} other {imaginea din melodie}}",
+  "frozeFile": "Un fișier {format} de {size}",
+  "songs": "{n, plural, one {# melodie} few {# melodii} other {# de melodii}}",
+  "songsNamed": "{n, plural, one {# melodie numită} few {# melodii numite} other {# de melodii numite}}",
+  "allOf": "{n, plural, one {singura melodie a dosarului} few {toate cele # melodii ale dosarului} other {toate cele # de melodii ale dosarului}}",
+  "ofIts": "{n} din {total, plural, one {# melodie a dosarului} few {cele # melodii ale dosarului} other {cele # de melodii ale dosarului}}",
+  "more": {
+   "songs": "{n, plural, one {Arată încă # melodie} few {Arată încă # melodii} other {Arată încă # de melodii}}",
+   "files": "{n, plural, one {Arată încă # fișier} few {Arată încă # fișiere} other {Arată încă # de fișiere}}",
+   "albums": "{n, plural, one {Arată încă # album} few {Arată încă # albume} other {Arată încă # de albume}}",
+   "pictures": "{n, plural, one {Arată încă # imagine} few {Arată încă # imagini} other {Arată încă # de imagini}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPodul numește doar câteva melodii odată, așa că încă # redare eșuată nu are nume.} few {iPodul numește doar câteva melodii odată, așa că încă # redări eșuate nu au nume.} other {iPodul numește doar câteva melodii odată, așa că încă # de redări eșuate nu au nume.}}",
+   "albums": "{total, plural, one {iPodul a numit {n} din # album. O singură refacere îl repară.} few {iPodul a numit primele {n} din cele # albume. O singură refacere le repară pe toate.} other {iPodul a numit primele {n} din cele # de albume. O singură refacere le repară pe toate.}}",
+   "some": "{total, plural, one {iPodul a numit {n} din #. Numește doar câteva odată. Repară-le pe acestea și scoate iPodul. După actualizarea bibliotecii, conectează-l din nou ca să le vezi pe următoarele.} few {iPodul a numit {n} din cele #. Numește doar câteva odată. Repară-le pe acestea și scoate iPodul. După actualizarea bibliotecii, conectează-l din nou ca să le vezi pe următoarele.} other {iPodul a numit {n} din cele #. Numește doar câteva odată. Repară-le pe acestea și scoate iPodul. După actualizarea bibliotecii, conectează-l din nou ca să le vezi pe următoarele.}}",
+   "list": "{total, plural, one {Lista iPodului numește {n} din #. După ce le repari pe acestea, următoarea actualizare a bibliotecii le arată pe celelalte.} few {Lista iPodului numește {n} din cele #. După ce le repari pe acestea, următoarea actualizare a bibliotecii le arată pe celelalte.} other {Lista iPodului numește {n} din cele #. După ce le repari pe acestea, următoarea actualizare a bibliotecii le arată pe celelalte.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Melodii lăsate în afara bibliotecii",
+    "text": "{n, plural, one {iPodul nu îi poate citi etichetele, așa că nu o arată în Muzică. A fost copiată pe iPod fără sincronizare.} few {iPodul nu le poate citi etichetele, așa că nu le arată în Muzică. Au fost copiate pe iPod fără sincronizare.} other {iPodul nu le poate citi etichetele, așa că nu le arată în Muzică. Au fost copiate pe iPod fără sincronizare.}}",
+    "advice": "Pune o copie bună în locul ei sau șterge fișierul. iPodul îl citește din nou la următoarea actualizare a bibliotecii."
+   },
+   "not_played": {
+    "title": "Melodii care nu au cântat",
+    "text": "{n, plural, one {iPodul nu a putut-o reda din cauza unei erori în fișier.} few {iPodul nu le-a putut reda din cauza unor erori în fișiere.} other {iPodul nu le-a putut reda din cauza unor erori în fișiere.}}",
+    "advice": {
+     "mac": "{has, select, synced {Redă melodia în Muzică pe acest Mac. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o în Muzică și sincronizează. Dacă cântă, trimite jurnalele iPodului.} sideloaded {Pune o copie bună în locul ei sau șterge fișierul.} other {Redă o melodie sincronizată în Muzică pe acest Mac. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o în Muzică și sincronizează. Dacă cântă, trimite jurnalele iPodului. Un fișier adăugat manual înlocuiește-l cu o copie bună sau șterge-l.}}",
+     "windows": "{has, select, synced {Redă melodia în iTunes pe acest PC. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o în iTunes și sincronizează. Dacă cântă, trimite jurnalele iPodului.} sideloaded {Pune o copie bună în locul ei sau șterge fișierul.} other {Redă o melodie sincronizată în iTunes pe acest PC. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o în iTunes și sincronizează. Dacă cântă, trimite jurnalele iPodului. Un fișier adăugat manual înlocuiește-l cu o copie bună sau șterge-l.}}",
+     "linux": "{has, select, synced {Redă melodia în aplicația cu care sincronizezi. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o acolo și sincronizează. Dacă cântă, trimite jurnalele iPodului.} sideloaded {Pune o copie bună în locul ei sau șterge fișierul.} other {Redă o melodie sincronizată în aplicația cu care sincronizezi. Dacă nici acolo nu cântă, melodia însăși e deteriorată, așa că înlocuiește-o acolo și sincronizează. Dacă cântă, trimite jurnalele iPodului. Un fișier adăugat manual înlocuiește-l cu o copie bună sau șterge-l.}}"
+    }
+   },
+   "froze": {
+    "title": "Fișiere la care iPodul s-a blocat",
+    "text": "{n, plural, one {iPodul s-a blocat sau a repornit în timp ce citea etichetele acestui fișier. Acum îl lasă în afara bibliotecii până când fișierul se schimbă.} few {iPodul s-a blocat sau a repornit în timp ce citea etichetele acestor fișiere. Acum le lasă în afara bibliotecii până când se schimbă.} other {iPodul s-a blocat sau a repornit în timp ce citea etichetele acestor fișiere. Acum le lasă în afara bibliotecii până când se schimbă.}}",
+    "advice": "Pune o copie bună în locul lui sau șterge fișierul."
+   },
+   "noise": {
+    "title": "Albume cu coperte sincronizate deteriorate",
+    "text": "{n, plural, one {Unele dintre copertele sincronizate pe iPod pentru acest album sunt deteriorate. iPodul arată o altă copie bună a unei coperte dacă are una, altfel nicio copertă.} few {Unele dintre copertele sincronizate pe iPod pentru aceste albume sunt deteriorate. iPodul arată o altă copie bună a unei coperte dacă are una, altfel nicio copertă.} other {Unele dintre copertele sincronizate pe iPod pentru aceste albume sunt deteriorate. iPodul arată o altă copie bună a unei coperte dacă are una, altfel nicio copertă.}}",
+    "advice": "Alege „Refă copertele sincronizate” pe iPod, apoi sincronizează. Sincronizarea aceea copiază din nou fiecare copertă și poate dura ceva timp."
+   },
+   "cant_show": {
+    "title": "Coperte pe care iPodul nu le poate afișa",
+    "text": "{n, plural, one {Această melodie adăugată manual are imaginea în PNG sau JPEG progresiv, iar pe acestea iPodul nu le poate afișa.} few {Aceste melodii adăugate manual au imaginile în PNG sau JPEG progresiv, iar pe acestea iPodul nu le poate afișa.} other {Aceste melodii adăugate manual au imaginile în PNG sau JPEG progresiv, iar pe acestea iPodul nu le poate afișa.}}",
+    "advice": "RockWheel poate face copii pe care iPodul le poate afișa."
+   },
+   "pictures": {
+    "title": "Imagini pe care iPodul nu le poate citi",
+    "text": "{n, plural, one {Această imagine a unei melodii adăugate manual e deteriorată sau într-un format pe care iPodul nu îl citește.} few {Aceste imagini ale unor melodii adăugate manual sunt deteriorate sau într-un format pe care iPodul nu îl citește.} other {Aceste imagini ale unor melodii adăugate manual sunt deteriorate sau într-un format pe care iPodul nu îl citește.}}",
+    "advice": "Deschide imaginea într-un editor de imagini și salveaz-o din nou ca JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {iPodul a fost deconectat o dată fără să fie scos, după ce computerul a scris pe el. Scoate-l înainte să-l deconectezi, pentru că un fișier care încă se scrie se poate deteriora.} few {iPodul a fost deconectat de # ori fără să fie scos, după ce computerul a scris pe el. Scoate-l înainte să-l deconectezi, pentru că un fișier care încă se scrie se poate deteriora.} other {iPodul a fost deconectat de # de ori fără să fie scos, după ce computerul a scris pe el. Scoate-l înainte să-l deconectezi, pentru că un fișier care încă se scrie se poate deteriora.}}",
+  "limits": "Lista aceasta are doar ce a observat iPodul. Un MP3 cântă mai departe peste o parte deteriorată, iar alte melodii deteriorate iPodul le găsește doar când le redă."
+ },
  "lastfm": {
   "send": "Trimite ascultările mele la Last.fm",
   "text": {
-   "mac": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din bara de meniuri arată asta.",
-   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, o pictogramă din zona de notificare arată asta."
+   "mac": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, RockWheel ține o pictogramă în bara de meniuri.",
+   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău Last.fm. Cât timp e activat, RockWheel ține o pictogramă în zona de notificare."
   },
   "signingIn": "Permite RockWheel pe pagina Last.fm din browser, apoi revino aici.",
   "openPage": "Deschide din nou pagina",
@@ -664,7 +808,7 @@ I18N.add("ro", {
   "version": "Versiunea aplicației {version}",
   "line": "{version} · {system}",
   "licence": "Software liber: îl poți distribui și modifica în condițiile GNU General Public License, versiunea 3 sau ulterioară. Codul său sursă este sub GPL versiunea 2 sau ulterioară; aplicația este construită cu biblioteca de ferestre Tauri, aflată sub Licența Apache 2.0, așa că aplicația în ansamblu este sub versiunea 3 sau ulterioară.",
-  "network": "La deschidere, întreabă GitHub care este cea mai nouă versiune RockWheel și cea mai nouă versiune a acestei aplicații. Descarcă doar fișierele acelei versiuni, iar o versiune nouă a aplicației când alegi Actualizează. Nu se trimite nimic despre tine, acest computer sau iPodul tău. Cu „Trimite ascultările mele la Last.fm” activat, melodiile redate de iPodul tău ajung în contul tău Last.fm.",
+  "network": "La deschidere, întreabă GitHub care este cea mai nouă versiune RockWheel și cea mai nouă versiune a acestei aplicații. Descarcă doar fișierele acelei versiuni, iar o versiune nouă a aplicației când alegi Actualizează. RockWheel însuși nu trimite nimic despre tine, acest computer sau iPodul tău. Când alegi Trimite jurnalele, salvează jurnalele iPodului ca zip în Descărcări și deschide un e-mail sau un issue pe GitHub cu nota ta, modelul iPodului, versiunile RockWheel de pe iPod și ale acestei aplicații și sistemul de operare al acestui computer. Le trimiți tu. Cu „Trimite ascultările mele la Last.fm” activat, melodiile redate de iPodul tău ajung în contul tău Last.fm.",
   "close": "Închide"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("ro", {
   "menu_window": "Fereastră",
   "menu_minimize": "Minimizează",
   "menu_zoom": "Zoom",
-  "menu_help": "Ajutor"
+  "menu_help": "Ajutor",
+  "menu_send_logs": "Trimite jurnalele iPodului…"
  },
  "eject": {
   "button": "Scoate iPodul",

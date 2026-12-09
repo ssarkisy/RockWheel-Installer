@@ -75,13 +75,32 @@ pub enum Status {
     Empty,
 }
 
-/// What the card is told
+/// What the card is told, and the damaged files' report (logs/report.rs)
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct CoversState {
     /// None: the library couldn't be read as a whole
     pub status: Option<Status>,
     /// the songs outside Finder's folder, which Make Covers makes covers of
     pub sideloaded: usize,
+    /// their pictures the iPod can't show for their format, as
+    /// Status::CantShow counts them, whichever line the card shows
+    pub cant_show: usize,
+    /// their pictures the iPod couldn't read at all (damaged, or a kind it
+    /// doesn't decode), each once, by a song it was found for
+    pub unreadable: Vec<Picture>,
+    /// those songs' paths from the volume's root ("/Music/A/b.mp3"), as
+    /// this reading's walk found them
+    #[serde(skip)]
+    pub songs: std::sync::Arc<Vec<String>>,
+}
+
+/// A picture the iPod couldn't read
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct Picture {
+    /// the song's path from the volume's root
+    pub song: String,
+    /// its folder's image (cover.jpg and the like), not the song's own
+    pub folder: bool,
 }
 
 /// The synced songs, as the firmware counts them
@@ -191,6 +210,13 @@ const PATH_MAX: usize = 259;
 /// list of tracks is read whole: every track listed, the list ending where
 /// its section does, every path whole (db.complete)
 pub fn tracks(data: &[u8]) -> Option<Vec<Track>> {
+    walk(data, track)
+}
+
+/// The list of tracks walked as tracks() walks it, `each` taking a track's
+/// record at a place, to its end; None as for tracks(), or where `each`
+/// gives None
+fn walk<T>(data: &[u8], mut each: impl FnMut(&Bytes, i64, i64) -> Option<T>) -> Option<Vec<T>> {
     let b = Bytes(data);
     let p = b.record(0, b"mhbd", 24)?;
     // all of it in the file: one cut short, as a sync writes it or a copy
@@ -228,10 +254,63 @@ pub fn tracks(data: &[u8]) -> Option<Vec<Track>> {
         if next < 0 {
             break;
         }
-        out.push(track(&b, pos, next)?);
+        out.push(each(&b, pos, next)?);
         pos = next;
     }
     (out.len() == listed as usize && pos == list_end).then_some(out)
+}
+
+/// A synced song as the damaged files' report names it
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Named {
+    /// path_hash() of its path
+    pub path: u64,
+    pub title: String,
+    pub artist: String,
+    pub album: String,
+    /// its file's size, as the record has it
+    pub bytes: u64,
+}
+
+/// The tracks with a path, with their titles, artists and albums (mhod 1,
+/// 4, 3); None as for tracks()
+pub fn named(data: &[u8]) -> Option<Vec<Named>> {
+    let all = walk(data, |b, pos, end| {
+        let Some(p) = b.record(pos, b"mhit", 12) else { return Some(None) };
+        let header = le32(p, 4);
+        let Some(p) = b.get(pos, header.min(356) as usize).filter(|_| header >= 0x9c) else { return Some(None) };
+        let mut n = Named { path: 0, title: String::new(), artist: String::new(), album: String::new(), bytes: le32(p, 36) as u64 };
+        let mut path = None;
+        let mut child = next_record(pos, header, end);
+        for _ in 0..(le32(p, 12) as i32).max(0) {
+            let Some(m) = b.record(child, b"mhod", 16) else { break };
+            let next = record_end(child, m, end);
+            if next < 0 {
+                break;
+            }
+            match le32(m, 12) {
+                1 => n.title = mhod_text(b, child).unwrap_or_default(),
+                2 if path.is_none() => path = Some(path_hash(&mhod_path(b, child)?)),
+                3 => n.album = mhod_text(b, child).unwrap_or_default(),
+                4 => n.artist = mhod_text(b, child).unwrap_or_default(),
+                _ => {}
+            }
+            child = next;
+        }
+        Some(path.map(|h| Named { path: h, ..n }))
+    })?;
+    Some(all.into_iter().flatten().collect())
+}
+
+/// A string mhod's text (a title's, an artist's), at most 1024 UTF-16
+/// units of it
+fn mhod_text(b: &Bytes, pos: i64) -> Option<String> {
+    let p = b.record(pos, b"mhod", 40)?;
+    let total = le32(p, 8);
+    let all = if total > 40 { le32(p, 28).min(total - 40) } else { 0 } as usize / 2;
+    let raw = b.get(pos + 40, all.min(1024) * 2)?;
+    let units: Vec<u16> = raw.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect();
+    Some(char::decode_utf16(units).map(|c| c.unwrap_or('\u{fffd}')).filter(|c| *c != '\0').collect())
 }
 
 /// One track's record; None for a path that isn't whole (db.paths_lost)
@@ -621,6 +700,8 @@ pub fn status(aside: bool, s: &Synced, cant_show: usize, sideloaded: usize, menu
 /// that the app's covers mend: a PNG, a progressive JPEG
 const COVER_PNG: u32 = 1;
 const COVER_PROGRESSIVE: u32 = 2;
+/// another kind, damaged, or one that crashed or hung the decoder
+const COVER_UNREADABLE: u32 = 3;
 /// itunesdb.c SONG_STALE: its file changed since
 const SONG_STALE: u32 = 0x40;
 
@@ -631,9 +712,23 @@ const SONG_STALE: u32 = 0x40;
 /// (the firmware looks again at one of no sums, a PNG, in any). Each picture
 /// once: by its sums, else its folder's image, else its song.
 pub fn cant_show(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbox: Option<&HashSet<(u32, u32, u32)>>) -> usize {
+    not_shown(songs, index, synced, inbox, &[COVER_PNG, COVER_PROGRESSIVE]).len()
+}
+
+/// The pictures of those songs the iPod couldn't read at all (damaged, a
+/// kind its decoders don't take, or one that crashed or hung them), each
+/// once as cant_show() takes them: a song of each by its path's hash, and
+/// its folder image's stamp (0 for the song's own picture)
+pub fn unreadable(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbox: Option<&HashSet<(u32, u32, u32)>>) -> Vec<(u64, u32)> {
+    not_shown(songs, index, synced, inbox, &[COVER_UNREADABLE])
+}
+
+/// cant_show()'s pictures for those reasons, a song of each
+fn not_shown(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbox: Option<&HashSet<(u32, u32, u32)>>, reasons: &[u32]) -> Vec<(u64, u32)> {
     let d = songs;
+    let mut out = Vec::new();
     if d.len() < 56 {
-        return 0;
+        return out;
     }
     let u32at = |o: usize| le32(d, o);
     let (count, shown, pics) = (u32at(8) as usize, u32at(12) as usize, u32at(16) as usize);
@@ -648,7 +743,7 @@ pub fn cant_show(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbo
         || count == 0
         || super::index_hash(&d[56..56 + count * 48], super::FNV_SEED) != u32at(24)
     {
-        return 0;
+        return out;
     }
     let mut seen: HashSet<(u8, u64, u32, u32)> = HashSet::new();
     for k in 0..count {
@@ -656,7 +751,7 @@ pub fn cant_show(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbo
         let path = u32at(r) as u64 | (u32at(r + 4) as u64) << 32;
         let (pic_size, source, crc, adler, word) = (u32at(r + 20), u32at(r + 24), u32at(r + 28), u32at(r + 32), u32at(r + 36));
         let (slot, reason, flags) = (word & 0xf_ffff, word >> 20 & 0xf, word >> 24);
-        if slot != 0 || !(reason == COVER_PNG || reason == COVER_PROGRESSIVE) || flags & SONG_STALE != 0 || synced.contains(&path) {
+        if slot != 0 || !reasons.contains(&reason) || flags & SONG_STALE != 0 || synced.contains(&path) {
             continue;
         }
         if inbox.is_some_and(|i| pic_size == 0 || i.contains(&(pic_size, crc, adler))) {
@@ -669,9 +764,11 @@ pub fn cant_show(songs: &[u8], index: Option<&[u8]>, synced: &HashSet<u64>, inbo
         } else {
             (2, path, 0, 0)
         };
-        seen.insert(key);
+        if seen.insert(key) {
+            out.push((path, source));
+        }
     }
-    seen.len()
+    out
 }
 
 /// The pictures of the app's covers file waiting for the iPod
@@ -837,16 +934,24 @@ pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Resu
     stopped(stop)?;
     let synced_paths: HashSet<u64> = tracks.iter().flatten().filter_map(|t| t.path).collect();
     let inbox = read_file(&root.join(".rockbox").join(super::inbox::INBOX))?.and_then(|d| inbox_sums(&d));
-    let cant = match read_file(&root.join(COVERS_SONGS))? {
-        Some(d) => cant_show(&d, read_file(&root.join(COVERS_INDEX))?.as_deref(), &synced_paths, inbox.as_ref()),
-        None => 0,
+    let (cant, unreadable_of) = match read_file(&root.join(COVERS_SONGS))? {
+        Some(d) => {
+            let index = read_file(&root.join(COVERS_INDEX))?;
+            (cant_show(&d, index.as_deref(), &synced_paths, inbox.as_ref()), unreadable(&d, index.as_deref(), &synced_paths, inbox.as_ref()))
+        }
+        None => (0, Vec::new()),
     };
-    let sideloaded = match super::songs(root, stop) {
-        Ok(list) => list.len(),
+    let songs: Vec<String> = match super::songs(root, stop) {
+        Ok(list) => list.iter().filter_map(|p| from_root(root, p)).collect(),
         Err(super::Error::Read(e)) => return Err(e),
         Err(super::Error::Stopped) => return Err(io::Error::new(io::ErrorKind::Interrupted, "stopped")),
         Err(e) => return Err(io::Error::other(e.to_string())),
     };
+    let sideloaded = songs.len();
+    // a song of each picture, among those the walk found
+    let by_hash: HashMap<u64, &String> = songs.iter().map(|s| (path_hash(s), s)).collect();
+    let pictures: Vec<Picture> =
+        unreadable_of.iter().filter_map(|(h, source)| by_hash.get(h).map(|s| Picture { song: s.to_string(), folder: *source != 0 })).collect();
     let menu_frame = model == Some(Model::Video) && lists_menu_frame(read_file(&root.join(SYSINFO_EXTENDED))?.as_deref());
     // files that changed while they were read: a sync going on, or the
     // iPod gone; read again later
@@ -854,7 +959,19 @@ pub fn read_as(root: &Path, model: Option<Model>, stop: &AtomicBool) -> io::Resu
         return Err(io::Error::new(io::ErrorKind::Interrupted, "the iPod's files changed while they were read"));
     }
     let status = tracks.map(|t| status(aside, &synced(&t, images.as_ref()), cant, sideloaded, menu_frame));
-    Ok(CoversState { status, sideloaded })
+    Ok(CoversState { status, sideloaded, cant_show: cant, unreadable: pictures, songs: std::sync::Arc::new(songs) })
+}
+
+/// A path under `root` as the firmware has it from the volume's root,
+/// `/Music/A/b.mp3`; None for one that isn't text
+fn from_root(root: &Path, p: &Path) -> Option<String> {
+    let rel = p.strip_prefix(root).ok()?;
+    let mut s = String::new();
+    for c in rel.components() {
+        s.push('/');
+        s.push_str(c.as_os_str().to_str()?);
+    }
+    Some(s)
 }
 
 #[cfg(test)]

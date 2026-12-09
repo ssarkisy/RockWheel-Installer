@@ -229,5 +229,122 @@ I18N.args({
  ],
  "appUpdate.downloading": [
   "pct"
+ ],
+ "logs.what.older": [
+  "name"
+ ],
+ "logs.kb": [
+  "n"
+ ],
+ "logs.mb": [
+  "n"
+ ],
+ "logs.about": [
+  "size"
+ ],
+ "logs.named": [
+  "n"
+ ],
+ "logs.saved": [
+  "@"
+ ],
+ "logs.mail.anyAccount": [
+  "address"
+ ],
+ "logs.mail.noApp": [
+  "address"
+ ],
+ "logs.issue.noBrowser": [
+  "address"
+ ],
+ "options.damaged.songs": [
+  "n"
+ ],
+ "options.damaged.albums": [
+  "n"
+ ],
+ "options.damaged.both": [
+  "@"
+ ],
+ "options.damaged.pictures": [
+  "n"
+ ],
+ "report.sub": [
+  "@"
+ ],
+ "report.syncedSongs": [
+  "n"
+ ],
+ "report.how": [
+  "how"
+ ],
+ "report.now": [
+  "now"
+ ],
+ "report.picture": [
+  "p"
+ ],
+ "report.frozeFile": [
+  "@"
+ ],
+ "report.songs": [
+  "n"
+ ],
+ "report.songsNamed": [
+  "n"
+ ],
+ "report.allOf": [
+  "n"
+ ],
+ "report.ofIts": [
+  "@"
+ ],
+ "report.more.songs": [
+  "n"
+ ],
+ "report.more.files": [
+  "n"
+ ],
+ "report.more.albums": [
+  "n"
+ ],
+ "report.more.pictures": [
+  "n"
+ ],
+ "report.named.plays": [
+  "n"
+ ],
+ "report.named.albums": [
+  "@"
+ ],
+ "report.named.some": [
+  "@"
+ ],
+ "report.named.list": [
+  "@"
+ ],
+ "report.groups.left_out.text": [
+  "n"
+ ],
+ "report.groups.not_played.text": [
+  "n"
+ ],
+ "report.groups.not_played.advice": [
+  "has"
+ ],
+ "report.groups.froze.text": [
+  "n"
+ ],
+ "report.groups.noise.text": [
+  "n"
+ ],
+ "report.groups.cant_show.text": [
+  "n"
+ ],
+ "report.groups.pictures.text": [
+  "n"
+ ],
+ "report.unplugged": [
+  "n"
  ]
 });

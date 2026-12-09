@@ -7,6 +7,12 @@ I18N.add("lv", {
  "fromFolder": "Instalēt no mapes…",
  "footChecks": "Atverot meklē jaunas versijas",
  "about": "Par",
+ "sendLogs": "Sūtīt žurnālus…",
+ "showIn": {
+  "mac": "Rādīt programmā Finder",
+  "windows": "Rādīt failu pārlūkā",
+  "linux": "Rādīt mapē"
+ },
  "download": "Lejupielāde {mb} MB",
  "searching": "Meklē jūsu iPod…",
  "connectHead": "Pievienojiet savu iPod",
@@ -73,7 +79,7 @@ I18N.add("lv", {
   "install": "Var instalēt RockWheel {to}. Jūsu mūzika paliek iPod, oriģinālā programmaparatūra arī.",
   "rockbox": "Rockbox. Tā iestatījumi tiktu saglabāti mapē ar nosaukumu .rockbox-old.",
   "update": "Pieejams atjauninājums {from} → {to}. Jūsu iestatījumi, bibliotēka un atskaņojumu skaits paliek, kā ir.",
-  "up_to_date": "Atjaunināts: {version} ir jaunākā versija.",
+  "up_to_date": "iPod ir jaunākā versija, {version}.",
   "newer": "{version} ir jaunāka par jaunāko izdoto versiju {latest}.",
   "development_build": "Izstrādes versija: tai pašai par sevi netiek piedāvāta neviena versija.",
   "unknown_version": "RockWheel, bet tā versiju nevar nolasīt.",
@@ -478,8 +484,8 @@ I18N.add("lv", {
     "windows": "iTunes nesinhronizē atskaņošanas sarakstu mapes ar šo iPod. Pārnesiet tās no iTunes, un tās parādīsies pēc nākamās sinhronizācijas."
    },
    "more": {
-    "mac": "Mainījāt mapes? Pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir, un nekas neatstāj šo Mac datoru.",
-    "windows": "Mainījāt mapes? Pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir, un nekas neatstāj šo datoru."
+    "mac": "Kad maināt mapes, pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir.",
+    "windows": "Kad maināt mapes, pārnesiet tās vēlreiz. Uz iPod tiek pārnesti tikai mapju nosaukumi un tas, kuri saraksti tajās ir."
    },
    "hint": {
     "mac": "macOS vienreiz jautā, vai RockWheel drīkst lasīt jūsu atskaņošanas sarakstus programmā Music.",
@@ -498,7 +504,7 @@ I18N.add("lv", {
     "mac": "Programmā Music nav atskaņošanas sarakstu mapju, tāpēc nekas netika ierakstīts: iPod patur esošās mapes. Ja Music tikko atvērta, pagaidiet, līdz bibliotēka ielādējas, un mēģiniet vēlreiz.",
     "windows": "Programmā iTunes nav atskaņošanas sarakstu mapju, tāpēc nekas netika ierakstīts: iPod patur esošās mapes. Ja iTunes tikko atvērta, pagaidiet, līdz bibliotēka ielādējas, un mēģiniet vēlreiz."
    },
-   "needsRockWheel": "Vispirms instalējiet RockWheel: mapes tiek ievietotas tā paša mapē iPod.",
+   "needsRockWheel": "Vispirms instalējiet RockWheel, jo mapes tiek ievietotas tā paša mapē iPod.",
    "openAutomation": "Atvērt iestatījumus",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("lv", {
    "line": {
     "awaitingSync": "Vāki vēl nav sinhronizēti. Sinhronizējiet iPod.",
     "waiting": "{n, plural, zero {# vāki vēl nav sinhronizēti. Sinhronizējiet vēlreiz.} one {# vāks vēl nav sinhronizēts. Sinhronizējiet vēlreiz.} other {# vāki vēl nav sinhronizēti. Sinhronizējiet vēlreiz.}}",
-    "cantShow": "{n, plural, zero {# vākus nevar parādīt iPod. “Izveidot vākus” to labo.} one {# vāku nevar parādīt iPod. “Izveidot vākus” to labo.} other {# vākus nevar parādīt iPod. “Izveidot vākus” to labo.}}",
+    "cantShow": "{n, plural, =1 {1 vāku nevar parādīt iPod. Noklikšķiniet uz pogas zemāk, lai izveidotu kopiju, ko tas var parādīt.} zero {# vākus nevar parādīt iPod. Noklikšķiniet uz pogas zemāk, lai izveidotu kopijas, ko tas var parādīt.} one {# vāku nevar parādīt iPod. Noklikšķiniet uz pogas zemāk, lai izveidotu kopijas, ko tas var parādīt.} other {# vākus nevar parādīt iPod. Noklikšķiniet uz pogas zemāk, lai izveidotu kopijas, ko tas var parādīt.}}",
     "noArtwork": {
      "mac": "{n, plural, zero {# dziesmām nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.} one {# dziesmai nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.} other {# dziesmām nav vāka programmā Music. Pievienojiet to programmā Music un sinhronizējiet.}}",
      "windows": "{n, plural, zero {# dziesmām nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.} one {# dziesmai nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.} other {# dziesmām nav vāka programmā iTunes. Pievienojiet to programmā iTunes un sinhronizējiet.}}",
@@ -556,7 +562,7 @@ I18N.add("lv", {
    "making": "Veido vākus… {done} no {total}",
    "writing": "Ieraksta vākus iPod…",
    "done": "{n, plural, zero {# vāki nonāca iPod.} one {# vāks nonāca iPod.} other {# vāki nonāca iPod.}}",
-   "leftOut": "{n, plural, zero {# neietilpa: iPod pats izveido tos, ko var.} one {# neietilpa: iPod to izveido pats, ja var.} other {# neietilpa: iPod pats izveido tos, ko var.}}",
+   "leftOut": "{n, plural, zero {# neietilpa. iPod pats izveido tos, ko var.} one {# neietilpa. iPod to izveido pats, ja var.} other {# neietilpa. iPod pats izveido tos, ko var.}}",
    "clashing": "{n, plural, zero {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.} one {# attēls atstāts iPod: tas sākas un beidzas kā cits, un iPod tos sajauktu.} other {# attēli atstāti iPod: katrs sākas un beidzas kā cits, un iPod tos sajauktu.}}",
    "undecodable": "{n, plural, zero {# attēlus neizdevās nolasīt.} one {# attēlu neizdevās nolasīt.} other {# attēlus neizdevās nolasīt.}}",
    "eject": "Izņemiet to, un vāki parādīsies, kad tas būs atjauninājis savu bibliotēku.",
@@ -566,7 +572,7 @@ I18N.add("lv", {
    "unreadable": "Šo dziesmu attēlus neizdevās nolasīt. Nekas netika ierakstīts.",
    "noRoom": "iPod nav vietas vākiem. Atbrīvojiet vietu un mēģiniet vēlreiz. Nekas netika ierakstīts.",
    "stopped": "Apturēts. Nekas netika ierakstīts.",
-   "needsRockWheel": "Vispirms instalējiet RockWheel: vāki tiek ievietoti tā paša mapē iPod.",
+   "needsRockWheel": "Vispirms instalējiet RockWheel, jo vāki tiek ievietoti tā paša mapē iPod.",
    "errors": {
     "older": "Vispirms atjauniniet RockWheel: šī iPod versija nepieņem vākus no datora. Nekas netika ierakstīts.",
     "read": "Dziesmas iPod neizdevās nolasīt. Pievienojiet to vēlreiz un mēģiniet vēlreiz. Nekas netika ierakstīts.",
@@ -575,16 +581,154 @@ I18N.add("lv", {
     "write": "Vākus neizdevās ierakstīt iPod. Pievienojiet to vēlreiz un mēģiniet vēlreiz."
    }
   },
+  "damaged": {
+   "title": "Bojāti faili",
+   "none": "iPod nav pamanījis nevienu bojātu failu.",
+   "songs": "{n, plural, zero {# dziesmas ir bojātas.} one {# dziesma ir bojāta.} other {# dziesmas ir bojātas.}}",
+   "albums": "{n, plural, zero {# albumu vāki ir bojāti.} one {# albuma vāki ir bojāti.} other {# albumu vāki ir bojāti.}}",
+   "both": "{songs, plural, zero {# dziesmas} one {# dziesma} other {# dziesmas}} un {albums, plural, zero {# albumu vāki} one {# albuma vāki} other {# albumu vāki}} ir bojāti.",
+   "pictures": "{n, plural, zero {iPod nevar nolasīt # attēlus.} one {iPod nevar nolasīt # attēlu.} other {iPod nevar nolasīt # attēlus.}}",
+   "review": "Pārskatīt…",
+   "under": {
+    "mac": "RockWheel atrod bojātos failus žurnālos, ko iPod raksta katru reizi, kad to pievienojat. Saraksts paliek šajā Mac datorā.",
+    "windows": "RockWheel atrod bojātos failus žurnālos, ko iPod raksta katru reizi, kad to pievienojat. Saraksts paliek šajā datorā.",
+    "linux": "RockWheel atrod bojātos failus žurnālos, ko iPod raksta katru reizi, kad to pievienojat. Saraksts paliek šajā datorā."
+   }
+  },
   "language": {
    "title": "Valoda",
    "automatic": "Automātiski: {language}"
   }
  },
+ "logs": {
+  "head": "Sūtīt iPod žurnālus",
+  "sub": "RockWheel saliek šos iPod failus vienā zip failā mapē Lejupielādes. Zip failu jūs nosūtāt paši, pa e-pastu vai GitHub.",
+  "what": {
+   "health": "kļūdas, akumulators, miegs un procesora ātrumi",
+   "crash": "avārijas un sastingšana",
+   "accessory": "ziņojumi starp iPod un automašīnu, doku vai tālvadības pulti",
+   "drive": "diska modelis un iespējas, bez sērijas numura",
+   "older": "vecāki {name} ieraksti"
+  },
+  "tooBig": "vairāk nekā 1 MB, izlaists",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "apmēram {size}",
+  "hide": "Izlaist dziesmu nosaukumus un ceļus",
+  "named": "{n, plural, =0 {Nevienā rindā nav dziesmas, albuma vai faila nosaukuma.} =1 {1 rindā ir dziesmas, albuma vai faila nosaukums. Tā vietā būs <song 1>, <album 1> vai līdzīgi.} zero {# rindās ir dziesmu, albumu vai failu nosaukumi. To vietā būs <song 1>, <album 1> un tā tālāk.} one {# rindā ir dziesmu, albumu vai failu nosaukumi. To vietā būs <song 1>, <album 1> un tā tālāk.} other {# rindās ir dziesmu, albumu vai failu nosaukumi. To vietā būs <song 1>, <album 1> un tā tālāk.}}",
+  "car": "Arī nosaukumi ziņojumos starp iPod un automašīnu tiek izlaisti.",
+  "githubHides": "Sūtot uz GitHub, dziesmu nosaukumi un ceļi vienmēr tiek izlaisti.",
+  "note": "Kas notika? (nav obligāti)",
+  "notePublic": "Vietnē GitHub jūsu piezīme ir publiska. Tā kļūst par issue virsrakstu un tekstu.",
+  "placeholder": "Piemēram, iPod sastinga pēc Cover Flow atvēršanas.",
+  "preview": "Rādīt, kas tiks nosūtīts",
+  "legend": "Izceltie vārdi aizstāj nosaukumus. Pārējais ir tieši tā, kā to ierakstīja iPod.",
+  "legendRaw": "Tas ir tieši tā, kā to ierakstīja iPod.",
+  "ways": "E-pasts nonāk tikai pie RockWheel autora. GitHub issue un tajā esošos žurnālus var izlasīt ikviens.",
+  "cancel": "Atcelt",
+  "github": "Atvērt GitHub issue",
+  "email": "Izveidot e-pastu",
+  "done": "Gatavs",
+  "reading": "Lasa iPod žurnālus…",
+  "busy": "Pagaidiet, līdz RockWheel beidz darbu ar iPod, tad mēģiniet vēlreiz.",
+  "readFailed": "Žurnālus no iPod neizdevās nolasīt. Pievienojiet to no jauna, tad mēģiniet vēlreiz.",
+  "none": "Šim iPod vēl nav žurnālu.",
+  "saveFailed": "Zip failu neizdevās saglabāt mapē Lejupielādes.",
+  "saved": "{hidden, select, yes {{zip} ir mapē Lejupielādes, bez dziesmu nosaukumiem un ceļiem.} other {{zip} ir mapē Lejupielādes, ar žurnāliem tieši tādiem, kādus tos ierakstīja iPod.}}",
+  "mail": {
+   "head": "Jūsu e-pasts ir gatavs",
+   "composed": {
+    "mac": "Programmā Mail ir jauns ziņojums RockWheel autoram ar zip failu un jūsu piezīmi. Pārbaudiet ziņojumu, tad programmā Mail noklikšķiniet uz Sūtīt.",
+    "windows": "Jūsu pasta programmā ir jauns ziņojums RockWheel autoram ar zip failu un jūsu piezīmi. Pārbaudiet ziņojumu, tad nosūtiet to."
+   },
+   "composedNote": "Jūsu pasta programmā ir jauns ziņojums RockWheel autoram ar jūsu piezīmi. Pārbaudiet ziņojumu, tad nosūtiet to.",
+   "ifMissing": "Ja zip faila ziņojumā nav, ievelciet to tajā no mapes Lejupielādes.",
+   "dragIn": "Ievelciet zip failu ziņojumā no mapes Lejupielādes.",
+   "anyAccount": "Zip failu varat nosūtīt arī no jebkura e-pasta konta uz {address}.",
+   "noApp": "Neviena pasta programma neatvērās. Nosūtiet zip failu no jebkura e-pasta konta uz {address}."
+  },
+  "issue": {
+   "head": "Pabeidziet issue GitHub",
+   "opened": "Pārlūkā ir atvērts jauns issue. Jūsu piezīme, iPod modelis un abas versijas jau ir aizpildītas.",
+   "noBrowser": "Pārlūks neatvērās. Izveidojiet issue adresē {address}, tad ievelciet zip failu tā tekstā.",
+   "steps": [
+    "Pierakstieties GitHub, ja tas prasa.",
+    "Ievelciet zip failu no mapes Lejupielādes issue tekstā.",
+    "Noklikšķiniet uz Create."
+   ],
+   "publicHead": "Issue ir publisks.",
+   "public": "To un žurnālus var izlasīt ikviens, tāpēc GitHub dziesmu nosaukumi un ceļi vienmēr tiek izlaisti."
+  }
+ },
+ "report": {
+  "head": "Bojāti faili iPod",
+  "sub": "{since, select, none {Kad salabojat failu, tas pazūd no saraksta pēc nākamās bibliotēkas atjaunināšanas iPod.} other {iPod tos atrod kopš {since}. Kad salabojat failu, tas pazūd no saraksta pēc nākamās bibliotēkas atjaunināšanas iPod.}}",
+  "synced": "Sinhronizēta",
+  "syncedSongs": "{n, plural, zero {# sinhronizētas dziesmas} one {# sinhronizēta dziesma} other {# sinhronizētas dziesmas}}",
+  "how": "{how, select, before {apstājās pirms jebkādas skaņas} after {apstājās, kad jau bija sākusi skanēt} other {tās tagus neizdevās nolasīt}}",
+  "now": "{now, select, gone {kopš tā laika izdzēsta} other {kopš tā laika aizstāta}}",
+  "picture": "{p, select, folder {mapes attēls} other {attēls dziesmā}}",
+  "frozeFile": "{format} fails, {size}",
+  "songs": "{n, plural, zero {# dziesmas} one {# dziesma} other {# dziesmas}}",
+  "songsNamed": "{n, plural, zero {# dziesmas nosauktas} one {# dziesma nosaukta} other {# dziesmas nosauktas}}",
+  "allOf": "{n, plural, =1 {mapes vienīgā dziesma} zero {visa mape, # dziesmas} one {visa mape, # dziesma} other {visa mape, # dziesmas}}",
+  "ofIts": "{n} no {total, plural, zero {# mapes dziesmām} one {# mapes dziesmas} other {# mapes dziesmām}}",
+  "more": {
+   "songs": "{n, plural, zero {Rādīt vēl # dziesmas} one {Rādīt vēl # dziesmu} other {Rādīt vēl # dziesmas}}",
+   "files": "{n, plural, zero {Rādīt vēl # failus} one {Rādīt vēl # failu} other {Rādīt vēl # failus}}",
+   "albums": "{n, plural, zero {Rādīt vēl # albumus} one {Rādīt vēl # albumu} other {Rādīt vēl # albumus}}",
+   "pictures": "{n, plural, zero {Rādīt vēl # attēlus} one {Rādīt vēl # attēlu} other {Rādīt vēl # attēlus}}"
+  },
+  "named": {
+   "plays": "{n, plural, zero {iPod vienlaikus nosauc tikai dažas dziesmas, tāpēc vēl # neizdevušās atskaņošanas ir bez nosaukuma.} one {iPod vienlaikus nosauc tikai dažas dziesmas, tāpēc vēl # neizdevusies atskaņošana ir bez nosaukuma.} other {iPod vienlaikus nosauc tikai dažas dziesmas, tāpēc vēl # neizdevušās atskaņošanas ir bez nosaukuma.}}",
+   "albums": "{total, plural, zero {iPod nosauca pirmos {n} no # albumiem. Viena izveidošana no jauna salabo visus.} one {iPod nosauca pirmos {n} no # albuma. Viena izveidošana no jauna salabo visus.} other {iPod nosauca pirmos {n} no # albumiem. Viena izveidošana no jauna salabo visus.}}",
+   "some": "{total, plural, zero {iPod nosauca {n} no #. Vienlaikus tas nosauc tikai dažus. Salabojiet šos un izņemiet iPod. Pēc tā bibliotēkas atjaunināšanas pievienojiet to vēlreiz, lai redzētu nākamos.} one {iPod nosauca {n} no #. Vienlaikus tas nosauc tikai dažus. Salabojiet šos un izņemiet iPod. Pēc tā bibliotēkas atjaunināšanas pievienojiet to vēlreiz, lai redzētu nākamos.} other {iPod nosauca {n} no #. Vienlaikus tas nosauc tikai dažus. Salabojiet šos un izņemiet iPod. Pēc tā bibliotēkas atjaunināšanas pievienojiet to vēlreiz, lai redzētu nākamos.}}",
+   "list": "{total, plural, zero {iPod sarakstā nosaukti {n} no #. Kad salabosiet šos, nākamā bibliotēkas atjaunināšana parādīs pārējos.} one {iPod sarakstā nosaukti {n} no #. Kad salabosiet šos, nākamā bibliotēkas atjaunināšana parādīs pārējos.} other {iPod sarakstā nosaukti {n} no #. Kad salabosiet šos, nākamā bibliotēkas atjaunināšana parādīs pārējos.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Dziesmas ārpus bibliotēkas",
+    "text": "{n, plural, =1 {iPod nevar nolasīt tās tagus, tāpēc nerāda to sadaļā Mūzika. Tā tika nokopēta uz iPod bez sinhronizācijas.} zero {iPod nevar nolasīt to tagus, tāpēc nerāda tās sadaļā Mūzika. Tās tika nokopētas uz iPod bez sinhronizācijas.} one {iPod nevar nolasīt to tagus, tāpēc nerāda tās sadaļā Mūzika. Tās tika nokopētas uz iPod bez sinhronizācijas.} other {iPod nevar nolasīt to tagus, tāpēc nerāda tās sadaļā Mūzika. Tās tika nokopētas uz iPod bez sinhronizācijas.}}",
+    "advice": "Ielieciet tās vietā labu kopiju vai izdzēsiet failu. iPod to nolasīs vēlreiz nākamajā bibliotēkas atjaunināšanā."
+   },
+   "not_played": {
+    "title": "Dziesmas, kas neatskaņojās",
+    "text": "{n, plural, =1 {iPod nevarēja to atskaņot kļūdas dēļ failā.} zero {iPod nevarēja tās atskaņot kļūdu dēļ failos.} one {iPod nevarēja tās atskaņot kļūdu dēļ failos.} other {iPod nevarēja tās atskaņot kļūdu dēļ failos.}}",
+    "advice": {
+     "mac": "{has, select, synced {Atskaņojiet dziesmu programmā Music šajā Mac datorā. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to programmā Music un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus.} sideloaded {Ielieciet tās vietā labu kopiju vai izdzēsiet failu.} other {Atskaņojiet sinhronizētu dziesmu programmā Music šajā Mac datorā. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to programmā Music un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus. Manuāli pievienotu failu aizstājiet ar labu kopiju vai izdzēsiet.}}",
+     "windows": "{has, select, synced {Atskaņojiet dziesmu programmā iTunes šajā datorā. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to programmā iTunes un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus.} sideloaded {Ielieciet tās vietā labu kopiju vai izdzēsiet failu.} other {Atskaņojiet sinhronizētu dziesmu programmā iTunes šajā datorā. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to programmā iTunes un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus. Manuāli pievienotu failu aizstājiet ar labu kopiju vai izdzēsiet.}}",
+     "linux": "{has, select, synced {Atskaņojiet dziesmu programmā, ar kuru sinhronizējat. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to tur un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus.} sideloaded {Ielieciet tās vietā labu kopiju vai izdzēsiet failu.} other {Atskaņojiet sinhronizētu dziesmu programmā, ar kuru sinhronizējat. Ja arī tur tā neskan, bojāta ir pati dziesma, tāpēc aizstājiet to tur un sinhronizējiet. Ja skan, nosūtiet iPod žurnālus. Manuāli pievienotu failu aizstājiet ar labu kopiju vai izdzēsiet.}}"
+    }
+   },
+   "froze": {
+    "title": "Faili, pie kuriem iPod sastinga",
+    "text": "{n, plural, =1 {iPod sastinga vai restartējās, kamēr lasīja šī faila tagus. Tagad tas neiekļauj failu bibliotēkā, līdz fails mainīsies.} zero {iPod sastinga vai restartējās, kamēr lasīja šo failu tagus. Tagad tas neiekļauj tos bibliotēkā, līdz tie mainīsies.} one {iPod sastinga vai restartējās, kamēr lasīja šo failu tagus. Tagad tas neiekļauj tos bibliotēkā, līdz tie mainīsies.} other {iPod sastinga vai restartējās, kamēr lasīja šo failu tagus. Tagad tas neiekļauj tos bibliotēkā, līdz tie mainīsies.}}",
+    "advice": "Ielieciet tā vietā labu kopiju vai izdzēsiet failu."
+   },
+   "noise": {
+    "title": "Albumi ar bojātiem sinhronizētiem vākiem",
+    "text": "{n, plural, =1 {Daži šim albumam uz iPod sinhronizētie vāki ir bojāti. iPod rāda citu labu vāka kopiju, ja tāda ir, bet citādi nerāda vāku.} zero {Daži šiem albumiem uz iPod sinhronizētie vāki ir bojāti. iPod rāda citu labu vāka kopiju, ja tāda ir, bet citādi nerāda vāku.} one {Daži šiem albumiem uz iPod sinhronizētie vāki ir bojāti. iPod rāda citu labu vāka kopiju, ja tāda ir, bet citādi nerāda vāku.} other {Daži šiem albumiem uz iPod sinhronizētie vāki ir bojāti. iPod rāda citu labu vāka kopiju, ja tāda ir, bet citādi nerāda vāku.}}",
+    "advice": "iPod izvēlieties “Izveidot sinhronizētos vākus no jauna”, tad sinhronizējiet. Šī sinhronizācija no jauna nokopē katru vāku un var aizņemt kādu laiku."
+   },
+   "cant_show": {
+    "title": "Vāki, ko iPod nevar parādīt",
+    "text": "{n, plural, =1 {Šīs manuāli pievienotās dziesmas attēls ir PNG vai progresīvs JPEG, un tādus iPod nevar parādīt.} zero {Šo manuāli pievienoto dziesmu attēli ir PNG vai progresīvs JPEG, un tādus iPod nevar parādīt.} one {Šo manuāli pievienoto dziesmu attēli ir PNG vai progresīvs JPEG, un tādus iPod nevar parādīt.} other {Šo manuāli pievienoto dziesmu attēli ir PNG vai progresīvs JPEG, un tādus iPod nevar parādīt.}}",
+    "advice": "RockWheel var izveidot kopijas, ko iPod var parādīt."
+   },
+   "pictures": {
+    "title": "Attēli, ko iPod nevar nolasīt",
+    "text": "{n, plural, =1 {Šis manuāli pievienotās dziesmas attēls ir bojāts vai formātā, ko iPod nelasa.} zero {Šie manuāli pievienoto dziesmu attēli ir bojāti vai formātā, ko iPod nelasa.} one {Šie manuāli pievienoto dziesmu attēli ir bojāti vai formātā, ko iPod nelasa.} other {Šie manuāli pievienoto dziesmu attēli ir bojāti vai formātā, ko iPod nelasa.}}",
+    "advice": "Atveriet attēlu attēlu redaktorā un saglabājiet to vēlreiz kā JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {iPod vienreiz tika atvienots, to neizņemot, pēc tam kad dators bija rakstījis uz tā. Izņemiet to pirms atvienošanas, jo fails, kas vēl tiek rakstīts, var tikt bojāts.} zero {iPod # reizes tika atvienots, to neizņemot, pēc tam kad dators bija rakstījis uz tā. Izņemiet to pirms atvienošanas, jo fails, kas vēl tiek rakstīts, var tikt bojāts.} one {iPod # reizi tika atvienots, to neizņemot, pēc tam kad dators bija rakstījis uz tā. Izņemiet to pirms atvienošanas, jo fails, kas vēl tiek rakstīts, var tikt bojāts.} other {iPod # reizes tika atvienots, to neizņemot, pēc tam kad dators bija rakstījis uz tā. Izņemiet to pirms atvienošanas, jo fails, kas vēl tiek rakstīts, var tikt bojāts.}}",
+  "limits": "Šajā sarakstā ir tikai tas, ko pamanīja iPod. MP3 skan tālāk pāri bojātai daļai, un citas bojātas dziesmas iPod atrod tikai tad, kad tās atskaņo."
+ },
  "lastfm": {
   "send": "Sūtīt manas klausīšanās uz Last.fm",
   "text": {
-   "mac": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona izvēļņu joslā.",
-   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, to rāda ikona paziņojumu apgabalā."
+   "mac": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, RockWheel tur ikonu izvēļņu joslā.",
+   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu Last.fm kontā. Kamēr tas ir ieslēgts, RockWheel tur ikonu paziņojumu apgabalā."
   },
   "signingIn": "Atļaujiet RockWheel Last.fm lapā pārlūkā un tad atgriezieties šeit.",
   "openPage": "Atvērt lapu vēlreiz",
@@ -664,7 +808,7 @@ I18N.add("lv", {
   "version": "Lietotnes versija {version}",
   "line": "{version} · {system}",
   "licence": "Brīva programmatūra: jūs varat to izplatīt un mainīt saskaņā ar GNU General Public License versiju 3 vai jaunāku. Tās pirmkods ir zem GPL versijas 2 vai jaunākas; lietotne ir būvēta ar Tauri logu bibliotēku, kas ir zem Apache License 2.0, tāpēc lietotne kopumā ir zem versijas 3 vai jaunākas.",
-  "network": "Atverot tā jautā GitHub par jaunāko RockWheel versiju un šīs lietotnes jaunāko versiju. Tā lejupielādē tikai šīs versijas failus un jaunu lietotnes versiju, kad izvēlaties Atjaunināt. Nekas par jums, šo datoru vai jūsu iPod netiek nosūtīts. Kad ir ieslēgts “Sūtīt manas klausīšanās uz Last.fm”, jūsu iPod atskaņotās dziesmas nonāk jūsu Last.fm kontā.",
+  "network": "Atverot tā jautā GitHub par jaunāko RockWheel versiju un šīs lietotnes jaunāko versiju. Tā lejupielādē tikai šīs versijas failus un jaunu lietotnes versiju, kad izvēlaties Atjaunināt. Pati RockWheel neko par jums, šo datoru vai jūsu iPod nesūta. Kad izvēlaties “Sūtīt žurnālus”, tā saglabā iPod žurnālus kā zip failu mapē Lejupielādes un atver e-pastu vai GitHub issue ar jūsu piezīmi, iPod modeli, iPod instalētās RockWheel un šīs lietotnes versijām un šī datora operētājsistēmu. Nosūtāt tos jūs paši. Kad ir ieslēgts “Sūtīt manas klausīšanās uz Last.fm”, jūsu iPod atskaņotās dziesmas nonāk jūsu Last.fm kontā.",
   "close": "Aizvērt"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("lv", {
   "menu_window": "Logs",
   "menu_minimize": "Minimizēt",
   "menu_zoom": "Tālummaiņa",
-  "menu_help": "Palīdzība"
+  "menu_help": "Palīdzība",
+  "menu_send_logs": "Sūtīt iPod žurnālus…"
  },
  "eject": {
   "button": "Izgrūst iPod",

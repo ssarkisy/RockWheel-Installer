@@ -7,6 +7,12 @@ I18N.add("lt", {
  "fromFolder": "Įdiegti iš aplanko…",
  "footChecks": "Atidarant ieško naujų versijų",
  "about": "Apie",
+ "sendLogs": "Siųsti žurnalus…",
+ "showIn": {
+  "mac": "Rodyti „Finder“",
+  "windows": "Rodyti failų naršyklėje",
+  "linux": "Rodyti aplanke"
+ },
  "download": "Atsisiuntimas {mb} MB",
  "searching": "Ieškoma jūsų iPod…",
  "connectHead": "Prijunkite savo iPod",
@@ -73,7 +79,7 @@ I18N.add("lt", {
   "install": "Galima įdiegti RockWheel {to}. Jūsų muzika lieka iPod, originali programinė įranga taip pat.",
   "rockbox": "Rockbox. Jo nuostatos būtų išsaugotos aplanke pavadinimu .rockbox-old.",
   "update": "Yra atnaujinimas {from} → {to}. Jūsų nuostatos, biblioteka ir perklausų skaičiai lieka tokie, kokie yra.",
-  "up_to_date": "Naujausia: {version} yra naujausia versija.",
+  "up_to_date": "iPod turi naujausią versiją, {version}.",
   "newer": "{version} naujesnė už naujausią išleistą versiją {latest}.",
   "development_build": "Kūrimo versija: jai pačiai savaime nesiūloma jokia versija.",
   "unknown_version": "RockWheel, bet jo versijos nepavyksta nuskaityti.",
@@ -478,8 +484,8 @@ I18N.add("lt", {
     "windows": "iTunes nesinchronizuoja grojaraščių aplankų su šiuo iPod. Perkelkite juos iš iTunes, ir jie atsiras po kito sinchronizavimo."
    },
    "more": {
-    "mac": "Pakeitėte aplankus? Perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra, ir niekas nepalieka šio „Mac“ kompiuterio.",
-    "windows": "Pakeitėte aplankus? Perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra, ir niekas nepalieka šio kompiuterio."
+    "mac": "Kai pakeisite aplankus, perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra.",
+    "windows": "Kai pakeisite aplankus, perkelkite juos dar kartą. Į iPod keliauja tik aplankų pavadinimai ir tai, kurie grojaraščiai juose yra."
    },
    "hint": {
     "mac": "„macOS“ vieną kartą paklaus, ar RockWheel gali skaityti jūsų grojaraščius programoje Music.",
@@ -498,7 +504,7 @@ I18N.add("lt", {
     "mac": "Programoje Music nėra grojaraščių aplankų, todėl niekas neįrašyta: iPod pasilieka turimus aplankus. Jei Music ką tik atidaryta, palaukite, kol įsikels biblioteka, ir bandykite dar kartą.",
     "windows": "Programoje iTunes nėra grojaraščių aplankų, todėl niekas neįrašyta: iPod pasilieka turimus aplankus. Jei iTunes ką tik atidaryta, palaukite, kol įsikels biblioteka, ir bandykite dar kartą."
    },
-   "needsRockWheel": "Pirmiausia įdiekite RockWheel: aplankai keliauja į jo paties aplanką iPod.",
+   "needsRockWheel": "Pirmiausia įdiekite RockWheel, nes aplankai keliauja į jo paties aplanką iPod.",
    "openAutomation": "Atidaryti nuostatas",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("lt", {
    "line": {
     "awaitingSync": "Viršeliai dar nesinchronizuoti. Sinchronizuokite iPod.",
     "waiting": "{n, plural, one {# viršelis dar nesinchronizuotas. Sinchronizuokite dar kartą.} few {# viršeliai dar nesinchronizuoti. Sinchronizuokite dar kartą.} many {# viršelio dar nesinchronizuota. Sinchronizuokite dar kartą.} other {# viršelių dar nesinchronizuota. Sinchronizuokite dar kartą.}}",
-    "cantShow": "{n, plural, one {iPod negali rodyti # viršelio. „Kurti viršelius“ tai sutvarko.} few {iPod negali rodyti # viršelių. „Kurti viršelius“ tai sutvarko.} many {iPod negali rodyti # viršelio. „Kurti viršelius“ tai sutvarko.} other {iPod negali rodyti # viršelių. „Kurti viršelius“ tai sutvarko.}}",
+    "cantShow": "{n, plural, =1 {iPod negali rodyti 1 viršelio. Spustelėkite mygtuką žemiau, kad sukurtumėte kopiją, kurią jis galės rodyti.} one {iPod negali rodyti # viršelio. Spustelėkite mygtuką žemiau, kad sukurtumėte kopijas, kurias jis galės rodyti.} few {iPod negali rodyti # viršelių. Spustelėkite mygtuką žemiau, kad sukurtumėte kopijas, kurias jis galės rodyti.} many {iPod negali rodyti # viršelio. Spustelėkite mygtuką žemiau, kad sukurtumėte kopijas, kurias jis galės rodyti.} other {iPod negali rodyti # viršelių. Spustelėkite mygtuką žemiau, kad sukurtumėte kopijas, kurias jis galės rodyti.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# daina neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} few {# dainos neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} many {# dainos neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.} other {# dainų neturi viršelio programoje Music. Pridėkite jį programoje Music ir sinchronizuokite.}}",
      "windows": "{n, plural, one {# daina neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} few {# dainos neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} many {# dainos neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.} other {# dainų neturi viršelio iTunes. Pridėkite jį iTunes ir sinchronizuokite.}}",
@@ -556,7 +562,7 @@ I18N.add("lt", {
    "making": "Kuriami viršeliai… {done} iš {total}",
    "writing": "Viršeliai įrašomi į iPod…",
    "done": "{n, plural, one {# viršelis nukeliavo į iPod.} few {# viršeliai nukeliavo į iPod.} many {# viršelio nukeliavo į iPod.} other {# viršelių nukeliavo į iPod.}}",
-   "leftOut": "{n, plural, one {# netilpo: iPod jį sukurs pats, jei galės.} few {# netilpo: iPod pats sukurs tuos, kuriuos galės.} many {# netilpo: iPod pats sukurs tuos, kuriuos galės.} other {# netilpo: iPod pats sukurs tuos, kuriuos galės.}}",
+   "leftOut": "{n, plural, one {# netilpo. iPod jį sukurs pats, jei galės.} few {# netilpo. iPod pats sukurs tuos, kuriuos galės.} many {# netilpo. iPod pats sukurs tuos, kuriuos galės.} other {# netilpo. iPod pats sukurs tuos, kuriuos galės.}}",
    "clashing": "{n, plural, one {# paveikslėlis paliktas iPod: jis prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} few {# paveikslėliai palikti iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} many {# paveikslėlio palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.} other {# paveikslėlių palikta iPod: kiekvienas prasideda ir baigiasi kaip kitas, ir iPod juos supainiotų.}}",
    "undecodable": "{n, plural, one {Nepavyko perskaityti # paveikslėlio.} few {Nepavyko perskaityti # paveikslėlių.} many {Nepavyko perskaityti # paveikslėlio.} other {Nepavyko perskaityti # paveikslėlių.}}",
    "eject": "Išimkite jį, ir viršeliai atsiras, kai iPod atnaujins savo biblioteką.",
@@ -566,7 +572,7 @@ I18N.add("lt", {
    "unreadable": "Nepavyko perskaityti šių dainų paveikslėlių. Niekas neįrašyta.",
    "noRoom": "iPod nėra vietos viršeliams. Atlaisvinkite vietos ir bandykite dar kartą. Niekas neįrašyta.",
    "stopped": "Sustabdyta. Niekas neįrašyta.",
-   "needsRockWheel": "Pirmiausia įdiekite RockWheel: viršeliai keliauja į jo paties aplanką iPod.",
+   "needsRockWheel": "Pirmiausia įdiekite RockWheel, nes viršeliai keliauja į jo paties aplanką iPod.",
    "errors": {
     "older": "Pirmiausia atnaujinkite RockWheel: šio iPod versija nepriima viršelių iš kompiuterio. Niekas neįrašyta.",
     "read": "Nepavyko perskaityti iPod dainų. Prijunkite jį iš naujo ir bandykite dar kartą. Niekas neįrašyta.",
@@ -575,16 +581,154 @@ I18N.add("lt", {
     "write": "Nepavyko įrašyti viršelių į iPod. Prijunkite jį iš naujo ir bandykite dar kartą."
    }
   },
+  "damaged": {
+   "title": "Sugadinti failai",
+   "none": "iPod nepastebėjo jokių sugadintų failų.",
+   "songs": "{n, plural, one {# daina sugadinta.} few {# dainos sugadintos.} many {# dainos sugadinta.} other {# dainų sugadinta.}}",
+   "albums": "{n, plural, one {Sugadinti # albumo viršeliai.} few {Sugadinti # albumų viršeliai.} many {Sugadinti # albumo viršeliai.} other {Sugadinti # albumų viršeliai.}}",
+   "both": "Sugadinta {songs, plural, one {# daina} few {# dainos} many {# dainos} other {# dainų}} ir {albums, plural, one {# albumo viršeliai} few {# albumų viršeliai} many {# albumo viršeliai} other {# albumų viršeliai}}.",
+   "pictures": "{n, plural, one {iPod negali perskaityti # paveikslėlio.} few {iPod negali perskaityti # paveikslėlių.} many {iPod negali perskaityti # paveikslėlio.} other {iPod negali perskaityti # paveikslėlių.}}",
+   "review": "Peržiūrėti…",
+   "under": {
+    "mac": "RockWheel randa sugadintus failus žurnaluose, kuriuos iPod įrašo kaskart, kai jį prijungiate. Sąrašas lieka šiame „Mac“ kompiuteryje.",
+    "windows": "RockWheel randa sugadintus failus žurnaluose, kuriuos iPod įrašo kaskart, kai jį prijungiate. Sąrašas lieka šiame kompiuteryje.",
+    "linux": "RockWheel randa sugadintus failus žurnaluose, kuriuos iPod įrašo kaskart, kai jį prijungiate. Sąrašas lieka šiame kompiuteryje."
+   }
+  },
   "language": {
    "title": "Kalba",
    "automatic": "Automatiškai: {language}"
   }
  },
+ "logs": {
+  "head": "Siųsti iPod žurnalus",
+  "sub": "RockWheel sudeda šiuos failus iš iPod į vieną zip failą aplanke Atsisiuntimai. Zip failą išsiunčiate patys, el. paštu arba per GitHub.",
+  "what": {
+   "health": "klaidos, baterija, miegas ir procesoriaus greičiai",
+   "crash": "strigtys ir užšalimai",
+   "accessory": "pranešimai tarp iPod ir automobilio, doko ar nuotolinio pultelio",
+   "drive": "disko modelis ir funkcijos, be serijos numerio",
+   "older": "senesni {name} įrašai"
+  },
+  "tooBig": "daugiau nei 1 MB, praleista",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "apie {size}",
+  "hide": "Praleisti dainų pavadinimus ir kelius",
+  "named": "{n, plural, =0 {Nė vienoje eilutėje nėra dainos, albumo ar failo pavadinimo.} =1 {1 eilutėje yra dainos, albumo ar failo pavadinimas. Vietoj jo bus <song 1>, <album 1> ar panašiai.} one {# eilutėje yra dainų, albumų ar failų pavadinimų. Vietoj jų bus <song 1>, <album 1> ir taip toliau.} few {# eilutėse yra dainų, albumų ar failų pavadinimų. Vietoj jų bus <song 1>, <album 1> ir taip toliau.} many {# eilutės yra dainų, albumų ar failų pavadinimų. Vietoj jų bus <song 1>, <album 1> ir taip toliau.} other {# eilučių yra dainų, albumų ar failų pavadinimų. Vietoj jų bus <song 1>, <album 1> ir taip toliau.}}",
+  "car": "Pavadinimai pranešimuose tarp iPod ir automobilio taip pat praleidžiami.",
+  "githubHides": "Siunčiant į GitHub, dainų pavadinimai ir keliai visada praleidžiami.",
+  "note": "Kas nutiko? (neprivaloma)",
+  "notePublic": "GitHub svetainėje jūsų pastaba yra vieša. Ji tampa issue pavadinimu ir tekstu.",
+  "placeholder": "Pavyzdžiui, iPod užstrigo, kai atidariau Cover Flow.",
+  "preview": "Rodyti, kas bus išsiųsta",
+  "legend": "Paryškinti žodžiai pakeičia pavadinimus. Visa kita – tiksliai taip, kaip įrašė iPod.",
+  "legendRaw": "Tai tiksliai taip, kaip įrašė iPod.",
+  "ways": "El. laiškas keliauja tik RockWheel autoriui. GitHub issue ir jame esančius žurnalus gali perskaityti bet kas.",
+  "cancel": "Atšaukti",
+  "github": "Atidaryti GitHub issue",
+  "email": "Sukurti el. laišką",
+  "done": "Atlikta",
+  "reading": "Skaitomi iPod žurnalai…",
+  "busy": "Palaukite, kol RockWheel baigs darbą su iPod, tada bandykite dar kartą.",
+  "readFailed": "Nepavyko perskaityti iPod žurnalų. Prijunkite jį iš naujo, tada bandykite dar kartą.",
+  "none": "Šis iPod dar neturi žurnalų.",
+  "saveFailed": "Nepavyko įrašyti zip failo į aplanką Atsisiuntimai.",
+  "saved": "{hidden, select, yes {{zip} yra aplanke Atsisiuntimai, be dainų pavadinimų ir kelių.} other {{zip} yra aplanke Atsisiuntimai, su žurnalais tiksliai tokiais, kokius įrašė iPod.}}",
+  "mail": {
+   "head": "Jūsų el. laiškas paruoštas",
+   "composed": {
+    "mac": "Programoje Mail yra naujas laiškas RockWheel autoriui su zip failu ir jūsų pastaba. Peržiūrėkite laišką, tada programoje Mail spustelėkite Siųsti.",
+    "windows": "Jūsų pašto programoje yra naujas laiškas RockWheel autoriui su zip failu ir jūsų pastaba. Peržiūrėkite laišką, tada jį išsiųskite."
+   },
+   "composedNote": "Jūsų pašto programoje yra naujas laiškas RockWheel autoriui su jūsų pastaba. Peržiūrėkite laišką, tada jį išsiųskite.",
+   "ifMissing": "Jei zip failo laiške nėra, nuvilkite jį į laišką iš aplanko Atsisiuntimai.",
+   "dragIn": "Nuvilkite zip failą į laišką iš aplanko Atsisiuntimai.",
+   "anyAccount": "Zip failą taip pat galite išsiųsti iš bet kurios el. pašto paskyros adresu {address}.",
+   "noApp": "Neatsidarė jokia pašto programa. Išsiųskite zip failą iš bet kurios el. pašto paskyros adresu {address}."
+  },
+  "issue": {
+   "head": "Užbaikite issue GitHub svetainėje",
+   "opened": "Naršyklėje atidarytas naujas issue. Jūsų pastaba, iPod modelis ir abi versijos jau įrašytos.",
+   "noBrowser": "Naršyklė neatsidarė. Sukurkite issue adresu {address}, tada nuvilkite zip failą į jo tekstą.",
+   "steps": [
+    "Prisijunkite prie GitHub, jei paprašys.",
+    "Nuvilkite zip failą iš aplanko Atsisiuntimai į issue tekstą.",
+    "Spustelėkite Create."
+   ],
+   "publicHead": "Issue yra viešas.",
+   "public": "Jį ir žurnalus gali perskaityti bet kas, todėl GitHub dainų pavadinimai ir keliai visada praleidžiami."
+  }
+ },
+ "report": {
+  "head": "Sugadinti failai iPod",
+  "sub": "{since, select, none {Kai sutaisote failą, jis dingsta iš sąrašo po kito iPod bibliotekos atnaujinimo.} other {iPod juos randa nuo {since}. Kai sutaisote failą, jis dingsta iš sąrašo po kito iPod bibliotekos atnaujinimo.}}",
+  "synced": "Sinchronizuota",
+  "syncedSongs": "{n, plural, one {# sinchronizuota daina} few {# sinchronizuotos dainos} many {# sinchronizuotos dainos} other {# sinchronizuotų dainų}}",
+  "how": "{how, select, before {sustojo prieš bet kokį garsą} after {sustojo jau pradėjusi groti} other {jos žymų nepavyko perskaityti}}",
+  "now": "{now, select, gone {nuo tada ištrinta} other {nuo tada pakeista}}",
+  "picture": "{p, select, folder {aplanko paveikslėlis} other {paveikslėlis dainoje}}",
+  "frozeFile": "{format} failas, {size}",
+  "songs": "{n, plural, one {# daina} few {# dainos} many {# dainos} other {# dainų}}",
+  "songsNamed": "{n, plural, one {# daina įvardyta} few {# dainos įvardytos} many {# dainos įvardyta} other {# dainų įvardyta}}",
+  "allOf": "{n, plural, =1 {vienintelė aplanko daina} one {visas aplankas, # daina} few {visas aplankas, # dainos} many {visas aplankas, # dainos} other {visas aplankas, # dainų}}",
+  "ofIts": "{n} iš {total, plural, one {# aplanko dainos} few {# aplanko dainų} many {# aplanko dainos} other {# aplanko dainų}}",
+  "more": {
+   "songs": "{n, plural, one {Rodyti dar # dainą} few {Rodyti dar # dainas} many {Rodyti dar # dainos} other {Rodyti dar # dainų}}",
+   "files": "{n, plural, one {Rodyti dar # failą} few {Rodyti dar # failus} many {Rodyti dar # failo} other {Rodyti dar # failų}}",
+   "albums": "{n, plural, one {Rodyti dar # albumą} few {Rodyti dar # albumus} many {Rodyti dar # albumo} other {Rodyti dar # albumų}}",
+   "pictures": "{n, plural, one {Rodyti dar # paveikslėlį} few {Rodyti dar # paveikslėlius} many {Rodyti dar # paveikslėlio} other {Rodyti dar # paveikslėlių}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod vienu metu įvardija tik kelias dainas, todėl dar # nepavykęs grojimas neturi pavadinimo.} few {iPod vienu metu įvardija tik kelias dainas, todėl dar # nepavykę grojimai neturi pavadinimo.} many {iPod vienu metu įvardija tik kelias dainas, todėl dar # nepavykusio grojimo neturi pavadinimo.} other {iPod vienu metu įvardija tik kelias dainas, todėl dar # nepavykusių grojimų neturi pavadinimo.}}",
+   "albums": "{total, plural, one {iPod įvardijo pirmus {n} iš # albumo. Vienas perkūrimas sutaiso visus.} few {iPod įvardijo pirmus {n} iš # albumų. Vienas perkūrimas sutaiso visus.} many {iPod įvardijo pirmus {n} iš # albumo. Vienas perkūrimas sutaiso visus.} other {iPod įvardijo pirmus {n} iš # albumų. Vienas perkūrimas sutaiso visus.}}",
+   "some": "{total, plural, one {iPod įvardijo {n} iš #. Vienu metu jis įvardija tik kelis. Sutaisykite šiuos ir išimkite iPod. Po jo bibliotekos atnaujinimo prijunkite jį vėl, kad pamatytumėte kitus.} few {iPod įvardijo {n} iš #. Vienu metu jis įvardija tik kelis. Sutaisykite šiuos ir išimkite iPod. Po jo bibliotekos atnaujinimo prijunkite jį vėl, kad pamatytumėte kitus.} many {iPod įvardijo {n} iš #. Vienu metu jis įvardija tik kelis. Sutaisykite šiuos ir išimkite iPod. Po jo bibliotekos atnaujinimo prijunkite jį vėl, kad pamatytumėte kitus.} other {iPod įvardijo {n} iš #. Vienu metu jis įvardija tik kelis. Sutaisykite šiuos ir išimkite iPod. Po jo bibliotekos atnaujinimo prijunkite jį vėl, kad pamatytumėte kitus.}}",
+   "list": "{total, plural, one {iPod sąraše įvardyta {n} iš #. Kai sutaisysite šiuos, kitas bibliotekos atnaujinimas parodys likusius.} few {iPod sąraše įvardyta {n} iš #. Kai sutaisysite šiuos, kitas bibliotekos atnaujinimas parodys likusius.} many {iPod sąraše įvardyta {n} iš #. Kai sutaisysite šiuos, kitas bibliotekos atnaujinimas parodys likusius.} other {iPod sąraše įvardyta {n} iš #. Kai sutaisysite šiuos, kitas bibliotekos atnaujinimas parodys likusius.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Į biblioteką neįtrauktos dainos",
+    "text": "{n, plural, =1 {iPod negali perskaityti jos žymų, todėl nerodo jos skiltyje Muzika. Ji nukopijuota į iPod be sinchronizavimo.} one {iPod negali perskaityti jų žymų, todėl nerodo jų skiltyje Muzika. Jos nukopijuotos į iPod be sinchronizavimo.} few {iPod negali perskaityti jų žymų, todėl nerodo jų skiltyje Muzika. Jos nukopijuotos į iPod be sinchronizavimo.} many {iPod negali perskaityti jų žymų, todėl nerodo jų skiltyje Muzika. Jos nukopijuotos į iPod be sinchronizavimo.} other {iPod negali perskaityti jų žymų, todėl nerodo jų skiltyje Muzika. Jos nukopijuotos į iPod be sinchronizavimo.}}",
+    "advice": "Įdėkite į jos vietą gerą kopiją arba ištrinkite failą. Per kitą bibliotekos atnaujinimą iPod jį perskaitys iš naujo."
+   },
+   "not_played": {
+    "title": "Dainos, kurios negrojo",
+    "text": "{n, plural, =1 {iPod negalėjo jos groti dėl klaidos faile.} one {iPod negalėjo jų groti dėl klaidų failuose.} few {iPod negalėjo jų groti dėl klaidų failuose.} many {iPod negalėjo jų groti dėl klaidų failuose.} other {iPod negalėjo jų groti dėl klaidų failuose.}}",
+    "advice": {
+     "mac": "{has, select, synced {Paleiskite dainą programoje Music šiame „Mac“ kompiuteryje. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją programoje Music ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus.} sideloaded {Įdėkite į jos vietą gerą kopiją arba ištrinkite failą.} other {Paleiskite sinchronizuotą dainą programoje Music šiame „Mac“ kompiuteryje. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją programoje Music ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus. Rankiniu būdu pridėtą failą pakeiskite gera kopija arba ištrinkite.}}",
+     "windows": "{has, select, synced {Paleiskite dainą programoje iTunes šiame kompiuteryje. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją programoje iTunes ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus.} sideloaded {Įdėkite į jos vietą gerą kopiją arba ištrinkite failą.} other {Paleiskite sinchronizuotą dainą programoje iTunes šiame kompiuteryje. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją programoje iTunes ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus. Rankiniu būdu pridėtą failą pakeiskite gera kopija arba ištrinkite.}}",
+     "linux": "{has, select, synced {Paleiskite dainą programoje, su kuria sinchronizuojate. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją ten ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus.} sideloaded {Įdėkite į jos vietą gerą kopiją arba ištrinkite failą.} other {Paleiskite sinchronizuotą dainą programoje, su kuria sinchronizuojate. Jei ir ten ji negroja, sugadinta pati daina, todėl pakeiskite ją ten ir sinchronizuokite. Jei groja, išsiųskite iPod žurnalus. Rankiniu būdu pridėtą failą pakeiskite gera kopija arba ištrinkite.}}"
+    }
+   },
+   "froze": {
+    "title": "Failai, ties kuriais iPod užstrigo",
+    "text": "{n, plural, =1 {iPod užstrigo arba pasileido iš naujo, kai skaitė šio failo žymas. Dabar jis neįtraukia failo į biblioteką, kol failas nepasikeis.} one {iPod užstrigo arba pasileido iš naujo, kai skaitė šių failų žymas. Dabar jis neįtraukia jų į biblioteką, kol jie nepasikeis.} few {iPod užstrigo arba pasileido iš naujo, kai skaitė šių failų žymas. Dabar jis neįtraukia jų į biblioteką, kol jie nepasikeis.} many {iPod užstrigo arba pasileido iš naujo, kai skaitė šių failų žymas. Dabar jis neįtraukia jų į biblioteką, kol jie nepasikeis.} other {iPod užstrigo arba pasileido iš naujo, kai skaitė šių failų žymas. Dabar jis neįtraukia jų į biblioteką, kol jie nepasikeis.}}",
+    "advice": "Įdėkite į jo vietą gerą kopiją arba ištrinkite failą."
+   },
+   "noise": {
+    "title": "Albumai su sugadintais sinchronizuotais viršeliais",
+    "text": "{n, plural, =1 {Kai kurie šiam albumui į iPod sinchronizuoti viršeliai sugadinti. iPod rodo kitą gerą viršelio kopiją, jei ją turi, o jei ne – jokio viršelio.} one {Kai kurie šiems albumams į iPod sinchronizuoti viršeliai sugadinti. iPod rodo kitą gerą viršelio kopiją, jei ją turi, o jei ne – jokio viršelio.} few {Kai kurie šiems albumams į iPod sinchronizuoti viršeliai sugadinti. iPod rodo kitą gerą viršelio kopiją, jei ją turi, o jei ne – jokio viršelio.} many {Kai kurie šiems albumams į iPod sinchronizuoti viršeliai sugadinti. iPod rodo kitą gerą viršelio kopiją, jei ją turi, o jei ne – jokio viršelio.} other {Kai kurie šiems albumams į iPod sinchronizuoti viršeliai sugadinti. iPod rodo kitą gerą viršelio kopiją, jei ją turi, o jei ne – jokio viršelio.}}",
+    "advice": "iPod pasirinkite „Perkurti sinchronizuotus viršelius“, tada sinchronizuokite. Ta sinchronizacija iš naujo nukopijuoja kiekvieną viršelį ir gali užtrukti."
+   },
+   "cant_show": {
+    "title": "Viršeliai, kurių iPod negali rodyti",
+    "text": "{n, plural, =1 {Šios rankiniu būdu pridėtos dainos paveikslėlis yra PNG arba progresyvusis JPEG, o tokių iPod rodyti negali.} one {Šių rankiniu būdu pridėtų dainų paveikslėliai yra PNG arba progresyvusis JPEG, o tokių iPod rodyti negali.} few {Šių rankiniu būdu pridėtų dainų paveikslėliai yra PNG arba progresyvusis JPEG, o tokių iPod rodyti negali.} many {Šių rankiniu būdu pridėtų dainų paveikslėliai yra PNG arba progresyvusis JPEG, o tokių iPod rodyti negali.} other {Šių rankiniu būdu pridėtų dainų paveikslėliai yra PNG arba progresyvusis JPEG, o tokių iPod rodyti negali.}}",
+    "advice": "RockWheel gali sukurti kopijas, kurias iPod galės rodyti."
+   },
+   "pictures": {
+    "title": "Paveikslėliai, kurių iPod negali perskaityti",
+    "text": "{n, plural, =1 {Šis rankiniu būdu pridėtos dainos paveikslėlis sugadintas arba yra formato, kurio iPod neskaito.} one {Šie rankiniu būdu pridėtų dainų paveikslėliai sugadinti arba yra formato, kurio iPod neskaito.} few {Šie rankiniu būdu pridėtų dainų paveikslėliai sugadinti arba yra formato, kurio iPod neskaito.} many {Šie rankiniu būdu pridėtų dainų paveikslėliai sugadinti arba yra formato, kurio iPod neskaito.} other {Šie rankiniu būdu pridėtų dainų paveikslėliai sugadinti arba yra formato, kurio iPod neskaito.}}",
+    "advice": "Atidarykite paveikslėlį vaizdų rengyklėje ir vėl įrašykite jį kaip JPEG."
+   }
+  },
+  "unplugged": "{n, plural, =1 {iPod vieną kartą buvo atjungtas jo neišėmus po to, kai kompiuteris į jį rašė. Prieš atjungdami jį išimkite, nes dar rašomas failas gali sugesti.} one {iPod # kartą buvo atjungtas jo neišėmus po to, kai kompiuteris į jį rašė. Prieš atjungdami jį išimkite, nes dar rašomas failas gali sugesti.} few {iPod # kartus buvo atjungtas jo neišėmus po to, kai kompiuteris į jį rašė. Prieš atjungdami jį išimkite, nes dar rašomas failas gali sugesti.} many {iPod # karto buvo atjungtas jo neišėmus po to, kai kompiuteris į jį rašė. Prieš atjungdami jį išimkite, nes dar rašomas failas gali sugesti.} other {iPod # kartų buvo atjungtas jo neišėmus po to, kai kompiuteris į jį rašė. Prieš atjungdami jį išimkite, nes dar rašomas failas gali sugesti.}}",
+  "limits": "Šiame sąraše yra tik tai, ką pastebėjo iPod. MP3 groja toliau per sugadintą dalį, o kitas sugadintas dainas iPod randa tik jas grodamas."
+ },
  "lastfm": {
   "send": "Siųsti mano klausymus į Last.fm",
   "text": {
-   "mac": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma meniu juostoje.",
-   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, tai rodo piktograma pranešimų srityje."
+   "mac": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, RockWheel laiko piktogramą meniu juostoje.",
+   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų Last.fm paskyrą. Kol tai įjungta, RockWheel laiko piktogramą pranešimų srityje."
   },
   "signingIn": "Leiskite RockWheel Last.fm puslapyje naršyklėje, tada grįžkite čia.",
   "openPage": "Atverti puslapį dar kartą",
@@ -664,7 +808,7 @@ I18N.add("lt", {
   "version": "Programos versija {version}",
   "line": "{version} · {system}",
   "licence": "Laisvoji programinė įranga: galite ją platinti ir keisti pagal GNU General Public License 3 arba vėlesnę versiją. Jos pirminis kodas yra pagal GPL 2 arba vėlesnę versiją; programa sukurta su „Tauri“ langų biblioteka, kuri yra pagal Apache License 2.0, todėl visa programa yra pagal 3 arba vėlesnę versiją.",
-  "network": "Atidarant ji paklausia GitHub apie naujausią RockWheel versiją ir naujausią šios programos versiją. Ji atsisiunčia tik tos versijos failus, o naują programos versiją – kai pasirenkate Atnaujinti. Niekas apie jus, šį kompiuterį ar jūsų iPod nesiunčiama. Kai įjungta „Siųsti mano klausymus į Last.fm“, jūsų iPod grotos dainos keliauja į jūsų Last.fm paskyrą.",
+  "network": "Atidarant ji paklausia GitHub apie naujausią RockWheel versiją ir naujausią šios programos versiją. Ji atsisiunčia tik tos versijos failus, o naują programos versiją – kai pasirenkate Atnaujinti. RockWheel pati nieko apie jus, šį kompiuterį ar jūsų iPod nesiunčia. Kai pasirenkate „Siųsti žurnalus“, ji įrašo iPod žurnalus kaip zip failą į aplanką Atsisiuntimai ir atidaro el. laišką arba GitHub issue su jūsų pastaba, iPod modeliu, jame įdiegtos RockWheel ir šios programos versijomis bei šio kompiuterio operacine sistema. Išsiunčiate juos patys. Kai įjungta „Siųsti mano klausymus į Last.fm“, jūsų iPod grotos dainos keliauja į jūsų Last.fm paskyrą.",
   "close": "Uždaryti"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("lt", {
   "menu_window": "Langas",
   "menu_minimize": "Sumažinti",
   "menu_zoom": "Mastelis",
-  "menu_help": "Žinynas"
+  "menu_help": "Žinynas",
+  "menu_send_logs": "Siųsti iPod žurnalus…"
  },
  "eject": {
   "button": "Išstumti iPod",

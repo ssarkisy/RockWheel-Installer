@@ -7,6 +7,12 @@ I18N.add("nl", {
  "fromFolder": "Installeer vanuit een map…",
  "footChecks": "Zoekt bij het openen naar nieuwe versies",
  "about": "Info",
+ "sendLogs": "Logboeken versturen…",
+ "showIn": {
+  "mac": "Toon in Finder",
+  "windows": "Toon in Verkenner",
+  "linux": "Toon in map"
+ },
  "download": "Download van {mb} MB",
  "searching": "Je iPod zoeken…",
  "connectHead": "Sluit je iPod aan",
@@ -73,7 +79,7 @@ I18N.add("nl", {
   "install": "RockWheel {to} kan geïnstalleerd worden. Je muziek blijft op de iPod, en de originele firmware ook.",
   "rockbox": "Rockbox. De instellingen ervan zouden bewaard worden in een map met de naam .rockbox-old.",
   "update": "Update {from} → {to} beschikbaar. Je instellingen, bibliotheek en afspeeltellingen blijven zoals ze zijn.",
-  "up_to_date": "Bijgewerkt: {version} is de nieuwste versie.",
+  "up_to_date": "De iPod heeft de nieuwste versie, {version}.",
   "newer": "{version} is nieuwer dan de nieuwste uitgebrachte versie, {latest}.",
   "development_build": "Een ontwikkelversie: daarvoor wordt uit zichzelf geen versie aangeboden.",
   "unknown_version": "RockWheel, maar de versie is niet te lezen.",
@@ -478,8 +484,8 @@ I18N.add("nl", {
     "windows": "iTunes synchroniseert geen afspeellijstmappen naar deze iPod. Haal ze over uit iTunes, dan verschijnen ze na je volgende synchronisatie."
    },
    "more": {
-    "mac": "Mappen gewijzigd? Haal ze opnieuw over. Alleen de namen van de mappen en welke afspeellijsten erin zitten gaan naar de iPod, en niets verlaat deze Mac.",
-    "windows": "Mappen gewijzigd? Haal ze opnieuw over. Alleen de namen van de mappen en welke afspeellijsten erin zitten gaan naar de iPod, en niets verlaat deze pc."
+    "mac": "Als je je mappen wijzigt, haal ze dan opnieuw over. Alleen de namen van de mappen en welke afspeellijsten erin zitten gaan naar de iPod.",
+    "windows": "Als je je mappen wijzigt, haal ze dan opnieuw over. Alleen de namen van de mappen en welke afspeellijsten erin zitten gaan naar de iPod."
    },
    "hint": {
     "mac": "macOS vraagt één keer of RockWheel je afspeellijsten in Muziek mag lezen.",
@@ -498,7 +504,7 @@ I18N.add("nl", {
     "mac": "Muziek heeft geen afspeellijstmappen, dus er is niets geschreven: de iPod houdt de mappen die hij heeft. Is Muziek net geopend, wacht dan tot je bibliotheek geladen is en probeer het opnieuw.",
     "windows": "iTunes heeft geen afspeellijstmappen, dus er is niets geschreven: de iPod houdt de mappen die hij heeft. Is iTunes net geopend, wacht dan tot je bibliotheek geladen is en probeer het opnieuw."
    },
-   "needsRockWheel": "Installeer eerst RockWheel: de mappen gaan naar zijn eigen map op de iPod.",
+   "needsRockWheel": "Installeer eerst RockWheel, want de mappen gaan naar zijn eigen map op de iPod.",
    "openAutomation": "Open Privacy en beveiliging",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("nl", {
    "line": {
     "awaitingSync": "Illustraties zijn nog niet gesynchroniseerd. Synchroniseer je iPod.",
     "waiting": "{n, plural, one {# illustratie is nog niet gesynchroniseerd. Synchroniseer opnieuw.} other {# illustraties zijn nog niet gesynchroniseerd. Synchroniseer opnieuw.}}",
-    "cantShow": "{n, plural, one {# illustratie kan niet op de iPod worden getoond. 'Maak illustraties' lost dat op.} other {# illustraties kunnen niet op de iPod worden getoond. 'Maak illustraties' lost dat op.}}",
+    "cantShow": "{n, plural, one {# illustratie kan niet op de iPod worden getoond. Klik op de knop hieronder om er een kopie van te maken die hij kan tonen.} other {# illustraties kunnen niet op de iPod worden getoond. Klik op de knop hieronder om er kopieën van te maken die hij kan tonen.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# nummer heeft geen illustratie in Muziek. Voeg die toe in Muziek en synchroniseer dan.} other {# nummers hebben geen illustratie in Muziek. Voeg die toe in Muziek en synchroniseer dan.}}",
      "windows": "{n, plural, one {# nummer heeft geen illustratie in iTunes. Voeg die toe in iTunes en synchroniseer dan.} other {# nummers hebben geen illustratie in iTunes. Voeg die toe in iTunes en synchroniseer dan.}}",
@@ -556,7 +562,7 @@ I18N.add("nl", {
    "making": "Illustraties maken… {done} van {total}",
    "writing": "Illustraties naar de iPod schrijven…",
    "done": "{n, plural, one {# illustratie is naar de iPod gegaan.} other {# illustraties zijn naar de iPod gegaan.}}",
-   "leftOut": "{n, plural, one {# paste niet meer: de iPod maakt die zelf als hij kan.} other {# pasten niet meer: de iPod maakt zelf die hij kan.}}",
+   "leftOut": "{n, plural, one {# paste niet meer. De iPod maakt die zelf als hij kan.} other {# pasten niet meer. De iPod maakt zelf die hij kan.}}",
    "clashing": "{n, plural, one {# afbeelding is aan de iPod overgelaten: die begint en eindigt als een andere, en de iPod zou ze verwarren.} other {# afbeeldingen zijn aan de iPod overgelaten: elk begint en eindigt als een andere, en de iPod zou ze verwarren.}}",
    "undecodable": "{n, plural, one {# afbeelding kon niet gelezen worden.} other {# afbeeldingen konden niet gelezen worden.}}",
    "eject": "Werp hem uit, dan verschijnen ze zodra hij zijn bibliotheek heeft bijgewerkt.",
@@ -566,7 +572,7 @@ I18N.add("nl", {
    "unreadable": "De afbeeldingen van deze nummers konden niet gelezen worden. Er is niets geschreven.",
    "noRoom": "Er is geen ruimte op de iPod voor de illustraties. Maak ruimte vrij en probeer het opnieuw. Er is niets geschreven.",
    "stopped": "Gestopt. Er is niets geschreven.",
-   "needsRockWheel": "Installeer eerst RockWheel: de illustraties gaan naar zijn eigen map op de iPod.",
+   "needsRockWheel": "Installeer eerst RockWheel, want de illustraties gaan naar zijn eigen map op de iPod.",
    "errors": {
     "older": "Werk eerst RockWheel bij: de versie op deze iPod neemt geen illustraties van de computer aan. Er is niets geschreven.",
     "read": "De nummers op de iPod konden niet gelezen worden. Sluit hem opnieuw aan en probeer het opnieuw. Er is niets geschreven.",
@@ -575,16 +581,154 @@ I18N.add("nl", {
     "write": "De illustraties konden niet naar de iPod geschreven worden. Sluit hem opnieuw aan en probeer het opnieuw."
    }
   },
+  "damaged": {
+   "title": "Beschadigde bestanden",
+   "none": "De iPod heeft geen beschadigde bestanden opgemerkt.",
+   "songs": "{n, plural, one {# nummer is beschadigd.} other {# nummers zijn beschadigd.}}",
+   "albums": "{n, plural, one {De illustraties van # album zijn beschadigd.} other {De illustraties van # albums zijn beschadigd.}}",
+   "both": "{songs, plural, one {# nummer} other {# nummers}} en {albums, plural, one {de illustraties van # album} other {de illustraties van # albums}} zijn beschadigd.",
+   "pictures": "{n, plural, one {De iPod kan # afbeelding niet lezen.} other {De iPod kan # afbeeldingen niet lezen.}}",
+   "review": "Bekijk…",
+   "under": {
+    "mac": "RockWheel vindt beschadigde bestanden in de logboeken die de iPod schrijft telkens als je hem aansluit. De lijst blijft op deze Mac.",
+    "windows": "RockWheel vindt beschadigde bestanden in de logboeken die de iPod schrijft telkens als je hem aansluit. De lijst blijft op deze pc.",
+    "linux": "RockWheel vindt beschadigde bestanden in de logboeken die de iPod schrijft telkens als je hem aansluit. De lijst blijft op deze computer."
+   }
+  },
   "language": {
    "title": "Taal",
    "automatic": "Automatisch: {language}"
   }
  },
+ "logs": {
+  "head": "De logboeken van de iPod versturen",
+  "sub": "RockWheel zet deze bestanden van de iPod in één zip in je map Downloads. Die zip verstuur je zelf, per e-mail of via GitHub.",
+  "what": {
+   "health": "fouten, batterij, sluimer en processorsnelheden",
+   "crash": "crashes en vastlopers",
+   "accessory": "berichten tussen de iPod en een auto, dock of afstandsbediening",
+   "drive": "model en functies van de schijf, zonder serienummer",
+   "older": "eerdere regels van {name}"
+  },
+  "tooBig": "meer dan 1 MB, weggelaten",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "ongeveer {size}",
+  "hide": "Namen van nummers en paden weglaten",
+  "named": "{n, plural, =0 {Geen enkele regel bevat de naam van een nummer, album of bestand.} one {# regel bevat de naam van een nummer, album of bestand. De naam wordt <song 1>, <album 1> of iets dergelijks.} other {# regels bevatten namen van nummers, albums of bestanden. De namen worden <song 1>, <album 1> enzovoort.}}",
+  "car": "Namen in de berichten tussen de iPod en een auto worden ook weggelaten.",
+  "githubHides": "Voor GitHub worden namen van nummers en paden altijd weggelaten.",
+  "note": "Wat is er gebeurd? (optioneel)",
+  "notePublic": "Op GitHub is je notitie openbaar. Ze wordt de titel en de tekst van de issue.",
+  "placeholder": "Bijvoorbeeld: de iPod liep vast toen ik Cover Flow opende.",
+  "preview": "Toon wat er wordt verstuurd",
+  "legend": "Gemarkeerde woorden staan voor namen. De rest is precies zoals de iPod het schreef.",
+  "legendRaw": "Dit is precies zoals de iPod het schreef.",
+  "ways": "Een e-mail gaat alleen naar de maker van RockWheel. Een issue op GitHub en de logboeken erin kan iedereen lezen.",
+  "cancel": "Annuleer",
+  "github": "Open issue op GitHub",
+  "email": "Maak e-mail",
+  "done": "Gereed",
+  "reading": "Logboeken op de iPod lezen…",
+  "busy": "Wacht tot RockWheel klaar is met de iPod en probeer het dan opnieuw.",
+  "readFailed": "De logboeken konden niet van de iPod worden gelezen. Sluit hem opnieuw aan en probeer het dan opnieuw.",
+  "none": "Deze iPod heeft nog geen logboeken.",
+  "saveFailed": "De zip kon niet in je map Downloads worden bewaard.",
+  "saved": "{hidden, select, yes {{zip} staat in Downloads, zonder namen van nummers en paden.} other {{zip} staat in Downloads, met de logboeken precies zoals de iPod ze schreef.}}",
+  "mail": {
+   "head": "Je e-mail is klaar",
+   "composed": {
+    "mac": "Mail heeft een nieuw bericht aan de maker van RockWheel, met de zip en je notitie erin. Controleer het bericht en klik dan in Mail op Verstuur.",
+    "windows": "Je mailprogramma heeft een nieuw bericht aan de maker van RockWheel, met de zip en je notitie erin. Controleer het bericht en verstuur het dan."
+   },
+   "composedNote": "Je mailprogramma heeft een nieuw bericht aan de maker van RockWheel, met je notitie erin. Controleer het bericht en verstuur het dan.",
+   "ifMissing": "Als de zip niet in het bericht zit, sleep hem er dan in vanuit de map Downloads.",
+   "dragIn": "Sleep de zip vanuit de map Downloads in het bericht.",
+   "anyAccount": "Je kunt de zip ook vanaf elk e-mailaccount naar {address} sturen.",
+   "noApp": "Er is geen mailprogramma geopend. Stuur de zip vanaf een willekeurig e-mailaccount naar {address}."
+  },
+  "issue": {
+   "head": "Maak de issue af op GitHub",
+   "opened": "Er staat een nieuwe issue open in je browser. Je notitie, het model van de iPod en beide versies zijn al ingevuld.",
+   "noBrowser": "De browser is niet geopend. Maak een issue aan op {address} en sleep de zip dan in de tekst ervan.",
+   "steps": [
+    "Log in bij GitHub als daarom wordt gevraagd.",
+    "Sleep de zip vanuit de map Downloads in de tekst van de issue.",
+    "Klik op Create."
+   ],
+   "publicHead": "De issue is openbaar.",
+   "public": "Iedereen kan hem en de logboeken lezen, dus voor GitHub worden namen van nummers en paden altijd weggelaten."
+  }
+ },
+ "report": {
+  "head": "Beschadigde bestanden op de iPod",
+  "sub": "{since, select, none {Als je een bestand herstelt, verdwijnt het uit deze lijst na het volgende bijwerken van de bibliotheek op de iPod.} other {Door de iPod gevonden sinds {since}. Als je een bestand herstelt, verdwijnt het uit deze lijst na het volgende bijwerken van de bibliotheek op de iPod.}}",
+  "synced": "Gesynchroniseerd",
+  "syncedSongs": "{n, plural, one {# gesynchroniseerd nummer} other {# gesynchroniseerde nummers}}",
+  "how": "{how, select, before {stopte voor er geluid was} after {stopte nadat het begon te spelen} other {de tags waren niet te lezen}}",
+  "now": "{now, select, gone {sindsdien verwijderd} other {sindsdien vervangen}}",
+  "picture": "{p, select, folder {de afbeelding van de map} other {de afbeelding in het nummer}}",
+  "frozeFile": "Een {format}-bestand van {size}",
+  "songs": "{n, plural, one {# nummer} other {# nummers}}",
+  "songsNamed": "{n, plural, one {# nummer genoemd} other {# nummers genoemd}}",
+  "allOf": "{n, plural, one {het enige nummer erin} other {alle # nummers erin}}",
+  "ofIts": "{n} van de {total, plural, one {# nummer} other {# nummers}} erin",
+  "more": {
+   "songs": "{n, plural, one {Toon nog # nummer} other {Toon nog # nummers}}",
+   "files": "{n, plural, one {Toon nog # bestand} other {Toon nog # bestanden}}",
+   "albums": "{n, plural, one {Toon nog # album} other {Toon nog # albums}}",
+   "pictures": "{n, plural, one {Toon nog # afbeelding} other {Toon nog # afbeeldingen}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {De iPod noemt maar een paar nummers tegelijk, dus nog # mislukte poging om af te spelen heeft geen naam.} other {De iPod noemt maar een paar nummers tegelijk, dus nog # mislukte pogingen om af te spelen hebben geen naam.}}",
+   "albums": "{total, plural, one {De iPod noemde {n} van # album. Eén keer opnieuw maken herstelt het.} other {De iPod noemde de eerste {n} van de # albums. Eén keer opnieuw maken herstelt ze allemaal.}}",
+   "some": "{total, plural, one {De iPod noemde {n} van #. Hij noemt er maar een paar tegelijk. Herstel deze en werp de iPod uit. Sluit hem na het bijwerken van zijn bibliotheek opnieuw aan om de volgende te zien.} other {De iPod noemde {n} van de #. Hij noemt er maar een paar tegelijk. Herstel deze en werp de iPod uit. Sluit hem na het bijwerken van zijn bibliotheek opnieuw aan om de volgende te zien.}}",
+   "list": "{total, plural, one {De lijst van de iPod noemt {n} van #. Als je deze hebt hersteld, toont het volgende bijwerken van de bibliotheek de rest.} other {De lijst van de iPod noemt {n} van de #. Als je deze hebt hersteld, toont het volgende bijwerken van de bibliotheek de rest.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Nummers die buiten de bibliotheek blijven",
+    "text": "{n, plural, one {De iPod kan de tags niet lezen en toont het nummer daarom niet in Muziek. Het is zonder synchronisatie naar de iPod gekopieerd.} other {De iPod kan de tags niet lezen en toont deze nummers daarom niet in Muziek. Ze zijn zonder synchronisatie naar de iPod gekopieerd.}}",
+    "advice": "Zet er een goede kopie voor in de plaats of verwijder het bestand. De iPod leest het opnieuw bij het volgende bijwerken van de bibliotheek."
+   },
+   "not_played": {
+    "title": "Nummers die niet speelden",
+    "text": "{n, plural, one {De iPod kon het niet afspelen door een fout in het bestand.} other {De iPod kon ze niet afspelen door fouten in de bestanden.}}",
+    "advice": {
+     "mac": "{has, select, synced {Speel het nummer af in Muziek op deze Mac. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het in Muziek en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod.} sideloaded {Zet er een goede kopie voor in de plaats of verwijder het bestand.} other {Speel een gesynchroniseerd nummer af in Muziek op deze Mac. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het in Muziek en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod. Vervang een handmatig toegevoegd bestand door een goede kopie of verwijder het.}}",
+     "windows": "{has, select, synced {Speel het nummer af in iTunes op deze pc. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het in iTunes en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod.} sideloaded {Zet er een goede kopie voor in de plaats of verwijder het bestand.} other {Speel een gesynchroniseerd nummer af in iTunes op deze pc. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het in iTunes en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod. Vervang een handmatig toegevoegd bestand door een goede kopie of verwijder het.}}",
+     "linux": "{has, select, synced {Speel het nummer af in de app waarmee je synchroniseert. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het daar en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod.} sideloaded {Zet er een goede kopie voor in de plaats of verwijder het bestand.} other {Speel een gesynchroniseerd nummer af in de app waarmee je synchroniseert. Speelt het daar ook niet, dan is het nummer zelf beschadigd, dus vervang het daar en synchroniseer. Speelt het wel, verstuur dan de logboeken van de iPod. Vervang een handmatig toegevoegd bestand door een goede kopie of verwijder het.}}"
+    }
+   },
+   "froze": {
+    "title": "Bestanden waarop de iPod vastliep",
+    "text": "{n, plural, one {De iPod liep vast of startte opnieuw terwijl hij de tags van dit bestand las. Hij laat het bestand nu buiten de bibliotheek tot het verandert.} other {De iPod liep vast of startte opnieuw terwijl hij de tags van deze bestanden las. Hij laat ze nu buiten de bibliotheek tot ze veranderen.}}",
+    "advice": "Zet er een goede kopie voor in de plaats of verwijder het bestand."
+   },
+   "noise": {
+    "title": "Albums met beschadigde gesynchroniseerde illustraties",
+    "text": "{n, plural, one {Een deel van de illustraties die voor dit album naar de iPod zijn gesynchroniseerd, is beschadigd. De iPod toont een andere goede kopie van een illustratie als hij die heeft, en anders geen illustratie.} other {Een deel van de illustraties die voor deze albums naar de iPod zijn gesynchroniseerd, is beschadigd. De iPod toont een andere goede kopie van een illustratie als hij die heeft, en anders geen illustratie.}}",
+    "advice": "Kies 'Sync-illustraties opnieuw maken' op de iPod en synchroniseer dan. Die synchronisatie kopieert elke illustratie opnieuw en kan even duren."
+   },
+   "cant_show": {
+    "title": "Illustraties die de iPod niet kan tonen",
+    "text": "{n, plural, one {Bij dit handmatig toegevoegde nummer is de afbeelding een PNG of progressieve JPEG, en die kan de iPod niet tonen.} other {Bij deze handmatig toegevoegde nummers zijn de afbeeldingen PNG of progressieve JPEG, en die kan de iPod niet tonen.}}",
+    "advice": "RockWheel kan kopieën maken die de iPod wel kan tonen."
+   },
+   "pictures": {
+    "title": "Afbeeldingen die de iPod niet kan lezen",
+    "text": "{n, plural, one {Deze afbeelding van een handmatig toegevoegd nummer is beschadigd of in een indeling die de iPod niet leest.} other {Deze afbeeldingen van handmatig toegevoegde nummers zijn beschadigd of in een indeling die de iPod niet leest.}}",
+    "advice": "Open de afbeelding in een beeldbewerkingsprogramma en bewaar hem opnieuw als JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {De iPod is één keer losgekoppeld zonder uitwerpen nadat de computer ernaar had geschreven. Werp hem uit voor je hem loskoppelt, want een bestand dat nog wordt geschreven kan beschadigd raken.} other {De iPod is # keer losgekoppeld zonder uitwerpen nadat de computer ernaar had geschreven. Werp hem uit voor je hem loskoppelt, want een bestand dat nog wordt geschreven kan beschadigd raken.}}",
+  "limits": "Deze lijst bevat alleen wat de iPod heeft opgemerkt. Een MP3 speelt door over een beschadigd stuk heen, en andere beschadigde nummers vindt de iPod pas als hij ze afspeelt."
+ },
  "lastfm": {
   "send": "Stuur mijn afspeelbeurten naar Last.fm",
   "text": {
-   "mac": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, laat een symbool in de menubalk het zien.",
-   "windows": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, laat een pictogram in het systeemvak het zien."
+   "mac": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont RockWheel een symbool in de menubalk.",
+   "windows": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je Last.fm-account. Zolang dit aanstaat, toont RockWheel een pictogram in het systeemvak."
   },
   "signingIn": "Sta RockWheel toe op de pagina van Last.fm in je browser en kom dan hier terug.",
   "openPage": "Open de pagina opnieuw",
@@ -664,7 +808,7 @@ I18N.add("nl", {
   "version": "Appversie {version}",
   "line": "{version} · {system}",
   "licence": "Vrije software: je mag het delen en wijzigen onder de GNU General Public License, versie 3 of later. De broncode valt onder de GPL versie 2 of later; de app is gebouwd met de vensterbibliotheek van Tauri, die onder de Apache License 2.0 valt, dus de app als geheel valt onder versie 3 of later.",
-  "network": "Bij het openen vraagt het GitHub naar de nieuwste versie van RockWheel en naar de nieuwste versie van deze app. Het downloadt alleen de bestanden van die versie, en een nieuwe versie van de app als je Werk bij kiest. Er wordt niets over jou, deze computer of je iPod verstuurd. Met ‘Stuur mijn afspeelbeurten naar Last.fm’ aan gaan de nummers die je iPod heeft afgespeeld naar je Last.fm-account.",
+  "network": "Bij het openen vraagt het GitHub naar de nieuwste versie van RockWheel en naar de nieuwste versie van deze app. Het downloadt alleen de bestanden van die versie, en een nieuwe versie van de app als je Werk bij kiest. RockWheel verstuurt zelf niets over jou, deze computer of je iPod. Als je 'Logboeken versturen' kiest, bewaart het de logboeken van de iPod als zip in Downloads en opent het een e-mail of een issue op GitHub met je notitie, het model van de iPod, de versies van RockWheel op de iPod en van deze app, en het besturingssysteem van deze computer. Versturen doe je zelf. Met ‘Stuur mijn afspeelbeurten naar Last.fm’ aan gaan de nummers die je iPod heeft afgespeeld naar je Last.fm-account.",
   "close": "Sluit"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("nl", {
   "menu_window": "Venster",
   "menu_minimize": "Minimaliseer",
   "menu_zoom": "Zoom",
-  "menu_help": "Help"
+  "menu_help": "Help",
+  "menu_send_logs": "Logboeken van iPod versturen…"
  },
  "eject": {
   "button": "iPod verwijderen",

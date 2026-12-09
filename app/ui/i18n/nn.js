@@ -7,6 +7,12 @@ I18N.add("nn", {
  "fromFolder": "Installer frå ei mappe …",
  "footChecks": "Ser etter nye versjonar når han blir opna",
  "about": "Om",
+ "sendLogs": "Send loggar …",
+ "showIn": {
+  "mac": "Vis i Finder",
+  "windows": "Vis i Filutforskar",
+  "linux": "Vis i mappa"
+ },
  "download": "Nedlasting på {mb} MB",
  "searching": "Ser etter iPod-en …",
  "connectHead": "Kople til iPod-en",
@@ -73,7 +79,7 @@ I18N.add("nn", {
   "install": "RockWheel {to} kan installerast. Musikken din blir verande på iPod-en, og den originale fastvara òg.",
   "rockbox": "Rockbox. Innstillingane ville blitt tekne vare på i ei mappe som heiter .rockbox-old.",
   "update": "Oppdatering {from} → {to} tilgjengeleg. Innstillingane, biblioteket og avspelingstala dine blir som dei er.",
-  "up_to_date": "Oppdatert: {version} er den nyaste versjonen.",
+  "up_to_date": "iPod-en har den nyaste versjonen, {version}.",
   "newer": "{version} er nyare enn den nyaste utgitte versjonen, {latest}.",
   "development_build": "Ein utviklarversjon: det blir ikkje tilbode nokon versjon for han av seg sjølv.",
   "unknown_version": "RockWheel, men versjonen kan ikkje lesast.",
@@ -478,8 +484,8 @@ I18N.add("nn", {
     "windows": "iTunes synkroniserer ikkje spelelistemapper til denne iPod-en. Hent dei over frå iTunes, så blir dei viste etter neste synkronisering."
    },
    "more": {
-    "mac": "Har du endra mappene? Hent dei over att. Berre namna på mappene og kva spelelister som er i dei, går til iPod-en, og ingenting forlèt denne Macen.",
-    "windows": "Har du endra mappene? Hent dei over att. Berre namna på mappene og kva spelelister som er i dei, går til iPod-en, og ingenting forlèt denne PC-en."
+    "mac": "Når du endrar mappene, hentar du dei over att. Berre namna på mappene og kva spelelister som er i dei, går til iPod-en.",
+    "windows": "Når du endrar mappene, hentar du dei over att. Berre namna på mappene og kva spelelister som er i dei, går til iPod-en."
    },
    "hint": {
     "mac": "macOS spør éin gong om RockWheel kan lese spelelistene dine i Musikk.",
@@ -498,7 +504,7 @@ I18N.add("nn", {
     "mac": "Musikk har ingen spelelistemapper, så ingenting vart skrive: iPod-en held på mappene han har. Viss Musikk nettopp vart opna, vent til biblioteket er lasta inn, og prøv igjen.",
     "windows": "iTunes har ingen spelelistemapper, så ingenting vart skrive: iPod-en held på mappene han har. Viss iTunes nettopp vart opna, vent til biblioteket er lasta inn, og prøv igjen."
    },
-   "needsRockWheel": "Installer RockWheel først: mappene blir lagde i den eigne mappa hans på iPod-en.",
+   "needsRockWheel": "Installer RockWheel først, for mappene blir lagde i den eigne mappa hans på iPod-en.",
    "openAutomation": "Opne Personvern og tryggleik",
    "errors": {
     "not_allowed": {
@@ -533,7 +539,7 @@ I18N.add("nn", {
    "line": {
     "awaitingSync": "Omslaga er ikkje synkroniserte enno. Synkroniser iPod-en.",
     "waiting": "{n, plural, one {# omslag er ikkje synkronisert enno. Synkroniser på nytt.} other {# omslag er ikkje synkroniserte enno. Synkroniser på nytt.}}",
-    "cantShow": "{n, plural, one {# omslag kan ikkje visast på iPod-en. «Lag omslag» rettar det.} other {# omslag kan ikkje visast på iPod-en. «Lag omslag» rettar dei.}}",
+    "cantShow": "{n, plural, one {# omslag kan ikkje visast på iPod-en. Klikk på knappen nedanfor for å lage ein kopi han kan vise.} other {# omslag kan ikkje visast på iPod-en. Klikk på knappen nedanfor for å lage kopiar han kan vise.}}",
     "noArtwork": {
      "mac": "{n, plural, one {# song har ikkje omslag i Musikk. Legg det til i Musikk, og synkroniser så.} other {# songar har ikkje omslag i Musikk. Legg det til i Musikk, og synkroniser så.}}",
      "windows": "{n, plural, one {# song har ikkje omslag i iTunes. Legg det til i iTunes, og synkroniser så.} other {# songar har ikkje omslag i iTunes. Legg det til i iTunes, og synkroniser så.}}",
@@ -556,7 +562,7 @@ I18N.add("nn", {
    "making": "Lagar omslag … {done} av {total}",
    "writing": "Skriv omslaga til iPod-en …",
    "done": "{n, plural, one {# omslag gjekk til iPod-en.} other {# omslag gjekk til iPod-en.}}",
-   "leftOut": "{n, plural, one {# fekk ikkje plass: iPod-en lagar det sjølv om han kan.} other {# fekk ikkje plass: iPod-en lagar sjølv dei han kan.}}",
+   "leftOut": "{n, plural, one {# fekk ikkje plass. iPod-en lagar det sjølv om han kan.} other {# fekk ikkje plass. iPod-en lagar sjølv dei han kan.}}",
    "clashing": "{n, plural, one {# bilete er overlate til iPod-en: det byrjar og sluttar som eit anna, og iPod-en ville blanda dei.} other {# bilete er overlatne til iPod-en: kvart byrjar og sluttar som eit anna, og iPod-en ville blanda dei.}}",
    "undecodable": "{n, plural, one {# bilete kunne ikkje lesast.} other {# bilete kunne ikkje lesast.}}",
    "eject": "Løys han ut, så blir dei viste når han har oppdatert biblioteket sitt.",
@@ -566,7 +572,7 @@ I18N.add("nn", {
    "unreadable": "Bileta i desse songane kunne ikkje lesast. Ingenting vart skrive.",
    "noRoom": "Det er ikkje plass på iPod-en til omslaga. Frigjer plass, og prøv igjen. Ingenting vart skrive.",
    "stopped": "Stoppa. Ingenting vart skrive.",
-   "needsRockWheel": "Installer RockWheel først: omslaga blir lagde i den eigne mappa hans på iPod-en.",
+   "needsRockWheel": "Installer RockWheel først, for omslaga blir lagde i den eigne mappa hans på iPod-en.",
    "errors": {
     "older": "Oppdater RockWheel først: versjonen på denne iPod-en tek ikkje omslag frå datamaskina. Ingenting vart skrive.",
     "read": "Songane på iPod-en kunne ikkje lesast. Kople han til att, og prøv igjen. Ingenting vart skrive.",
@@ -575,16 +581,154 @@ I18N.add("nn", {
     "write": "Omslaga kunne ikkje skrivast til iPod-en. Kople han til att, og prøv igjen."
    }
   },
+  "damaged": {
+   "title": "Skadde filer",
+   "none": "iPod-en har ikkje lagt merke til nokon skadde filer.",
+   "songs": "{n, plural, one {# song er skadd.} other {# songar er skadde.}}",
+   "albums": "{n, plural, one {Omslaga til # album er skadde.} other {Omslaga til # album er skadde.}}",
+   "both": "{songs, plural, one {# song} other {# songar}} og {albums, plural, one {omslaga til # album} other {omslaga til # album}} er skadde.",
+   "pictures": "{n, plural, one {iPod-en kan ikkje lese # bilete.} other {iPod-en kan ikkje lese # bilete.}}",
+   "review": "Gå gjennom …",
+   "under": {
+    "mac": "RockWheel finn skadde filer i loggane iPod-en skriv kvar gong du koplar han til. Lista blir verande på denne Mac-en.",
+    "windows": "RockWheel finn skadde filer i loggane iPod-en skriv kvar gong du koplar han til. Lista blir verande på denne PC-en.",
+    "linux": "RockWheel finn skadde filer i loggane iPod-en skriv kvar gong du koplar han til. Lista blir verande på denne datamaskina."
+   }
+  },
   "language": {
    "title": "Språk",
    "automatic": "Automatisk: {language}"
   }
  },
+ "logs": {
+  "head": "Send loggane til iPod-en",
+  "sub": "RockWheel legg desse filene frå iPod-en i éin zip i mappa Nedlastingar. Zip-fila sender du sjølv, med e-post eller på GitHub.",
+  "what": {
+   "health": "feil, batteri, kvile og prosessorfart",
+   "crash": "krasj og frysingar",
+   "accessory": "meldingar mellom iPod-en og ein bil, ei dokk eller ein fjernkontroll",
+   "drive": "modellen og funksjonane til disken, utan serienummer",
+   "older": "tidlegare liner i {name}"
+  },
+  "tooBig": "over 1 MB, utelaten",
+  "kb": "{n} KB",
+  "mb": "{n} MB",
+  "about": "omtrent {size}",
+  "hide": "Utelat songnamn og stigar",
+  "named": "{n, plural, =0 {Inga line har namnet på ein song, eit album eller ei fil.} one {# line har namnet på ein song, eit album eller ei fil. Namnet blir til <song 1>, <album 1> eller liknande.} other {# liner har namn på songar, album eller filer. Namna blir til <song 1>, <album 1> og så vidare.}}",
+  "car": "Namn i meldingane mellom iPod-en og ein bil blir òg utelatne.",
+  "githubHides": "For GitHub blir songnamn og stigar alltid utelatne.",
+  "note": "Kva skjedde? (valfritt)",
+  "notePublic": "På GitHub er notatet ditt offentleg. Det blir tittelen og teksten i saka.",
+  "placeholder": "Til dømes: iPod-en fraus då eg opna Cover Flow.",
+  "preview": "Vis kva som blir sendt",
+  "legend": "Utheva ord står i staden for namn. Resten er nøyaktig slik iPod-en skreiv det.",
+  "legendRaw": "Dette er nøyaktig slik iPod-en skreiv det.",
+  "ways": "Ein e-post går berre til utviklaren av RockWheel. Ei sak på GitHub og loggane i ho kan alle lese.",
+  "cancel": "Avbryt",
+  "github": "Opne sak på GitHub",
+  "email": "Lag e-post",
+  "done": "Ferdig",
+  "reading": "Les loggane på iPod-en …",
+  "busy": "Vent til RockWheel er ferdig med iPod-en, og prøv igjen.",
+  "readFailed": "Loggane kunne ikkje lesast frå iPod-en. Kopla han til på nytt, og prøv igjen.",
+  "none": "Denne iPod-en har ingen loggar enno.",
+  "saveFailed": "Zip-fila kunne ikkje lagrast i mappa Nedlastingar.",
+  "saved": "{hidden, select, yes {{zip} ligg i Nedlastingar, utan songnamn og stigar.} other {{zip} ligg i Nedlastingar, med loggane nøyaktig slik iPod-en skreiv dei.}}",
+  "mail": {
+   "head": "E-posten din er klar",
+   "composed": {
+    "mac": "Mail har ei ny melding til utviklaren av RockWheel, med zip-fila og notatet ditt. Sjekk meldinga, og klikk så på Send i Mail.",
+    "windows": "E-postprogrammet ditt har ei ny melding til utviklaren av RockWheel, med zip-fila og notatet ditt. Sjekk meldinga, og send ho så."
+   },
+   "composedNote": "E-postprogrammet ditt har ei ny melding til utviklaren av RockWheel, med notatet ditt. Sjekk meldinga, og send ho så.",
+   "ifMissing": "Viss zip-fila ikkje er i meldinga, dreg du ho inn frå mappa Nedlastingar.",
+   "dragIn": "Dra zip-fila inn i meldinga frå mappa Nedlastingar.",
+   "anyAccount": "Du kan òg sende zip-fila frå kva e-postkonto som helst til {address}.",
+   "noApp": "Ingen e-postprogram vart opna. Send zip-fila frå kva e-postkonto som helst til {address}."
+  },
+  "issue": {
+   "head": "Gjer ferdig saka på GitHub",
+   "opened": "Ei ny sak er open i nettlesaren. Notatet ditt, modellen til iPod-en og begge versjonane er alt fylte inn.",
+   "noBrowser": "Nettlesaren vart ikkje opna. Opprett ei sak på {address}, og dra så zip-fila inn i teksten.",
+   "steps": [
+    "Logg på GitHub viss det ber om det.",
+    "Dra zip-fila frå mappa Nedlastingar inn i teksten i saka.",
+    "Klikk på Create."
+   ],
+   "publicHead": "Saka er offentleg.",
+   "public": "Alle kan lese ho og loggane, så songnamn og stigar blir alltid utelatne for GitHub."
+  }
+ },
+ "report": {
+  "head": "Skadde filer på iPod-en",
+  "sub": "{since, select, none {Når du rettar ei fil, forsvinn ho frå lista etter at iPod-en neste gong oppdaterer biblioteket.} other {Funne av iPod-en sidan {since}. Når du rettar ei fil, forsvinn ho frå lista etter at iPod-en neste gong oppdaterer biblioteket.}}",
+  "synced": "Synkronisert",
+  "syncedSongs": "{n, plural, one {# synkronisert song} other {# synkroniserte songar}}",
+  "how": "{how, select, before {stoppa før det kom lyd} after {stoppa etter at han byrja å spele} other {taggane kunne ikkje lesast}}",
+  "now": "{now, select, gone {sletta sidan} other {bytt ut sidan}}",
+  "picture": "{p, select, folder {biletet til mappa} other {biletet i songen}}",
+  "frozeFile": "Ei {format}-fil på {size}",
+  "songs": "{n, plural, one {# song} other {# songar}}",
+  "songsNamed": "{n, plural, one {# song namngitt} other {# songar namngitte}}",
+  "allOf": "{n, plural, one {den einaste songen der} other {alle dei # songane der}}",
+  "ofIts": "{n} av {total, plural, one {# song} other {# songar}} der",
+  "more": {
+   "songs": "{n, plural, one {Vis # song til} other {Vis # songar til}}",
+   "files": "{n, plural, one {Vis # fil til} other {Vis # filer til}}",
+   "albums": "{n, plural, one {Vis # album til} other {Vis # album til}}",
+   "pictures": "{n, plural, one {Vis # bilete til} other {Vis # bilete til}}"
+  },
+  "named": {
+   "plays": "{n, plural, one {iPod-en namngir berre nokre få songar om gongen, så # mislukka avspeling til har ikkje namn.} other {iPod-en namngir berre nokre få songar om gongen, så # mislukka avspelingar til har ikkje namn.}}",
+   "albums": "{total, plural, one {iPod-en namngav {n} av # album. Éin ny oppbygging rettar det.} other {iPod-en namngav dei første {n} av dei # albuma. Éin ny oppbygging rettar alle.}}",
+   "some": "{total, plural, one {iPod-en namngav {n} av #. Han namngir berre nokre få om gongen. Rett desse, og løys ut iPod-en. Kopla han til igjen etter at han har oppdatert biblioteket, for å sjå dei neste.} other {iPod-en namngav {n} av dei #. Han namngir berre nokre få om gongen. Rett desse, og løys ut iPod-en. Kopla han til igjen etter at han har oppdatert biblioteket, for å sjå dei neste.}}",
+   "list": "{total, plural, one {Lista til iPod-en namngir {n} av #. Når du har retta desse, viser neste oppdatering av biblioteket resten.} other {Lista til iPod-en namngir {n} av dei #. Når du har retta desse, viser neste oppdatering av biblioteket resten.}}"
+  },
+  "groups": {
+   "left_out": {
+    "title": "Songar som blir haldne utanfor biblioteket",
+    "text": "{n, plural, one {iPod-en kan ikkje lese taggane og viser difor ikkje songen i Musikk. Han vart kopiert til iPod-en utan synkronisering.} other {iPod-en kan ikkje lese taggane og viser difor ikkje desse songane i Musikk. Dei vart kopierte til iPod-en utan synkronisering.}}",
+    "advice": "Legg ein heil kopi i staden, eller slett fila. iPod-en les ho igjen ved neste oppdatering av biblioteket."
+   },
+   "not_played": {
+    "title": "Songar som ikkje vart spelte",
+    "text": "{n, plural, one {iPod-en kunne ikkje spele han på grunn av ein feil i fila.} other {iPod-en kunne ikkje spele dei på grunn av feil i filene.}}",
+    "advice": {
+     "mac": "{has, select, synced {Spel songen i Musikk på denne Mac-en. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut i Musikk og synkroniser. Viss han blir spelt, sender du loggane til iPod-en.} sideloaded {Legg ein heil kopi i staden, eller slett fila.} other {Spel ein synkronisert song i Musikk på denne Mac-en. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut i Musikk og synkroniser. Viss han blir spelt, sender du loggane til iPod-en. Byt ut ei fil som er lagd til manuelt, med ein heil kopi, eller slett ho.}}",
+     "windows": "{has, select, synced {Spel songen i iTunes på denne PC-en. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut i iTunes og synkroniser. Viss han blir spelt, sender du loggane til iPod-en.} sideloaded {Legg ein heil kopi i staden, eller slett fila.} other {Spel ein synkronisert song i iTunes på denne PC-en. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut i iTunes og synkroniser. Viss han blir spelt, sender du loggane til iPod-en. Byt ut ei fil som er lagd til manuelt, med ein heil kopi, eller slett ho.}}",
+     "linux": "{has, select, synced {Spel songen i appen du synkroniserer med. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut der og synkroniser. Viss han blir spelt, sender du loggane til iPod-en.} sideloaded {Legg ein heil kopi i staden, eller slett fila.} other {Spel ein synkronisert song i appen du synkroniserer med. Viss han ikkje blir spelt der heller, er sjølve songen skadd, så byt han ut der og synkroniser. Viss han blir spelt, sender du loggane til iPod-en. Byt ut ei fil som er lagd til manuelt, med ein heil kopi, eller slett ho.}}"
+    }
+   },
+   "froze": {
+    "title": "Filer iPod-en fraus på",
+    "text": "{n, plural, one {iPod-en fraus eller starta på nytt medan han las taggane i denne fila. No held han fila utanfor biblioteket til fila blir endra.} other {iPod-en fraus eller starta på nytt medan han las taggane i desse filene. No held han dei utanfor biblioteket til dei blir endra.}}",
+    "advice": "Legg ein heil kopi i staden, eller slett fila."
+   },
+   "noise": {
+    "title": "Album med skadde synkroniserte omslag",
+    "text": "{n, plural, one {Nokre av omslaga som er synkroniserte til iPod-en for dette albumet, er skadde. iPod-en viser ein annan heil kopi av eit omslag viss han har ein, og elles ikkje noko omslag.} other {Nokre av omslaga som er synkroniserte til iPod-en for desse albuma, er skadde. iPod-en viser ein annan heil kopi av eit omslag viss han har ein, og elles ikkje noko omslag.}}",
+    "advice": "Vel «Lag synkroniserte omslag på nytt» på iPod-en, og synkroniser så. Den synkroniseringa kopierer kvart omslag på nytt og kan ta ei stund."
+   },
+   "cant_show": {
+    "title": "Omslag iPod-en ikkje kan vise",
+    "text": "{n, plural, one {Denne songen som er lagd til manuelt, har biletet som PNG eller progressiv JPEG, og det kan ikkje iPod-en vise.} other {Desse songane som er lagde til manuelt, har bileta som PNG eller progressiv JPEG, og det kan ikkje iPod-en vise.}}",
+    "advice": "RockWheel kan lage kopiar som iPod-en kan vise."
+   },
+   "pictures": {
+    "title": "Bilete iPod-en ikkje kan lese",
+    "text": "{n, plural, one {Dette biletet til ein song som er lagd til manuelt, er skadd eller i eit format iPod-en ikkje les.} other {Desse bileta til songar som er lagde til manuelt, er skadde eller i eit format iPod-en ikkje les.}}",
+    "advice": "Opne biletet i eit biletredigeringsprogram, og lagra det på nytt som JPEG."
+   }
+  },
+  "unplugged": "{n, plural, one {iPod-en vart kopla frå éin gong utan å bli løyst ut etter at datamaskina hadde skrive til han. Løys han ut før du koplar han frå, for ei fil som framleis blir skriven, kan bli skadd.} other {iPod-en vart kopla frå # gongar utan å bli løyst ut etter at datamaskina hadde skrive til han. Løys han ut før du koplar han frå, for ei fil som framleis blir skriven, kan bli skadd.}}",
+  "limits": "Denne lista har berre det iPod-en har lagt merke til. Ein MP3 spelar vidare forbi eit skadd parti, og andre skadde songar finn iPod-en først når han spelar dei."
+ },
  "lastfm": {
   "send": "Send avspelingane mine til Last.fm",
   "text": {
-   "mac": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit symbol i menylinja det.",
-   "windows": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser eit ikon i systemstatusfeltet det."
+   "mac": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser RockWheel eit symbol i menylinja.",
+   "windows": "Når du koplar til ein iPod med RockWheel, går songane han har spelt, til Last.fm-kontoen din. Medan dette er på, viser RockWheel eit ikon i systemstatusfeltet."
   },
   "signingIn": "Tillat RockWheel på Last.fm-sida i nettlesaren, og kom så tilbake hit.",
   "openPage": "Opne sida igjen",
@@ -664,7 +808,7 @@ I18N.add("nn", {
   "version": "Appversjon {version}",
   "line": "{version} · {system}",
   "licence": "Fri programvare: du kan dele og endre han under GNU General Public License, versjon 3 eller seinare. Kjeldekoden er under GPL versjon 2 eller seinare; appen er bygd med vindaugsbiblioteket til Tauri, som er under Apache License 2.0, så appen som heilskap er under versjon 3 eller seinare.",
-  "network": "Når han blir opna, spør han GitHub om den nyaste RockWheel-versjonen og om den nyaste versjonen av denne appen. Han lastar berre ned filene til den versjonen, og ein ny versjon av appen når du vel Oppdater. Ingenting om deg, denne datamaskina eller iPod-en blir sendt. Med «Send avspelingane mine til Last.fm» på går songane iPoden din har spelt, til Last.fm-kontoen din.",
+  "network": "Når han blir opna, spør han GitHub om den nyaste RockWheel-versjonen og om den nyaste versjonen av denne appen. Han lastar berre ned filene til den versjonen, og ein ny versjon av appen når du vel Oppdater. RockWheel sender ikkje sjølv noko om deg, denne datamaskina eller iPod-en. Når du vel «Send loggar», lagrar han loggane til iPod-en som ein zip i Nedlastingar og opnar ein e-post eller ei sak på GitHub med notatet ditt, modellen til iPod-en, versjonane av RockWheel på iPod-en og av denne appen og operativsystemet til denne datamaskina. Du sender det sjølv. Med «Send avspelingane mine til Last.fm» på går songane iPoden din har spelt, til Last.fm-kontoen din.",
   "close": "Lukk"
  },
  "system": {
@@ -698,7 +842,8 @@ I18N.add("nn", {
   "menu_window": "Vindauge",
   "menu_minimize": "Minimer",
   "menu_zoom": "Zoom",
-  "menu_help": "Hjelp"
+  "menu_help": "Hjelp",
+  "menu_send_logs": "Send iPod-loggar …"
  },
  "eject": {
   "button": "Mat ut iPod",
