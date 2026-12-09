@@ -214,7 +214,7 @@ fn plan_games(vol: &dyn Volume, moving_aside: bool, firmware: &Archive, ia: &InA
     let choice = match choice {
         // plain Rockbox's folder goes aside with any games in it
         GamesChoice::Keep if moving_aside => return Ok(GamesPlan::default()),
-        GamesChoice::Keep => match games::found(vol, &ia.games)?.kept() {
+        GamesChoice::Keep => match games::found(vol, &ia.games, &games::rocks_in(firmware))?.kept() {
             Some(c) => {
                 kept = c;
                 &kept

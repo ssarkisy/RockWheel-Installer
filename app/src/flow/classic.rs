@@ -133,11 +133,12 @@ pub(crate) fn flow(
     cx.step("ipod", "now", None);
     let mut fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
-    // a game of the release's that the app doesn't know yet counts too
+    // a game of the release's that the app doesn't know yet counts too; one
+    // whose plugin the firmware has (moved into rockbox.zip) doesn't
     let found = match (c.mount(), converting) {
         (Some(m), false) => {
             let release = games.as_ref().map(|g| InArchive::of(g).games).unwrap_or_default();
-            rw_core::games::found(&DirVolume::new(m), &release).unwrap_or(GamesFound::NotChosen)
+            rw_core::games::found(&DirVolume::new(m), &release, &rw_core::games::rocks_in(&fw)).unwrap_or(GamesFound::NotChosen)
         }
         _ => GamesFound::NotChosen,
     };

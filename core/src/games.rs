@@ -4,9 +4,11 @@
 //! - **The choice on the iPod.** `.rockbox/no-extra-games`, empty, means
 //!   none of them, as every installer since 1.3 reads it.
 //!   `.rockbox/extra-games` names the chosen games, one per line, and is
-//!   there only while some of them, not all, are chosen. Neither file, with
-//!   any of the games on the iPod, means all of them: an iPod set up by an
-//!   earlier installer needs nothing new.
+//!   there only while some of them, not all, are chosen; one that names
+//!   none of the games known is no choice. Neither file, with any of the
+//!   games on the iPod, means all of them: an iPod set up by an earlier
+//!   installer needs nothing new. A plugin the firmware's archive has is
+//!   never one of them, whatever [`EXTRA`] says.
 //! - **A game's files** are its `.rock` and the archive's files named after
 //!   it, as buildzip.pl groups them: the name up to its first dot is the
 //!   game's, or starts with it and `_` (sokoban.levels goes with Sokoban).
@@ -98,16 +100,23 @@ pub struct InArchive {
     files: Vec<(Entry, Option<String>)>,
 }
 
-impl InArchive {
-    pub fn of(a: &Archive) -> InArchive {
-        let mut games: Vec<String> = Vec::new();
-        for e in a.files() {
-            if let Some(name) = leaf_in_dir(&e.name).and_then(|l| l.strip_suffix(".rock")) {
-                if is_name(name) && !games.iter().any(|g| g == name) {
-                    games.push(name.to_string());
-                }
+/// The games an archive has, by their `.rock` in [`DIR`], in the zip's
+/// order: a games archive's, or the firmware's own (rockbox.zip's)
+pub fn rocks_in(a: &Archive) -> Vec<String> {
+    let mut games: Vec<String> = Vec::new();
+    for e in a.files() {
+        if let Some(name) = leaf_in_dir(&e.name).and_then(|l| l.strip_suffix(".rock")) {
+            if is_name(name) && !games.iter().any(|g| g == name) {
+                games.push(name.to_string());
             }
         }
+    }
+    games
+}
+
+impl InArchive {
+    pub fn of(a: &Archive) -> InArchive {
+        let games = rocks_in(a);
         let files = a
             .files()
             .iter()
@@ -153,18 +162,21 @@ pub fn known_paths(game: &str) -> Vec<String> {
         .collect()
 }
 
-/// The chosen games in `.rockbox/extra-games`: a name a line, `#` lines
-/// and anything that isn't a plugin's name skipped, each name once
+/// The chosen games in `.rockbox/extra-games`: a name a line, in any case
+/// (a file made by hand), `#` lines and anything that isn't a plugin's name
+/// skipped, each name once. A leading byte order mark, which Notepad and
+/// TextEdit may write, is no part of the first name.
 pub fn parse_chosen(text: &str) -> Vec<String> {
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let mut out: Vec<String> = Vec::new();
-    for line in text.lines().map(str::trim) {
-        if line.starts_with('#') || !is_name(line) || out.iter().any(|g| g == line) {
+    for line in text.lines().map(|l| l.trim().to_ascii_lowercase()) {
+        if line.starts_with('#') || !is_name(&line) || out.contains(&line) {
             continue;
         }
         if out.len() == MAX_CHOSEN {
             break;
         }
-        out.push(line.to_string());
+        out.push(line);
     }
     out
 }
@@ -218,10 +230,12 @@ impl GamesFound {
     }
 }
 
-/// The games on a volume folder, read as the user; a volume that can't be
-/// read says nothing about them (its state says it can't be read)
+/// The games on a volume folder, read as the user, for the window and the
+/// CLI's `volume`: with no release at hand, only [`BUILT_IN`] is known to be
+/// the firmware's. A volume that can't be read says nothing about them (its
+/// state says it can't be read).
 pub fn read_games(root: &Path) -> GamesFound {
-    found(&crate::volume::DirVolume::new(root), &[]).unwrap_or(GamesFound::NotChosen)
+    found(&crate::volume::DirVolume::new(root), &[], &[]).unwrap_or(GamesFound::NotChosen)
 }
 
 /// The games on a volume, with `also` (a release's) besides the ones the
@@ -233,16 +247,26 @@ pub fn read_games(root: &Path) -> GamesFound {
 /// names which of them. With none there, `no-extra-games` is the newer
 /// word: an earlier installer that took them all off leaves the choice of
 /// some as it was.
-pub fn found(vol: &dyn Volume, also: &[String]) -> io::Result<GamesFound> {
+///
+/// `firmware` is the games whose `.rock` the firmware's archive has
+/// ([`rocks_in`]): a game that moved into rockbox.zip, while this app's
+/// [`EXTRA`] still lists it, is the firmware's and says nothing, or every
+/// update would read a declined or unchosen iPod as one with all of them.
+/// A choice that names no game the app or the release knows (a typo) is
+/// no choice.
+pub fn found(vol: &dyn Volume, also: &[String], firmware: &[String]) -> io::Result<GamesFound> {
     let file = |p: &str| -> io::Result<bool> { Ok(matches!(vol.stat(p)?, Some(m) if !m.is_dir)) };
     if crate::state::rockwheel_sign(vol)?.is_none() && !file(crate::install::MARK)? {
         return Ok(GamesFound::NotChosen);
     }
-    let chosen = read_chosen(vol)?.filter(|c| !c.is_empty());
     let mut names: Vec<&str> = known_names().collect();
     names.extend(also.iter().map(String::as_str));
+    let chosen = read_chosen(vol)?.filter(|c| c.iter().any(|g| names.contains(&g.as_str())));
     let mut any = false;
     for g in names {
+        if BUILT_IN.contains(&g) || firmware.iter().any(|f| f == g) {
+            continue;
+        }
         if file(&format!("{DIR}/{g}.rock"))? {
             any = true;
             break;
@@ -344,6 +368,12 @@ mod tests {
         // a Windows editor's line ends, a name twice, junk and an empty file
         assert_eq!(parse_chosen("sudoku\r\n\r\n# x\n2048\nsudoku\nNot A Name\n../x\n"), g);
         assert!(parse_chosen("").is_empty());
+        // made by hand: capitals, and Notepad's or TextEdit's byte order mark
+        assert_eq!(parse_chosen("Sudoku\n2048\nSUDOKU\n"), g);
+        assert_eq!(parse_chosen("\u{feff}sudoku\r\n2048\r\n"), g);
+        assert_eq!(parse_chosen("\u{feff}# mine\nSudoku\n2048"), g);
+        // only the first line's
+        assert_eq!(parse_chosen("sudoku\n\u{feff}2048\n"), ["sudoku"]);
         let long: String = (0..400).map(|i| format!("g{i}\n")).collect();
         assert_eq!(parse_chosen(&long).len(), MAX_CHOSEN);
     }
@@ -412,17 +442,40 @@ mod tests {
         // an empty or broken choice is no choice
         fs::write(root.join(CHOSEN), b"# nothing\n\n").unwrap();
         assert_eq!(read_games(&root), GamesFound::Added);
+        // ...and one that names no game anyone knows (a typo) too
+        fs::write(root.join(CHOSEN), b"sudok\nklix\n").unwrap();
+        assert_eq!(read_games(&root), GamesFound::Added);
+        fs::write(root.join(DECLINED), b"").unwrap();
+        fs::remove_file(root.join(DIR).join("bubbles.rock")).unwrap();
+        assert_eq!(read_games(&root), GamesFound::Declined);
+        fs::remove_file(root.join(DECLINED)).unwrap();
+        assert_eq!(read_games(&root), GamesFound::NotChosen);
+        // a known one among them makes it a choice; a release's new game is known
+        fs::write(root.join(CHOSEN), b"sudok\nClix\n").unwrap();
+        assert_eq!(read_games(&root), GamesFound::Selected { games: vec!["sudok".into(), "clix".into()] });
+        fs::write(root.join(CHOSEN), b"newgame\n").unwrap();
+        assert_eq!(read_games(&root), GamesFound::NotChosen);
+        assert_eq!(found(&vol, &["newgame".into()], &[]).unwrap(), GamesFound::Selected { games: vec!["newgame".into()] });
+        fs::write(root.join(DIR).join("bubbles.rock"), b"x").unwrap();
         fs::remove_file(root.join(CHOSEN)).unwrap();
         fs::remove_file(root.join(DIR).join("bubbles.rock")).unwrap();
         // a game new in a release, which the app doesn't know: the release
         // says it is one
         fs::write(root.join(DIR).join("newgame.rock"), b"x").unwrap();
-        assert_eq!(found(&vol, &[]).unwrap(), GamesFound::NotChosen);
-        assert_eq!(found(&vol, &["newgame".into()]).unwrap(), GamesFound::Added);
+        assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::NotChosen);
+        assert_eq!(found(&vol, &["newgame".into()], &[]).unwrap(), GamesFound::Added);
         fs::remove_file(root.join(DIR).join("newgame.rock")).unwrap();
         // a stock game of RockWheel's own isn't an extra one
         fs::write(root.join(DIR).join("solitaire.rock"), b"x").unwrap();
         assert_eq!(read_games(&root), GamesFound::NotChosen);
+        // ...nor one the firmware's archive has, which the app still lists
+        fs::write(root.join(DIR).join("sokoban.rock"), b"x").unwrap();
+        assert_eq!(read_games(&root), GamesFound::Added);
+        assert_eq!(found(&vol, &[], &["sokoban".into()]).unwrap(), GamesFound::NotChosen);
+        fs::write(root.join(DECLINED), b"").unwrap();
+        assert_eq!(found(&vol, &[], &["sokoban".into()]).unwrap(), GamesFound::Declined);
+        fs::remove_file(root.join(DECLINED)).unwrap();
+        fs::remove_file(root.join(DIR).join("sokoban.rock")).unwrap();
         // plain Rockbox's games go aside with its folder
         fs::write(root.join(DIR).join("sudoku.rock"), b"x").unwrap();
         fs::write(root.join(CHOSEN), b"sudoku\n").unwrap();

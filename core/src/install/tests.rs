@@ -434,40 +434,40 @@ fn an_update_keeps_the_games_choice_found_on_the_ipod() {
     // added with 1.4.0: 1.4.1 brings its own games
     let k = kit("games-kept", "1.4.0", 31);
     let mut vol = DirVolume::new(volume_dir(&k));
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::NotChosen);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::NotChosen);
     run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Add, "1.4.0").unwrap();
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Added);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Added);
     let new = kit("games-kept-new", "1.4.1", 32);
-    let choice = found(&vol, &[]).unwrap().choice(None);
+    let choice = found(&vol, &[], &[]).unwrap().choice(None);
     assert_eq!(choice, GamesChoice::Add);
     let out = run(&mut vol, &new.fw, Some(&new.games), choice, "1.4.1").unwrap();
     assert_eq!(out.files_written, 7 + 3);
     assert_has(&vol, &expected(&new.fw, Some(&new.games)));
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Added);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Added);
 
     // turned off on the sheet: taken off, and the note written
-    let choice = found(&vol, &[]).unwrap().choice(Some(GamesChoice::Remove));
+    let choice = found(&vol, &[], &[]).unwrap().choice(Some(GamesChoice::Remove));
     run(&mut vol, &new.fw, Some(&new.games), choice, "1.4.1").unwrap();
     assert_eq!(vol.stat(".rockbox/rocks/games/2048.rock").unwrap(), None);
     assert_eq!(vol.stat(GAMES_DECLINED).unwrap().map(|m| m.len), Some(0), "the scripts' empty file");
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
 
     // the next update keeps them off and keeps the note
     let newer = kit("games-kept-newer", "1.4.2", 33);
-    let choice = found(&vol, &[]).unwrap().choice(None);
+    let choice = found(&vol, &[], &[]).unwrap().choice(None);
     assert_eq!(choice, GamesChoice::Remove);
     let out = run(&mut vol, &newer.fw, Some(&newer.games), choice, "1.4.2").unwrap();
     assert_eq!(out.files_written, 7);
     assert_eq!(vol.stat(".rockbox/rocks/games/2048.rock").unwrap(), None);
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
     assert_has(&vol, &expected(&newer.fw, None));
 
     // turned on again: added, and the note goes
-    let choice = found(&vol, &[]).unwrap().choice(Some(GamesChoice::Add));
+    let choice = found(&vol, &[], &[]).unwrap().choice(Some(GamesChoice::Add));
     run(&mut vol, &newer.fw, Some(&newer.games), choice, "1.4.2").unwrap();
     assert_has(&vol, &expected(&newer.fw, Some(&newer.games)));
     assert_eq!(vol.stat(GAMES_DECLINED).unwrap(), None);
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Added);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Added);
     assert_clean(&vol);
     for d in [&k.dir, &new.dir, &newer.dir] {
         std::fs::remove_dir_all(d).unwrap();
@@ -484,13 +484,13 @@ fn fat32_image_games_choice_across_updates() {
     run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Remove, "1.4.0").unwrap();
     vol.close();
     let mut vol = FatVolume::open(&img);
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
     let new = kit("games-fat-new", "1.4.1", 42);
-    let choice = found(&vol, &[]).unwrap().choice(None);
+    let choice = found(&vol, &[], &[]).unwrap().choice(None);
     run(&mut vol, &new.fw, Some(&new.games), choice, "1.4.1").unwrap();
     vol.close();
     let vol = FatVolume::open(&img);
-    assert_eq!(found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
     assert_eq!(vol.stat(".rockbox/rocks/games/sokoban.rock").unwrap(), None);
     assert_has(&vol, &expected(&new.fw, None));
     vol.close();
@@ -743,7 +743,7 @@ fn all_some_and_none_of_the_games() {
     assert_eq!(out.files_written, 16);
     assert_has(&vol, &expected(&k.fw, Some(&k.games)));
     assert!(!has(&vol, GAMES_CHOSEN) && !has(&vol, GAMES_DECLINED));
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Added);
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Added);
 
     // what the games wrote themselves, and what isn't the installer's
     let root = vol.root().to_path_buf();
@@ -786,14 +786,14 @@ fn all_some_and_none_of_the_games() {
     assert!(!has(&vol, ".rockbox/rocks/games/sokoban.levels"));
     assert_eq!(games::read_chosen(&vol).unwrap(), Some(names(&["2048", "sudoku"])));
     assert!(!has(&vol, GAMES_DECLINED));
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Selected { games: names(&["2048", "sudoku"]) });
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Selected { games: names(&["2048", "sudoku"]) });
     for f in keep {
         assert_eq!(std::fs::read_to_string(root.join(f)).unwrap(), format!("{f} of mine"), "{f}");
     }
 
     // the next update keeps the choice: only those two, written anew
     let k2 = kit_of("g-some-2", "2.2.2", 52, &EIGHT);
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     assert_eq!(choice, only(&["2048", "sudoku"]));
     let out = run(&mut vol, &k2.fw, Some(&k2.games), choice, "2.2.2").unwrap();
     assert_eq!(out.files_written, 9);
@@ -813,7 +813,7 @@ fn all_some_and_none_of_the_games() {
     assert!(on_ipod(&vol, &EIGHT).is_empty());
     assert_eq!(vol.stat(GAMES_DECLINED).unwrap().map(|m| m.len), Some(0));
     assert!(!has(&vol, GAMES_CHOSEN));
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
     // a choice of none of the release's is none
     let (p, _) = plan_for(&vol, &k2, &only(&["gone"]));
     assert_eq!((p.games.copy.len(), p.games.note), (0, Some(Note::Declined)));
@@ -826,7 +826,7 @@ fn all_some_and_none_of_the_games() {
     // a choice that names all of the release's games is all of them: no file
     run(&mut vol, &k2.fw, Some(&k2.games), only(&EIGHT), "2.2.2").unwrap();
     assert!(!has(&vol, GAMES_CHOSEN) && !has(&vol, GAMES_DECLINED));
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Added);
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Added);
     for f in keep {
         assert_eq!(std::fs::read_to_string(root.join(f)).unwrap(), format!("{f} of mine"), "{f}");
     }
@@ -863,7 +863,7 @@ fn keep_reads_an_earlier_installers_ipod() {
     }
     std::fs::remove_file(root.join(".rockbox/rocks/games/sokoban.levels")).unwrap();
     std::fs::write(root.join(GAMES_DECLINED), b"").unwrap();
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Declined);
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Declined);
     let (p, _) = plan_for(&vol, &k, &GamesChoice::Keep);
     assert_eq!((p.games.copy.len(), p.games.remove_files.len(), p.games.note.clone()), (0, 0, Some(Note::Declined)));
     assert_eq!(p.files, 7);
@@ -875,6 +875,36 @@ fn keep_reads_an_earlier_installers_ipod() {
 
     // nobody chose (all of them deleted by hand, no note): nothing is added
     std::fs::remove_file(root.join(GAMES_DECLINED)).unwrap();
+    let (p, _) = plan_for(&vol, &k, &GamesChoice::Keep);
+    assert_eq!(p.games, GamesPlan::default());
+    std::fs::remove_dir_all(&k.dir).unwrap();
+}
+
+/// A `.rockbox/extra-games` made by hand, as advanced.md tells: names in
+/// capitals and a byte order mark still choose, and the run writes them
+/// back as the app does; a file that names no game known is no choice
+#[test]
+fn a_hand_made_choice_file() {
+    let k = kit_of("g-hand", "2.2.1", 64, &EIGHT);
+    let mut vol = DirVolume::new(volume_dir(&k));
+    run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Add, "2.2.1").unwrap();
+    let chosen = vol.root().join(GAMES_CHOSEN);
+    std::fs::write(&chosen, "\u{feff}Sudoku\r\nClix\r\n").unwrap();
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
+    assert_eq!(choice, only(&["sudoku", "clix"]));
+    run(&mut vol, &k.fw, Some(&k.games), choice, "2.2.1").unwrap();
+    assert_eq!(on_ipod(&vol, &EIGHT), names(&["sudoku", "clix"]));
+    assert_eq!(std::fs::read_to_string(&chosen).unwrap(), games::render_chosen(&names(&["sudoku", "clix"])));
+
+    // a typo alone: no choice, and with games there that is all of them
+    std::fs::write(&chosen, "sudok\n").unwrap();
+    let (p, _) = plan_for(&vol, &k, &GamesChoice::Keep);
+    assert_eq!((p.games.copy.clone(), p.games.note.clone()), (names(&EIGHT), Some(Note::All)));
+    // ...and with none there, nothing: neither added nor taken off
+    run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Remove, "2.2.1").unwrap();
+    std::fs::remove_file(vol.root().join(GAMES_DECLINED)).unwrap();
+    std::fs::write(&chosen, "sudok\n").unwrap();
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::NotChosen);
     let (p, _) = plan_for(&vol, &k, &GamesChoice::Keep);
     assert_eq!(p.games, GamesPlan::default());
     std::fs::remove_dir_all(&k.dir).unwrap();
@@ -893,20 +923,20 @@ fn a_game_new_in_a_release() {
     // all of them: the new one comes on
     let mut vol = DirVolume::new(volume_dir(&old));
     run(&mut vol, &old.fw, Some(&old.games), GamesChoice::Add, "2.2.1").unwrap();
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     let (p, _) = plan_for(&vol, &new, &choice);
     assert_eq!(p.games.copy, names(&nine));
     run(&mut vol, &new.fw, Some(&new.games), choice, "2.3.0").unwrap();
     assert!(has(&vol, &game("newgame")));
     assert_has(&vol, &expected(&new.fw, Some(&new.games)));
     // the app doesn't know it, the release does: still all of them
-    assert_eq!(games::found(&vol, &names(&nine)).unwrap(), GamesFound::Added);
+    assert_eq!(games::found(&vol, &names(&nine), &[]).unwrap(), GamesFound::Added);
     std::fs::remove_dir_all(vol.root()).unwrap();
 
     // some: it comes off, and stays out of the choice
     let mut vol = DirVolume::new(volume_dir(&old));
     run(&mut vol, &old.fw, Some(&old.games), only(&["sudoku", "clix"]), "2.2.1").unwrap();
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     let (p, _) = plan_for(&vol, &new, &choice);
     assert_eq!(p.games.copy, names(&["sudoku", "clix"]));
     assert_eq!(p.games.note, Some(Note::Only(names(&["sudoku", "clix"]))));
@@ -918,7 +948,7 @@ fn a_game_new_in_a_release() {
     // a game new in a release that was there before (from an app that had
     // it) and isn't chosen is taken off like any other of the release's
     std::fs::write(vol.root().join(game("newgame")), b"x").unwrap();
-    let (p, _) = plan_for(&vol, &new, &games::found(&vol, &[]).unwrap().choice(None));
+    let (p, _) = plan_for(&vol, &new, &games::found(&vol, &[], &[]).unwrap().choice(None));
     assert_eq!(p.games.remove, names(&["newgame"]));
     std::fs::remove_dir_all(vol.root()).unwrap();
 
@@ -927,7 +957,7 @@ fn a_game_new_in_a_release() {
     let mut vol = DirVolume::new(volume_dir(&old));
     run(&mut vol, &old.fw, Some(&old.games), only(&EIGHT), "2.2.1").unwrap();
     assert!(!has(&vol, GAMES_CHOSEN));
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     run(&mut vol, &new.fw, Some(&new.games), choice, "2.3.0").unwrap();
     assert_eq!(on_ipod(&vol, &nine), names(&nine));
     for d in [&old.dir, &new.dir] {
@@ -949,7 +979,7 @@ fn a_game_dropped_from_a_release() {
     run(&mut vol, &old.fw, Some(&old.games), only(&["sokoban", "sudoku"]), "2.2.1").unwrap();
     assert!(has(&vol, ".rockbox/rocks/games/sokoban.levels"));
     std::fs::write(vol.root().join(".rockbox/rocks/games/sokoban.save"), b"level 12").unwrap();
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     let (p, _) = plan_for(&vol, &new, &choice);
     assert_eq!(p.games.copy, names(&["sudoku"]));
     assert_eq!(p.games.remove, names(&["sokoban"]));
@@ -960,7 +990,7 @@ fn a_game_dropped_from_a_release() {
     assert_eq!(games::read_chosen(&vol).unwrap(), Some(names(&["sudoku"])));
     // the only one chosen dropped: none of them
     let none_left = kit_of("g-drop-2", "2.3.1", 58, &["2048", "clix"]);
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     let (p, _) = plan_for(&vol, &none_left, &choice);
     assert_eq!((p.games.copy.len(), p.games.note.clone()), (0, Some(Note::Declined)));
     assert_eq!(p.games.remove, names(&["sudoku"]));
@@ -969,7 +999,7 @@ fn a_game_dropped_from_a_release() {
     // all of them: it goes too
     let mut vol = DirVolume::new(volume_dir(&old));
     run(&mut vol, &old.fw, Some(&old.games), GamesChoice::Add, "2.2.1").unwrap();
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     let (p, _) = plan_for(&vol, &new, &choice);
     assert_eq!((p.games.copy.clone(), p.games.remove.clone()), (names(&seven), names(&["sokoban"])));
     run(&mut vol, &new.fw, Some(&new.games), choice, "2.3.0").unwrap();
@@ -978,13 +1008,33 @@ fn a_game_dropped_from_a_release() {
     std::fs::remove_dir_all(vol.root()).unwrap();
 
     // moved over to the firmware: its plugin and levels are rockbox.zip's
-    let moved = kit("g-moved", "2.3.0", 59);
-    let rock = vec![9u8; 4321];
+    let (moved, rock) = sokoban_moved("g-moved", "2.3.0", 59);
+    let mut vol = DirVolume::new(volume_dir(&old));
+    run(&mut vol, &old.fw, Some(&old.games), only(&["sokoban", "sudoku"]), "2.2.1").unwrap();
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
+    let (p, _) = plan_for(&vol, &moved, &choice);
+    assert!(p.games.remove.is_empty(), "{:?}", p.games);
+    assert_eq!(p.games.note, Some(Note::Only(names(&["sudoku"]))));
+    run(&mut vol, &moved.fw, Some(&moved.games), choice, "2.3.0").unwrap();
+    assert_eq!(std::fs::read(vol.root().join(game("sokoban"))).unwrap(), rock);
+    assert_eq!(std::fs::read(vol.root().join(".rockbox/rocks/games/sokoban.levels")).unwrap(), b"levels 2\n");
+    assert_eq!(games::read_chosen(&vol).unwrap(), Some(names(&["sudoku"])));
+    for d in [&old.dir, &new.dir, &none_left.dir, &moved.dir] {
+        std::fs::remove_dir_all(d).unwrap();
+    }
+}
+
+/// A release where Sokoban went over to rockbox.zip, its plugin and levels
+/// the firmware's, and the seven others in the games' archive; and the
+/// firmware's sokoban.rock
+fn sokoban_moved(name: &str, version: &str, seed: u8) -> (Kit, Vec<u8>) {
+    let k = kit(name, version, seed);
+    let rock = vec![seed; 4321];
     std::fs::write(
-        &moved.fw,
+        &k.fw,
         testzip::firmware_with(
-            "2.3.0",
-            59,
+            version,
+            seed,
             &[
                 testzip::Item { name: ".rockbox/rocks/", data: b"" },
                 testzip::Item { name: ".rockbox/rocks/games/", data: b"" },
@@ -994,18 +1044,71 @@ fn a_game_dropped_from_a_release() {
         ),
     )
     .unwrap();
-    std::fs::write(&moved.games, testzip::games_of(59, &seven, &[])).unwrap();
+    let seven: Vec<&str> = EIGHT.iter().copied().filter(|g| *g != "sokoban").collect();
+    std::fs::write(&k.games, testzip::games_of(seed, &seven, &[])).unwrap();
+    (k, rock)
+}
+
+/// The run's choice as the app's flow makes it when the person chose
+/// nothing: what the iPod notes, read with the release's games and the
+/// firmware's
+fn flow_choice(vol: &dyn Volume, k: &Kit) -> (GamesFound, GamesChoice) {
+    let f = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
+    let g = Archive::open(&k.games).unwrap();
+    let found = games::found(vol, &games::rocks_in(&g), &games::rocks_in(&f)).unwrap();
+    let choice = found.choice(None);
+    (found, choice)
+}
+
+/// A game that went over to rockbox.zip while the app's EXTRA still lists
+/// it: the firmware's sokoban.rock on an iPod where nobody chose, or where
+/// the games were declined, says nothing about the extra games. Two updates
+/// in a row add none of them, and the no stays.
+#[test]
+fn a_game_moved_into_the_firmware_adds_nothing() {
+    let old = kit_of("g-into-old", "2.2.1", 61, &EIGHT);
+    let (m1, rock) = sokoban_moved("g-into-1", "2.3.0", 62);
+    let (m2, rock2) = sokoban_moved("g-into-2", "2.3.1", 63);
+    let seven: Vec<&str> = EIGHT.iter().copied().filter(|g| *g != "sokoban").collect();
+    assert!(games::EXTRA.iter().any(|k| k.name == "sokoban"), "the app still lists it");
+
+    // nobody chose: nothing of the games' archive, before or after
     let mut vol = DirVolume::new(volume_dir(&old));
-    run(&mut vol, &old.fw, Some(&old.games), only(&["sokoban", "sudoku"]), "2.2.1").unwrap();
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
-    let (p, _) = plan_for(&vol, &moved, &choice);
-    assert!(p.games.remove.is_empty(), "{:?}", p.games);
-    assert_eq!(p.games.note, Some(Note::Only(names(&["sudoku"]))));
-    run(&mut vol, &moved.fw, Some(&moved.games), choice, "2.3.0").unwrap();
-    assert_eq!(std::fs::read(vol.root().join(game("sokoban"))).unwrap(), rock);
-    assert_eq!(std::fs::read(vol.root().join(".rockbox/rocks/games/sokoban.levels")).unwrap(), b"levels 2\n");
-    assert_eq!(games::read_chosen(&vol).unwrap(), Some(names(&["sudoku"])));
-    for d in [&old.dir, &new.dir, &none_left.dir, &moved.dir] {
+    run(&mut vol, &old.fw, Some(&old.games), GamesChoice::Keep, "2.2.1").unwrap();
+    assert_eq!(flow_choice(&vol, &old), (GamesFound::NotChosen, GamesChoice::Keep));
+    for (k, to, r) in [(&m1, "2.3.0", &rock), (&m2, "2.3.1", &rock2)] {
+        let (found, choice) = flow_choice(&vol, k);
+        assert_eq!((found, &choice), (GamesFound::NotChosen, &GamesChoice::Keep), "{to}");
+        let (p, _) = plan_for(&vol, k, &choice);
+        assert_eq!(p.games, GamesPlan::default(), "{to}");
+        let out = run(&mut vol, &k.fw, Some(&k.games), choice, to).unwrap();
+        assert_eq!(out.files_written, 7 + 2, "{to}: the firmware's own, sokoban's two among them");
+        assert_eq!(std::fs::read(vol.root().join(game("sokoban"))).unwrap(), *r);
+        assert!(on_ipod(&vol, &seven).is_empty(), "{to}");
+        assert!(!has(&vol, GAMES_CHOSEN) && !has(&vol, GAMES_DECLINED), "{to}");
+    }
+    std::fs::remove_dir_all(vol.root()).unwrap();
+
+    // declined: none of them, and the no stays
+    let mut vol = DirVolume::new(volume_dir(&old));
+    run(&mut vol, &old.fw, Some(&old.games), GamesChoice::Remove, "2.2.1").unwrap();
+    assert_eq!(flow_choice(&vol, &old), (GamesFound::Declined, GamesChoice::Remove));
+    for (k, to) in [(&m1, "2.3.0"), (&m2, "2.3.1")] {
+        let (found, choice) = flow_choice(&vol, k);
+        assert_eq!((found, &choice), (GamesFound::Declined, &GamesChoice::Remove), "{to}");
+        let (p, _) = plan_for(&vol, k, &choice);
+        assert_eq!((p.games.copy.len(), p.games.note.clone()), (0, Some(Note::Declined)), "{to}");
+        assert!(p.games.remove_files.is_empty(), "{to}: the firmware's sokoban isn't taken off");
+        // Keep, as the CLI's default, reads the same
+        let (p, _) = plan_for(&vol, k, &GamesChoice::Keep);
+        assert_eq!((p.games.copy.len(), p.games.note), (0, Some(Note::Declined)), "{to}");
+        run(&mut vol, &k.fw, Some(&k.games), choice, to).unwrap();
+        assert!(has(&vol, &game("sokoban")) && has(&vol, ".rockbox/rocks/games/sokoban.levels"), "{to}");
+        assert!(on_ipod(&vol, &seven).is_empty(), "{to}");
+        assert_eq!(vol.stat(GAMES_DECLINED).unwrap().map(|m| m.len), Some(0), "{to}");
+        assert!(!has(&vol, GAMES_CHOSEN), "{to}");
+    }
+    for d in [&old.dir, &m1.dir, &m2.dir] {
         std::fs::remove_dir_all(d).unwrap();
     }
 }
@@ -1082,7 +1185,7 @@ fn a_cut_in_the_games_keeps_the_new_choice() {
     f.borrow_mut().cut = false;
     f.borrow_mut().cut_after = None;
     assert!(read_mark(&vol).unwrap().is_some());
-    let found = games::found(&vol, &[]).unwrap();
+    let found = games::found(&vol, &[], &[]).unwrap();
     assert_eq!(found, GamesFound::Selected { games: names(&["reversi", "clix"]) });
     run(&mut vol, &k.fw, Some(&k.games), found.choice(None), "2.2.1").unwrap();
     assert_eq!(on_ipod(&vol, &EIGHT), names(&["reversi", "clix"]));
@@ -1106,9 +1209,9 @@ fn fat32_image_a_choice_of_some_across_updates() {
     run(&mut vol, &k.fw, Some(&k.games), only(&["sokoban", "spacerocks"]), "2.2.1").unwrap();
     vol.close();
     let mut vol = FatVolume::open(&img);
-    assert_eq!(games::found(&vol, &[]).unwrap(), GamesFound::Selected { games: names(&["sokoban", "spacerocks"]) });
+    assert_eq!(games::found(&vol, &[], &[]).unwrap(), GamesFound::Selected { games: names(&["sokoban", "spacerocks"]) });
     let new = kit_of("g-fat-new", "2.2.2", 64, &EIGHT);
-    let choice = games::found(&vol, &[]).unwrap().choice(None);
+    let choice = games::found(&vol, &[], &[]).unwrap().choice(None);
     run(&mut vol, &new.fw, Some(&new.games), choice, "2.2.2").unwrap();
     vol.close();
     let vol = FatVolume::open(&img);

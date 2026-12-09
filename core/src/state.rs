@@ -505,7 +505,7 @@ mod tests {
                 fs::create_dir_all(p.parent().unwrap()).unwrap();
                 fs::write(p, data).unwrap();
             }
-            (rockwheel_sign(&DirVolume::new(&d)).unwrap(), read_installed(&d), crate::games::found(&DirVolume::new(&d), &[]).unwrap())
+            (rockwheel_sign(&DirVolume::new(&d)).unwrap(), read_installed(&d), crate::games::found(&DirVolume::new(&d), &[], &[]).unwrap())
         };
         let _ = fs::remove_dir_all(&root);
         let v30 = || Some(VersionKind::Release { version: "3.0.0".into() });
