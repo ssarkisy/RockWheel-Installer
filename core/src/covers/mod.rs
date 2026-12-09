@@ -341,11 +341,15 @@ const FNV_SEED: u32 = 2_166_136_261;
 /// itunesdb.c COUNT_MAX
 const COUNT_MAX: usize = 1 << 20;
 
-/// covers_load()'s covers_sum: the sum of covers.dat's entries (version 3,
-/// 32 bytes each after a header of 32), 0 for none or a file not taken
+/// covers_load()'s covers_sum: the sum of covers.dat's entries (32 bytes
+/// each after a header of 32), 0 for none or a file not taken
 fn covers_sum(root: &Path) -> u32 {
     std::fs::read(root.join(".rockbox").join("covers.dat")).map_or(0, |d| covers_sum_of(&d))
 }
+
+/// covers.dat's versions (COVERS_VERSION), of one layout: 3 up to firmware
+/// 2.2, 4 since its slides of 128 and 88, whose first making writes it
+const COVERS_VERSIONS: [u32; 2] = [3, 4];
 
 /// covers_sum() of the file's bytes
 fn covers_sum_of(d: &[u8]) -> u32 {
@@ -354,7 +358,12 @@ fn covers_sum_of(d: &[u8]) -> u32 {
     }
     let u32at = |o: usize| u32::from_le_bytes([d[o], d[o + 1], d[o + 2], d[o + 3]]);
     let count = u32at(8) as usize;
-    if u32at(0) != 0x5643_4252 || u32at(4) != 3 || count == 0 || count > COUNT_MAX || d.len() < 32 + 32 * count {
+    if u32at(0) != 0x5643_4252
+        || !COVERS_VERSIONS.contains(&u32at(4))
+        || count == 0
+        || count > COUNT_MAX
+        || d.len() < 32 + 32 * count
+    {
         return 0;
     }
     index_hash(&d[32..32 + 32 * count], FNV_SEED)
@@ -557,7 +566,9 @@ pub fn run_with(root: &Path, opts: &Options, stop: &AtomicBool, progress: &mut d
         let p = pictures::parts(&picture, screen);
         let mut blocks = inbox::block(inbox::LARGE, p.large.0, p.large.1, &p.large.2, key.1);
         blocks.extend(inbox::block(inbox::FRAME, p.frame.0, p.frame.1, &p.frame.2, key.1));
-        blocks.extend(inbox::block(inbox::SLIDE, p.slide.0, p.slide.1, &p.slide.2, key.1));
+        if let Some((sw, sh, slide)) = &p.slide {
+            blocks.extend(inbox::block(inbox::SLIDE, *sw, *sh, slide, key.1));
+        }
         blocks.extend(inbox::block(inbox::ROW, p.row.0, p.row.0, &p.row.1, key.1));
         made.push((inbox::Entry { size: key.0, quick, crc: key.1, adler: key.2, blocks, colour: p.colour }, unreadable, data.len() as u64));
     }

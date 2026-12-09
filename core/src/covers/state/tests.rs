@@ -457,6 +457,21 @@ fn pictures_only_the_apps_covers_mend() {
 }
 
 #[test]
+fn covers_dat_of_either_version_of_its_layout() {
+    // version 4, which firmware with slides of 128 and 88 writes at its first
+    // making, has version 3's header and entries: the songs' record bound
+    // to them is taken alike; one of another version isn't
+    let covers = covers_dat(3);
+    let records = [R { path: 1, pic_size: 5000, source: 0, crc: 11, adler: 7, word: PROGRESSIVE }];
+    let d = songs_dat(&records, &covers);
+    for (version, n) in [(3u32, 1), (4, 1), (2, 0), (5, 0)] {
+        let mut c = covers.clone();
+        c[4..8].copy_from_slice(&version.to_le_bytes());
+        assert_eq!(cant_show(&d, Some(&c), &HashSet::new(), None), n, "version {version}");
+    }
+}
+
+#[test]
 fn the_apps_covers_file_as_the_firmware_takes_it() {
     let e = |size, quick, crc| crate::covers::inbox::Entry { size, quick, crc, adler: 9, blocks: vec![1; 64], colour: 0 };
     let built = crate::covers::inbox::build(vec![e(100, 1, 2), e(200, 3, 4)], 240, "test");

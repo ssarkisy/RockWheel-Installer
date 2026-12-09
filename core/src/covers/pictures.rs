@@ -1,6 +1,6 @@
 //! A picture made into the parts the iPod would make of it: the large
 //! picture, the 200 px frame, Cover Flow's slide, a list row's cover and the
-//! slide's colour, in the screen's RGB565, by the firmware's own sizes and
+//! frame's colour, in the screen's RGB565, by the firmware's own sizes and
 //! rounding (covers_table.c, itunesdb.c, list_covers.c, cover_palette.c).
 
 use image::{DynamicImage, ImageReader, RgbaImage};
@@ -11,15 +11,16 @@ use std::io::Cursor;
 pub struct Screen {
     /// the large picture's box: ITUNESDB_LARGE_SIDE, the screen's height
     pub side: u32,
-    /// Cover Flow's slide: ITUNESDB_SLIDE_SIZE
+    /// Cover Flow's slide: ITUNESDB_SLIDE_SIZE, two fifths of the screen's
+    /// width (the stock centre's size); 136 and 99 in firmware up to 2.2
     pub slide: u32,
     /// a list row's cover: LINE_COVER_SIZE
     pub row: u32,
 }
 
 /// The iPod Video's 320x240 screen and the iPod photo's 220x176
-pub const VIDEO: Screen = Screen { side: 240, slide: 136, row: 36 };
-pub const PHOTO: Screen = Screen { side: 176, slide: 99, row: 32 };
+pub const VIDEO: Screen = Screen { side: 240, slide: 128, row: 36 };
+pub const PHOTO: Screen = Screen { side: 176, slide: 88, row: 32 };
 /// the frame's box, the same on both
 pub const FRAME_SIDE: u32 = 200;
 
@@ -262,9 +263,11 @@ fn bilinear(src: &Picture, w: u32, h: u32) -> Picture {
 pub struct Parts {
     pub large: (u32, u32, Vec<u16>),
     pub frame: (u32, u32, Vec<u16>),
-    /// column after column, as Cover Flow draws it
-    pub slide: (u32, u32, Vec<u16>),
+    /// column after column, as Cover Flow draws it; None for a frame no
+    /// larger than it, which the iPod makes its own way (slide_of_frame())
+    pub slide: Option<(u32, u32, Vec<u16>)>,
     pub row: (u32, Vec<u16>),
+    /// the frame's, which the iPod takes with the slide only
     pub colour: u32,
 }
 
@@ -283,22 +286,18 @@ fn to565(p: &Picture) -> Vec<u16> {
 
 /// Every part the firmware makes of a picture for this screen, at the sizes
 /// it makes them (its frame from the large picture's size, its slide from
-/// the frame's), each scaled from the picture itself: the iPod scales each
-/// from the one before, one resampling more
+/// the frame's). The large picture, the frame and the row's cover are each
+/// scaled from the picture itself, where the iPod scales each from the one
+/// before, one resampling more. The slide and the colour are the frame's, as
+/// the iPod makes them of the frame it takes (itunesdb.c write_frame()), to
+/// the bit: the same whether it takes them or makes them itself.
 pub fn parts(src: &Picture, screen: Screen) -> Parts {
     let (lw, lh) = large_size(src.w, src.h, screen.side);
     let large = scale(src, lw, lh);
     let (fw, fh) = fit(lw, lh, FRAME_SIDE, FRAME_SIDE);
-    let frame = scale(src, fw, fh);
+    let frame = to565(&scale(src, fw, fh));
     let (sw, sh) = slide_fit(fw, fh, screen.slide);
-    let slide = scale(src, sw, sh);
-    let slide565 = to565(&slide);
-    let mut columns = Vec::with_capacity(slide565.len());
-    for x in 0..sw {
-        for y in 0..sh {
-            columns.push(slide565[(y * sw + x) as usize]);
-        }
-    }
+    let slide = slide_of_frame(&frame, fw, fh, sw, sh).map(|columns| (sw, sh, columns));
     // list_covers.c's shrink_slide(): the slide's shape in the row's square,
     // in its middle on white
     let side = screen.row;
@@ -313,14 +312,106 @@ pub fn parts(src: &Picture, screen: Screen) -> Parts {
             row[((top + y) * side + left + x) as usize] = small[(y * ow + x) as usize];
         }
     }
-    let colour = palette_colour(&columns, sh as usize, sw as usize);
-    Parts {
-        large: (lw, lh, to565(&large)),
-        frame: (fw, fh, to565(&frame)),
-        slide: (sw, sh, columns),
-        row: (side, row),
-        colour,
+    let colour = palette_colour(&frame, fw as usize, fh as usize);
+    Parts { large: (lw, lh, to565(&large)), frame: (fw, fh, frame), slide, row: (side, row), colour }
+}
+
+/// itunesdb.c slide_of_frame(): a slide w by h of an RGB565 frame fw by fh,
+/// column after column, each pixel the mean of the part of the frame it
+/// covers (covers_table.c covers_area_scale_turned()). None for a frame not
+/// larger than the slide (as large, or smaller one way), which the iPod
+/// copies or scales bilinear: a frame fitted into the 200 px box is always
+/// larger than a slide of 128 or 88.
+pub fn slide_of_frame(frame: &[u16], fw: u32, fh: u32, w: u32, h: u32) -> Option<Vec<u16>> {
+    (fw >= w && fh >= h && (fw > w || fh > h) && w > 0 && h > 0 && frame.len() == (fw * fh) as usize)
+        .then(|| area_turned(frame, fw, fh, w, h))
+}
+
+/// covers_table.c add_row(): a row of src, sw pixels, into dw sums per
+/// channel, in its 5 and 6 bits. Each of src's pixels spans dw units and
+/// each of the sums sw, so that one lies in a sum or across the edge of two.
+fn add_row(row: &[u16], sw: u32, dw: u32, h: &mut [u32]) {
+    h.fill(0);
+    let mut x = 0usize;
+    let mut edge = sw;
+    for (i, &p) in row.iter().enumerate() {
+        let p = p as u32;
+        let c = [p >> 11, (p >> 5) & 0x3f, p & 0x1f];
+        let start = i as u32 * dw;
+        let end = start + dw;
+        if end <= edge {
+            for k in 0..3 {
+                h[3 * x + k] += c[k] * dw;
+            }
+            if end == edge && (x as u32) + 1 < dw {
+                x += 1;
+                edge += sw;
+            }
+        } else {
+            let (inside, outside) = (edge - start, end - edge);
+            for k in 0..3 {
+                h[3 * x + k] += c[k] * inside;
+                h[3 * x + 3 + k] += c[k] * outside;
+            }
+            x += 1;
+            edge += sw;
+        }
     }
+}
+
+/// covers_table.c put_row(), turned: row y of the shrunk picture from its
+/// sums, each pixel in its column's place, rounded by 32 bits of fraction
+/// and kept to each channel's top
+fn put_row(acc: &[u32], dw: u32, recip: u64, out: &mut [u16], y: u32, dh: u32) {
+    const TOP: [u32; 3] = [0x1f, 0x3f, 0x1f];
+    for x in 0..dw {
+        let c: [u32; 3] = std::array::from_fn(|k| {
+            (((acc[(3 * x) as usize + k] as u64 * recip + 0x8000_0000) >> 32) as u32).min(TOP[k])
+        });
+        out[(x * dh + y) as usize] = (c[0] << 11 | c[1] << 5 | c[2]) as u16;
+    }
+}
+
+/// covers_table.c area_scale() with `turned`: src, sw by sh by rows, shrunk
+/// to dw by dh (at most as large each way), column after column. The sums
+/// fit 32 bits as there: at most 63 by sw by sh, a 200 px frame's 2.5 M.
+fn area_turned(src: &[u16], sw: u32, sh: u32, dw: u32, dh: u32) -> Vec<u16> {
+    let mut out = vec![0u16; (dw * dh) as usize];
+    let n = 3 * dw as usize;
+    let (mut h, mut v) = (vec![0u32; n], vec![0u32; n]);
+    // 1 / (sw * sh) in 32 bits of fraction
+    let area = sw as u64 * sh as u64;
+    let recip = ((1u64 << 32) + area / 2) / area;
+    let mut y = 0u32;
+    let mut edge = sh;
+    for j in 0..sh {
+        add_row(&src[(j * sw) as usize..((j + 1) * sw) as usize], sw, dw, &mut h);
+        let start = j * dh;
+        let end = start + dh;
+        if end <= edge {
+            for k in 0..n {
+                v[k] += h[k] * dh;
+            }
+            if end == edge {
+                put_row(&v, dw, recip, &mut out, y, dh);
+                v.fill(0);
+                y += 1;
+                edge += sh;
+            }
+        } else {
+            let (inside, outside) = (edge - start, end - edge);
+            for k in 0..n {
+                v[k] += h[k] * inside;
+            }
+            put_row(&v, dw, recip, &mut out, y, dh);
+            y += 1;
+            edge += sh;
+            for k in 0..n {
+                v[k] = h[k] * outside;
+            }
+        }
+    }
+    out
 }
 
 fn unpack(p: u16) -> (i32, i32, i32) {
@@ -328,8 +419,8 @@ fn unpack(p: u16) -> (i32, i32, i32) {
     (((p >> 8) & 0xf8) | ((p >> 13) & 7), ((p >> 3) & 0xfc) | ((p >> 9) & 3), ((p << 3) & 0xf8) | ((p >> 2) & 7))
 }
 
-/// cover_palette_colour(), called as write_frame() calls it: the slide's
-/// pixels column after column, `width` its height
+/// cover_palette_colour(), called as write_frame() calls it: the frame's
+/// pixels by rows, every 4th of a row
 pub fn palette_colour(pixels: &[u16], width: usize, height: usize) -> u32 {
     const BINS: usize = 36;
     let mut bins = [[0u32; 4]; BINS];
@@ -345,7 +436,9 @@ pub fn palette_colour(pixels: &[u16], width: usize, height: usize) -> u32 {
             count += 1;
             grey += ((r + g + b) / 3) as u32;
             x += 4;
-            if chroma == 0 || !(18..=479).contains(&sum) {
+            // none below a sum of 64, where a level of the 16 bits is a large
+            // part of the pixel and a black's noise would read as a hue
+            if chroma == 0 || !(64..=479).contains(&sum) {
                 continue;
             }
             let sat = chroma * 256 / if sum > 255 { 510 - sum } else { sum };

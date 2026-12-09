@@ -18,9 +18,13 @@ const ALIGN: usize = 512;
 /// COVERS_INBOX_MAX: entries, as the iPod's slots
 pub const MAX_ENTRIES: usize = 26000;
 const BLOCK_MAGIC: u32 = 0x5043_5752; // "RWCP"
-/// how the colours are worked out: cover_palette_colour() as of the firmware
-/// that listed covers_inbox (COVERS_COLOUR_KIND)
-pub const COLOUR_KIND: u32 = 1;
+/// how the colours are worked out (itunesdb.c COVERS_COLOUR_KIND): 2, of the
+/// frame with no dark pixel's vote (cover_palette_colour()'s sum of 64), as
+/// the slides of 128 and 88 that go with them. Firmware up to 2.2 takes only
+/// 1, of its slide of 136 or 99, and makes this file's slides itself of the
+/// frame and their colours of those slides; neither takes a slide of the
+/// other's size.
+pub const COLOUR_KIND: u32 = 2;
 /// the bytes of each end of a picture its quick key is of
 pub const QUICK_PART: usize = 4096;
 

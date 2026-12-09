@@ -154,11 +154,16 @@ fn sizes_as_the_firmware_fits_them() {
     assert_eq!(fit(800, 600, 200, 200), (200, 150));
     assert_eq!(fit(600, 800, 240, 240), (180, 240));
     assert_eq!(fit(1000, 3, 200, 200), (200, 1));
-    assert_eq!(slide_fit(200, 150, 136), (136, 102));
-    assert_eq!(slide_fit(200, 150, 99), (99, 74));
+    assert_eq!(slide_fit(200, 150, 128), (128, 96));
+    assert_eq!(slide_fit(200, 150, 88), (88, 66));
+    assert_eq!(slide_fit(200, 160, 128), (128, 102));
+    assert_eq!(slide_fit(160, 200, 88), (70, 88));
     // a pixel at least each way
-    assert_eq!(slide_fit(200, 1, 136), (136, 1));
-    assert_eq!(slide_fit(1, 1000, 136), (1, 136));
+    assert_eq!(slide_fit(200, 1, 128), (128, 1));
+    assert_eq!(slide_fit(1, 1000, 128), (1, 128));
+    assert_eq!(slide_fit(3, 200, 88), (1, 88));
+    // the firmware's ITUNESDB_SLIDE_SIZE, LCD_WIDTH * 2 / 5
+    assert_eq!((pictures::VIDEO.slide, pictures::PHOTO.slide), (320 * 2 / 5, 220 * 2 / 5));
     // a smaller picture is left its size, a larger one fitted
     assert_eq!(large_size(100, 80, 240), (100, 80));
     assert_eq!(large_size(500, 400, 240), (240, 192));
@@ -225,7 +230,11 @@ fn parts_at_the_screens_sizes() {
     let v = pictures::parts(&src, pictures::VIDEO);
     assert_eq!((v.large.0, v.large.1, v.large.2.len()), (240, 192, 240 * 192));
     assert_eq!((v.frame.0, v.frame.1), (200, 160));
-    assert_eq!((v.slide.0, v.slide.1, v.slide.2.len()), (136, 109, 136 * 109));
+    let slide = v.slide.as_ref().unwrap();
+    assert_eq!((slide.0, slide.1, slide.2.len()), (128, 102, 128 * 102));
+    // made of the frame, as the iPod makes it, and its colour the frame's
+    assert_eq!(Some(&slide.2), pictures::slide_of_frame(&v.frame.2, 200, 160, 128, 102).as_ref());
+    assert_eq!(v.colour, pictures::palette_colour(&v.frame.2, 200, 160));
     assert_eq!((v.row.0, v.row.1.len()), (36, 36 * 36));
     // the row's cover in the middle of its square, on white
     assert_eq!(v.row.1[0], 0xffff);
@@ -233,7 +242,9 @@ fn parts_at_the_screens_sizes() {
     let p = pictures::parts(&src, pictures::PHOTO);
     assert_eq!((p.large.0, p.large.1), (176, 141));
     assert_eq!((p.frame.0, p.frame.1), (200, 160));
-    assert_eq!((p.slide.0, p.slide.1), (99, 79));
+    let slide = p.slide.as_ref().unwrap();
+    assert_eq!((slide.0, slide.1), (88, 70));
+    assert_eq!(Some(&slide.2), pictures::slide_of_frame(&p.frame.2, 200, 160, 88, 70).as_ref());
     assert_eq!((p.row.0, p.row.1.len()), (32, 32 * 32));
     // smaller than the box: the large one its own size, the frame larger
     let small = pictures::decode(&jpeg(120, 90, 2)).unwrap();
@@ -243,13 +254,210 @@ fn parts_at_the_screens_sizes() {
 
 #[test]
 fn palette_colour_as_cover_palette_c() {
-    // a red slide: red; a grey one: its grey, marked as grey
-    let red = vec![0xf800u16; 136 * 136];
-    assert_eq!(pictures::palette_colour(&red, 136, 136), 0x00ff_0000);
-    let grey = vec![0x8410u16; 136 * 136];
-    assert_eq!(pictures::palette_colour(&grey, 136, 136), 0x0183_8383);
-    let white = vec![0xffffu16; 99 * 74];
-    assert_eq!(pictures::palette_colour(&white, 74, 99), 0x01ff_ffff);
+    // a red frame: red; a grey one: its grey, marked as grey
+    let red = vec![0xf800u16; 200 * 200];
+    assert_eq!(pictures::palette_colour(&red, 200, 200), 0x00ff_0000);
+    let grey = vec![0x8410u16; 200 * 160];
+    assert_eq!(pictures::palette_colour(&grey, 200, 160), 0x0183_8383);
+    let white = vec![0xffffu16; 160 * 200];
+    assert_eq!(pictures::palette_colour(&white, 160, 200), 0x01ff_ffff);
+    // a dark red, 33 of 255 (a sum of 33): below the sum of 64 its hue has
+    // no vote, and the cover is its grey; at 64 and over, red
+    let dark = vec![4u16 << 11; 200 * 200];
+    assert_eq!(pictures::palette_colour(&dark, 200, 200), 0x010b_0b0b);
+    let red64 = vec![8u16 << 11; 200 * 200];
+    assert_eq!(pictures::palette_colour(&red64, 200, 200), 0x0042_0000);
+}
+
+/// The frames FIRMWARE_SLIDES was made of, RGB565 by rows: xorshift32 from
+/// seed times 2654435761, a number for each pixel, in one of five kinds
+fn vector_frame(mode: u32, seed: u32, fw: u32, fh: u32) -> Vec<u16> {
+    let mut rng = seed.wrapping_mul(2_654_435_761).max(1);
+    let mut f = Vec::with_capacity((fw * fh) as usize);
+    for y in 0..fh {
+        for x in 0..fw {
+            rng ^= rng << 13;
+            rng ^= rng >> 17;
+            rng ^= rng << 5;
+            let n = rng;
+            let dark = (n & 3, (n >> 2) & 7, (n >> 5) & 3);
+            let (r, g, b) = match mode {
+                0 => {
+                    f.push(n as u16);
+                    continue;
+                }
+                1 => dark,
+                2 => {
+                    let r = x * 31 / (fw - 1).max(1);
+                    let g = y * 63 / (fh - 1).max(1);
+                    let b = (x + y) * 31 / (fw + fh - 2).max(1);
+                    ((r + (n & 1)).min(31), (g + ((n >> 1) & 1)).min(63), (b + ((n >> 2) & 1)).min(31))
+                }
+                3 if x >= fw * 3 / 8 && x < fw * 5 / 8 && y >= fh / 4 && y < fh * 3 / 4 => {
+                    (4 + (n & 1), 20 + ((n >> 1) & 3), 26 + ((n >> 3) & 3))
+                }
+                3 => dark,
+                _ => (4 + (n & 1), 0, (n >> 1) & 1),
+            };
+            f.push((r << 11 | g << 5 | b) as u16);
+        }
+    }
+    f
+}
+
+/// side, kind, seed, fw, fh, sw, sh, the frame's CRC, the slide's, colour
+type FirmwareSlide = (u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+
+/// The firmware's own values, its code built on a computer from its sources
+/// as of its slides of 128 and 88 and run on vector_frame()'s frames:
+/// covers_table.c covers_slide_fit() and covers_area_scale_turned(), as
+/// itunesdb.c slide_of_frame() and write_frame() call them, and
+/// cover_palette.c cover_palette_colour() of the frame. For a slide side, a
+/// kind of frame, its seed and size: the slide's size, the CRC-32 of the
+/// frame's and the slide's little-endian bytes, and the frame's colour.
+/// Kinds: 0 noise, 1 a black's noise (every sum below 64), 2 a gradient, 3
+/// kind 1 with a blue block, 4 a dark red (sums between 18 and 64).
+const FIRMWARE_SLIDES: [FirmwareSlide; 120] = [
+    (128, 0, 1, 200, 200, 128, 128, 0x827b5c19, 0x26ce92c6, 0x0038c559),
+    (128, 0, 18, 200, 160, 128, 102, 0x8fbc51b7, 0x1456abf6, 0x0072c535),
+    (128, 0, 35, 160, 200, 102, 128, 0x3c71f269, 0xe43a7b11, 0x00c87336),
+    (128, 0, 52, 200, 150, 128, 96, 0x3fb6f69b, 0x65132c21, 0x00385eca),
+    (128, 0, 69, 200, 113, 128, 72, 0x7a30dd79, 0xe60ee9c9, 0x00c73a91),
+    (128, 0, 86, 113, 200, 72, 128, 0x5ddfe61e, 0xc5a714ce, 0x00ca4b3f),
+    (128, 0, 103, 200, 3, 128, 2, 0x94d8d393, 0xf1cc7d12, 0x004736cf),
+    (128, 0, 120, 3, 200, 2, 128, 0x6ab5f6b1, 0xc31bb494, 0x00d03db2),
+    (128, 0, 137, 200, 1, 128, 1, 0x63877c8e, 0x59a59f9f, 0x003963e3),
+    (128, 0, 154, 1, 200, 1, 128, 0x80610d6c, 0x2b5c8578, 0x002fa1c5),
+    (128, 0, 171, 199, 200, 127, 128, 0x33040af8, 0x4d7d6975, 0x003ac645),
+    (128, 0, 188, 200, 133, 128, 85, 0xc53db827, 0x7661e4ac, 0x00c7463b),
+    (128, 1, 6, 200, 200, 128, 128, 0xf653fd5e, 0x5cc5bd6f, 0x010c0c0c),
+    (128, 1, 23, 200, 160, 128, 102, 0x758b04b6, 0x6fb04aae, 0x010c0c0c),
+    (128, 1, 40, 160, 200, 102, 128, 0xfdff68a5, 0xd4debb5d, 0x010c0c0c),
+    (128, 1, 57, 200, 150, 128, 96, 0x9ff89fc4, 0xfbd95df1, 0x010c0c0c),
+    (128, 1, 74, 200, 113, 128, 72, 0x982d8cf3, 0x78aa3ba5, 0x010c0c0c),
+    (128, 1, 91, 113, 200, 72, 128, 0xe60bfd53, 0x82fa358f, 0x010c0c0c),
+    (128, 1, 108, 200, 3, 128, 2, 0xd30cb3b2, 0x3ed1a816, 0x010c0c0c),
+    (128, 1, 125, 3, 200, 2, 128, 0xf6c816e7, 0x0ad36933, 0x010b0b0b),
+    (128, 1, 142, 200, 1, 128, 1, 0x8cc8812f, 0x587c50f6, 0x010b0b0b),
+    (128, 1, 159, 1, 200, 1, 128, 0x94f639b1, 0x7366bfa7, 0x010c0c0c),
+    (128, 1, 176, 199, 200, 127, 128, 0x958291c0, 0xb374a413, 0x010c0c0c),
+    (128, 1, 193, 200, 133, 128, 85, 0xf6a18083, 0x30271d14, 0x010c0c0c),
+    (128, 2, 11, 200, 200, 128, 128, 0x5f832254, 0x2f2e53d1, 0x00b9457f),
+    (128, 2, 28, 200, 160, 128, 102, 0x42d93e4e, 0x791b6d4e, 0x0045ba79),
+    (128, 2, 45, 160, 200, 102, 128, 0x923476cc, 0x437edec0, 0x0044b985),
+    (128, 2, 62, 200, 150, 128, 96, 0x2c90e317, 0x96a821fe, 0x0045ba77),
+    (128, 2, 79, 200, 113, 128, 72, 0xe2e21bed, 0xeedea324, 0x00b9458f),
+    (128, 2, 96, 113, 200, 72, 128, 0x97dc56aa, 0xdfb9b214, 0x0044b98e),
+    (128, 2, 113, 200, 3, 128, 2, 0xc081fb9e, 0x286082b1, 0x005de25e),
+    (128, 2, 130, 3, 200, 2, 128, 0x065e0eda, 0x8d48d581, 0x0003a09e),
+    (128, 2, 147, 200, 1, 128, 1, 0x37f5a021, 0x0dc54cd8, 0x009e01a0),
+    (128, 2, 164, 1, 200, 1, 128, 0xdf8aeba4, 0x87ab6f0d, 0x00049e9e),
+    (128, 2, 181, 199, 200, 127, 128, 0x696b59ce, 0x0ed2f2f6, 0x00ba4680),
+    (128, 2, 198, 200, 133, 128, 85, 0x8e16befd, 0x329fb6b4, 0x0045ba74),
+    (128, 3, 16, 200, 200, 128, 128, 0x31641691, 0xa1f4353a, 0x002457e2),
+    (128, 3, 33, 200, 160, 128, 102, 0xb95bb505, 0x17740234, 0x002557e3),
+    (128, 3, 50, 160, 200, 102, 128, 0x0e8f018b, 0x8c7278a1, 0x002456e2),
+    (128, 3, 67, 200, 150, 128, 96, 0x45de3224, 0xfb2763ef, 0x002457e3),
+    (128, 3, 84, 200, 113, 128, 72, 0xc5c24787, 0x6a8cb6b0, 0x002456e2),
+    (128, 3, 101, 113, 200, 72, 128, 0x8b52cf5f, 0xcb972074, 0x002557e2),
+    (128, 3, 118, 200, 3, 128, 2, 0x116036d8, 0x9eda941d, 0x002455e4),
+    (128, 3, 135, 3, 200, 2, 128, 0xd44e7d4e, 0xe0447ede, 0x010c0c0c),
+    (128, 3, 152, 200, 1, 128, 1, 0x99e85ec1, 0x2d5ec71f, 0x010b0b0b),
+    (128, 3, 169, 1, 200, 1, 128, 0x85a9acec, 0x1ab25700, 0x010c0c0c),
+    (128, 3, 186, 199, 200, 127, 128, 0xb9db720d, 0x435df490, 0x002556e2),
+    (128, 3, 203, 200, 133, 128, 85, 0x0f32c0cd, 0x1c61faf0, 0x002457e2),
+    (128, 4, 21, 200, 200, 128, 128, 0x316e1759, 0x710b78af, 0x010d0d0d),
+    (128, 4, 38, 200, 160, 128, 102, 0xc95f38e1, 0xc363025b, 0x010d0d0d),
+    (128, 4, 55, 160, 200, 102, 128, 0x59371057, 0x322f5026, 0x010d0d0d),
+    (128, 4, 72, 200, 150, 128, 96, 0xa1845894, 0xc122803b, 0x010d0d0d),
+    (128, 4, 89, 200, 113, 128, 72, 0x7c995e0b, 0xf3b892a2, 0x010d0d0d),
+    (128, 4, 106, 113, 200, 72, 128, 0x6878a7cc, 0x24bdd721, 0x010d0d0d),
+    (128, 4, 123, 200, 3, 128, 2, 0x729fce95, 0x31918be0, 0x010c0c0c),
+    (128, 4, 140, 3, 200, 2, 128, 0x5e881c46, 0xe591f0ed, 0x010d0d0d),
+    (128, 4, 157, 200, 1, 128, 1, 0x4966ba6e, 0x4dc74319, 0x010d0d0d),
+    (128, 4, 174, 1, 200, 1, 128, 0x66a23490, 0x70e3e652, 0x010d0d0d),
+    (128, 4, 191, 199, 200, 127, 128, 0xd1bf431c, 0xb24a9585, 0x010d0d0d),
+    (128, 4, 208, 200, 133, 128, 85, 0xb9d0045d, 0x588a1389, 0x010d0d0d),
+    (88, 0, 1, 200, 200, 88, 88, 0x827b5c19, 0x548f4def, 0x0038c559),
+    (88, 0, 18, 200, 160, 88, 70, 0x8fbc51b7, 0x6772a5c4, 0x0072c535),
+    (88, 0, 35, 160, 200, 70, 88, 0x3c71f269, 0x5fb26906, 0x00c87336),
+    (88, 0, 52, 200, 150, 88, 66, 0x3fb6f69b, 0x0dee9407, 0x00385eca),
+    (88, 0, 69, 200, 113, 88, 50, 0x7a30dd79, 0xa0ad1276, 0x00c73a91),
+    (88, 0, 86, 113, 200, 50, 88, 0x5ddfe61e, 0xd4ed9e8b, 0x00ca4b3f),
+    (88, 0, 103, 200, 3, 88, 1, 0x94d8d393, 0x45e57624, 0x004736cf),
+    (88, 0, 120, 3, 200, 1, 88, 0x6ab5f6b1, 0xcc421dab, 0x00d03db2),
+    (88, 0, 137, 200, 1, 88, 1, 0x63877c8e, 0xe32b60cc, 0x003963e3),
+    (88, 0, 154, 1, 200, 1, 88, 0x80610d6c, 0xe4559289, 0x002fa1c5),
+    (88, 0, 171, 199, 200, 88, 88, 0x33040af8, 0x48779d40, 0x003ac645),
+    (88, 0, 188, 200, 133, 88, 59, 0xc53db827, 0x31bdd07c, 0x00c7463b),
+    (88, 1, 6, 200, 200, 88, 88, 0xf653fd5e, 0x33fa866f, 0x010c0c0c),
+    (88, 1, 23, 200, 160, 88, 70, 0x758b04b6, 0x1faf784e, 0x010c0c0c),
+    (88, 1, 40, 160, 200, 70, 88, 0xfdff68a5, 0xfef21a5b, 0x010c0c0c),
+    (88, 1, 57, 200, 150, 88, 66, 0x9ff89fc4, 0x569bcbe5, 0x010c0c0c),
+    (88, 1, 74, 200, 113, 88, 50, 0x982d8cf3, 0xc045c589, 0x010c0c0c),
+    (88, 1, 91, 113, 200, 50, 88, 0xe60bfd53, 0x4459647c, 0x010c0c0c),
+    (88, 1, 108, 200, 3, 88, 1, 0xd30cb3b2, 0x2f3f0726, 0x010c0c0c),
+    (88, 1, 125, 3, 200, 1, 88, 0xf6c816e7, 0xc2ccbb38, 0x010b0b0b),
+    (88, 1, 142, 200, 1, 88, 1, 0x8cc8812f, 0x9e74ee3f, 0x010b0b0b),
+    (88, 1, 159, 1, 200, 1, 88, 0x94f639b1, 0x83cf9ac3, 0x010c0c0c),
+    (88, 1, 176, 199, 200, 88, 88, 0x958291c0, 0xb3d5d441, 0x010c0c0c),
+    (88, 1, 193, 200, 133, 88, 59, 0xf6a18083, 0xea478f07, 0x010c0c0c),
+    (88, 2, 11, 200, 200, 88, 88, 0x5f832254, 0x9a6145cc, 0x00b9457f),
+    (88, 2, 28, 200, 160, 88, 70, 0x42d93e4e, 0xc849160b, 0x0045ba79),
+    (88, 2, 45, 160, 200, 70, 88, 0x923476cc, 0xa7c4f7bf, 0x0044b985),
+    (88, 2, 62, 200, 150, 88, 66, 0x2c90e317, 0xff05710b, 0x0045ba77),
+    (88, 2, 79, 200, 113, 88, 50, 0xe2e21bed, 0x57e0fae4, 0x00b9458f),
+    (88, 2, 96, 113, 200, 50, 88, 0x97dc56aa, 0x94a42fe2, 0x0044b98e),
+    (88, 2, 113, 200, 3, 88, 1, 0xc081fb9e, 0x5ab04b42, 0x005de25e),
+    (88, 2, 130, 3, 200, 1, 88, 0x065e0eda, 0xcc22c0ea, 0x0003a09e),
+    (88, 2, 147, 200, 1, 88, 1, 0x37f5a021, 0x2f4ec291, 0x009e01a0),
+    (88, 2, 164, 1, 200, 1, 88, 0xdf8aeba4, 0x9b77dc36, 0x00049e9e),
+    (88, 2, 181, 199, 200, 88, 88, 0x696b59ce, 0x21f5d9ef, 0x00ba4680),
+    (88, 2, 198, 200, 133, 88, 59, 0x8e16befd, 0x988babab, 0x0045ba74),
+    (88, 3, 16, 200, 200, 88, 88, 0x31641691, 0xe48d7e95, 0x002457e2),
+    (88, 3, 33, 200, 160, 88, 70, 0xb95bb505, 0xa5e08ac4, 0x002557e3),
+    (88, 3, 50, 160, 200, 70, 88, 0x0e8f018b, 0xb8ad123d, 0x002456e2),
+    (88, 3, 67, 200, 150, 88, 66, 0x45de3224, 0x7444083c, 0x002457e3),
+    (88, 3, 84, 200, 113, 88, 50, 0xc5c24787, 0x75a6acbe, 0x002456e2),
+    (88, 3, 101, 113, 200, 50, 88, 0x8b52cf5f, 0xc6a24b84, 0x002557e2),
+    (88, 3, 118, 200, 3, 88, 1, 0x116036d8, 0xdb7b03f7, 0x002455e4),
+    (88, 3, 135, 3, 200, 1, 88, 0xd44e7d4e, 0xd429f88a, 0x010c0c0c),
+    (88, 3, 152, 200, 1, 88, 1, 0x99e85ec1, 0x86eb665e, 0x010b0b0b),
+    (88, 3, 169, 1, 200, 1, 88, 0x85a9acec, 0x978c4d04, 0x010c0c0c),
+    (88, 3, 186, 199, 200, 88, 88, 0xb9db720d, 0xb8dddb89, 0x002556e2),
+    (88, 3, 203, 200, 133, 88, 59, 0x0f32c0cd, 0x6efbc97a, 0x002457e2),
+    (88, 4, 21, 200, 200, 88, 88, 0x316e1759, 0xcb6ab77e, 0x010d0d0d),
+    (88, 4, 38, 200, 160, 88, 70, 0xc95f38e1, 0x8342ec27, 0x010d0d0d),
+    (88, 4, 55, 160, 200, 70, 88, 0x59371057, 0x4b0db7ce, 0x010d0d0d),
+    (88, 4, 72, 200, 150, 88, 66, 0xa1845894, 0x1aac9911, 0x010d0d0d),
+    (88, 4, 89, 200, 113, 88, 50, 0x7c995e0b, 0x884e8ab9, 0x010d0d0d),
+    (88, 4, 106, 113, 200, 50, 88, 0x6878a7cc, 0x93868a8b, 0x010d0d0d),
+    (88, 4, 123, 200, 3, 88, 1, 0x729fce95, 0x1cdb6f49, 0x010c0c0c),
+    (88, 4, 140, 3, 200, 1, 88, 0x5e881c46, 0xef004444, 0x010d0d0d),
+    (88, 4, 157, 200, 1, 88, 1, 0x4966ba6e, 0x982b53ca, 0x010d0d0d),
+    (88, 4, 174, 1, 200, 1, 88, 0x66a23490, 0xcbd446ef, 0x010d0d0d),
+    (88, 4, 191, 199, 200, 88, 88, 0xd1bf431c, 0x83a62b01, 0x010d0d0d),
+    (88, 4, 208, 200, 133, 88, 59, 0xb9d0045d, 0x3a8ae417, 0x010d0d0d),
+];
+
+fn bytes_of(px: &[u16]) -> Vec<u8> {
+    px.iter().flat_map(|p| p.to_le_bytes()).collect()
+}
+
+#[test]
+fn slides_and_colours_to_the_firmwares_bit() {
+    for &(side, mode, seed, fw, fh, sw, sh, frame_crc, slide_crc, colour) in &FIRMWARE_SLIDES {
+        let case = format!("side {side}, kind {mode}, seed {seed}, {fw}x{fh}");
+        let frame = vector_frame(mode, seed, fw, fh);
+        assert_eq!(inbox::crc32(&bytes_of(&frame)), frame_crc, "the frame of {case}");
+        assert_eq!(pictures::slide_fit(fw, fh, side), (sw, sh), "{case}");
+        let slide = pictures::slide_of_frame(&frame, fw, fh, sw, sh).unwrap();
+        assert_eq!(inbox::crc32(&bytes_of(&slide)), slide_crc, "the slide of {case}");
+        assert_eq!(pictures::palette_colour(&frame, fw as usize, fh as usize), colour, "the colour of {case}");
+    }
+    // a frame no larger than the slide is left to the iPod
+    assert!(pictures::slide_of_frame(&[0; 128 * 128], 128, 128, 128, 128).is_none());
+    assert!(pictures::slide_of_frame(&[0; 100 * 200], 100, 200, 128, 128).is_none());
 }
 
 #[test]
@@ -281,7 +489,7 @@ fn inbox_sorted_aligned_and_clashing_keys_left_out() {
     assert_eq!(built.made, 2);
     let bytes = built.bytes;
     let u = |o: usize| u32::from_le_bytes(bytes[o..o + 4].try_into().unwrap());
-    assert_eq!((u(8), u(12), u(16), u(20), u(32)), (64, 240, 1, 3, 1));
+    assert_eq!((u(8), u(12), u(16), u(20), u(32)), (64, 240, 1, 3, 2));
     assert_eq!(u(24) as usize, bytes.len());
     assert_eq!(&bytes[36..49], b"RockWheel 1.0");
     let entry = |i: usize| (0..8).map(|k| u(64 + 32 * i + 4 * k)).collect::<Vec<_>>();
@@ -687,6 +895,69 @@ fn run_writes_the_inbox_with_the_start_of_reading_for_its_time() {
     let _ = fs::remove_dir_all(&root);
 }
 
+/// An inbox entry's blocks as covers_table.c covers_inbox_blocks() takes
+/// them: (kind, width, height, pixels), each whole and of its picture
+fn entry_blocks(d: &[u8], offset: usize, length: usize, picture: u32) -> Vec<(u16, u32, u32, Vec<u16>)> {
+    let u16at = |o: usize| u16::from_le_bytes([d[o], d[o + 1]]);
+    let u32at = |o: usize| u32::from_le_bytes(d[o..o + 4].try_into().unwrap());
+    let (mut at, end, mut out) = (offset, offset + length, Vec::new());
+    while end - at >= 32 {
+        assert_eq!(u32at(at), 0x5043_5752, "a block's magic at {at}");
+        let (kind, w, h) = (u16at(at + 4), u16at(at + 8) as u32, u16at(at + 10) as u32);
+        assert_eq!((u16at(at + 6), u32at(at + 16)), (0, picture));
+        assert!(d[at + 20..at + 32].iter().all(|&b| b == 0));
+        let bytes = (w * h * 2) as usize;
+        let px = &d[at + 32..at + 32 + bytes];
+        assert_eq!(inbox::crc32(px), u32at(at + 12), "kind {kind}'s pixels");
+        out.push((kind, w, h, px.as_chunks::<2>().0.iter().map(|p| u16::from_le_bytes(*p)).collect()));
+        at += 32 + bytes.div_ceil(32) * 32;
+    }
+    assert_eq!(at, end);
+    out
+}
+
+#[test]
+fn run_writes_the_parts_the_firmware_takes_and_their_layout() {
+    for (target, screen, large, slide, row) in
+        [("ipodvideo", pictures::VIDEO, (240, 192), (128, 102), 36), ("ipodcolor", pictures::PHOTO, (176, 141), (88, 70), 32)]
+    {
+        let root = ipod(&format!("layout-{target}"), target, FEATURES);
+        let pic = jpeg(500, 400, 21);
+        fs::write(root.join("s.mp3"), id3_song("image/jpeg", &pic, None).0).unwrap();
+        let r = run(&root, &Options { maker: "RockWheel 9.9".into(), ..opts(u64::MAX / 4) }, &no_stop()).unwrap();
+        assert_eq!((r.made, r.written), (1, true));
+        let d = fs::read(root.join(".rockbox").join(inbox::INBOX)).unwrap();
+        let u = |o: usize| u32::from_le_bytes(d[o..o + 4].try_into().unwrap());
+        // covers_table.h struct covers_inbox_header: magic, version 1, its
+        // size, the large pictures' box, RGB565, the count, the file's size,
+        // the entries' CRC, the colours' kind 2, the maker, the time, 0 and
+        // the CRC of all before it
+        assert_eq!((u(0), u(4), u(8), u(12), u(16), u(20)), (0x4943_5752, 1, 64, screen.side, 1, 1));
+        assert_eq!((u(24) as usize, u(28), u(32)), (d.len(), inbox::crc32(&d[64..96]), 2));
+        assert_eq!(&d[36..52], b"RockWheel 9.9\0\0\0");
+        assert_eq!((u(56), u(60)), (0, inbox::crc32(&d[..60])));
+        // struct covers_inbox_entry: size, quick key, CRC-32, Adler-32, the
+        // blocks' offset and length, the colour, 0
+        let e: Vec<u32> = (0..8).map(|k| u(64 + 4 * k)).collect();
+        assert_eq!(e[..4], [pic.len() as u32, inbox::quick_key(&pic), inbox::crc32(&pic), inbox::adler32(&pic)]);
+        assert_eq!((e[4], e[7]), (512, 0));
+        let blocks = entry_blocks(&d, e[4] as usize, e[5] as usize, e[2]);
+        let kinds: Vec<_> = blocks.iter().map(|b| (b.0, b.1, b.2)).collect();
+        assert_eq!(kinds, [(1, large.0, large.1), (2, 200, 160), (3, slide.0, slide.1), (4, row, row)]);
+        // each at the size the firmware makes it of the large picture
+        // (itunesdb.c inbox_take()), so it takes the frame and the slide
+        let (fw, fh) = pictures::fit(large.0, large.1, 200, 200);
+        assert_eq!((fw, fh), (200, 160));
+        assert_eq!(pictures::slide_fit(fw, fh, screen.slide), slide);
+        // the slide and colour what the firmware would make of that frame
+        // itself (write_frame()), so taking them changes nothing
+        let frame = &blocks[1].3;
+        assert_eq!(Some(&blocks[2].3), pictures::slide_of_frame(frame, fw, fh, slide.0, slide.1).as_ref());
+        assert_eq!(e[6], pictures::palette_colour(frame, fw as usize, fh as usize));
+        let _ = fs::remove_dir_all(&root);
+    }
+}
+
 #[test]
 fn run_with_no_room_writes_nothing() {
     let root = ipod("no-room", "ipodcolor", FEATURES);
@@ -763,6 +1034,16 @@ fn run_names_what_the_ipod_has_without_sending_it() {
     // with it bound to that covers.dat, known again
     fs::write(root.join(".rockbox/covers_songs.dat"), songs_file(&pic, covers_sum(&root))).unwrap();
     assert_eq!(ipod_has(&root).len(), 1);
+    // covers.dat of version 4, as firmware with slides of 128 and 88 writes
+    // it, has version 3's layout and sum: known alike; another version's
+    // isn't taken, and nothing then is known
+    for (version, known) in [(4u32, 1), (2, 0), (5, 0)] {
+        let mut c = covers.clone();
+        c[4..8].copy_from_slice(&version.to_le_bytes());
+        fs::write(root.join(".rockbox/covers.dat"), &c).unwrap();
+        assert_eq!(ipod_has(&root).len(), known, "version {version}");
+    }
+    fs::write(root.join(".rockbox/covers.dat"), &covers).unwrap();
     // its songs' part damaged: none known
     let mut bad = songs_file(&pic, covers_sum(&root));
     bad[56 + 4] ^= 1;
@@ -798,7 +1079,7 @@ fn run_leaves_out_every_picture_whose_quick_key_another_has() {
     fs::write(root.join("a.mp3"), id3_song("image/jpeg", &a, None).0).unwrap();
     fs::write(root.join("b.mp3"), id3_song("image/jpeg", &b, None).0).unwrap();
     // room for one picture only: neither is made, the room isn't theirs
-    let one = inbox::size_of(240 * 240 * 2 + 200 * 200 * 2 + 136 * 136 * 2 + 32 * 32 * 2 + 4096, 1);
+    let one = inbox::size_of(240 * 240 * 2 + 200 * 200 * 2 + 128 * 128 * 2 + 36 * 36 * 2 + 4096, 1);
     let free = floor_bytes(2) + one + ipod_bytes(pictures::VIDEO);
     let r = run(&root, &opts(free), &no_stop()).unwrap();
     assert_eq!((r.pictures, r.clashing, r.made, r.left_out, r.written), (2, 2, 0, 0, false));
