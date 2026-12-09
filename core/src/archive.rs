@@ -373,12 +373,22 @@ pub(crate) mod testzip {
     /// A firmware zip like a release's, in a small size: folders, files in
     /// them, rockbox-info.txt and rockbox.ipod, and the RockWheel marker
     pub fn firmware(version: &str, seed: u8) -> Vec<u8> {
-        firmware_signed(version, seed, false, true)
+        firmware_of(version, seed, false, true, &[])
     }
 
     /// The same, with rockbox-info.txt's `Distribution: RockWheel` line as
     /// 3.0's firmware writes it, and the marker or not
     pub fn firmware_signed(version: &str, seed: u8, line: bool, marker: bool) -> Vec<u8> {
+        firmware_of(version, seed, line, marker, &[])
+    }
+
+    /// The same, with more files before rockbox.ipod (a game moved over to
+    /// the firmware's archive)
+    pub fn firmware_with(version: &str, seed: u8, more: &[Item]) -> Vec<u8> {
+        firmware_of(version, seed, false, true, more)
+    }
+
+    fn firmware_of(version: &str, seed: u8, line: bool, marker: bool, more: &[Item]) -> Vec<u8> {
         let info = format!(
             "Target: ipodvideo\nVersion: {version}\n{}Binary: rockbox.ipod\n",
             if line { "Distribution: RockWheel\n" } else { "" }
@@ -402,6 +412,7 @@ pub(crate) mod testzip {
             items.push(Item { name: ".rockbox/wps/iClassic-Square/", data: b"" });
             items.push(Item { name: ".rockbox/wps/iClassic-Square/About Backdrop.bmp", data: &bmp });
         }
+        items.extend(more.iter().map(|i| Item { name: i.name, data: i.data }));
         items.extend([
             Item { name: ".rockbox/rockbox.ipod", data: &ipod },
             Item { name: ".rockbox/themes/", data: b"" },
@@ -419,6 +430,30 @@ pub(crate) mod testzip {
             Item { name: ".rockbox/rocks/games/sokoban.rock", data: &[seed ^ 1; 5000] },
             Item { name: ".rockbox/rocks/games/sokoban.levels", data: b"levels\n" },
         ])
+    }
+
+    /// A games zip of these games, as buildzip.pl lays it out: each one's
+    /// `.rock`, of its own size and bytes, and Sokoban's levels after
+    /// Sokoban; `more` after them
+    pub fn games_of(seed: u8, names: &[&str], more: &[Item]) -> Vec<u8> {
+        let rocks: Vec<(String, Vec<u8>)> = names
+            .iter()
+            .enumerate()
+            .map(|(i, n)| (format!(".rockbox/rocks/games/{n}.rock"), vec![seed.wrapping_add(i as u8 * 17); 2000 + 700 * i]))
+            .collect();
+        let mut items = vec![
+            Item { name: ".rockbox/", data: b"" },
+            Item { name: ".rockbox/rocks/", data: b"" },
+            Item { name: ".rockbox/rocks/games/", data: b"" },
+        ];
+        for (name, data) in &rocks {
+            items.push(Item { name, data });
+            if name.ends_with("/sokoban.rock") {
+                items.push(Item { name: ".rockbox/rocks/games/sokoban.levels", data: b"levels\n" });
+            }
+        }
+        items.extend(more.iter().map(|i| Item { name: i.name, data: i.data }));
+        make(&items)
     }
 }
 

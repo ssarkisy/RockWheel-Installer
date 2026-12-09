@@ -540,10 +540,28 @@ I18N.add("he", {
   "games": {
    "title": "משחקים נוספים",
    "text": "שמונה משחקים מ-Rockbox ב-תוספות › משחקים, מתעדכנים עם כל עדכון.",
+   "always": "המשחקים {games} תמיד זמינים.",
    "pendingOn": "המשחקים הנוספים יתווספו בהתקנה או בעדכון.",
    "pendingOff": "המשחקים הנוספים יוסרו בהתקנה או בעדכון.",
+   "pendingAdd": "{n, plural, one {המשחק {games} יתווסף בהתקנה או בעדכון.} two {המשחקים {games} יתווספו בהתקנה או בעדכון.} other {המשחקים {games} יתווספו בהתקנה או בעדכון.}}",
+   "pendingDrop": "{n, plural, one {המשחק {games} יוסר בהתקנה או בעדכון.} two {המשחקים {games} יוסרו בהתקנה או בעדכון.} other {המשחקים {games} יוסרו בהתקנה או בעדכון.}}",
    "noIpod": "יש לחבר את ה-iPod כדי לבחור.",
-   "noGames": "בגרסה האחרונה אין משחקים נוספים עבור ה-iPod הזה."
+   "noGames": "בגרסה האחרונה אין משחקים נוספים עבור ה-iPod הזה.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "בועות",
+    "clix": "Clix",
+    "reversi": "רברסי",
+    "rockblox": "Rockblox",
+    "sokoban": "סוקובאן",
+    "spacerocks": "Space Rocks",
+    "sudoku": "סודוקו",
+    "brickmania": "לבנים",
+    "solitaire": "סוליטר",
+    "jewels": "אבני חן",
+    "minesweeper": "שולה מוקשים",
+    "blackjack": "בלאק ג׳ק"
+   }
   },
   "folders": {
    "title": "תיקיות רשימות השמעה",

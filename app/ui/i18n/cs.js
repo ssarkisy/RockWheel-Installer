@@ -540,10 +540,28 @@ I18N.add("cs", {
   "games": {
    "title": "Hry navíc",
    "text": "Osm her z Rockboxu v Doplňky › Hry, aktualizovaných s každou aktualizací.",
+   "always": "{games} jsou vždy k dispozici.",
    "pendingOn": "Hry navíc se přidají při instalaci nebo aktualizaci.",
    "pendingOff": "Hry navíc se odeberou při instalaci nebo aktualizaci.",
+   "pendingAdd": "{n, plural, one {Hra {games} se přidá při instalaci nebo aktualizaci.} few {{games} se přidají při instalaci nebo aktualizaci.} many {{games} se přidají při instalaci nebo aktualizaci.} other {{games} se přidají při instalaci nebo aktualizaci.}}",
+   "pendingDrop": "{n, plural, one {Hra {games} se odebere při instalaci nebo aktualizaci.} few {{games} se odeberou při instalaci nebo aktualizaci.} many {{games} se odeberou při instalaci nebo aktualizaci.} other {{games} se odeberou při instalaci nebo aktualizaci.}}",
    "noIpod": "Pro volbu připojte iPod.",
-   "noGames": "Nejnovější verze nemá další hry pro tento iPod."
+   "noGames": "Nejnovější verze nemá další hry pro tento iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubliny",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Cihly",
+    "solitaire": "Pasiáns",
+    "jewels": "Drahokamy",
+    "minesweeper": "Hledání min",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Složky playlistů",

@@ -10,8 +10,8 @@
 //!   Mac-formatted iPod converted to FAT32 first: [`convert`].
 //! - The iPod classic: its views and layouts, its conversion, Apple's
 //!   description, the firmware's bootloader report and the DFU: [`classic`].
-//! - The copy and its check: [`archive`], [`volume`], [`install`]; then
-//!   [`eject`].
+//! - The copy and its check: [`archive`], [`volume`], [`install`], the
+//!   extra games one by one: [`games`]; then [`eject`].
 //! - Playlist folders from Music or iTunes: [`folders`].
 //! - Which iPod a volume belongs to, and its name, for the device card:
 //!   [`sysinfo`], [`itunesdb`].
@@ -34,6 +34,7 @@ pub mod discover;
 pub mod eject;
 pub mod folders;
 pub mod fwpart;
+pub mod games;
 pub mod inspect;
 pub mod install;
 pub mod itunesdb;

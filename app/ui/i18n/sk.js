@@ -540,10 +540,28 @@ I18N.add("sk", {
   "games": {
    "title": "Hry navyše",
    "text": "Osem hier z Rockboxu v Doplnky › Hry, aktualizovaných s každou aktualizáciou.",
+   "always": "{games} sú vždy k dispozícii.",
    "pendingOn": "Hry navyše sa pridajú pri inštalácii alebo aktualizácii.",
    "pendingOff": "Hry navyše sa odstránia pri inštalácii alebo aktualizácii.",
+   "pendingAdd": "{n, plural, one {Hra {games} sa pridá pri inštalácii alebo aktualizácii.} few {{games} sa pridajú pri inštalácii alebo aktualizácii.} many {{games} sa pridajú pri inštalácii alebo aktualizácii.} other {{games} sa pridajú pri inštalácii alebo aktualizácii.}}",
+   "pendingDrop": "{n, plural, one {Hra {games} sa odstráni pri inštalácii alebo aktualizácii.} few {{games} sa odstránia pri inštalácii alebo aktualizácii.} many {{games} sa odstránia pri inštalácii alebo aktualizácii.} other {{games} sa odstránia pri inštalácii alebo aktualizácii.}}",
    "noIpod": "Na výber pripojte iPod.",
-   "noGames": "Najnovšia verzia nemá ďalšie hry pre tento iPod."
+   "noGames": "Najnovšia verzia nemá ďalšie hry pre tento iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubliny",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Tehly",
+    "solitaire": "Pasiáns",
+    "jewels": "Drahokamy",
+    "minesweeper": "Míny",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Priečinky playlistov",

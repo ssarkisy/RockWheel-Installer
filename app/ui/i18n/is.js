@@ -540,10 +540,28 @@ I18N.add("is", {
   "games": {
    "title": "Aukaleikir",
    "text": "Átta leikir frá Rockbox í Aukaefni › Leikir, uppfærðir með hverri uppfærslu.",
+   "always": "Leikirnir {games} eru alltaf til staðar.",
    "pendingOn": "Aukaleikjunum er bætt við þegar þú setur upp eða uppfærir.",
    "pendingOff": "Aukaleikirnir eru fjarlægðir þegar þú setur upp eða uppfærir.",
+   "pendingAdd": "{n, plural, one {Leiknum {games} er bætt við þegar þú setur upp eða uppfærir.} other {Leikjunum {games} er bætt við þegar þú setur upp eða uppfærir.}}",
+   "pendingDrop": "{n, plural, one {Leikurinn {games} er fjarlægður þegar þú setur upp eða uppfærir.} other {Leikirnir {games} eru fjarlægðir þegar þú setur upp eða uppfærir.}}",
    "noIpod": "Tengdu iPodinn til að velja.",
-   "noGames": "Nýjasta útgáfan er ekki með aukaleiki fyrir þennan iPod."
+   "noGames": "Nýjasta útgáfan er ekki með aukaleiki fyrir þennan iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Brick",
+    "solitaire": "Kapall",
+    "jewels": "Gimsteinar",
+    "minesweeper": "Jarðsprengjuleit",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Spilunarlistamöppur",

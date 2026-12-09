@@ -540,10 +540,28 @@ I18N.add("ja", {
   "games": {
    "title": "追加ゲーム",
    "text": "Rockboxのゲーム8本を「その他 › ゲーム」に。アップデートのたびに最新になります。",
+   "always": "{games}は常に入っています。",
    "pendingOn": "追加ゲームはインストールまたはアップデートのときに追加されます。",
    "pendingOff": "追加ゲームはインストールまたはアップデートのときに削除されます。",
+   "pendingAdd": "{n, plural, other {{games}はインストールまたはアップデートのときに追加されます。}}",
+   "pendingDrop": "{n, plural, other {{games}はインストールまたはアップデートのときに削除されます。}}",
    "noIpod": "選ぶにはiPodを接続してください。",
-   "noGames": "最新リリースには、このiPod用の追加ゲームがありません。"
+   "noGames": "最新リリースには、このiPod用の追加ゲームがありません。",
+   "names": {
+    "2048": "2048",
+    "bubbles": "バブル",
+    "clix": "Clix",
+    "reversi": "リバーシ",
+    "rockblox": "Rockblox",
+    "sokoban": "倉庫番",
+    "spacerocks": "Space Rocks",
+    "sudoku": "数独",
+    "brickmania": "ブロック崩し",
+    "solitaire": "ソリティア",
+    "jewels": "ジュエル",
+    "minesweeper": "マインスイーパ",
+    "blackjack": "ブラックジャック"
+   }
   },
   "folders": {
    "title": "プレイリストフォルダ",

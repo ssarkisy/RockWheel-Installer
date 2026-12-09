@@ -224,7 +224,7 @@ impl Drop for Dm {
 
 fn job_run(vol: &mut dyn Volume, fw: &Path, to: &str, each: &mut dyn FnMut(&install::Progress)) -> Result<install::Outcome, EngineError> {
     let mut f = Archive::open_firmware(fw, crate::model::Model::Video).unwrap();
-    let plan = install::plan(&*vol, &f, None, GamesChoice::Keep).unwrap();
+    let plan = install::plan(&*vol, &f, None, &GamesChoice::Keep).unwrap();
     let mut job = Job { firmware: &mut f, games: None, plan, to: to.into(), tag: Some(format!("v{to}")), aside_agreed: false };
     install::install(vol, &mut job, &AtomicBool::new(false), each)
 }

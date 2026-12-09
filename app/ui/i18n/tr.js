@@ -540,10 +540,28 @@ I18N.add("tr", {
   "games": {
    "title": "Ek oyunlar",
    "text": "Rockbox'tan sekiz oyun Ekstralar › Oyunlar'da, her güncellemeyle güncel tutulur.",
+   "always": "{games} her zaman vardır.",
    "pendingOn": "Ek oyunlar yükleme ya da güncelleme sırasında eklenir.",
    "pendingOff": "Ek oyunlar yükleme ya da güncelleme sırasında kaldırılır.",
+   "pendingAdd": "{n, plural, one {{games} yükleme ya da güncelleme sırasında eklenir.} other {{games} yükleme ya da güncelleme sırasında eklenir.}}",
+   "pendingDrop": "{n, plural, one {{games} yükleme ya da güncelleme sırasında kaldırılır.} other {{games} yükleme ya da güncelleme sırasında kaldırılır.}}",
    "noIpod": "Seçmek için iPod'u bağlayın.",
-   "noGames": "En yeni sürümde bu iPod için ek oyun yok."
+   "noGames": "En yeni sürümde bu iPod için ek oyun yok.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Baloncuklar",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Tuğla",
+    "solitaire": "Solitaire",
+    "jewels": "Mücevherler",
+    "minesweeper": "Mayın Tarlası",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Çalma listesi klasörleri",

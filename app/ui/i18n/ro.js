@@ -540,10 +540,28 @@ I18N.add("ro", {
   "games": {
    "title": "Jocuri suplimentare",
    "text": "Opt jocuri din Rockbox în Extra › Jocuri, actualizate cu fiecare actualizare.",
+   "always": "{games} sunt mereu disponibile.",
    "pendingOn": "Jocurile suplimentare se adaugă când instalezi sau actualizezi.",
    "pendingOff": "Jocurile suplimentare se elimină când instalezi sau actualizezi.",
+   "pendingAdd": "{n, plural, one {Jocul {games} se adaugă când instalezi sau actualizezi.} few {Jocurile {games} se adaugă când instalezi sau actualizezi.} other {Jocurile {games} se adaugă când instalezi sau actualizezi.}}",
+   "pendingDrop": "{n, plural, one {Jocul {games} se elimină când instalezi sau actualizezi.} few {Jocurile {games} se elimină când instalezi sau actualizezi.} other {Jocurile {games} se elimină când instalezi sau actualizezi.}}",
    "noIpod": "Conectează iPodul pentru a alege.",
-   "noGames": "Cea mai nouă versiune nu are jocuri suplimentare pentru acest iPod."
+   "noGames": "Cea mai nouă versiune nu are jocuri suplimentare pentru acest iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Cărămizi",
+    "solitaire": "Pasiență",
+    "jewels": "Bijuterii",
+    "minesweeper": "Câmp minat",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Dosare de liste de redare",

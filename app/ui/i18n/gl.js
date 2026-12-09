@@ -540,10 +540,28 @@ I18N.add("gl", {
   "games": {
    "title": "Xogos extra",
    "text": "Oito xogos de Rockbox en Extras › Xogos, ao día con cada actualización.",
+   "always": "{games} sempre están aí.",
    "pendingOn": "Os xogos extra engádense ao instalar ou actualizar.",
    "pendingOff": "Os xogos extra quítanse ao instalar ou actualizar.",
+   "pendingAdd": "{n, plural, one {O xogo {games} engádese ao instalar ou actualizar.} other {{games} engádense ao instalar ou actualizar.}}",
+   "pendingDrop": "{n, plural, one {O xogo {games} quítase ao instalar ou actualizar.} other {{games} quítanse ao instalar ou actualizar.}}",
    "noIpod": "Conecta o iPod para escoller.",
-   "noGames": "A versión máis recente non ten xogos adicionais para este iPod."
+   "noGames": "A versión máis recente non ten xogos adicionais para este iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Ladrillos",
+    "solitaire": "Solitario",
+    "jewels": "Xoias",
+    "minesweeper": "Buscaminas",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Cartafoles de listas",

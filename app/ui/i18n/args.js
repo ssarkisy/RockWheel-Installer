@@ -118,6 +118,17 @@ I18N.args({
  "errors.backup_room.text": [
   "@"
  ],
+ "options.games.always": [
+  "games"
+ ],
+ "options.games.pendingAdd": [
+  "n",
+  "games"
+ ],
+ "options.games.pendingDrop": [
+  "n",
+  "games"
+ ],
  "options.folders.done": [
   "folders",
   "playlists"

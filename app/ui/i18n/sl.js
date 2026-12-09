@@ -540,10 +540,28 @@ I18N.add("sl", {
   "games": {
    "title": "Dodatne igre",
    "text": "Osem iger iz Rockboxa v Dodatki › Igre, posodobljenih z vsako posodobitvijo.",
+   "always": "Igre {games} so vedno na voljo.",
    "pendingOn": "Dodatne igre se dodajo ob namestitvi ali posodobitvi.",
    "pendingOff": "Dodatne igre se odstranijo ob namestitvi ali posodobitvi.",
+   "pendingAdd": "{n, plural, one {Igra {games} se doda ob namestitvi ali posodobitvi.} two {Igri {games} se dodata ob namestitvi ali posodobitvi.} few {Igre {games} se dodajo ob namestitvi ali posodobitvi.} other {Igre {games} se dodajo ob namestitvi ali posodobitvi.}}",
+   "pendingDrop": "{n, plural, one {Igra {games} se odstrani ob namestitvi ali posodobitvi.} two {Igri {games} se odstranita ob namestitvi ali posodobitvi.} few {Igre {games} se odstranijo ob namestitvi ali posodobitvi.} other {Igre {games} se odstranijo ob namestitvi ali posodobitvi.}}",
    "noIpod": "Za izbiro priključite iPod.",
-   "noGames": "Najnovejša izdaja nima dodatnih iger za ta iPod."
+   "noGames": "Najnovejša izdaja nima dodatnih iger za ta iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Mehurčki",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Opeke",
+    "solitaire": "Pasjansa",
+    "jewels": "Dragulji",
+    "minesweeper": "Minolovec",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Mape seznamov predvajanja",

@@ -540,10 +540,28 @@ I18N.add("zh-Hant", {
   "games": {
    "title": "額外遊戲",
    "text": "來自 Rockbox 的八款遊戲，位於「額外功能」›「遊戲」，每次更新都會保持最新。",
+   "always": "{games}始終都在。",
    "pendingOn": "安裝或更新時會加入額外遊戲。",
    "pendingOff": "安裝或更新時會移除額外遊戲。",
+   "pendingAdd": "{n, plural, other {安裝或更新時會加入{games}。}}",
+   "pendingDrop": "{n, plural, other {安裝或更新時會移除{games}。}}",
    "noIpod": "請連接 iPod 以進行選擇。",
-   "noGames": "最新版本沒有適用於這部 iPod 的額外遊戲。"
+   "noGames": "最新版本沒有適用於這部 iPod 的額外遊戲。",
+   "names": {
+    "2048": "2048",
+    "bubbles": "泡泡",
+    "clix": "Clix",
+    "reversi": "黑白棋",
+    "rockblox": "Rockblox",
+    "sokoban": "倉庫番",
+    "spacerocks": "Space Rocks",
+    "sudoku": "數獨",
+    "brickmania": "打磚塊",
+    "solitaire": "接龍",
+    "jewels": "寶石",
+    "minesweeper": "踩地雷",
+    "blackjack": "二十一點"
+   }
   },
   "folders": {
    "title": "播放列表檔案夾",

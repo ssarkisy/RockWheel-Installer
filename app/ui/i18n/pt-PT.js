@@ -540,10 +540,28 @@ I18N.add("pt-PT", {
   "games": {
    "title": "Jogos adicionais",
    "text": "Oito jogos do Rockbox em Extras › Jogos, atualizados com cada atualização.",
+   "always": "{games} estão sempre disponíveis.",
    "pendingOn": "Os jogos adicionais são acrescentados ao instalar ou atualizar.",
    "pendingOff": "Os jogos adicionais são removidos ao instalar ou atualizar.",
+   "pendingAdd": "{n, plural, one {O jogo {games} é acrescentado ao instalar ou atualizar.} many {Os jogos {games} são acrescentados ao instalar ou atualizar.} other {Os jogos {games} são acrescentados ao instalar ou atualizar.}}",
+   "pendingDrop": "{n, plural, one {O jogo {games} é removido ao instalar ou atualizar.} many {Os jogos {games} são removidos ao instalar ou atualizar.} other {Os jogos {games} são removidos ao instalar ou atualizar.}}",
    "noIpod": "Ligue o iPod para escolher.",
-   "noGames": "A versão mais recente não tem jogos extra para este iPod."
+   "noGames": "A versão mais recente não tem jogos extra para este iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Tijolos",
+    "solitaire": "Solitário",
+    "jewels": "Joias",
+    "minesweeper": "Caça-minas",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Pastas de listas",

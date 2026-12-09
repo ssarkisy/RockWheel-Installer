@@ -540,10 +540,28 @@ I18N.add("eu", {
   "games": {
    "title": "Joko gehigarriak",
    "text": "Rockbox-en zortzi joko Gehigarriak › Jokuak atalean, eguneratze bakoitzarekin eguneratuta.",
+   "always": "{games} beti daude.",
    "pendingOn": "Joko gehigarriak instalatzean edo eguneratzean gehitzen dira.",
    "pendingOff": "Joko gehigarriak instalatzean edo eguneratzean kentzen dira.",
+   "pendingAdd": "{n, plural, one {{games} jokoa instalatzean edo eguneratzean gehitzen da.} other {{games} instalatzean edo eguneratzean gehitzen dira.}}",
+   "pendingDrop": "{n, plural, one {{games} jokoa instalatzean edo eguneratzean kentzen da.} other {{games} instalatzean edo eguneratzean kentzen dira.}}",
    "noIpod": "Konektatu iPoda aukeratzeko.",
-   "noGames": "Azken bertsioak ez du joko gehigarririk iPod honetarako."
+   "noGames": "Azken bertsioak ez du joko gehigarririk iPod honetarako.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Adreiluak",
+    "solitaire": "Solitarioa",
+    "jewels": "Bitxiak",
+    "minesweeper": "Mina-bilatzailea",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Zerrenden karpetak",

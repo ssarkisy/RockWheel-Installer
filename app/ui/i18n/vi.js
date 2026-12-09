@@ -540,10 +540,28 @@ I18N.add("vi", {
   "games": {
    "title": "Trò chơi bổ sung",
    "text": "Tám trò chơi từ Rockbox trong Tiện ích › Trò chơi, luôn được cập nhật cùng mỗi bản cập nhật.",
+   "always": "{games} luôn có sẵn.",
    "pendingOn": "Trò chơi bổ sung sẽ được thêm khi bạn cài đặt hoặc cập nhật.",
    "pendingOff": "Trò chơi bổ sung sẽ được gỡ khi bạn cài đặt hoặc cập nhật.",
+   "pendingAdd": "{n, plural, other {{games} sẽ được thêm khi bạn cài đặt hoặc cập nhật.}}",
+   "pendingDrop": "{n, plural, other {{games} sẽ được gỡ khi bạn cài đặt hoặc cập nhật.}}",
    "noIpod": "Hãy kết nối iPod để chọn.",
-   "noGames": "Phiên bản mới nhất không có trò chơi bổ sung cho iPod này."
+   "noGames": "Phiên bản mới nhất không có trò chơi bổ sung cho iPod này.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bong bóng",
+    "clix": "Clix",
+    "reversi": "Cờ lật",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Phá gạch",
+    "solitaire": "Xếp bài",
+    "jewels": "Đá quý",
+    "minesweeper": "Dò mìn",
+    "blackjack": "Xì dách"
+   }
   },
   "folders": {
    "title": "Thư mục danh sách phát",

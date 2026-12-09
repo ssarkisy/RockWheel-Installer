@@ -296,6 +296,23 @@ fn args_name_existing_messages_and_their_arguments() {
     }
 }
 
+/// The games' names, from the firmware's .lang files: one for each game the
+/// core knows, the extra ones the window lists and the firmware's own it
+/// names under them, and nothing else
+#[test]
+fn the_games_names_are_the_cores() {
+    let want: BTreeSet<String> =
+        rw_core::games::EXTRA.iter().map(|k| k.name).chain(rw_core::games::BUILT_IN.iter().copied()).map(String::from).collect();
+    for (tag, cat) in catalogs() {
+        let names = cat["options"]["games"]["names"].as_object().unwrap_or_else(|| panic!("{tag}: no options.games.names"));
+        assert_eq!(names.keys().cloned().collect::<BTreeSet<_>>(), want, "{tag}");
+        for (k, v) in names {
+            let ok = v.as_str().is_some_and(|s| !s.trim().is_empty() && s.trim() == s && !s.contains(['{', '}', '#']));
+            assert!(ok, "{tag}: {k} {v}");
+        }
+    }
+}
+
 #[test]
 fn the_language_list_is_the_catalogs() {
     let js = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/ui/i18n.js")).unwrap();

@@ -29,11 +29,12 @@ pub(crate) mod classic;
 use crate::{cache_dir, dev_volume, find_ipods};
 use rw_core::archive::Archive;
 use rw_core::eject::EjectOutcome;
-use rw_core::install::{self, EngineError, GamesAction, GamesChoice, Job, Progress};
+use rw_core::games::{GamesFound, InArchive};
+use rw_core::install::{self, EngineError, GamesChoice, GamesPlan, Job, Progress};
 use rw_core::model::{model_of, Model};
 use rw_core::report::Report;
 use rw_core::source::{self, Files, SourceError};
-use rw_core::state::{read_games, read_installed, DiskFormat, Installed, IpodDisk};
+use rw_core::state::{read_installed, DiskFormat, Installed, IpodDisk};
 use rw_core::volume::{DirVolume, Volume};
 use serde::Serialize;
 use std::path::PathBuf;
@@ -74,8 +75,9 @@ pub(crate) enum Event {
         /// The iPod was converted from the Mac's format: its music comes back
         /// with a sync
         converted: bool,
-        /// What the run did with the extra games
-        games: GamesAction,
+        /// What the run did with the extra games: those it wrote and took
+        /// off, and the choice it noted
+        games: GamesPlan,
         /// The person chose in the Options column, but these files have no
         /// games: they were left as they are, as the scripts leave them
         games_missing: bool,
@@ -232,7 +234,7 @@ pub(crate) fn home() -> Option<PathBuf> {
     std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from)
 }
 
-/// `games` is the Options column's switch, when the person changed it; else
+/// `games` is the Options column's choice, when the person changed it; else
 /// the iPod's own choice is kept
 #[allow(clippy::too_many_arguments)]
 pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, erase: Option<Erase>, confirmed: Option<String>, hwnd: isize) {
@@ -478,7 +480,7 @@ fn engine_stop(step: &'static str, e: EngineError) -> Stop {
 
 /// The room on the volume for these files, before any password and before
 /// a bootloader is written
-fn room_for(mount: &std::path::Path, fw: &Archive, games: Option<&Archive>, choice: GamesChoice) -> Result<(), Stop> {
+fn room_for(mount: &std::path::Path, fw: &Archive, games: Option<&Archive>, choice: &GamesChoice) -> Result<(), Stop> {
     let dir = DirVolume::new(mount);
     let plan = install::plan(&dir, fw, games, choice).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
     let room = install::space(&dir, &plan, fw, games).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
@@ -572,16 +574,21 @@ fn flow(
     ));
     let mut fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
-    // the Options column's choice, or the iPod's own: an update keeps what it has
+    // the Options column's choice, or the iPod's own: an update keeps what it
+    // has. A game of the release's that the app doesn't know yet counts too.
     let found = match (&ipod.mount_point, converting) {
-        (Some(m), false) => read_games(m),
-        _ => rw_core::state::GamesFound::NotChosen,
+        (Some(m), false) => {
+            let release = games.as_ref().map(|g| InArchive::of(g).games).unwrap_or_default();
+            rw_core::games::found(&DirVolume::new(m), &release).unwrap_or(GamesFound::NotChosen)
+        }
+        _ => GamesFound::NotChosen,
     };
+    let chosen = asked.is_some();
     let choice = found.choice(asked);
-    cx.details.push(("Games".into(), format!("{choice:?}{}", if asked.is_some() { ", chosen" } else { "" })));
-    let mut games_missing = asked.is_some() && games.is_none();
+    cx.details.push(("Games".into(), format!("{choice:?}{}", if chosen { ", chosen" } else { "" })));
+    let mut games_missing = chosen && games.is_none();
     if let (Some(m), false) = (&ipod.mount_point, converting) {
-        room_for(m, &fw, games.as_ref(), choice)?;
+        room_for(m, &fw, games.as_ref(), &choice)?;
         // the question, if this volume wants a rename and nobody was asked
         ask_aside(cx, m, &mut aside_agreed)?;
     }
@@ -605,11 +612,11 @@ fn flow(
                 cx.emit(Event::Begin { version: version.clone(), from_folder, model: files.model });
                 fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
                 games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
-                games_missing = asked.is_some() && games.is_none();
+                games_missing = chosen && games.is_none();
                 cx.step("files", "done", None);
                 // the room for these files, before their bootloader is written
                 if let (Some(m), false) = (&ipod.mount_point, converting) {
-                    room_for(m, &fw, games.as_ref(), choice)?;
+                    room_for(m, &fw, games.as_ref(), &choice)?;
                 }
                 cx.step("ipod", "now", None);
                 crate::prepare::check_and_prepare(cx, &ipod, patcher_model(&files)?, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd)?
@@ -637,7 +644,7 @@ fn flow(
         }
     }
     let ipod = again;
-    let (outcome, games_action, ejected) = copy_and_eject(
+    let (outcome, games_plan, ejected) = copy_and_eject(
         cx,
         &ipod,
         Copy { fw: &mut fw, games: games.as_mut(), choice, version: &version, tag: files.tag.clone(), aside_agreed, check_only, finish: true },
@@ -651,7 +658,7 @@ fn flow(
         rewritten: outcome.rewritten.len(),
         first_install: first_install || converting,
         converted: converting,
-        games: games_action,
+        games: games_plan,
         games_missing,
         dfu: None,
         bootloader_unseen: false,
@@ -677,10 +684,10 @@ pub(crate) struct Copy<'a> {
 }
 
 /// 4. The copy, 5. its check, 6. the eject
-pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &AtomicBool) -> Result<(install::Outcome, GamesAction, EjectOutcome), Stop> {
+pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &AtomicBool) -> Result<(install::Outcome, GamesPlan, EjectOutcome), Stop> {
     cx.private.extend(ipod.mount_point.as_ref().map(|m| m.to_string_lossy().into_owned()));
     let mut vol = open_volume(ipod).map_err(|e| fail_continue("copy", "ipod_changed", e, false))?;
-    let plan = install::plan(&*vol, c.fw, c.games.as_deref(), c.choice).map_err(|e| engine_stop("copy", EngineError::Write { path: String::new(), error: e }))?;
+    let plan = install::plan(&*vol, c.fw, c.games.as_deref(), &c.choice).map_err(|e| engine_stop("copy", EngineError::Write { path: String::new(), error: e }))?;
     cx.details.push(("Plan".into(), format!("{plan:?}")));
     if plan.rockwheel == Some(rw_core::state::Sign::State) {
         // RockWheel's by its own files alone (rw_core::state::ROCKWHEEL_STATE)
@@ -688,7 +695,7 @@ pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &Atom
     }
     // Continue after a failed read only checks, when the mark is this run's
     let resume_check = c.check_only && plan.unfinished.as_ref().is_some_and(|m| m.to == c.version);
-    let games_action = plan.games;
+    let games_plan = plan.games.clone();
     let mut job = Job { firmware: c.fw, games: c.games, plan, to: c.version.to_string(), tag: c.tag, aside_agreed: c.aside_agreed };
     let mut outcome = install::Outcome::default();
     let app = cx.app;
@@ -731,7 +738,7 @@ pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &Atom
         rw_core::eject::eject(&ipod.disk)
     };
     cx.step("eject", "done", None);
-    Ok((outcome, games_action, ejected))
+    Ok((outcome, games_plan, ejected))
 }
 
 #[cfg(test)]

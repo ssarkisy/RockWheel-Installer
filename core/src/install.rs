@@ -16,6 +16,9 @@
 //!   temporary name with the old one gone; the next run sweeps that and
 //!   writes the file again. rockbox-info.txt, then rockbox.ipod come last of
 //!   the firmware, then the games.
+//! - **The games** are the person's choice, game by game ([`crate::games`]):
+//!   the chosen ones are written, the others' files taken off, high scores
+//!   and saves kept, and the choice noted on the iPod for the next update.
 //! - `._*` files (a Mac's extended attributes on FAT) and leftover temporary
 //!   files are removed from `.rockbox`.
 //! - **The check** reads every file back past the computer's cache and
@@ -24,16 +27,19 @@
 //!   person to reconnect the iPod and press Continue.
 
 use crate::archive::{Archive, Entry, FIRMWARE_FILE, INFO_FILE};
+use crate::games::{self, InArchive, Note};
 use crate::state::{rockwheel_sign, Sign};
 use crate::version::RockboxInfo;
 use crate::volume::{Meta, Volume};
 use serde::Serialize;
+use std::collections::BTreeSet;
 use std::fmt;
 use std::io::{self, Read, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub const MARK: &str = ".rockbox/.install-incomplete";
-pub const GAMES_DECLINED: &str = ".rockbox/no-extra-games";
+pub const GAMES_DECLINED: &str = games::DECLINED;
+pub const GAMES_CHOSEN: &str = games::CHOSEN;
 pub const TEMP_SUFFIX: &str = ".rw-new";
 /// Kept free beyond what the files need, as install.sh and install.ps1 keep:
 /// the file system's clusters, and the `._` files a Mac writes until removed
@@ -116,25 +122,35 @@ fn read_small(vol: &dyn Volume, path: &str) -> io::Result<Option<Vec<u8>>> {
     Ok(Some(v))
 }
 
-/// The games: what the person chose (stage 2 has the switch; until then the
-/// app keeps what is there)
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+/// The games: what the person chose, or `Keep` for what the iPod has
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum GamesChoice {
-    /// Update them if they are on the iPod; don't add them
+    /// What the iPod notes ([`games::found`]): all, some or none of them;
+    /// nothing added where nobody chose
     Keep,
-    /// `--games`: add or update them
+    /// `--games`: all of the release's, a game new in it included
     Add,
-    /// `--no-games`: take them off and note the choice in `no-extra-games`
+    /// `--no-games`: none, noted in `no-extra-games`
     Remove,
+    /// These by name (`--games=sudoku,2048`): the release's others are taken
+    /// off, a game new in it among them, and the choice noted in
+    /// `extra-games`. All of the release's is `Add`, none of them `Remove`.
+    Only(BTreeSet<String>),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum GamesAction {
-    None,
-    Copy,
-    Remove,
+/// What a run does with the extra games
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct GamesPlan {
+    /// The games written, in the archive's order
+    pub copy: Vec<String>,
+    /// The games taken off: those of the files below
+    pub remove: Vec<String>,
+    /// Their files on the iPod, each one the archive or `games`' tables
+    /// list for a game in `.rockbox/rocks/games`, none of the firmware's
+    pub remove_files: Vec<String>,
+    /// What the iPod notes of the choice afterwards; none: as it is
+    pub note: Option<Note>,
 }
 
 /// What a run will do, decided before anything is written
@@ -149,7 +165,7 @@ pub struct Plan {
     pub unfinished: Option<Mark>,
     /// rockbox-info.txt's version now
     pub current: Option<String>,
-    pub games: GamesAction,
+    pub games: GamesPlan,
     pub files: usize,
     pub bytes: u64,
 }
@@ -165,7 +181,7 @@ pub fn goes_aside(vol: &dyn Volume) -> io::Result<bool> {
     Ok(rockwheel_sign(vol)?.is_none() && read_mark(vol)?.is_none())
 }
 
-pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choice: GamesChoice) -> io::Result<Plan> {
+pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choice: &GamesChoice) -> io::Result<Plan> {
     let rockbox = matches!(vol.stat(".rockbox")?, Some(Meta { is_dir: true, .. }));
     let rockwheel = if rockbox { rockwheel_sign(vol)? } else { None };
     let unfinished = if rockbox { read_mark(vol)? } else { None };
@@ -176,37 +192,82 @@ pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choic
     } else {
         None
     };
-    let games_action = match (games, choice) {
-        (None, _) => GamesAction::None,
-        (Some(_), GamesChoice::Add) => GamesAction::Copy,
-        (Some(_), GamesChoice::Remove) => GamesAction::Remove,
-        (Some(g), GamesChoice::Keep) => {
-            // as the scripts: any of its games on the iPod means they were added
-            let mut have = false;
-            if !moving_aside {
-                for e in g.files().iter().filter(|e| e.name.ends_with(".rock")) {
-                    if matches!(vol.stat(&e.name)?, Some(Meta { is_dir: false, .. })) {
-                        have = true;
-                        break;
-                    }
-                }
-            }
-            if have {
-                GamesAction::Copy
-            } else {
-                GamesAction::None
-            }
-        }
+    let games_plan = match games {
+        None => GamesPlan::default(),
+        Some(g) => plan_games(vol, moving_aside, firmware, &InArchive::of(g), choice)?,
     };
     let mut files = firmware.files().len();
     let mut bytes = firmware.total_bytes();
-    if games_action == GamesAction::Copy {
-        if let Some(g) = games {
-            files += g.files().len();
-            bytes += g.total_bytes();
+    if let Some(g) = games {
+        for e in InArchive::of(g).entries_for(&games_plan.copy) {
+            files += 1;
+            bytes += e.size;
         }
     }
-    Ok(Plan { moving_aside, rockwheel, unfinished, current, games: games_action, files, bytes })
+    Ok(Plan { moving_aside, rockwheel, unfinished, current, games: games_plan, files, bytes })
+}
+
+/// The games' part of the plan: the games wanted, out of the release's,
+/// and the files of the others that are on the iPod
+fn plan_games(vol: &dyn Volume, moving_aside: bool, firmware: &Archive, ia: &InArchive, choice: &GamesChoice) -> io::Result<GamesPlan> {
+    let kept;
+    let choice = match choice {
+        // plain Rockbox's folder goes aside with any games in it
+        GamesChoice::Keep if moving_aside => return Ok(GamesPlan::default()),
+        GamesChoice::Keep => match games::found(vol, &ia.games)?.kept() {
+            Some(c) => {
+                kept = c;
+                &kept
+            }
+            None => return Ok(GamesPlan::default()),
+        },
+        c => c,
+    };
+    let (copy, note) = match choice {
+        GamesChoice::Keep => unreachable!("resolved above"),
+        GamesChoice::Add => (ia.games.clone(), Note::All),
+        GamesChoice::Remove => (Vec::new(), Note::Declined),
+        GamesChoice::Only(asked) => games::wanted(&ia.games, asked),
+    };
+    let mut plan = GamesPlan { copy, note: Some(note), ..GamesPlan::default() };
+    if moving_aside {
+        return Ok(plan); // nothing of RockWheel's to take off
+    }
+    // every game the release or the app knows, but the chosen ones
+    let mut others: Vec<String> = ia.games.clone();
+    for g in games::known_names() {
+        if !others.iter().any(|o| o == g) {
+            others.push(g.to_string());
+        }
+    }
+    others.retain(|g| !plan.copy.contains(g));
+    let mut groups: Vec<(Option<String>, Vec<String>)> = Vec::new();
+    for g in &others {
+        let mut paths = ia.paths_of(Some(g));
+        paths.extend(games::known_paths(g));
+        groups.push((Some(g.clone()), paths));
+    }
+    // the files of no game's go when no game stays
+    if plan.copy.is_empty() {
+        groups.push((None, ia.paths_of(None)));
+    }
+    let dir = format!("{}/", games::DIR);
+    for (game, paths) in groups {
+        let mut any = false;
+        for p in paths {
+            if !p.starts_with(&dir) || firmware.entry(&p).is_some() || plan.remove_files.contains(&p) {
+                continue;
+            }
+            if matches!(vol.stat(&p)?, Some(Meta { is_dir: false, .. })) {
+                plan.remove_files.push(p);
+                any = true;
+            }
+        }
+        if let (true, Some(g)) = (any, game) {
+            plan.remove.push(g);
+        }
+    }
+    Ok(plan)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -234,18 +295,16 @@ pub fn space(vol: &dyn Volume, plan: &Plan, firmware: &Archive, games: Option<&A
     let mut new = 0u64;
     let mut old = 0u64;
     let mut peak = 0u64;
-    let mut sets = vec![firmware];
-    if plan.games == GamesAction::Copy {
-        sets.extend(games);
+    let mut all: Vec<Entry> = firmware.files().to_vec();
+    if let Some(g) = games {
+        all.extend(InArchive::of(g).entries_for(&plan.games.copy));
     }
-    for a in sets {
-        for e in a.files() {
-            new += e.size;
-            if !plan.moving_aside {
-                if let Some(Meta { is_dir: false, len }) = vol.stat(&e.name)? {
-                    old += len;
-                    peak = peak.max(len);
-                }
+    for e in &all {
+        new += e.size;
+        if !plan.moving_aside {
+            if let Some(Meta { is_dir: false, len }) = vol.stat(&e.name)? {
+                old += len;
+                peak = peak.max(len);
             }
         }
     }
@@ -471,32 +530,8 @@ pub fn copy(vol: &dyn Volume, job: &mut Job, stop: &AtomicBool, each: &mut dyn F
         out.bytes_written += e.size;
     }
 
-    match (job.plan.games, job.games.as_deref_mut()) {
-        (GamesAction::Copy, Some(g)) => {
-            for d in g.dirs().to_vec() {
-                vol.create_dir_all(&d).map_err(|e| write_err(&d, e))?;
-            }
-            for e in g.files().to_vec() {
-                if stop.load(Ordering::SeqCst) {
-                    return Err(EngineError::Stopped);
-                }
-                write_entry(vol, g, &e, &mut c)?;
-                out.files_written += 1;
-                out.bytes_written += e.size;
-            }
-            if vol.stat(GAMES_DECLINED).map_err(|e| write_err(GAMES_DECLINED, e))?.is_some() {
-                vol.remove_file(GAMES_DECLINED).map_err(|e| write_err(GAMES_DECLINED, e))?;
-            }
-        }
-        (GamesAction::Remove, Some(g)) => {
-            for e in g.files() {
-                if vol.stat(&e.name).map_err(|x| write_err(&e.name, x))?.is_some() {
-                    vol.remove_file(&e.name).map_err(|x| write_err(&e.name, x))?;
-                }
-            }
-            write_bytes(vol, GAMES_DECLINED, b"").map_err(|e| write_err(GAMES_DECLINED, e))?;
-        }
-        _ => {}
+    if let Some(g) = job.games.as_deref_mut() {
+        copy_games(vol, g, &job.plan.games, stop, &mut c, &mut out)?;
     }
 
     sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
@@ -504,13 +539,69 @@ pub fn copy(vol: &dyn Volume, job: &mut Job, stop: &AtomicBool, each: &mut dyn F
     Ok(out)
 }
 
+/// The games' part of the copy, ordered so that a cut leaves the iPod's
+/// note saying what the next run should do: a choice of some is noted
+/// before their files change, all of them once their files are there, none
+/// once they are off
+fn copy_games(
+    vol: &dyn Volume,
+    g: &mut Archive,
+    plan: &GamesPlan,
+    stop: &AtomicBool,
+    c: &mut Counter,
+    out: &mut Outcome,
+) -> Result<(), EngineError> {
+    let remove = |path: &str| -> Result<(), EngineError> {
+        match vol.stat(path).map_err(|e| write_err(path, e))? {
+            Some(Meta { is_dir: false, .. }) => match vol.remove_file(path) {
+                Ok(()) => Ok(()),
+                Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
+                Err(e) => Err(write_err(path, e)),
+            },
+            _ => Ok(()),
+        }
+    };
+    match &plan.note {
+        Some(Note::Only(names)) => {
+            write_bytes(vol, GAMES_CHOSEN, games::render_chosen(names).as_bytes()).map_err(|e| write_err(GAMES_CHOSEN, e))?;
+            remove(GAMES_DECLINED)?;
+        }
+        Some(Note::All) => remove(GAMES_CHOSEN)?,
+        _ => {}
+    }
+    for p in &plan.remove_files {
+        remove(p)?;
+    }
+    let entries = InArchive::of(g).entries_for(&plan.copy);
+    if !entries.is_empty() {
+        for d in g.dirs().to_vec() {
+            vol.create_dir_all(&d).map_err(|e| write_err(&d, e))?;
+        }
+    }
+    for e in &entries {
+        if stop.load(Ordering::SeqCst) {
+            return Err(EngineError::Stopped);
+        }
+        write_entry(vol, g, e, c)?;
+        out.files_written += 1;
+        out.bytes_written += e.size;
+    }
+    match &plan.note {
+        Some(Note::All) => remove(GAMES_DECLINED)?,
+        Some(Note::Declined) => {
+            write_bytes(vol, GAMES_DECLINED, b"").map_err(|e| write_err(GAMES_DECLINED, e))?;
+            remove(GAMES_CHOSEN)?;
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
 /// The files a run wrote, for the check
 fn written(job: &Job) -> Vec<(bool, Entry)> {
     let mut v: Vec<(bool, Entry)> = firmware_order(job.firmware.files()).into_iter().map(|e| (false, e)).collect();
-    if job.plan.games == GamesAction::Copy {
-        if let Some(g) = job.games.as_deref() {
-            v.extend(g.files().iter().cloned().map(|e| (true, e)));
-        }
+    if let Some(g) = job.games.as_deref() {
+        v.extend(InArchive::of(g).entries_for(&job.plan.games.copy).into_iter().map(|e| (true, e)));
     }
     v
 }

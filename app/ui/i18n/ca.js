@@ -540,10 +540,28 @@ I18N.add("ca", {
   "games": {
    "title": "Jocs addicionals",
    "text": "Vuit jocs de Rockbox a Extres › Jocs, al dia amb cada actualització.",
+   "always": "{games} sempre hi són.",
    "pendingOn": "Els jocs addicionals s’afegeixen en instal·lar o actualitzar.",
    "pendingOff": "Els jocs addicionals es treuen en instal·lar o actualitzar.",
+   "pendingAdd": "{n, plural, one {El joc {games} s’afegeix en instal·lar o actualitzar.} many {{games} s’afegeixen en instal·lar o actualitzar.} other {{games} s’afegeixen en instal·lar o actualitzar.}}",
+   "pendingDrop": "{n, plural, one {El joc {games} es treu en instal·lar o actualitzar.} many {{games} es treuen en instal·lar o actualitzar.} other {{games} es treuen en instal·lar o actualitzar.}}",
    "noIpod": "Connecteu l’iPod per triar.",
-   "noGames": "La darrera versió no té jocs addicionals per a aquest iPod."
+   "noGames": "La darrera versió no té jocs addicionals per a aquest iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Maons",
+    "solitaire": "Solitari",
+    "jewels": "Joies",
+    "minesweeper": "Pescamines",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Carpetes de llistes",

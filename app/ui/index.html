@@ -212,10 +212,12 @@
      the computer only (the language, Last.fm's account and switches) isn't. -->
 <aside class="side" id="options" aria-labelledby="options-title">
   <h2 id="options-title"></h2>
-    <div class="opt">
+    <div class="opt" id="games-opt">
       <div class="txt">
         <div class="t" id="games-title"></div>
         <div class="s" id="games-text"></div>
+        <div class="game-list" id="games-list" role="group" aria-labelledby="games-title" hidden></div>
+        <div class="s games-always" id="games-always" hidden></div>
         <div class="hint" id="games-hint" hidden></div>
       </div>
       <button class="sw" type="button" role="switch" aria-checked="false" id="games-switch" aria-labelledby="games-title" aria-describedby="games-text"></button>

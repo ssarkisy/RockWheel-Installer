@@ -21,9 +21,10 @@ let lastKey = "";
 let view = null; // the last StateView
 let note = ""; // a one-time line under the versions, by its key ("cancelledNote")
 
-// The Options column's games switch, for the iPod it was set for: kept in the
-// window until a run takes it to the iPod, or another iPod is connected
-let games = null; // { key, on }
+// The Options column's games, the switch and the list's ticks, for the iPod
+// they were set for: kept in the window until a run takes them to the iPod,
+// or another iPod is connected
+let games = null; // { key, on, ticked: Set of the games' plugin names }
 let bringing = false; // playlist folders are being read and written
 // Make Covers is making the sideloaded songs' covers: its last progress,
 // and whether Stop was asked
@@ -513,8 +514,7 @@ function render(v) {
   noteEl.classList.toggle("warn", !!refused || (st.kind === "one" && ["unreadable", "unfinished"].includes(st.installed.kind)));
   noteEl.textContent = refused || (note && per(S[note])) || text;
   // a change the next run makes: games added, or games there taken off
-  const pending = gamesChoice();
-  const change = pending === "add" ? S.options.games.pendingOn : pending === "remove" && gamesOnIpod() ? S.options.games.pendingOff : "";
+  const change = gamesPending();
   show("games-note", !!change);
   setText("games-note", change);
 
@@ -757,9 +757,98 @@ function optionsIpod() {
   return st && st.kind === "one" && !view.not_supported && !["unreadable", "other_model"].includes(st.installed.kind) ? st : null;
 }
 
-// What the iPod has: on when its extra games are there
+// The extra games the list shows, by their plugins' names, and the
+// firmware's own, named under it (the backend's rw_core::games)
+function extraGames() {
+  return (view && Array.isArray(view.extra_games) && view.extra_games) || [];
+}
+function builtInGames() {
+  return (view && Array.isArray(view.built_in_games) && view.built_in_games) || [];
+}
+
+// A game's name in the language, as the iPod's Extras › Games shows it
+function gameName(g) {
+  const names = S.options.games.names;
+  return (names && typeof names[g] === "string" && names[g]) || g;
+}
+
+// The order of the iPod's Extras › Games: strnatcasecmp on the names'
+// UTF-8 bytes (firmware/common/strnatcmp.c). Runs of digits go by value,
+// ASCII letters without case, and other bytes as they are, so Latin names
+// come before Cyrillic ones.
+function natCompare(x, y) {
+  const enc = new TextEncoder();
+  const a = enc.encode(x);
+  const b = enc.encode(y);
+  const at = (s, i) => (i < s.length ? s[i] : 0);
+  const digit = (c) => c >= 48 && c <= 57;
+  const lower = (c) => (c >= 65 && c <= 90 ? c + 32 : c);
+  // two runs of digits from i: by value (the longer run wins, else the
+  // first difference), or digit by digit when one starts with 0
+  const runs = (i, fractional) => {
+    let bias = 0;
+    for (;; i++) {
+      const ca = at(a, i);
+      const cb = at(b, i);
+      if (!digit(ca) && !digit(cb)) return bias;
+      if (!digit(ca)) return -1;
+      if (!digit(cb)) return 1;
+      if (ca !== cb) {
+        if (fractional) return ca < cb ? -1 : 1;
+        if (!bias) bias = ca < cb ? -1 : 1;
+      }
+    }
+  };
+  for (let i = 0; ; i++) {
+    let ca = at(a, i);
+    let cb = at(b, i);
+    if (digit(ca) && digit(cb)) {
+      const r = runs(i, ca === 48 || cb === 48);
+      if (r) return r;
+    }
+    if (!ca && !cb) return 0;
+    // a dot before any other character, as the firmware sorts
+    if (ca === 46) ca = 1;
+    if (cb === 46) cb = 1;
+    ca = lower(ca);
+    cb = lower(cb);
+    if (ca !== cb) return ca < cb ? -1 : 1;
+  }
+}
+
+// Names as a list in the language, "A, B and C": Intl.ListFormat, or
+// commas where the engine has none (Safari before 14.1: macOS 11.0 to
+// 11.2) or doesn't know the language. Each name is isolated
+// (U+2068…U+2069), so that it stays one piece in right-to-left text.
+function joinNames(names) {
+  const items = names.map((n) => `\u2068${n}\u2069`);
+  try {
+    if (typeof Intl.ListFormat === "function" && Intl.ListFormat.supportedLocalesOf([I18N.current]).length) {
+      return new Intl.ListFormat(I18N.current, { style: "long", type: "conjunction" }).format(items);
+    }
+  } catch {
+    // the commas below
+  }
+  return items.join(", ");
+}
+
+// The games the iPod keeps, of the list's: all of them, the ones its
+// choice names, or none (view.games: rw_core::games::GamesFound)
 function gamesOnIpod() {
-  return !!(view && view.games === "added");
+  const g = view && view.games;
+  const list = extraGames();
+  if (g && g.kind === "added") return new Set(list);
+  if (g && g.kind === "selected" && Array.isArray(g.games)) return new Set(g.games.filter((x) => list.includes(x)));
+  return new Set();
+}
+
+// The iPod's choice in the form a run is told it; null when nobody chose
+function ipodChoice() {
+  const g = view && view.games;
+  if (!g || g.kind === "not_chosen") return null;
+  if (g.kind === "added") return "add";
+  if (g.kind === "declined") return "remove";
+  return extraGames().filter((x) => (g.games || []).includes(x));
 }
 
 // The latest release has extra games for this iPod's model: false only when
@@ -772,28 +861,114 @@ function releaseHasGames() {
   return rel.assets.some((a) => a && a.name === name);
 }
 
-// The switch's place for the current iPod: the person's, or else the iPod's
-function gamesOn() {
+// The switch and the ticks for the current iPod: the person's, or else the
+// iPod's. Off, every game stays ticked for when it is turned on.
+function gamesNow() {
   const st = optionsIpod();
-  if (games && st && games.key === ipodKey(st)) return games.on;
-  return gamesOnIpod();
+  if (games && st && games.key === ipodKey(st)) return games;
+  const kind = view && view.games && view.games.kind;
+  return { on: kind === "added" || kind === "selected", ticked: kind === "selected" ? gamesOnIpod() : new Set(extraGames()) };
 }
 
-// What a run is told: "add" or "remove" only when the person changed the
-// switch from what the iPod has; otherwise the backend keeps the iPod's
+// A switch and ticks as a run is told them: "add" with every game of the
+// list ticked (a game new in the release comes on too), "remove" with the
+// switch off or none ticked, or else the ticked games
+function choiceOf(g) {
+  const list = extraGames();
+  const ticked = list.filter((x) => g.on && g.ticked.has(x));
+  return ticked.length === 0 ? "remove" : ticked.length === list.length ? "add" : ticked;
+}
+
+function sameChoice(a, b) {
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x) => b.includes(x));
+  return a === b;
+}
+
+// What a run is told: the person's choice when it differs from what the
+// iPod has (or the iPod has none); otherwise null, and the backend keeps
+// the iPod's
 function gamesChoice() {
   const st = optionsIpod();
   if (!games || !st || games.key !== ipodKey(st)) return null;
-  if (games.on === gamesOnIpod() && view.games !== "not_chosen") return null;
-  return games.on ? "add" : "remove";
+  const want = choiceOf(games);
+  return sameChoice(want, ipodChoice()) ? null : want;
+}
+
+// The main screen's line: what the next run adds and takes off
+function gamesPending() {
+  const want = gamesChoice();
+  if (want == null) return "";
+  const G = S.options.games;
+  const shown = shownGames();
+  const had = gamesOnIpod();
+  const will = new Set(want === "add" ? shown : want === "remove" ? [] : want);
+  const added = shown.filter((g) => will.has(g) && !had.has(g));
+  const dropped = shown.filter((g) => had.has(g) && !will.has(g));
+  if (want === "add" && had.size === 0) return G.pendingOn;
+  if (want === "remove" && dropped.length === shown.length) return G.pendingOff;
+  const line = [];
+  if (added.length) line.push(G.pendingAdd(added.length, joinNames(added.map(gameName))));
+  if (dropped.length) line.push(G.pendingDrop(dropped.length, joinNames(dropped.map(gameName))));
+  return line.join(" ");
+}
+
+// The list's games in the iPod's order of their names in the language
+function shownGames() {
+  return extraGames()
+    .slice()
+    .sort((x, y) => natCompare(gameName(x), gameName(y)));
 }
 
 function toggleGames() {
   const st = optionsIpod();
   if (!st) return;
-  games = { key: ipodKey(st), on: !gamesOn() };
+  const now = gamesNow();
+  // turned on, every game is ticked
+  games = { key: ipodKey(st), on: !now.on, ticked: new Set(extraGames()) };
   renderOptions();
   if (view) render(view);
+}
+
+function tickGame(g, on) {
+  const st = optionsIpod();
+  if (!st) return;
+  const ticked = new Set(gamesNow().ticked);
+  if (on) ticked.add(g);
+  else ticked.delete(g);
+  games = { key: ipodKey(st), on: true, ticked };
+  renderOptions();
+  if (view) render(view);
+}
+
+// The list's checkboxes in two columns read downwards: made again only
+// when its games or the language change (renderOptions runs at every
+// poll), their ticks and state set in place
+function renderGamesList(ticked, disabled) {
+  const list = $("games-list");
+  const shown = shownGames();
+  const built = `${I18N.current}|${shown.join(",")}`;
+  if (list.dataset.built !== built) {
+    list.dataset.built = built;
+    list.style.gridTemplateRows = `repeat(${Math.max(1, Math.ceil(shown.length / 2))}, auto)`;
+    list.replaceChildren(
+      ...shown.map((g) => {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.dataset.game = g;
+        box.addEventListener("change", () => tickGame(g, box.checked));
+        const name = document.createElement("span");
+        name.textContent = gameName(g);
+        label.append(box, name);
+        return label;
+      })
+    );
+  }
+  list.classList.toggle("disabled", disabled);
+  for (const box of list.querySelectorAll("input")) {
+    box.checked = ticked.has(box.dataset.game);
+    box.disabled = disabled;
+  }
 }
 
 function renderOptions() {
@@ -809,7 +984,16 @@ function renderOptions() {
   const sw = $("games-switch");
   const noGames = !!st && !releaseHasGames();
   sw.disabled = !st || bringing || noGames || !!run;
-  sw.setAttribute("aria-checked", st && gamesOn() ? "true" : "false");
+  const now = gamesNow();
+  const on = !!st && now.on;
+  sw.setAttribute("aria-checked", on ? "true" : "false");
+  // on: each game with its tick, and the firmware's own, always there
+  show("games-list", on);
+  show("games-always", on);
+  if (on) {
+    renderGamesList(now.ticked, sw.disabled);
+    setText("games-always", o.games.always(joinNames(builtInGames().map(gameName))));
+  }
   show("games-hint", !st || noGames);
   setText("games-hint", !st ? o.games.noIpod : noGames ? o.games.noGames : "");
 

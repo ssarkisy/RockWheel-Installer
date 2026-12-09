@@ -540,10 +540,28 @@ I18N.add("et", {
   "games": {
    "title": "Lisamängud",
    "text": "Kaheksa Rockboxi mängu jaotises Lisad › Mängud, iga uuendusega ajakohased.",
+   "always": "{games} on alati olemas.",
    "pendingOn": "Lisamängud lisatakse paigaldamisel või uuendamisel.",
    "pendingOff": "Lisamängud eemaldatakse paigaldamisel või uuendamisel.",
+   "pendingAdd": "{n, plural, one {{games} lisatakse paigaldamisel või uuendamisel.} other {{games} lisatakse paigaldamisel või uuendamisel.}}",
+   "pendingDrop": "{n, plural, one {{games} eemaldatakse paigaldamisel või uuendamisel.} other {{games} eemaldatakse paigaldamisel või uuendamisel.}}",
    "noIpod": "Valimiseks ühenda iPod.",
-   "noGames": "Uusimas väljalaskes pole selle iPodi jaoks lisamänge."
+   "noGames": "Uusimas väljalaskes pole selle iPodi jaoks lisamänge.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Mullid",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Telliskivid",
+    "solitaire": "Pasjanss",
+    "jewels": "Kalliskivid",
+    "minesweeper": "Miiniväli",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Esitusloendite kaustad",

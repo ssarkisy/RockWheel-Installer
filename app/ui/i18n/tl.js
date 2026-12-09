@@ -540,10 +540,28 @@ I18N.add("tl", {
   "games": {
    "title": "Mga dagdag na laro",
    "text": "Walong laro mula sa Rockbox sa Mga Dagdag › Laro, na naa-update sa bawat update.",
+   "always": "Laging nandiyan ang mga larong {games}.",
    "pendingOn": "Idaragdag ang mga dagdag na laro kapag nag-install o nag-update ka.",
    "pendingOff": "Tatanggalin ang mga dagdag na laro kapag nag-install o nag-update ka.",
+   "pendingAdd": "{n, plural, one {Idaragdag ang larong {games} kapag nag-install o nag-update ka.} other {Idaragdag ang mga larong {games} kapag nag-install o nag-update ka.}}",
+   "pendingDrop": "{n, plural, one {Tatanggalin ang larong {games} kapag nag-install o nag-update ka.} other {Tatanggalin ang mga larong {games} kapag nag-install o nag-update ka.}}",
    "noIpod": "Ikonekta ang iPod para pumili.",
-   "noGames": "Walang dagdag na laro para sa iPod na ito ang pinakabagong release."
+   "noGames": "Walang dagdag na laro para sa iPod na ito ang pinakabagong release.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Ladrilyo",
+    "solitaire": "Solitaryo",
+    "jewels": "Mga Hiyas",
+    "minesweeper": "Minesweeper",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Mga folder ng playlist",

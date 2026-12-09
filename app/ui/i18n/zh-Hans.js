@@ -540,10 +540,28 @@ I18N.add("zh-Hans", {
   "games": {
    "title": "额外游戏",
    "text": "来自 Rockbox 的八款游戏，位于“附加功能” › “游戏”，每次更新都会保持最新。",
+   "always": "{games}始终都在。",
    "pendingOn": "安装或更新时会添加额外游戏。",
    "pendingOff": "安装或更新时会移除额外游戏。",
+   "pendingAdd": "{n, plural, other {安装或更新时会添加{games}。}}",
+   "pendingDrop": "{n, plural, other {安装或更新时会移除{games}。}}",
    "noIpod": "请连接 iPod 以进行选择。",
-   "noGames": "最新版本没有适用于这台 iPod 的额外游戏。"
+   "noGames": "最新版本没有适用于这台 iPod 的额外游戏。",
+   "names": {
+    "2048": "2048",
+    "bubbles": "泡泡",
+    "clix": "Clix",
+    "reversi": "黑白棋",
+    "rockblox": "Rockblox",
+    "sokoban": "推箱子",
+    "spacerocks": "Space Rocks",
+    "sudoku": "数独",
+    "brickmania": "打砖块",
+    "solitaire": "纸牌",
+    "jewels": "宝石",
+    "minesweeper": "扫雷",
+    "blackjack": "二十一点"
+   }
   },
   "folders": {
    "title": "播放列表文件夹",

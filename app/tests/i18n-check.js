@@ -22,7 +22,7 @@ const bad = (m) => {
 const sample = {
   mb: 50, n: 3, size: "30.0 GB", free: "11.4 GB", target: "ipodnano2g", to: "1.4.1", from: "1.4.0", version: "1.4.1", latest: "1.4.1",
   error: "x", number: "0x60", name: "Rockbox bootloader v4.0", offset: "0x4800", length: "0x742b14", entry: "0x736000", done: 2, total: 365,
-  by: "Finder", folders: 6, playlists: 14, language: "English (UK)", system: "macOS", short_mb: 12, model: "photo", has: "1.0", needs: "1.2.1", pid: "401",
+  by: "Finder", games: "Bubbles and Space Rocks", folders: 6, playlists: 14, language: "English (UK)", system: "macOS", short_mb: 12, model: "photo", has: "1.0", needs: "1.2.1", pid: "401",
 };
 function walk(o, path, f) {
   if (typeof o === "function") return f(path, o);

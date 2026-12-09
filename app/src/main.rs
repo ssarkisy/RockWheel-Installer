@@ -26,8 +26,9 @@ mod updater;
 
 use rw_core::inspect::{Platform, Summary};
 use rw_core::release::{self, Latest};
+use rw_core::games::{self, read_games, GamesFound};
 use rw_core::install::GamesChoice;
-use rw_core::state::{decide, offer, read_games, read_installed, GamesFound, IpodDisk, IpodState, Offer};
+use rw_core::state::{decide, offer, read_installed, IpodDisk, IpodState, Offer};
 use rw_core::itunesdb::read_name;
 use rw_core::model::{model_of, said, usb_family, usb_says, Model, Said};
 use rw_core::sysinfo::{read_family, Family};
@@ -79,6 +80,11 @@ struct StateView {
     offer: Option<Offer>,
     /// The extra games on the one iPod's volume, for the Options column
     games: Option<GamesFound>,
+    /// The extra games the Options column lists, by their plugins' names
+    /// (rw_core::games::EXTRA); the window orders them as the iPod does
+    extra_games: Vec<&'static str>,
+    /// The firmware's own games, named under the list as always there
+    built_in_games: &'static [&'static str],
     /// The iPod's family from its SysInfoExtended, for the device card
     model: Option<Family>,
     /// The iPod RockWheel takes it for, from its volume (rw_core::model::
@@ -258,6 +264,8 @@ async fn ipod_state(
         state: seen.state,
         offer,
         games: seen.games,
+        extra_games: games::EXTRA.iter().map(|k| k.name).collect(),
+        built_in_games: games::BUILT_IN,
         model: seen.family,
         ipod_model: seen.model,
         firmware_zip: seen.model.unwrap_or(Model::Video).firmware_zip(),
@@ -563,9 +571,43 @@ struct EraseRequest {
     id: Option<String>,
 }
 
+/// The Options column's games, as the window sends them: the switch's word,
+/// or the games ticked in the list
+#[derive(Debug, serde::Deserialize)]
+#[serde(untagged)]
+enum GamesAsked {
+    Word(String),
+    List(Vec<String>),
+}
+
+/// A run's choice from the window's: all of the list's games ticked is all
+/// of them, a game new in the release included; none ticked is none; else
+/// only those. Only the list's own names are taken.
+fn games_asked(asked: GamesAsked) -> Result<GamesChoice, String> {
+    let list = match asked {
+        GamesAsked::Word(w) if w == "add" => return Ok(GamesChoice::Add),
+        GamesAsked::Word(w) if w == "remove" => return Ok(GamesChoice::Remove),
+        GamesAsked::Word(w) => return Err(format!("unknown games choice {w}")),
+        GamesAsked::List(list) => list,
+    };
+    let mut chosen = std::collections::BTreeSet::new();
+    for g in list {
+        if !games::EXTRA.iter().any(|k| k.name == g) {
+            return Err(format!("unknown game {g}"));
+        }
+        chosen.insert(g);
+    }
+    Ok(match chosen.len() {
+        0 => GamesChoice::Remove,
+        n if n == games::EXTRA.len() => GamesChoice::Add,
+        _ => GamesChoice::Only(chosen),
+    })
+}
+
 /// `check_only` is Continue after a failed read of the copy; `after_fda` is
 /// Try Again on the Full Disk Access screen. `games` is the Options column's
-/// switch, "add" or "remove", when the person changed it. `erase`: the
+/// choice, when the person changed it: "add" or "remove" from the switch,
+/// or the games ticked in its list (games_asked). `erase`: the
 /// conversion screen's, for a Mac-formatted iPod; refused unless the word
 /// typed is ERASE (rw_core::convert::confirmed), and a Mac's only.
 #[tauri::command]
@@ -576,7 +618,7 @@ fn start_install(
     bringing: State<'_, BringingFolders>,
     tag: Option<String>,
     folder: Option<String>,
-    games: Option<String>,
+    games: Option<GamesAsked>,
     check_only: bool,
     after_fda: bool,
     erase: Option<EraseRequest>,
@@ -594,12 +636,7 @@ fn start_install(
         (Some(t), None) => flow::Src::Release(t),
         (None, None) => return Err("nothing to install".into()),
     };
-    let games = match games.as_deref() {
-        None => None,
-        Some("add") => Some(GamesChoice::Add),
-        Some("remove") => Some(GamesChoice::Remove),
-        Some(other) => return Err(format!("unknown games choice {other}")),
-    };
+    let games = games.map(games_asked).transpose()?;
     let stop = take_slot(&running, &bringing)?;
     // the Covers card's reading, if one is under way, ends
     covers::stop_reading(&app);
@@ -1089,5 +1126,24 @@ mod tests {
             std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
         }
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// The window's games, as it sends them in JSON
+    #[test]
+    fn the_windows_games() {
+        let asked = |json: &str| games_asked(serde_json::from_str::<GamesAsked>(json).unwrap());
+        assert_eq!(asked(r#""add""#), Ok(GamesChoice::Add));
+        assert_eq!(asked(r#""remove""#), Ok(GamesChoice::Remove));
+        assert!(asked(r#""some""#).is_err());
+        let two: std::collections::BTreeSet<String> = ["2048".to_string(), "sudoku".to_string()].into();
+        assert_eq!(asked(r#"["sudoku", "2048", "sudoku"]"#), Ok(GamesChoice::Only(two)));
+        assert_eq!(asked("[]"), Ok(GamesChoice::Remove));
+        let all = serde_json::to_string(&games::EXTRA.iter().map(|k| k.name).collect::<Vec<_>>()).unwrap();
+        assert_eq!(asked(&all), Ok(GamesChoice::Add));
+        // only the list's names: not a built-in game's, nor a path
+        for bad in [r#"["solitaire"]"#, r#"["../x"]"#, r#"["Sudoku"]"#] {
+            assert!(asked(bad).is_err(), "{bad}");
+        }
+        assert!(serde_json::from_str::<Option<GamesAsked>>("null").unwrap().is_none());
     }
 }

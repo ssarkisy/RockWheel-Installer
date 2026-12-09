@@ -14,10 +14,11 @@ use super::{ask_aside, copy_and_eject, fail, fail_continue, files_for, installin
 use crate::dfu::record;
 use rw_core::archive::Archive;
 use rw_core::classic::{self, cli, describe, report, Action, Boot, Classified, Content, Layout, View};
+use rw_core::games::{GamesFound, InArchive};
 use rw_core::inspect::ClassicRun;
 use rw_core::install::GamesChoice;
 use rw_core::model::Model;
-use rw_core::state::{read_games, read_installed, GamesFound, Installed, IpodDisk};
+use rw_core::state::{read_installed, Installed, IpodDisk};
 use rw_core::volume::DirVolume;
 use serde::Serialize;
 use std::path::Path;
@@ -132,14 +133,19 @@ pub(crate) fn flow(
     cx.step("ipod", "now", None);
     let mut fw = Archive::open_firmware(&files.firmware, files.model).map_err(|e| fail("files", "archive", e.to_string()))?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| fail("files", "archive", e.to_string()))?;
+    // a game of the release's that the app doesn't know yet counts too
     let found = match (c.mount(), converting) {
-        (Some(m), false) => read_games(m),
+        (Some(m), false) => {
+            let release = games.as_ref().map(|g| InArchive::of(g).games).unwrap_or_default();
+            rw_core::games::found(&DirVolume::new(m), &release).unwrap_or(GamesFound::NotChosen)
+        }
         _ => GamesFound::NotChosen,
     };
+    let chosen = asked.is_some();
     let choice = found.choice(asked);
-    let games_missing = asked.is_some() && games.is_none();
+    let games_missing = chosen && games.is_none();
     if let (Some(m), false) = (c.mount(), converting) {
-        room_for(m, &fw, games.as_ref(), choice)?;
+        room_for(m, &fw, games.as_ref(), &choice)?;
     }
     let mut way = Way::new(hwnd, &cache);
     let first = v.dfu == Some(Dfu::Required);
@@ -204,7 +210,7 @@ pub(crate) fn flow(
 
     // 4.–6. The files, their check, the eject
     let copy = Copy { fw: &mut fw, games: games.as_mut(), choice, version: &version, tag: files.tag.clone(), aside_agreed, check_only, finish: !first };
-    let (outcome, games_action, ejected) = copy_and_eject(cx, &ipod, copy, stop)?;
+    let (outcome, games_plan, ejected) = copy_and_eject(cx, &ipod, copy, stop)?;
     Ok(Event::Done {
         version,
         model: Model::Classic,
@@ -213,7 +219,7 @@ pub(crate) fn flow(
         rewritten: outcome.rewritten.len(),
         first_install: matches!(v.action, Action::FirstInstall | Action::OtherModel | Action::ConvertAndInstall | Action::Reformat),
         converted: converting,
-        games: games_action,
+        games: games_plan,
         games_missing,
         dfu: v.dfu,
         bootloader_unseen: v.view == View::Window && !first,

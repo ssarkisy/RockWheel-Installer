@@ -277,6 +277,30 @@ ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
 .opt .s.covers-line.warn { color: var(--warn); }
 .opt .s.covers-line.ok { color: var(--ok); }
 .opt .s.covers-under { margin-top: 6px; }
+/* The extra games one by one: two columns read downwards (app.js sets the
+   rows), each checkbox drawn as the switches are, the same on WebKit,
+   WebView2 and WebKitGTK */
+.game-list {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column; gap: 6px 14px; margin-top: 9px;
+}
+.game-list label { display: flex; gap: 8px; align-items: center; min-width: 0; cursor: pointer; }
+.game-list span { overflow-wrap: anywhere; }
+.game-list input {
+  -webkit-appearance: none; appearance: none; flex: none; margin: 0;
+  width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--muted);
+  background: var(--card); display: grid; place-content: center; cursor: pointer;
+}
+.game-list input:checked { background: var(--accent); border-color: var(--accent); }
+.game-list input:checked::after {
+  content: ""; width: 7px; height: 3.5px; border: 2px solid #fff; border-top: 0; border-inline-end: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.game-list input:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+.game-list.disabled label, .game-list input:disabled { cursor: default; }
+.game-list input:disabled { opacity: .45; }
+.game-list.disabled span { color: var(--muted); }
+.opt .s.games-always { margin-top: 8px; font-size: 12px; }
 .sw {
   flex: none; width: 34px; height: 20px; border-radius: 10px; border: 0; padding: 0;
   background: var(--track); position: relative; margin-top: 1px; cursor: pointer;
@@ -314,6 +338,7 @@ ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
 body.windows .sw { width: 40px; background: transparent; border: 1px solid var(--muted); }
 body.windows .sw::after { top: 3px; inset-inline-start: 4px; width: 12px; height: 12px; background: var(--muted); box-shadow: none; }
 body.windows .sw[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+body.windows .game-list input { border-radius: 2px; }
 body.windows .sw[aria-checked="true"]::after { inset-inline-start: 23px; background: #fff; }
 
 /* The language picker, in the Options column */

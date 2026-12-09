@@ -540,10 +540,28 @@ I18N.add("hr", {
   "games": {
    "title": "Dodatne igre",
    "text": "Osam igara iz Rockboxa u Dodaci › Igre, ažuriranih sa svakim ažuriranjem.",
+   "always": "{games} uvijek su tu.",
    "pendingOn": "Dodatne igre dodaju se pri instalaciji ili ažuriranju.",
    "pendingOff": "Dodatne igre uklanjaju se pri instalaciji ili ažuriranju.",
+   "pendingAdd": "{n, plural, one {Igra {games} dodaje se pri instalaciji ili ažuriranju.} few {{games} dodaju se pri instalaciji ili ažuriranju.} other {{games} dodaju se pri instalaciji ili ažuriranju.}}",
+   "pendingDrop": "{n, plural, one {Igra {games} uklanja se pri instalaciji ili ažuriranju.} few {{games} uklanjaju se pri instalaciji ili ažuriranju.} other {{games} uklanjaju se pri instalaciji ili ažuriranju.}}",
    "noIpod": "Spojite iPod za odabir.",
-   "noGames": "Najnovije izdanje nema dodatne igre za ovaj iPod."
+   "noGames": "Najnovije izdanje nema dodatne igre za ovaj iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Mjehurići",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Cigle",
+    "solitaire": "Pasijans",
+    "jewels": "Dragulji",
+    "minesweeper": "Minolovac",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Mape playlista",

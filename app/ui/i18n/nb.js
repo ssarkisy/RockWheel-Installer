@@ -540,10 +540,28 @@ I18N.add("nb", {
   "games": {
    "title": "Ekstraspill",
    "text": "Åtte spill fra Rockbox i Ekstra › Spill, holdt oppdatert med hver oppdatering.",
+   "always": "{games} er alltid med.",
    "pendingOn": "Ekstraspillene legges til når du installerer eller oppdaterer.",
    "pendingOff": "Ekstraspillene fjernes når du installerer eller oppdaterer.",
+   "pendingAdd": "{n, plural, one {{games} legges til når du installerer eller oppdaterer.} other {{games} legges til når du installerer eller oppdaterer.}}",
+   "pendingDrop": "{n, plural, one {{games} fjernes når du installerer eller oppdaterer.} other {{games} fjernes når du installerer eller oppdaterer.}}",
    "noIpod": "Koble til iPod-en for å velge.",
-   "noGames": "Den nyeste versjonen har ingen ekstraspill for denne iPod-en."
+   "noGames": "Den nyeste versjonen har ingen ekstraspill for denne iPod-en.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Brick",
+    "solitaire": "Kabal",
+    "jewels": "Juveler",
+    "minesweeper": "Minesveiper",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Spillelistemapper",

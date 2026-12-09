@@ -540,10 +540,28 @@ I18N.add("lt", {
   "games": {
    "title": "Papildomi žaidimai",
    "text": "Aštuoni Rockbox žaidimai skiltyje Papildomai › Žaidimai, atnaujinami su kiekvienu atnaujinimu.",
+   "always": "Žaidimai {games} yra visada.",
    "pendingOn": "Papildomi žaidimai bus pridėti diegiant arba atnaujinant.",
    "pendingOff": "Papildomi žaidimai bus pašalinti diegiant arba atnaujinant.",
+   "pendingAdd": "{n, plural, one {Žaidimas {games} bus pridėtas diegiant arba atnaujinant.} few {Žaidimai {games} bus pridėti diegiant arba atnaujinant.} many {Žaidimai {games} bus pridėti diegiant arba atnaujinant.} other {Žaidimai {games} bus pridėti diegiant arba atnaujinant.}}",
+   "pendingDrop": "{n, plural, one {Žaidimas {games} bus pašalintas diegiant arba atnaujinant.} few {Žaidimai {games} bus pašalinti diegiant arba atnaujinant.} many {Žaidimai {games} bus pašalinti diegiant arba atnaujinant.} other {Žaidimai {games} bus pašalinti diegiant arba atnaujinant.}}",
    "noIpod": "Norėdami pasirinkti, prijunkite iPod.",
-   "noGames": "Naujausioje versijoje nėra papildomų žaidimų šiam iPod."
+   "noGames": "Naujausioje versijoje nėra papildomų žaidimų šiam iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Burbulai",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Plytos",
+    "solitaire": "Pasjansas",
+    "jewels": "Brangakmeniai",
+    "minesweeper": "Minų ieškotojas",
+    "blackjack": "Blekdžekas"
+   }
   },
   "folders": {
    "title": "Grojaraščių aplankai",

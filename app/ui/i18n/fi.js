@@ -540,10 +540,28 @@ I18N.add("fi", {
   "games": {
    "title": "Lisäpelit",
    "text": "Kahdeksan Rockboxin peliä kohdassa Lisätoiminnot › Pelit, ajan tasalla jokaisen päivityksen myötä.",
+   "always": "{games} ovat aina mukana.",
    "pendingOn": "Lisäpelit lisätään, kun asennat tai päivität.",
    "pendingOff": "Lisäpelit poistetaan, kun asennat tai päivität.",
+   "pendingAdd": "{n, plural, one {{games} lisätään, kun asennat tai päivität.} other {{games} lisätään, kun asennat tai päivität.}}",
+   "pendingDrop": "{n, plural, one {{games} poistetaan, kun asennat tai päivität.} other {{games} poistetaan, kun asennat tai päivität.}}",
    "noIpod": "Liitä iPod valitaksesi.",
-   "noGames": "Uusimmassa versiossa ei ole lisäpelejä tälle iPodille."
+   "noGames": "Uusimmassa versiossa ei ole lisäpelejä tälle iPodille.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Kuplat",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Tiili",
+    "solitaire": "Pasianssi",
+    "jewels": "Jalokivet",
+    "minesweeper": "Miinaharava",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Soittolistakansiot",

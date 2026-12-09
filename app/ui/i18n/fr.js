@@ -540,10 +540,28 @@ I18N.add("fr", {
   "games": {
    "title": "Jeux supplémentaires",
    "text": "Huit jeux de Rockbox dans Extras › Jeux, à jour à chaque mise à jour.",
+   "always": "{games} sont toujours là.",
    "pendingOn": "Les jeux supplémentaires sont ajoutés lors de l’installation ou de la mise à jour.",
    "pendingOff": "Les jeux supplémentaires sont retirés lors de l’installation ou de la mise à jour.",
+   "pendingAdd": "{n, plural, one {Le jeu {games} est ajouté lors de l’installation ou de la mise à jour.} many {Les jeux {games} sont ajoutés lors de l’installation ou de la mise à jour.} other {Les jeux {games} sont ajoutés lors de l’installation ou de la mise à jour.}}",
+   "pendingDrop": "{n, plural, one {Le jeu {games} est retiré lors de l’installation ou de la mise à jour.} many {Les jeux {games} sont retirés lors de l’installation ou de la mise à jour.} other {Les jeux {games} sont retirés lors de l’installation ou de la mise à jour.}}",
    "noIpod": "Connectez l’iPod pour choisir.",
-   "noGames": "La dernière version n’a pas de jeux supplémentaires pour cet iPod."
+   "noGames": "La dernière version n’a pas de jeux supplémentaires pour cet iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Casse-briques",
+    "solitaire": "Solitaire",
+    "jewels": "Joyaux",
+    "minesweeper": "Démineur",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Dossiers de listes de lecture",

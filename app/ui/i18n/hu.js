@@ -540,10 +540,28 @@ I18N.add("hu", {
   "games": {
    "title": "Extra játékok",
    "text": "Nyolc játék a Rockboxból az Extrák › Játékok menüben, minden frissítéssel naprakészen.",
+   "always": "{games} mindig elérhetők.",
    "pendingOn": "Az extra játékok telepítéskor vagy frissítéskor kerülnek fel.",
    "pendingOff": "Az extra játékok telepítéskor vagy frissítéskor kerülnek le.",
+   "pendingAdd": "{n, plural, one {{games} telepítéskor vagy frissítéskor kerül fel.} other {{games} telepítéskor vagy frissítéskor kerülnek fel.}}",
+   "pendingDrop": "{n, plural, one {{games} telepítéskor vagy frissítéskor kerül le.} other {{games} telepítéskor vagy frissítéskor kerülnek le.}}",
    "noIpod": "A választáshoz csatlakoztassa az iPodot.",
-   "noGames": "A legújabb kiadásban nincsenek extra játékok ehhez az iPodhoz."
+   "noGames": "A legújabb kiadásban nincsenek extra játékok ehhez az iPodhoz.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Buborékok",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Szúdoku",
+    "brickmania": "Téglák",
+    "solitaire": "Pasziánsz",
+    "jewels": "Ékkövek",
+    "minesweeper": "Aknakereső",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Lejátszásilista-mappák",

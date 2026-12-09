@@ -540,10 +540,28 @@ I18N.add("lv", {
   "games": {
    "title": "Papildu spēles",
    "text": "Astoņas Rockbox spēles sadaļā Papildiespējas › Spēles, atjauninātas ar katru atjauninājumu.",
+   "always": "Spēles {games} vienmēr ir pieejamas.",
    "pendingOn": "Papildu spēles tiek pievienotas, kad instalējat vai atjauninājat.",
    "pendingOff": "Papildu spēles tiek noņemtas, kad instalējat vai atjauninājat.",
+   "pendingAdd": "{n, plural, zero {Spēles {games} tiek pievienotas, kad instalējat vai atjauninājat.} one {Spēle {games} tiek pievienota, kad instalējat vai atjauninājat.} other {Spēles {games} tiek pievienotas, kad instalējat vai atjauninājat.}}",
+   "pendingDrop": "{n, plural, zero {Spēles {games} tiek noņemtas, kad instalējat vai atjauninājat.} one {Spēle {games} tiek noņemta, kad instalējat vai atjauninājat.} other {Spēles {games} tiek noņemtas, kad instalējat vai atjauninājat.}}",
    "noIpod": "Lai izvēlētos, pievienojiet iPod.",
-   "noGames": "Jaunākajā versijā nav papildu spēļu šim iPod."
+   "noGames": "Jaunākajā versijā nav papildu spēļu šim iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Burbuļi",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Ķieģeļi",
+    "solitaire": "Pasjanss",
+    "jewels": "Dārgakmeņi",
+    "minesweeper": "Mīnu meklētājs",
+    "blackjack": "Blekdžeks"
+   }
   },
   "folders": {
    "title": "Atskaņošanas sarakstu mapes",

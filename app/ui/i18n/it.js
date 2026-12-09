@@ -540,10 +540,28 @@ I18N.add("it", {
   "games": {
    "title": "Giochi extra",
    "text": "Otto giochi di Rockbox in Extra › Giochi, aggiornati a ogni aggiornamento.",
+   "always": "{games} ci sono sempre.",
    "pendingOn": "I giochi extra vengono aggiunti quando installi o aggiorni.",
    "pendingOff": "I giochi extra vengono rimossi quando installi o aggiorni.",
+   "pendingAdd": "{n, plural, one {Il gioco {games} viene aggiunto quando installi o aggiorni.} many {I giochi {games} vengono aggiunti quando installi o aggiorni.} other {I giochi {games} vengono aggiunti quando installi o aggiorni.}}",
+   "pendingDrop": "{n, plural, one {Il gioco {games} viene rimosso quando installi o aggiorni.} many {I giochi {games} vengono rimossi quando installi o aggiorni.} other {I giochi {games} vengono rimossi quando installi o aggiorni.}}",
    "noIpod": "Collega l’iPod per scegliere.",
-   "noGames": "La versione più recente non ha giochi extra per questo iPod."
+   "noGames": "La versione più recente non ha giochi extra per questo iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Mattoni",
+    "solitaire": "Solitario",
+    "jewels": "Gioielli",
+    "minesweeper": "Campo minato",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Cartelle di playlist",

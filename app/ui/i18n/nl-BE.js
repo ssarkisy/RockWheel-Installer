@@ -540,10 +540,28 @@ I18N.add("nl-BE", {
   "games": {
    "title": "Extra spellen",
    "text": "Acht spellen van Rockbox in Extra's › Spellekes, bijgewerkt bij elke update.",
+   "always": "{games} zijn er altijd.",
    "pendingOn": "De extra spellen worden toegevoegd als u installeert of bijwerkt.",
    "pendingOff": "De extra spellen worden verwijderd als u installeert of bijwerkt.",
+   "pendingAdd": "{n, plural, one {{games} wordt toegevoegd als u installeert of bijwerkt.} other {{games} worden toegevoegd als u installeert of bijwerkt.}}",
+   "pendingDrop": "{n, plural, one {{games} wordt verwijderd als u installeert of bijwerkt.} other {{games} worden verwijderd als u installeert of bijwerkt.}}",
    "noIpod": "Sluit de iPod aan om te kiezen.",
-   "noGames": "De nieuwste versie heeft geen extra spellen voor deze iPod."
+   "noGames": "De nieuwste versie heeft geen extra spellen voor deze iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Brick",
+    "solitaire": "Patience",
+    "jewels": "Juwelen",
+    "minesweeper": "Mijnenveger",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Afspeellijstmappen",

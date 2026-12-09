@@ -540,10 +540,28 @@ I18N.add("eo", {
   "games": {
    "title": "Kromaj ludoj",
    "text": "Ok ludoj de Rockbox en Aldonaĵoj › Ludoj, ĝisdatigataj kun ĉiu ĝisdatigo.",
+   "always": "{games} ĉiam estas tie.",
    "pendingOn": "La kromaj ludoj aldoniĝas, kiam vi instalas aŭ ĝisdatigas.",
    "pendingOff": "La kromaj ludoj foriĝas, kiam vi instalas aŭ ĝisdatigas.",
+   "pendingAdd": "{n, plural, one {{games} aldoniĝas, kiam vi instalas aŭ ĝisdatigas.} other {{games} aldoniĝas, kiam vi instalas aŭ ĝisdatigas.}}",
+   "pendingDrop": "{n, plural, one {{games} foriĝas, kiam vi instalas aŭ ĝisdatigas.} other {{games} foriĝas, kiam vi instalas aŭ ĝisdatigas.}}",
    "noIpod": "Konektu la iPod-on por elekti.",
-   "noGames": "La plej nova eldono ne havas kromajn ludojn por ĉi tiu iPod."
+   "noGames": "La plej nova eldono ne havas kromajn ludojn por ĉi tiu iPod.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bubbles",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoko",
+    "brickmania": "Brikoj",
+    "solitaire": "Pacienco",
+    "jewels": "Juveloj",
+    "minesweeper": "Minserĉilo",
+    "blackjack": "Dudek unu"
+   }
   },
   "folders": {
    "title": "Dosierujoj de ludlistoj",

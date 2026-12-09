@@ -2,7 +2,8 @@
 //! on folders and image files.
 //!
 //!   rw-core-cli state              the connected iPod, found as the app finds it
-//!   rw-core-cli volume <folder>    a folder taken for a mounted FAT32 iPod
+//!   rw-core-cli volume <folder>    a folder taken for a mounted FAT32 iPod, and
+//!                                  its extra games as Options reads them
 //!   rw-core-cli latest [<cache>]   the latest release (cached for an hour)
 //!   rw-core-cli parse-list <file>  a saved `ipodpatcher --list` output
 //!   rw-core-cli read-image <file> [<sector size>]
@@ -12,11 +13,12 @@
 //!                                  a release's files by exact tag, checked and
 //!                                  kept: the Video's, or with --photo the iPod
 //!                                  photo's
-//!   rw-core-cli plan    --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove]
+//!   rw-core-cli plan    --volume <folder> (--tag <tag> | --from <folder or zip>) [--games <games>]
 //!                                  (the model is the folder's, as the app reads
 //!                                  it: its rockbox-info.txt or SysInfo; else the
-//!                                  Video)
-//!   rw-core-cli install --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove] [--move-aside]
+//!                                  Video); <games>: keep, add, remove, or the
+//!                                  games to have by name, as sudoku,2048
+//!   rw-core-cli install --volume <folder> (--tag <tag> | --from <folder or zip>) [--games <games>] [--move-aside]
 //!   rw-core-cli check   --volume <folder> (--tag <tag> | --from <folder or zip>)
 //!                                  plan shows the plan and the room check;
 //!                                  install copies, checks and finishes;
@@ -66,7 +68,7 @@ fn usage() -> ExitCode {
     eprintln!(
         "usage: rw-core-cli state | volume <folder> | latest [<cache file>] | \
          parse-list <file> | read-image <file> [<sector size>] | fetch <tag> [--cache <dir>] | \
-         (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove] [--move-aside] | \
+         (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove|<name>,...] [--move-aside] | \
          mark <folder> | folders <answer file> [--hex] [--volume <folder>] | \
          covers --volume <folder> [--dry-run] [--free <bytes>] | covers-state --volume <folder> | \
          covers-tags <file>..."
@@ -81,6 +83,8 @@ fn main() -> ExitCode {
         ["state"] => discover::current_state().map(|s| show_state(&s)),
         ["volume", folder] => {
             show_state(&fake_volume(Path::new(folder)));
+            // the extra games as the Options column reads them
+            print_json(&serde_json::json!({ "games": rw_core::games::read_games(Path::new(folder)) }));
             Ok(())
         }
         ["latest"] => show_latest(&default_cache().join("latest-release.json")),
@@ -312,7 +316,14 @@ impl Opts {
                         "keep" => GamesChoice::Keep,
                         "add" => GamesChoice::Add,
                         "remove" => GamesChoice::Remove,
-                        _ => return None,
+                        // by name: the release's games a run keeps
+                        list => {
+                            let names: std::collections::BTreeSet<String> = list.split(',').map(|n| n.trim().to_string()).collect();
+                            if !names.iter().all(|n| rw_core::games::is_name(n)) {
+                                return None;
+                            }
+                            GamesChoice::Only(names)
+                        }
                     }
                 }
                 _ => return None,
@@ -373,7 +384,7 @@ fn run(cmd: &str, o: &Opts) -> Result<(), String> {
     let mut fw = Archive::open_firmware(&files.firmware, model).map_err(|e| e.to_string())?;
     let mut games = files.games.as_deref().map(Archive::open).transpose().map_err(|e| e.to_string())?;
     let mut vol = DirVolume::new(&o.volume);
-    let plan = install::plan(&vol, &fw, games.as_ref(), o.games).map_err(|e| e.to_string())?;
+    let plan = install::plan(&vol, &fw, games.as_ref(), &o.games).map_err(|e| e.to_string())?;
     let room = install::space(&vol, &plan, &fw, games.as_ref()).map_err(|e| e.to_string())?;
     print_json(&serde_json::json!({ "plan": plan, "space": room }));
     if plan.rockwheel == Some(Sign::State) {

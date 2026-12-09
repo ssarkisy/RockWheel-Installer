@@ -163,71 +163,6 @@ pub enum IpodState {
     One { ipod: IpodDisk, installed: Installed },
 }
 
-/// The extra games' plugins, as rockbox-games.zip has had them since 1.3.
-/// The app reads these before any release's files are there; a run decides
-/// from the archive itself.
-pub const EXTRA_GAMES: &[&str] = &[
-    ".rockbox/rocks/games/2048.rock",
-    ".rockbox/rocks/games/bubbles.rock",
-    ".rockbox/rocks/games/clix.rock",
-    ".rockbox/rocks/games/reversi.rock",
-    ".rockbox/rocks/games/rockblox.rock",
-    ".rockbox/rocks/games/sokoban.rock",
-    ".rockbox/rocks/games/spacerocks.rock",
-    ".rockbox/rocks/games/sudoku.rock",
-];
-
-/// What the iPod says about the extra games, by the scripts' rules
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum GamesFound {
-    /// Any of them is there: they were added, and an update keeps them
-    Added,
-    /// None, and `.rockbox/no-extra-games` notes that they were declined
-    Declined,
-    /// Neither: nobody chose yet (a first install, or a release before 1.3)
-    NotChosen,
-}
-
-impl GamesFound {
-    /// The choice that keeps what the iPod has; nothing when nobody chose
-    pub fn kept(self) -> Option<crate::install::GamesChoice> {
-        match self {
-            GamesFound::Added => Some(crate::install::GamesChoice::Add),
-            GamesFound::Declined => Some(crate::install::GamesChoice::Remove),
-            GamesFound::NotChosen => None,
-        }
-    }
-
-    /// A run's choice: the person's, from the Options column, or else what the
-    /// iPod has, so that an update keeps it; with neither, `Keep`, which adds
-    /// nothing and notes nothing
-    pub fn choice(self, asked: Option<crate::install::GamesChoice>) -> crate::install::GamesChoice {
-        asked.or(self.kept()).unwrap_or(crate::install::GamesChoice::Keep)
-    }
-}
-
-/// The games on a volume folder, read as the user; a volume that can't be
-/// read says nothing about them (its state says it can't be read)
-pub fn read_games(root: &Path) -> GamesFound {
-    games_on(&DirVolume::new(root)).unwrap_or(GamesFound::NotChosen)
-}
-
-/// The games on a volume. A `.rockbox` that will go aside (plain Rockbox) has
-/// none of RockWheel's, as `install::plan` counts them.
-pub fn games_on(vol: &dyn Volume) -> std::io::Result<GamesFound> {
-    let file = |p: &str| -> std::io::Result<bool> { Ok(matches!(vol.stat(p)?, Some(m) if !m.is_dir)) };
-    if rockwheel_sign(vol)?.is_none() && !file(crate::install::MARK)? {
-        return Ok(GamesFound::NotChosen);
-    }
-    for g in EXTRA_GAMES {
-        if file(g)? {
-            return Ok(GamesFound::Added);
-        }
-    }
-    Ok(if file(crate::install::GAMES_DECLINED)? { GamesFound::Declined } else { GamesFound::NotChosen })
-}
-
 /// What the volume folder says, read as the user
 pub fn read_installed(root: &Path) -> Installed {
     // Missing is a stock iPod; refused is not
@@ -560,6 +495,7 @@ mod tests {
     /// marker, RockWheel's own state only, plain Rockbox, and no `.rockbox`
     #[test]
     fn signs_of_rockwheel() {
+        use crate::games::GamesFound;
         let root = std::env::temp_dir().join(format!("rw-core-signs-{}", std::process::id()));
         let case = |name: &str, files: &[(&str, &[u8])]| {
             let d = root.join(name);
@@ -569,7 +505,7 @@ mod tests {
                 fs::create_dir_all(p.parent().unwrap()).unwrap();
                 fs::write(p, data).unwrap();
             }
-            (rockwheel_sign(&DirVolume::new(&d)).unwrap(), read_installed(&d), games_on(&DirVolume::new(&d)).unwrap())
+            (rockwheel_sign(&DirVolume::new(&d)).unwrap(), read_installed(&d), crate::games::found(&DirVolume::new(&d), &[]).unwrap())
         };
         let _ = fs::remove_dir_all(&root);
         let v30 = || Some(VersionKind::Release { version: "3.0.0".into() });
@@ -631,48 +567,6 @@ mod tests {
         assert_eq!(installed, Installed::StockOnly);
         assert_eq!(games, GamesFound::NotChosen);
         fs::remove_dir_all(&root).unwrap();
-    }
-
-    #[test]
-    fn games_found() {
-        let root = std::env::temp_dir().join(format!("rw-core-games-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&root);
-        fs::create_dir_all(&root).unwrap();
-        // stock: nobody chose
-        assert_eq!(read_games(&root), GamesFound::NotChosen);
-        fs::create_dir_all(root.join(".rockbox/wps/iClassic-Square")).unwrap();
-        fs::write(root.join(ROCKWHEEL_MARKER), b"BM").unwrap();
-        assert_eq!(read_games(&root), GamesFound::NotChosen);
-        fs::write(root.join(crate::install::GAMES_DECLINED), b"").unwrap();
-        assert_eq!(read_games(&root), GamesFound::Declined);
-        // games there win over the note, as the scripts' `have` does
-        fs::create_dir_all(root.join(".rockbox/rocks/games")).unwrap();
-        fs::write(root.join(".rockbox/rocks/games/sudoku.rock"), b"x").unwrap();
-        assert_eq!(read_games(&root), GamesFound::Added);
-        fs::remove_file(root.join(crate::install::GAMES_DECLINED)).unwrap();
-        assert_eq!(read_games(&root), GamesFound::Added);
-        // a stock game of RockWheel's own isn't an extra one
-        fs::remove_file(root.join(".rockbox/rocks/games/sudoku.rock")).unwrap();
-        fs::write(root.join(".rockbox/rocks/games/solitaire.rock"), b"x").unwrap();
-        assert_eq!(read_games(&root), GamesFound::NotChosen);
-        // plain Rockbox's games go aside with its folder
-        fs::write(root.join(".rockbox/rocks/games/sudoku.rock"), b"x").unwrap();
-        fs::remove_file(root.join(ROCKWHEEL_MARKER)).unwrap();
-        assert_eq!(read_games(&root), GamesFound::NotChosen);
-        fs::remove_dir_all(&root).unwrap();
-    }
-
-    #[test]
-    fn games_choice() {
-        use crate::install::GamesChoice::{Add, Keep, Remove};
-        // the iPod's own, when the person didn't choose
-        assert_eq!(GamesFound::Added.choice(None), Add);
-        assert_eq!(GamesFound::Declined.choice(None), Remove);
-        assert_eq!(GamesFound::NotChosen.choice(None), Keep);
-        // the person's, from the switch, over the iPod's
-        assert_eq!(GamesFound::Added.choice(Some(Remove)), Remove);
-        assert_eq!(GamesFound::Declined.choice(Some(Add)), Add);
-        assert_eq!(GamesFound::NotChosen.choice(Some(Remove)), Remove);
     }
 
     #[cfg(unix)]

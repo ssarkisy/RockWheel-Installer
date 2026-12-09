@@ -540,10 +540,28 @@ I18N.add("pl", {
   "games": {
    "title": "Dodatkowe gry",
    "text": "Osiem gier z Rockboksa w Dodatki › Gry, aktualizowanych z każdą aktualizacją.",
+   "always": "{games} są zawsze dostępne.",
    "pendingOn": "Dodatkowe gry zostaną dodane przy instalacji lub aktualizacji.",
    "pendingOff": "Dodatkowe gry zostaną usunięte przy instalacji lub aktualizacji.",
+   "pendingAdd": "{n, plural, one {Gra {games} zostanie dodana przy instalacji lub aktualizacji.} few {Gry {games} zostaną dodane przy instalacji lub aktualizacji.} many {Gry {games} zostaną dodane przy instalacji lub aktualizacji.} other {Gry {games} zostaną dodane przy instalacji lub aktualizacji.}}",
+   "pendingDrop": "{n, plural, one {Gra {games} zostanie usunięta przy instalacji lub aktualizacji.} few {Gry {games} zostaną usunięte przy instalacji lub aktualizacji.} many {Gry {games} zostaną usunięte przy instalacji lub aktualizacji.} other {Gry {games} zostaną usunięte przy instalacji lub aktualizacji.}}",
    "noIpod": "Podłącz iPoda, aby wybrać.",
-   "noGames": "Najnowsza wersja nie ma dodatkowych gier dla tego iPoda."
+   "noGames": "Najnowsza wersja nie ma dodatkowych gier dla tego iPoda.",
+   "names": {
+    "2048": "2048",
+    "bubbles": "Bąbelki",
+    "clix": "Clix",
+    "reversi": "Reversi",
+    "rockblox": "Rockblox",
+    "sokoban": "Sokoban",
+    "spacerocks": "Space Rocks",
+    "sudoku": "Sudoku",
+    "brickmania": "Cegły",
+    "solitaire": "Pasjans",
+    "jewels": "Klejnoty",
+    "minesweeper": "Saper",
+    "blackjack": "Blackjack"
+   }
   },
   "folders": {
    "title": "Foldery playlist",
