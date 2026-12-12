@@ -6,9 +6,9 @@ the cache, the checksums, the bootloader table, the install, the check and the
 eject.
 
     python3 -I scripts/make-test-release.py <rockbox.zip> <out folder>
-        [--also <rockbox.zip>] [--tag v1.4.2] [--base http://127.0.0.1:8765]
-        [--bootloader <file>] [--also-bootloader <file>]
-        [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]
+        [--also <rockbox.zip>]… [--tag v1.4.2] [--base http://127.0.0.1:8765]
+        [--bootloader <file>] [--also-bootloader <file>]…
+        [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]…
 
 then serve it, and start the test build:
 
@@ -19,18 +19,26 @@ then serve it, and start the test build:
 SHA256SUMS and, with games, the games with SHA256SUMS-games, under the names
 a release has for each iPod:
 
-    iPod Video (Target: ipodvideo)   rockbox.zip            bootloader-ipodvideo.ipod  rockbox-games.zip
-    iPod photo (Target: ipodcolor)   rockbox-ipodcolor.zip  bootloader-ipodcolor.ipod  rockbox-games-ipodcolor.zip
+    iPod Video (Target: ipodvideo)    rockbox.zip            bootloader-ipodvideo.ipod  rockbox-games.zip
+    iPod photo (Target: ipodcolor)    rockbox-ipodcolor.zip  bootloader-ipodcolor.ipod  rockbox-games-ipodcolor.zip
+    iPod classic (Target: ipod6g)     rockbox-ipod6g.zip     bootloader-ipod6g-install.dfu,
+                                                             bootloader-ipod6g-uninstall.dfu
+                                                                                        rockbox-games-ipod6g.zip
 
 - Each firmware zip's .rockbox/rockbox-info.txt "Target:" line says which iPod
-  it is for. The first zip is one model's; --also gives the other's, for a
-  release with both. Its own Version line is what the app and the iPod show
-  afterwards, whatever the tag.
-- A model's bootloader defaults to vendor/bootloader/<its name>
-  (--bootloader for the first zip's model, --also-bootloader for the
-  other's), and must be one core/src/bootloaders.rs's table writes on that
-  model, as the app requires. An update never writes it; a first install
-  would. --games and --also-games go with the first zip's and --also's model.
+  it is for. The first zip is one model's; each --also gives another's, for a
+  release with two or three. Its own Version line is what the app and the
+  iPod show afterwards, whatever the tag.
+- A Video's or photo's bootloader defaults to vendor/bootloader/<its name>
+  (--bootloader for the first zip's model, the --also-bootloader in the same
+  place among them for each --also's), and must be one
+  core/src/bootloaders.rs's table writes on that model, as the app requires.
+  An update never writes it; a first install would. --games and --also-games
+  go with the first zip's and each --also's model in the same way.
+- The classic's has no default: its bootloader is the install image, which
+  the table must pin as one a test build sends (CLASSIC's install_dfu_sha256,
+  the test-release-source build's Writes), and the uninstall image is taken
+  from beside it under its release name and checked the same way.
 - The tag must look like a release (vN.N.N), or the app offers nothing. A test
   build also offers it to a development build (an ipod-native one).
 - --base is only written into the answer's download addresses, which the app
@@ -56,7 +64,9 @@ REPO = os.path.dirname(HERE)
 MODELS = {
     "ipodvideo": ("rockbox.zip", "bootloader-ipodvideo.ipod", "rockbox-games.zip", "Video"),
     "ipodcolor": ("rockbox-ipodcolor.zip", "bootloader-ipodcolor.ipod", "rockbox-games-ipodcolor.zip", "Photo"),
+    "ipod6g": ("rockbox-ipod6g.zip", "bootloader-ipod6g-install.dfu", "rockbox-games-ipod6g.zip", "Classic"),
 }
+CLASSIC_UNINSTALL = "bootloader-ipod6g-uninstall.dfu"
 
 
 def sha256(path):
@@ -73,12 +83,43 @@ def known_bootloaders(model):
     table = text.split("pub const KNOWN", 1)[1].split("];", 1)[0]
     found = set()
     for entry in table.split("Known {")[1:]:
-        m = re.search(r"model:\s*Model::(\w+)", entry)
+        m = re.search(r"model:\s*PatcherModel::(\w+)", entry)
         f = re.search(r'file_sha256:\s*"([0-9a-f]{64})"', entry)
         r = re.search(r"role:\s*Role::(\w+)", entry)
         if m and f and r and m.group(1) == model and r.group(1) == "Writes":
             found.add(f.group(1))
     return found
+
+
+def classic_images():
+    """The CLASSIC table's (install, uninstall) image SHA-256s a test build
+    sends: role Writes, with the test-release-source feature on"""
+    text = open(os.path.join(REPO, "core", "src", "bootloaders.rs"), encoding="utf-8").read()
+    uninstall = re.search(r'const CLASSIC_UNINSTALL: &str = "([0-9a-f]{64})"', text).group(1)
+    table = text.split("pub const CLASSIC:", 1)[1].split("];", 1)[0]
+    found = set()
+    for entry in table.split("KnownNor {")[1:]:
+        i = re.search(r'install_dfu_sha256:\s*Some\("([0-9a-f]{64})"\)', entry)
+        u = re.search(r"uninstall_dfu_sha256:\s*Some\((?:CLASSIC_UNINSTALL|\"([0-9a-f]{64})\")\)", entry)
+        r = re.search(r"role:\s*(.*?),\n", entry)
+        if not (i and u and r):
+            continue
+        role = r.group(1)
+        test = re.fullmatch(r'if cfg!\(feature = "test-release-source"\) \{ Role::(\w+) \} else \{ Role::\w+ \}', role)
+        if (test.group(1) if test else role.removeprefix("Role::")) == "Writes":
+            found.add((i.group(1), u.group(1) or uninstall))
+    return found
+
+
+def classic_bootloaders(install):
+    """[(source, name)] of the classic's two images, or exit"""
+    uninstall = os.path.join(os.path.dirname(install), CLASSIC_UNINSTALL)
+    if not os.path.isfile(uninstall):
+        sys.exit(f"{uninstall}: the uninstall image goes beside the install image")
+    pair = (sha256(install), sha256(uninstall))
+    if pair not in classic_images():
+        sys.exit(f"{install}: SHA-256s {pair[0]} and {pair[1]} aren't a pair core/src/bootloaders.rs's CLASSIC sends in a test build: the app would refuse them")
+    return [(install, MODELS["ipod6g"][1]), (uninstall, CLASSIC_UNINSTALL)]
 
 
 def rockbox_info(zip_path):
@@ -99,39 +140,48 @@ def model_files(zip_path, bootloader, games):
     info = rockbox_info(zip_path)
     target = info.get("target")
     if target not in MODELS:
-        sys.exit(f"{zip_path}: Target is {target!r}, neither ipodvideo nor ipodcolor")
+        sys.exit(f"{zip_path}: Target is {target!r}, not ipodvideo, ipodcolor or ipod6g")
     fw_name, boot_name, games_name, model = MODELS[target]
+    extra = [(games, games_name)] if games else []
+    if model == "Classic":
+        if not bootloader:
+            sys.exit(f"{zip_path}: the classic's bootloader is its install image: give it with --bootloader or --also-bootloader")
+        return target, info, [(zip_path, fw_name)] + classic_bootloaders(bootloader), extra
     boot = bootloader or os.path.join(REPO, "vendor", "bootloader", boot_name)
     if not os.path.isfile(boot):
         sys.exit(f"{boot}: no bootloader for {target}")
     boot_sha = sha256(boot)
     if boot_sha not in known_bootloaders(model):
         sys.exit(f"{boot}: SHA-256 {boot_sha} isn't one core/src/bootloaders.rs writes on the {model}: the app would refuse it")
-    return target, info, [(zip_path, fw_name), (boot, boot_name)], ([(games, games_name)] if games else [])
+    return target, info, [(zip_path, fw_name), (boot, boot_name)], extra
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("zip")
     ap.add_argument("out")
-    ap.add_argument("--also")
+    ap.add_argument("--also", action="append", default=[])
     ap.add_argument("--tag", default="v1.4.2")
     ap.add_argument("--base", default="http://127.0.0.1:8765")
     ap.add_argument("--bootloader")
-    ap.add_argument("--also-bootloader")
+    ap.add_argument("--also-bootloader", action="append", default=[])
     ap.add_argument("--games")
-    ap.add_argument("--also-games")
+    ap.add_argument("--also-games", action="append", default=[])
     a = ap.parse_args()
 
     if not re.fullmatch(r"v?\d{1,6}\.\d{1,6}(\.\d{1,6})?", a.tag):
         sys.exit(f"--tag {a.tag}: a release tag looks like v1.4.2")
+    if len(a.also) > 2:
+        sys.exit("--also: at most two, one for each other model")
+    if len(a.also_bootloader) > len(a.also) or len(a.also_games) > len(a.also):
+        sys.exit("--also-bootloader and --also-games go with an --also each, in its order")
+    nth = lambda xs, i: xs[i] if i < len(xs) else None
     builds = [model_files(a.zip, a.bootloader, a.games)]
-    if a.also:
-        builds.append(model_files(a.also, a.also_bootloader, a.also_games))
-        if builds[0][0] == builds[1][0]:
-            sys.exit(f"{a.zip} and {a.also} are both for {builds[0][0]}")
-    elif a.also_bootloader or a.also_games:
-        sys.exit("--also-bootloader and --also-games go with --also")
+    for i, z in enumerate(a.also):
+        builds.append(model_files(z, nth(a.also_bootloader, i), nth(a.also_games, i)))
+    targets = [b[0] for b in builds]
+    if len(set(targets)) != len(targets):
+        sys.exit(f"two zips are for the same iPod: {', '.join(targets)}")
 
     out = os.path.abspath(a.out)
     if os.path.exists(out):
@@ -157,7 +207,7 @@ def main():
     base = a.base.rstrip("/")
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     versions = ", ".join(f"{b[0]} {b[1].get('version', '?')}" for b in builds)
-    sources = ", ".join(os.path.basename(z) for z in [a.zip] + ([a.also] if a.also else []))
+    sources = ", ".join(os.path.basename(z) for z in [a.zip] + a.also)
     answer = {
         "tag_name": a.tag,
         "name": f"Test release {a.tag} ({versions})",

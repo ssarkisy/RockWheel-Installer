@@ -1,12 +1,15 @@
 # RockWheel, the app
 
 The RockWheel app (this repository, RockWheel-Installer) is a window that installs and updates [RockWheel](https://github.com/ssarkisy/RockWheel)
-on an iPod Video or, since 2.0, an iPod photo, for macOS, Windows and, since
-1.1, Linux (an AppImage for x86_64). It finds the iPod, shows the installed
-and the latest version, checks the iPod's disk, and updates RockWheel on an
-iPod that already starts it: the release by its exact tag (or a folder), the
-room check, the copy, a check of the copy read back from the iPod, and the
-eject. A first install also writes the bootloader, by ipodpatcher's own steps.
+on an iPod Video or, since 2.0, an iPod photo, and since 3.0 an iPod classic
+(beta), for macOS, Windows and, since 1.1, Linux (an AppImage for x86_64). It
+finds the iPod, shows the installed and the latest version, checks the iPod's
+disk, and updates RockWheel on an iPod that already starts it: the release by
+its exact tag (or a folder), the room check, the copy, a check of the copy
+read back from the iPod, and the eject. A first install also writes the
+bootloader, by ipodpatcher's own steps on a Video or a photo, and through the
+ROM's update mode (DFU) on a classic. Remove RockWheel… takes the bootloader
+out again and leaves the files.
 The iPod's card has an Eject button (⏏), as do the done screens: it lets the
 Last.fm helper finish a send and holds the next one off, then ejects the whole
 disk, and says which process holds it when one does.
@@ -20,7 +23,8 @@ iPod to take at its next Updating Library. On a Mac
 it converts a Mac-formatted iPod to FAT32 after the person types ERASE, as
 install.sh does, then installs; on Windows such an iPod is refused with what
 to do (restore it in iTunes on that PC), and on Linux too (restore it in
-iTunes on a PC, or convert it with the app on a Mac). Linux has no Last.fm
+iTunes on a PC, or convert it with the app on a Mac). A classic converts on
+all three systems, in Apple's own layout ("The iPod classic" below). Linux has no Last.fm
 helper yet and no playlist folders (no Music or iTunes to read): Options
 doesn't show them there.
 
@@ -48,7 +52,10 @@ This README is for developers.
 | `core/src/authopen.rs`, `diskinfo.rs`, `mac_volume.rs`, `eject.rs` | Mac: the disk opened through `/usr/libexec/authopen` and read in the app's process; the volume's remount before the check. Every system: what the disk says (model, bootloader by hash), and the eject. |
 | `core/src/udisks.rs`, `discover/linux.rs`, `linux_disk.rs` | Linux (rw-core's `udisks` feature, zbus): udisks2's objects as plain data (tests build them from saved answers), the USB drive that says iPod and its FAT32 volume, its USB product ID from sysfs; the whole disk opened by `Block.OpenDevice` behind one `Opener` interface (a pkexec helper could replace udisks there): read-only for the check, read-write with O_EXCL for the bootloader after the volumes are unmounted through udisks, both with O_DIRECT through an aligned buffer; polkit keeps the password for the app's process a few minutes, so the second usually isn't asked; the volume mounted again after. The copy's check reads with O_DIRECT (`volume.rs`); the eject unmounts through udisks, then powers the drive off (`Drive.PowerOff`, else `Eject`) and names a process of the user's that holds the volume. A debug build takes `RW_DEV_DISK=/dev/loopN` as an iPod, for a Linux VM. |
 | `core/src/linux_root.rs` | Linux tests that need root (ignored; `RW_LINUX_ROOT_TESTS=1`, "Linux tests as root" below): O_DIRECT on a FAT32 loop device sees what a cached read doesn't, an update cut by a device-mapper error target and then finished, and the bootloader through udisks on synthetic Video images byte for byte as ipodpatcher for Linux writes it. |
-| `core/src/model.rs` | The two iPods: the Video (`ipodvideo`, model 0xb0) and the photo (`ipodcolor`, 0x60): their `.ipod` headers, the release's file names for each, and which one a volume says it is (its firmware's target, SysInfoExtended, SysInfo). |
+| `core/src/model.rs` | The three iPods: the Video (`ipodvideo`, model 0xb0), the photo (`ipodcolor`, 0x60) and the classic (`ipod6g`, USB product 0x1261): the Video's and the photo's `.ipod` headers, the release's file names for each, and which one a volume says it is (its firmware's target, SysInfoExtended, SysInfo). |
+| `core/src/classic/` | The classic (SPEC C1–C7): what the system and the disk say of it, without privilege, as two views (Apple's disk mode, W; a bootloader's or RockWheel's USB mode, P) and a layout (`mod.rs`), and from them the action and whether the DFU is required or offered, row by row as SPEC §1.4; the conversion to FAT32 in Apple's own place (`layout.rs`, `convert.rs`: the window's MBR, the window's first 4 MiB kept, in the plan and in the app's cache folder, and put back when the new MBR doesn't read back, then the format as Apple's `newfs_msdos` writes it at 4096-byte sectors); the description Finder needs, read in Apple's disk mode (`describe.rs`); the firmware's report of its bootloader, `.rockbox/bootloader-info.txt` (`report.rs`, C4); the DFU sender, its watchers on each system and the Linux udev rule (`dfu/`), checked against a mock device and, in `dfu/oracle.rs` (`RW_MKS5LBOOT_DIR`), byte for byte against mks5lboot's ipoddfu.c; and `cli.rs`, rwclassic's commands. The two oracles of the conversion (`oracle.rs`) run only on image files. |
+| `core/src/bin/rwclassic.rs` | `rwclassic`, the classic's engine for install.sh and install.ps1 (SPEC C7): `find`, `plan`, `convert`, `describe` and `dfu`, one `key=value` per line, with the app's own code. `cargo xtask rwclassic <triple>` builds it under its release name. |
+| `core/src/bootwrite/remove.rs` | Remove RockWheel… on a Video or a photo, as ipodpatcher's `delete_bootloader()`: one directory sector rewritten, read back, and its old bytes put back on any difference. |
 | `core/src/bootwrite.rs`, `core/oracle/` | The bootloader's write: exactly ipodpatcher's `add_bootloader` for the Video and the photo, its image moving included (the photo's AUPD follows its firmware directly, so every write there moves it), with a backup on the computer first (the moved bytes too: up to 16 MB as hex in its JSON, more in a binary `moved.bin` beside it, checked chunk by chunk, after a check that the computer has room, and removed once the write is settled), an identity check right before, a read-back and a restore. The oracle test compiles ipodpatcher.c (vendored, unchanged) against a file-backed I/O layer and requires the same resulting image, byte for byte. It needs `cc`. Two ignored tests do the same on dumps of a real photo's firmware partition (`RW_PHOTO_DUMPS`, `RW_PHOTO_V40`; read only), one of them against what ipodpatcher did on that iPod. |
 | `core/src/convert.rs`, `core/oracle/convert.c`, `core/oracle/newfs-shim.c` | A Mac-formatted iPod to FAT32: ipodpatcher's `--convert` partition table (the MBR in sector 0, the Apple map's sectors zeroed) and the music partition's FAT32 exactly as Apple's `newfs_msdos` writes it with install.sh's options (32 KB clusters, the first FAT and the clusters on 4 MiB, wipefs's zeros), on the whole-disk descriptor; only a map it knows (the map itself, free space, one firmware partition, one HFS+ partition after it), only when the bootloader's write would follow, the identity checked right before, the table read back and put back, the format read back. One oracle test compiles ipodpatcher.c's `write_dos_partition_table` against the file-backed I/O layer and requires the same table; an ignored one (macOS) runs Apple's own `newfs_msdos` on image files (a copied, ad-hoc signed x86_64 slice under Rosetta, with a shim that answers the disk ioctls for one file and refuses any device) and requires the same sectors; another (`RW_MACPOD_HEAD`) reads the head of the owner's Video from before its conversion. |
 | `core/src/folders.rs`, `core/src/folders/read-folders.ps1` | Playlist folders: install.sh's AppleScript (osascript) on a Mac; on Windows install.ps1's iTunes COM code, as `read-folders.ps1` beside the app in Program Files, run by PowerShell 5.1 with `-File` and printing hex digits; the answer parsed and checked, and `.rockbox/playlist_folders.txt` written whole under a temporary name and renamed. The tests run osascript on scripts that only return fixtures, never on Music; with PowerShell 7 at hand (`RW_PWSH`), the script runs against a stub of iTunes. |
@@ -56,11 +63,12 @@ This README is for developers.
 | `core/src/covers/` | Covers for the songs outside Finder, made on the computer for the iPod's next Updating Library: each song's own picture where the firmware's parsers find it (`tags.rs`, checked against the firmware's `warble -m`), else its folder's image by the firmware's search (`folder.rs`); decoded (JPEG baseline and progressive, PNG, BMP) and made into every part the iPod makes, at its screen's sizes, with the firmware's rounding and colour (`pictures.rs`); written as `.rockbox/covers_inbox.dat` under a temporary name, given the time the reading began less 2 s, and renamed (`inbox.rs`). Music files are only read. Room short, the pictures the iPod can't read itself go first; no room, no file. `state.rs` reads what Options' Covers card says, with no song's file read: iTunesDB's tracks and ArtworkDB's images as the firmware's import reads them, the frames' files by their sizes, so that its count of covers that haven't synced yet is the firmware's (RockWheel 2.2.0's `art_waiting()`); Rebuild Synced Covers' folder set aside; the firmware's record of the sideloaded songs' pictures it couldn't show (`covers_songs.dat`) less those the app's file has; synced songs without the computer's artwork; on the Video, covers without the main menu's frame while its description lists it. An iTunesDB not read whole, a failed read or files that change under it give no line. It is rw-core's default `covers` feature: the privileged helper and the Last.fm helper are built without it and without its decoders. |
 | `core/src/report.rs` | "Copy Report": the text for an issue, without the serial number, the computer's name or home paths. |
 | `core/src/bin/rw-core-cli.rs` | A test CLI: `state`, `volume <folder>`, `latest`, `parse-list <file>`, `read-image <file>`, `fetch <tag>`, `plan`/`install`/`check --volume <folder> (--tag <tag> \| --from <path>) [--games keep\|add\|remove]`, `mark <folder>`, `folders <saved answer> [--hex] [--volume <folder>]`, `covers --volume <folder> [--dry-run] [--free <bytes>]`, `covers-state --volume <folder>`, `covers-tags <file>...`. It runs on folders only and refuses anything under /Volumes. |
-| `helper/` | `rw-helper`, the only part that runs with administrator rights. It takes an action and a disk number (`inspect PhysicalDrive2`; `add-bootloader PhysicalDrive2 <volume serial>`; on a Mac `convert disk4 <identity>`), nothing else, and writes into the empty launch folder it is started in, every file created new. `inspect` reads (the bundled ipodpatcher's `--list`, and the directory directly); `add-bootloader` writes the bootloader built into it with `rw_core::bootwrite` on its own descriptor, on a first install (Windows, and a Mac where authopen can't write), and returns its plan as the backup. `convert` (a Mac where authopen can't write) converts a Mac-formatted iPod with `rw_core::convert`, only the disk whose plan has the identity the app read. On a Mac root runs only a private copy of the helper, checked against a SHA-256 built into the app. |
+| `helper/` | `rw-helper`, the only part that runs with administrator rights. It takes an action and a disk number (`inspect PhysicalDrive2`; `add-bootloader PhysicalDrive2 <volume serial>`; `remove-bootloader PhysicalDrive2`; on a Mac `convert disk4 <identity>`; for a classic `classic-convert` and `classic-describe`), nothing else, and writes into the empty launch folder it is started in, every file created new. `inspect` reads (the bundled ipodpatcher's `--list`, and the directory directly); `add-bootloader` writes the bootloader built into it with `rw_core::bootwrite` on its own descriptor, on a first install (Windows, and a Mac where authopen can't write), and returns its plan as the backup. `convert` (a Mac where authopen can't write) converts a Mac-formatted iPod with `rw_core::convert`, only the disk whose plan has the identity the app read. On a Mac root runs only a private copy of the helper, checked against a SHA-256 built into the app. |
 | `lastfm/` | `rw-lastfm`: the Last.fm helper's core. It reads the iPod's `.scrobbler.log`, signs in through the browser (desktop auth, the session in the Keychain or Credential Manager), sends the plays in batches with a ledger so nothing goes twice, and empties the log (to zero bytes: the firmware starts it again with its header). `rw-lastfm` is its test CLI. |
 | `agent/` | `rw-lastfm-agent`, the Last.fm helper. It is a small native program with no WebView and an icon in the menu bar (Mac) or the notification area (Windows) while "Send my plays to Last.fm" is on. When a RockWheel iPod is mounted (DiskArbitration, `WM_DEVICECHANGE`), it sends its log with `rw-lastfm`; plays left unanswered go again 10 minutes later while it stays connected. Its menu has the last send, Send Now (which always answers, with a notification or, where they aren't shown, an alert), Open RockWheel…, Start at Login and Quit. Start at login is SMAppService on macOS 13 and later, a LaunchAgent on 11 and 12, and the user's Run key on Windows, always read back from the system. On a Mac it is its own app, `RockWheel.app/Contents/Library/LoginItems/RockWheel Last.fm.app`; on Windows `rw-lastfm-agent.exe` sits beside the app. The window runs its commands (`sign-in`, `sign-out`, `login-item`, `send-now`, `info`) and shares its files in rw-lastfm's data folder (`agent/src/files.rs`), so only the helper's own program touches the session. Its menu and notifications use the window's catalog messages `lastfm.agent`, which the window writes into its settings. The helper formats them itself (`message.rs`, `plural.rs`, checked against `Intl.PluralRules`); without them it uses English. On a Mac it logs what macOS answers about its notifications and writes their state (`notifications.json`); when they are on in Options and off in System Settings, Options says so beside a button to the helper's own page there. |
 | `app/ui/i18n.js`, `app/ui/i18n/` | The window's languages. A catalog per language (`<tag>.js`: strict JSON inside `I18N.add`) with ICU-style messages (`{name}`, `{n, plural, …}` with each CLDR category of the language, `{x, select, …}`), English (UK) as the source and fallback; `args.js` names the arguments of the messages the window calls as functions. The language follows the system's preferred languages (asked from Rust) unless one is chosen in Options. Apostrophes are literal: there is no ICU quoting. Numbers are grouped as RockWheel's firmware groups them, by each catalog's `digitGroup` (the firmware's LANG_DIGIT_GROUP: four digits whole or not, and the separator), not by the system's ICU, which may not know the language. `app/tests/i18n.rs` checks every catalog against English (keys, arguments, plural categories, selects, the file's exact template) and that each one is in the bundles; with deno installed it also runs `app/tests/i18n-check.js`, which formats every message with i18n.js itself and checks the language matching. To add a language: add its catalog, its line in `i18n.js`'s `LANGS`, its CLDR categories in the test, and its entry in `app/i18n-bundle.json` (its NSIS language or null, and its `.lproj` if that isn't its tag); for an NSIS language Tauri doesn't wire, add `app/nsis/<Language>.nsh` with Tauri's 27 strings. Then run `python3 -I scripts/make-infoplist-strings.py`, which writes the `InfoPlist.strings` and `tauri.conf.json`'s lists of them and of the setup's languages. |
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
+| `app/src/flow/classic.rs`, `app/src/dfu.rs`, `app/src/remove.rs` | The classic's run (its conversion after ERASE, the version gate, the description, the files, then the DFU when §1.4 requires it), one DFU attempt as the window's update-mode screen starts it, and Remove RockWheel… on any of the three. |
 | `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the Covers card's reading and Make Covers for the sideloaded songs (`covers.rs`: the reading again once the watched files, the frames' files among them, have changed and settled, a failed one not repeated while they stay; none started during an install, Make Covers, Bring Over or an eject, which stop one under way; the run with no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
 | `app/tauri.linux.conf.json`, `scripts/appimage.sh`, `.github/workflows/linux.yml` | Linux: the AppImage bundle (no sidecars; `cargo xtask prepare` only checks the bootloaders), then the script that writes the bundled libraries' notices into it and packs it with a pinned runtime ("The Linux AppImage" below); the GitHub Actions workflow that builds it and ipodpatcher for Linux, run by hand. |
 | `app/src/linux.rs` | Linux: WebKitGTK's NVIDIA quirk (`WEBKIT_DISABLE_DMABUF_RENDERER`, and on Wayland `__NV_DISABLE_EXPLICIT_SYNC`, unless set already) and links opened with `xdg-open` without the AppImage's library variables. The system's languages come from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` (`texts.rs`). |
@@ -199,6 +207,36 @@ synthetic disks `cargo test -p rw-core dump_test_images -- --ignored` writes
 into `RW_DUMP_TEST_IMAGES`. They need losetup, mkfs.fat, mount, dmsetup and
 udisks2, and the bootloaders built in.
 
+## The iPod classic
+
+The classic is beta in 3.0. Its bootloader lives in the iPod's own memory
+(NOR), which a computer can't read: it goes in through the ROM's update mode
+(DFU), with the person's four steps on the screen, and the firmware reports
+which bootloader started it in `.rockbox/bootloader-info.txt`. In Apple's
+disk mode that report may be old, so the window never says there that the
+bootloader is installed: it says the files are updated, and how to put the
+bootloader in if the iPod then starts Apple's software (Reinstall
+Bootloader…, in the classic's menu). A Mac-formatted classic converts to
+FAT32 in Apple's own layout on every system, after ERASE; the version gate
+asks for Apple's latest software for the generation before a first install.
+
+`rwclassic` gives the scripts the same code. Build it for the four targets:
+
+    cargo xtask rwclassic universal-apple-darwin
+    cargo xtask rwclassic x86_64-pc-windows-gnu
+    cargo xtask rwclassic aarch64-unknown-linux-gnu    # on Linux
+    cargo xtask rwclassic x86_64-unknown-linux-gnu     # on Linux
+
+The tests touch no device. The conversion's oracles run on image files:
+Apple's `newfs_msdos` (ignored by default, macOS:
+`cargo test -p rw-core --lib classic::oracle -- --ignored`) and, with
+`RW_CLASSIC_FAT32_PY` naming classic_fat32.py, its numbers and its check.
+The DFU sender's oracle compiles mks5lboot's ipoddfu.c from
+`RW_MKS5LBOOT_DIR` against a fake device. A release's two DFU images
+(`bootloader-ipod6g-install.dfu`, `-uninstall.dfu`) must be pinned in
+`core/src/bootloaders.rs`'s `CLASSIC` table by their SHA-256, or the app
+refuses them.
+
 ## A test build with a local release
 
 For trying the whole online path on an iPod that may only get a particular
@@ -210,7 +248,7 @@ A build with the `test-release-source` feature asks a folder served over http
 instead of GitHub. A release build never has it: the code is compiled in only
 with the feature, and the normal builds above don't turn it on.
 
-    python3 -I scripts/make-test-release.py <rockbox.zip> <folder> [--also <rockbox.zip>] [--tag v1.4.2] [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]
+    python3 -I scripts/make-test-release.py <rockbox.zip> <folder> [--also <rockbox.zip>]… [--tag v1.4.2] [--bootloader <file>] [--also-bootloader <file>]… [--games <rockbox-games.zip>] [--also-games <rockbox-games.zip>]…
     python3 -m http.server 8765 --bind 127.0.0.1 --directory <folder>
 
 The script lays the folder out as GitHub serves a release:
@@ -218,11 +256,17 @@ The script lays the folder out as GitHub serves a release:
 `releases/download/<tag>/` holds each model's firmware, its bootloader (by
 default vendor/bootloader's) and SHA256SUMS, under a release's names: the
 Video's as `rockbox.zip` and `bootloader-ipodvideo.ipod`, the photo's as
-`rockbox-ipodcolor.zip` and `bootloader-ipodcolor.ipod`; the games as
-`rockbox-games.zip` and `rockbox-games-ipodcolor.zip`. Each zip's Target
-says its model; `--also` adds the other model's. It refuses a zip for
-another player, and a bootloader that `core/src/bootloaders.rs` doesn't
-write on that model.
+`rockbox-ipodcolor.zip` and `bootloader-ipodcolor.ipod`, the classic's as
+`rockbox-ipod6g.zip`, `bootloader-ipod6g-install.dfu` and
+`bootloader-ipod6g-uninstall.dfu`; the games as `rockbox-games.zip`,
+`rockbox-games-ipodcolor.zip` and `rockbox-games-ipod6g.zip`. Each zip's
+Target says its model; each `--also` adds another model's, and its
+`--also-bootloader` and `--also-games` follow in the same order. The
+classic's bootloader has no default: `--bootloader` (or its
+`--also-bootloader`) names the install image, and the uninstall image is
+taken from beside it. It refuses a zip for another player, a bootloader that
+`core/src/bootloaders.rs` doesn't write on that model, and a classic pair a
+test build wouldn't send.
 
 The test app, with its own name and identifier so that it sits beside the
 real one and keeps its own data, settings and permissions:
