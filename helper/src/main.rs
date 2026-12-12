@@ -363,37 +363,7 @@ fn convert(disk: Disk, identity: [u8; 32]) -> Report {
 /// disk: the same code the scripts run (rw_core::classic::cli), its lines
 /// kept for the report
 fn classic(action: Action, disk: &Disk, identity: Option<[u8; 32]>) -> Report {
-    use rw_core::classic::cli::{self, Env};
-    struct Collect(cli::System, Vec<String>);
-    impl Env for Collect {
-        fn disks(&mut self) -> Result<Vec<rw_core::state::IpodDisk>, String> {
-            self.0.disks()
-        }
-        fn open(&mut self, d: &rw_core::state::IpodDisk, write: bool) -> std::io::Result<Box<dyn cli::Disk>> {
-            self.0.open(d, write)
-        }
-        fn unmount(&mut self, d: &rw_core::state::IpodDisk) -> Result<Box<dyn std::any::Any>, String> {
-            self.0.unmount(d)
-        }
-        fn rescan(&mut self, d: &rw_core::state::IpodDisk) -> Result<(), String> {
-            self.0.rescan(d)
-        }
-        fn describe(&mut self, d: &rw_core::state::IpodDisk) -> Result<Vec<u8>, String> {
-            self.0.describe(d)
-        }
-        fn usb(&mut self) -> Box<dyn rw_core::classic::dfu::Usb> {
-            self.0.usb()
-        }
-        fn clock(&mut self) -> Box<dyn rw_core::classic::dfu::Clock> {
-            self.0.clock()
-        }
-        fn sleep(&mut self, ms: u64) {
-            self.0.sleep(ms)
-        }
-        fn out(&mut self, line: &str) {
-            self.1.extend(line.lines().map(str::to_string));
-        }
-    }
+    use rw_core::classic::cli;
     let mut report = new_report(action, disk);
     let name = disk.name();
     let words = |w: &[&str]| -> Vec<String> { w.iter().map(|s| s.to_string()).collect() };
@@ -406,9 +376,7 @@ fn classic(action: Action, disk: &Disk, identity: Option<[u8; 32]>) -> Report {
         None => vec![words(&["describe", "--disk", &name, "--out", rw_core::inspect::DESCRIBE_FILE]), words(&["plan", "--disk", &name])],
     };
     for args in commands {
-        let mut env = Collect(cli::System, Vec::new());
-        let code = cli::run(&args, &mut env);
-        report.classic.push(rw_core::inspect::ClassicRun { command: args[0].clone(), code, lines: env.1 });
+        report.classic.push(cli::collect(&args));
     }
     report
 }

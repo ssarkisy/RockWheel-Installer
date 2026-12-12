@@ -183,29 +183,40 @@ fn actions_and_the_dfu() {
     assert_eq!(action(&classify(&cut), Content::NoVolume), Action::Reformat);
 
     let rw = Content::Rockwheel;
-    // W view: an update copies files only, but with no report at all on
-    // the volume (C7 amendment 5)
+    let req = Some(DfuNeed::Required);
+    let off = Some(DfuNeed::Offered);
+    // W / rockwheel: files only, offered with no report at all on the
+    // volume (C7 amendment 5)
     for b in [Boot::Unknown, Boot::Unread, known(KnownRole::Replaced), known(KnownRole::Writes)] {
-        assert!(!needs_dfu(&w, rw, &b, false), "{b:?}");
+        assert_eq!(dfu_need(&w, rw, &b, false), None, "{b:?}");
     }
-    assert!(needs_dfu(&w, rw, &Boot::None, false));
-    // P view: DFU unless the report names ours
-    assert!(!needs_dfu(&p, rw, &known(KnownRole::Writes), false));
-    assert!(!needs_dfu(&p, rw, &known(KnownRole::Kept), false));
+    assert_eq!(dfu_need(&w, rw, &Boot::None, false), off);
+    // P / rockwheel: offered when C4 is missing or unknown
+    assert_eq!(dfu_need(&p, rw, &known(KnownRole::Writes), false), None);
+    assert_eq!(dfu_need(&p, rw, &known(KnownRole::Kept), false), None);
     for b in [Boot::None, Boot::Unknown, Boot::Unread, known(KnownRole::Replaced)] {
-        assert!(needs_dfu(&p, rw, &b, false), "{b:?}");
+        assert_eq!(dfu_need(&p, rw, &b, false), off, "{b:?}");
     }
-    // first installs and plain Rockbox, always
-    assert!(needs_dfu(&w, none, &Boot::None, false));
-    assert!(needs_dfu(&p, none, &Boot::None, false));
-    assert!(needs_dfu(&w, Content::Rockbox, &Boot::None, false));
-    assert!(needs_dfu(&p, Content::Rockbox, &known(KnownRole::Replaced), false));
+    // W / none: a first install; P / none: only when C4 is unknown
+    assert_eq!(dfu_need(&w, none, &Boot::None, false), req);
+    assert_eq!(dfu_need(&p, none, &Boot::None, false), None);
+    assert_eq!(dfu_need(&p, none, &Boot::Unknown, false), req);
+    assert_eq!(dfu_need(&p, none, &known(KnownRole::Writes), false), None);
+    // rockbox, and another player's folder: W offers, P requires
+    for c in [Content::Rockbox, Content::OtherModel] {
+        assert_eq!(dfu_need(&w, c, &Boot::None, false), off, "{c:?}");
+        assert_eq!(dfu_need(&p, c, &known(KnownRole::Replaced), false), req, "{c:?}");
+        assert_eq!(dfu_need(&p, c, &Boot::None, false), req, "{c:?}");
+    }
+    // the conversion's first install
+    assert_eq!(dfu_need(&m, Content::NoVolume, &Boot::Unread, false), req);
+    assert_eq!(dfu_need(&classify(&cut), Content::NoVolume, &Boot::Unread, false), req);
     // an unfinished install of ours resumes at DFU until the report names ours
-    assert!(needs_dfu(&w, rw, &Boot::None, true));
-    assert!(!needs_dfu(&w, rw, &known(KnownRole::Writes), true));
+    assert_eq!(dfu_need(&w, rw, &Boot::None, true), req);
+    assert_eq!(dfu_need(&w, rw, &known(KnownRole::Writes), true), None);
+    assert_eq!(dfu_need(&p, rw, &Boot::Unknown, true), req);
     // nothing for what isn't installed on
-    assert!(!needs_dfu(&p, Content::NoVolume, &Boot::None, false));
-    assert!(!needs_dfu(&p, Content::OtherModel, &Boot::None, false));
+    assert_eq!(dfu_need(&p, Content::NoVolume, &Boot::None, false), None);
 }
 
 #[test]

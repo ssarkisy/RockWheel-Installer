@@ -258,6 +258,11 @@ pub fn classic_dfu(kind: DfuKind, sha256: &str) -> Option<&'static KnownNor> {
     })
 }
 
+/// A classic bootloader in the table, by its name (C4's Known)
+pub fn classic_by_name(name: &str) -> Option<&'static KnownNor> {
+    classic_all().find(|k| k.name == name)
+}
+
 /// The bootloader the firmware's report names, by its size and CRC-32
 pub fn classic_by_report(size: u32, crc32: u32) -> Option<&'static KnownNor> {
     classic_all().find(|k| k.size == size && k.crc32 == crc32)

@@ -156,7 +156,7 @@ impl Env for System {
         #[cfg(windows)]
         {
             let d = RawDisk::open_rw(&path).map_err(|e| e.to_string())?;
-            crate::classic::describe::collect(&mut |page, buf| crate::classic::describe::spt_inquiry(d.handle(), page, buf))
+            crate::classic::describe::collect(&mut |page, buf| crate::classic::describe::spt_inquiry(&d, page, buf))
         }
     }
 

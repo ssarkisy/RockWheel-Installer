@@ -474,5 +474,48 @@ mod system;
 #[cfg(any(target_os = "macos", target_os = "linux", windows))]
 pub use system::System;
 
+/// The system's side with the lines kept rather than printed
+#[cfg(any(target_os = "macos", target_os = "linux", windows))]
+struct Collect(System, Vec<String>);
+
+#[cfg(any(target_os = "macos", target_os = "linux", windows))]
+impl Env for Collect {
+    fn disks(&mut self) -> Result<Vec<IpodDisk>, String> {
+        self.0.disks()
+    }
+    fn open(&mut self, d: &IpodDisk, write: bool) -> io::Result<Box<dyn Disk>> {
+        self.0.open(d, write)
+    }
+    fn unmount(&mut self, d: &IpodDisk) -> Result<Box<dyn std::any::Any>, String> {
+        self.0.unmount(d)
+    }
+    fn rescan(&mut self, d: &IpodDisk) -> Result<(), String> {
+        self.0.rescan(d)
+    }
+    fn describe(&mut self, d: &IpodDisk) -> Result<Vec<u8>, String> {
+        self.0.describe(d)
+    }
+    fn usb(&mut self) -> Box<dyn Usb> {
+        self.0.usb()
+    }
+    fn clock(&mut self) -> Box<dyn Clock> {
+        self.0.clock()
+    }
+    fn sleep(&mut self, ms: u64) {
+        self.0.sleep(ms)
+    }
+    fn out(&mut self, line: &str) {
+        self.1.extend(line.lines().map(str::to_string));
+    }
+}
+
+/// One command on the system, its lines kept (the helper's, the app's find)
+#[cfg(any(target_os = "macos", target_os = "linux", windows))]
+pub fn collect(args: &[String]) -> crate::inspect::ClassicRun {
+    let mut env = Collect(System, Vec::new());
+    let code = run(args, &mut env);
+    crate::inspect::ClassicRun { command: args.first().cloned().unwrap_or_default(), code, lines: env.1 }
+}
+
 #[cfg(test)]
 mod tests;

@@ -423,7 +423,7 @@ impl Screen {
         let pixels = self.lcd_height * self.lcd_height;
         let side = self.lcd_height * 4 / 3;
         width.wrapping_mul(height) <= pixels
-            || (self.reduced && width <= side && height <= side && width % 4 == 0 && height % 4 == 0)
+            || (self.reduced && width <= side && height <= side && width.is_multiple_of(4) && height.is_multiple_of(4))
     }
 }
 

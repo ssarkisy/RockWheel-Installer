@@ -290,8 +290,9 @@ pub fn sg_inquiry(fd: std::os::fd::RawFd, page: u8, buf: &mut [u8; ALLOC]) -> io
 /// classic-describe); the layout is ipodpatcher's
 /// SCSI_PASS_THROUGH_WITH_BUFFERS on 64-bit Windows
 #[cfg(all(windows, target_pointer_width = "64"))]
-pub fn spt_inquiry(h: windows_sys::Win32::Foundation::HANDLE, page: u8, buf: &mut [u8; ALLOC]) -> io::Result<usize> {
+pub fn spt_inquiry(d: &crate::rawdisk::RawDisk, page: u8, buf: &mut [u8; ALLOC]) -> io::Result<usize> {
     use windows_sys::Win32::System::IO::DeviceIoControl;
+    let h = d.handle();
     const IOCTL_SCSI_PASS_THROUGH: u32 = 0x0004_d004;
     const SENSE_AT: usize = 60;
     const DATA_AT: usize = 92;

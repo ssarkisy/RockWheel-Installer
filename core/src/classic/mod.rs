@@ -400,24 +400,45 @@ pub fn action(c: &Classified, content: Content) -> Action {
     }
 }
 
-/// Whether a run's files are followed by the DFU install (§1.4, §4.2):
-/// - a first install and over plain Rockbox, always;
-/// - an update in the P view when the report doesn't name RockWheel's own
-///   bootloader (missing, unknown, unread, or a Rockbox one to replace);
-/// - an update in the W view when no report is on the volume (C4 none): no
-///   RockWheel bootloader that reports has started from it; otherwise
-///   never, since the NOR can't be seen there ("Reinstall Bootloader…"
-///   stays offered);
-/// - an unfinished install of ours, when the report doesn't name ours: the
-///   DFU didn't happen or wasn't seen to.
-pub fn needs_dfu(c: &Classified, content: Content, boot: &Boot, unfinished: bool) -> bool {
+/// How a run's files are followed by the DFU install
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DfuNeed {
+    /// Part of the install: its unfinished mark stays until the DFU succeeds
+    Required,
+    /// Offered after the files, which are complete without it
+    Offered,
+}
+
+impl Boot {
+    /// §1.4's "unknown": a report that doesn't name RockWheel's own
+    fn unknown(&self) -> bool {
+        !self.is_ours() && *self != Boot::None
+    }
+}
+
+/// SPEC §1.4, row by row (C7 amendment 8):
+/// - W / mac, misplaced or unfinished: the conversion's first install;
+/// - W / none: a first install; P / none (a bootloader's USB mode): only
+///   if C4 is unknown;
+/// - W / rockwheel: files only; offered when no report is on the volume
+///   (C7 amendment 5), "Reinstall Bootloader…" otherwise;
+/// - P / rockwheel: offered when C4 is missing or unknown;
+/// - rockbox: W offers the replace (the NOR can't be seen), P requires it;
+/// - other_model: the Video's path for it, an install over another
+///   player's folder set aside, so as rockbox;
+/// - an unfinished install of ours (§4.3) requires it until C4 names ours.
+pub fn dfu_need(c: &Classified, content: Content, boot: &Boot, unfinished: bool) -> Option<DfuNeed> {
+    let w = c.view == View::Window;
     match action(c, content) {
-        Action::OverRockbox | Action::ConvertAndInstall | Action::Reformat => true,
-        // a bootloader's USB mode shows the P view with nothing on the volume
-        Action::FirstInstall => c.view != View::Physical || !boot.is_ours(),
-        Action::Update if unfinished => !boot.is_ours(),
-        Action::Update => (c.view == View::Physical && !boot.is_ours()) || (c.view == View::Window && *boot == Boot::None),
-        Action::NeedsDiskMode | Action::OtherModel | Action::Refuse => false,
+        Action::ConvertAndInstall | Action::Reformat => Some(DfuNeed::Required),
+        Action::FirstInstall if w || boot.unknown() => Some(DfuNeed::Required),
+        Action::Update if unfinished => (!boot.is_ours()).then_some(DfuNeed::Required),
+        Action::Update if w => (*boot == Boot::None).then_some(DfuNeed::Offered),
+        Action::Update => (!boot.is_ours()).then_some(DfuNeed::Offered),
+        Action::OverRockbox | Action::OtherModel if w => Some(DfuNeed::Offered),
+        Action::OverRockbox | Action::OtherModel => Some(DfuNeed::Required),
+        Action::FirstInstall | Action::NeedsDiskMode | Action::Refuse => None,
     }
 }
 
