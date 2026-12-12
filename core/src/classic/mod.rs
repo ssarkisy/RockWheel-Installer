@@ -12,6 +12,10 @@
 //! no raw write, no format. The FAT32 is chosen by its type and byte offset,
 //! never by a partition number (partition 2 there is Apple's firmware).
 
+pub mod convert;
+pub mod layout;
+#[cfg(all(test, target_os = "macos"))]
+mod oracle;
 pub mod report;
 
 use crate::bootloaders::Role;
