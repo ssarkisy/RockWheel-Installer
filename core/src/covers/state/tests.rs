@@ -155,8 +155,9 @@ fn count(db: &[u8], adb: Option<&[u8]>, screen: Screen, ithmb: &mut dyn FnMut(u3
     synced(&tracks, images.as_ref())
 }
 
-const VIDEO: Screen = Screen { lcd_width: 320, lcd_height: 240, turned: None };
-const PHOTO: Screen = Screen { lcd_width: 220, lcd_height: 176, turned: Some(1013) };
+const VIDEO: Screen = Screen { lcd_width: 320, lcd_height: 240, turned: None, reduced: false };
+const PHOTO: Screen = Screen { lcd_width: 220, lcd_height: 176, turned: Some(1013), reduced: false };
+const CLASSIC: Screen = Screen { lcd_width: 320, lcd_height: 240, turned: None, reduced: true };
 
 #[test]
 fn a_link_without_its_image_waits() {
@@ -276,6 +277,38 @@ fn the_videos_menu_frame() {
     // the large frames of one reading are of one format and row
     let other = artworkdb(&[mhii(1, 0, &[small(1029, 200, 0), menu(0)]), mhii(2, 0, &[small(1029, 200, 0), F { format: 1025, ..menu(0) }])]);
     assert_eq!(count(&db, Some(&other), VIDEO, &mut big).soft, 1);
+}
+
+/// The classic's formats as its description lists them (1055 128x128, 1068
+/// 128x128, 1060 320x320, 1061 56x56): Finder's 1060 frame is its large
+/// one, taken reduced, where the Video's rule refuses its 102,400 pixels
+#[test]
+fn the_classics_large_frame() {
+    let classic = Screen::of(Some(Model::Classic));
+    assert!(classic.reduced && classic.lcd_height == 240 && classic.lcd_width == 320);
+    let large = |offset: u32| F { format: 1060, file: 1, offset, size: 320 * 320 * 2, w: 320, h: 320, vpad: 0, hpad: 0 };
+    let image = |id: u32, offset: u32| mhii(id, 0, &[small(1055, 128, offset), small(1068, 128, offset), large(offset * 6), small(1061, 56, offset)]);
+    let db = itunesdb(&[t(":iPod_Control:Music:F00:A.m4a", 1), t(":iPod_Control:Music:F00:B.m4a", 2)]);
+    let adb = artworkdb(&[image(1, 0), image(2, 32768)]);
+    let s = count(&db, Some(&adb), CLASSIC, &mut big);
+    assert_eq!((s.with_cover, s.waiting, s.soft), (2, 0, 0));
+    let imgs = images(&adb, CLASSIC, &mut big).unwrap();
+    assert!(imgs.by_id.values().all(|&large| large));
+    // the Video's rule: covers, but no large frame
+    let imgs = images(&adb, VIDEO, &mut big).unwrap();
+    assert!(imgs.by_id.len() == 2 && imgs.by_id.values().all(|&large| !large));
+    // a side past 320, or not a multiple of 4: not taken
+    for (w, h) in [(324, 324), (318, 318)] {
+        let odd = artworkdb(&[mhii(1, 0, &[small(1055, 128, 0), F { w, h, size: w as u32 * h as u32 * 2, ..large(0) }])]);
+        let imgs = images(&odd, CLASSIC, &mut big).unwrap();
+        assert!(!imgs.by_id[&1], "{w}x{h}");
+    }
+    // the whole 1060 frame is a format of the index too: after three small
+    // ones it takes the fourth slot, and a fifth format finds no room
+    let crowded = artworkdb(&[mhii(1, 0, &[small(1055, 128, 0), small(1068, 128, 0), small(1061, 56, 0), large(0)]), mhii(2, 0, &[small(1062, 64, 0)])]);
+    let imgs = images(&crowded, CLASSIC, &mut big).unwrap();
+    assert!(imgs.by_id[&1] && !imgs.by_id.contains_key(&2));
+    assert!(images(&crowded, VIDEO, &mut big).unwrap().by_id.contains_key(&2));
 }
 
 #[test]

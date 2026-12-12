@@ -129,7 +129,8 @@ pub fn screen_of(root: &Path) -> Result<(String, Screen), Error> {
         return Err(Error::Older);
     }
     match target.as_str() {
-        "ipodvideo" => Ok((target, pictures::VIDEO)),
+        // the classic's screen is the Video's: the same inbox (§5.1)
+        "ipodvideo" | "ipod6g" => Ok((target, pictures::VIDEO)),
         "ipodcolor" => Ok((target, pictures::PHOTO)),
         other => Err(Error::OtherModel(other.to_string())),
     }

@@ -852,9 +852,12 @@ fn run_refuses_a_disk_that_isnt_rockwheels() {
     assert!(matches!(run(&none, &opts(u64::MAX / 4), &no_stop()), Err(Error::NoRockWheel)));
     let old = ipod("old-firmware", "ipodvideo", "albumart:lcd_color");
     assert!(matches!(run(&old, &opts(u64::MAX / 4), &no_stop()), Err(Error::Older)));
-    let other = ipod("other-ipod", "ipod6g", FEATURES);
+    let other = ipod("other-ipod", "ipodnano2g", FEATURES);
     assert!(matches!(run(&other, &opts(u64::MAX / 4), &no_stop()), Err(Error::OtherModel(_))));
-    for d in [none, old, other] {
+    // the classic takes the Video's inbox
+    let classic = ipod("classic", "ipod6g", FEATURES);
+    assert!(matches!(super::screen_of(&classic), Ok((_, s)) if s == pictures::VIDEO));
+    for d in [none, old, other, classic] {
         assert!(!d.join(".rockbox").join(inbox::INBOX).exists());
         let _ = fs::remove_dir_all(&d);
     }

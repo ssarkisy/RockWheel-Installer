@@ -404,14 +404,26 @@ pub struct Screen {
     lcd_height: u32,
     /// the photo's turned frame, 1013, told by its format
     turned: Option<u32>,
+    /// ITUNESDB_LARGE_REDUCED, the classic's: its 1060 frames of 320x320
+    reduced: bool,
 }
 
 impl Screen {
     pub fn of(model: Option<Model>) -> Screen {
         match model {
-            Some(Model::Photo) => Screen { lcd_width: 220, lcd_height: 176, turned: Some(1013) },
-            _ => Screen { lcd_width: 320, lcd_height: 240, turned: None },
+            Some(Model::Photo) => Screen { lcd_width: 220, lcd_height: 176, turned: Some(1013), reduced: false },
+            Some(Model::Classic) => Screen { lcd_width: 320, lcd_height: 240, turned: None, reduced: true },
+            _ => Screen { lcd_width: 320, lcd_height: 240, turned: None, reduced: false },
         }
+    }
+
+    /// LARGE_TAKEN(): at most LARGE_PIXELS, or on the classic large_reduced():
+    /// sides up to four thirds of ITUNESDB_LARGE_SIDE, each a multiple of 4
+    fn large_taken(self, width: u32, height: u32) -> bool {
+        let pixels = self.lcd_height * self.lcd_height;
+        let side = self.lcd_height * 4 / 3;
+        width.wrapping_mul(height) <= pixels
+            || (self.reduced && width <= side && height <= side && width % 4 == 0 && height % 4 == 0)
     }
 }
 
@@ -541,7 +553,6 @@ fn image(b: &Bytes, pos: i64, end: i64, screen: Screen, kept: &mut Kept, ithmb: 
         child = next;
     }
     let in_file = |ithmb: &mut dyn FnMut(u32, u32) -> u64, f: &Frame| f.offset & 1 == 0 && f.offset as u64 + f.size as u64 <= ithmb(f.format, f.file);
-    let large_pixels = screen.lcd_height * screen.lcd_height;
     let (mut best, mut large) = (false, false);
     for f in &mut frames {
         let pitch = f.width.wrapping_add(f.hpad);
@@ -559,7 +570,7 @@ fn image(b: &Bytes, pos: i64, end: i64, screen: Screen, kept: &mut Kept, ithmb: 
                 && width >= 2
                 && height >= 2
                 && (!turned || width == height)
-                && width.wrapping_mul(height) <= large_pixels
+                && screen.large_taken(width, height)
                 && pitch <= 2 * screen.lcd_width
                 && f.size == pitch.wrapping_mul(rows).wrapping_mul(2)
                 && kept.large.is_none_or(|(format, p)| format == f.format && p == pitch)
@@ -567,6 +578,11 @@ fn image(b: &Bytes, pos: i64, end: i64, screen: Screen, kept: &mut Kept, ithmb: 
             {
                 kept.large = Some((f.format, pitch));
                 large = true;
+                // the classic's whole frame that halves into the frame's
+                // room is a format of the index, for its slides
+                if screen.reduced && f.hpad == 0 && f.vpad == 0 && width % 2 == 0 && height % 2 == 0 && (width / 2) * (height / 2) <= FRAME_MAX {
+                    kept.format_of(f.format, width, height);
+                }
             }
             continue;
         }
