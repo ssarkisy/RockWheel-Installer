@@ -2,11 +2,13 @@
  * RockWheel Installer: the oracle for the bootloader writer's test.
  *
  *     ORACLE_SECTOR_SIZE=2048 oracle <image file> <bootloader.ipod>
+ *     ORACLE_SECTOR_SIZE=2048 oracle <image file> --delete
  *
  * Runs ipodpatcher's own add_bootloader() on an image file, with the calls
  * main.c makes for `ipodpatcher <disk> --add-bootloader <file>`: the buffer,
  * the partition table, the directory, the model, the reopen for writing,
- * then add_bootloader(). The XML device information and the RAM size need a
+ * then add_bootloader(), or delete_bootloader() for `--delete`, as
+ * `ipodpatcher <disk> --delete-bootloader` makes it. The XML device information and the RAM size need a
  * device and are left out; add_bootloader() doesn't use them.
  *
  * Exit codes: 0 written; main.c's codes for its refusals; 20 and up for the
@@ -26,7 +28,7 @@ int main(int argc, char** argv)
     struct ipod_t ipod;
 
     if (argc != 3) {
-        fprintf(stderr, "usage: oracle <image> <bootloader.ipod>\n");
+        fprintf(stderr, "usage: oracle <image> <bootloader.ipod>|--delete\n");
         return IPOD_WRONG_ARGUMENTS;
     }
     memset(&ipod, 0, sizeof(ipod));
@@ -57,7 +59,11 @@ int main(int argc, char** argv)
     if (ipod_reopen_rw(&ipod) < 0) {
         return IPOD_CANNOT_REOPEN;
     }
-    if (add_bootloader(&ipod, argv[2], FILETYPE_DOT_IPOD) != 0) {
+    if (strcmp(argv[2], "--delete") == 0) {
+        if (delete_bootloader(&ipod) != 0) {
+            return 24;
+        }
+    } else if (add_bootloader(&ipod, argv[2], FILETYPE_DOT_IPOD) != 0) {
         return 23;
     }
     ipod_close(&ipod);

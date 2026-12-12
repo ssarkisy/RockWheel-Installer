@@ -1783,6 +1783,7 @@ impl SectorWrite for MemDisk {
     }
 }
 
+pub mod remove;
 #[cfg(test)]
 pub(crate) mod testimg;
 #[cfg(test)]

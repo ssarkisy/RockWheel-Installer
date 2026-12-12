@@ -56,6 +56,48 @@ fn ipodpatcher(name: &str, img: &[u8], sector: u32, file: &[u8], poison: bool) -
     Run { code: out.status.code().unwrap_or(-1), image, stderr: String::from_utf8_lossy(&out.stderr).into_owned() }
 }
 
+/// ipodpatcher's delete_bootloader() on an image file
+fn ipodpatcher_delete(name: &str, img: &[u8], sector: u32) -> Run {
+    let dir = scratch(&format!("oracle-del-{name}"));
+    let disk = dir.join("disk.img");
+    fs::write(&disk, img).unwrap();
+    let out = Command::new(oracle()).arg(&disk).arg("--delete").env("ORACLE_SECTOR_SIZE", sector.to_string()).output().unwrap();
+    let image = fs::read(&disk).unwrap();
+    fs::remove_dir_all(&dir).unwrap();
+    Run { code: out.status.code().unwrap_or(-1), image, stderr: String::from_utf8_lossy(&out.stderr).into_owned() }
+}
+
+/// The removal, ours and ipodpatcher's: the same image, byte for byte
+fn same_removal(name: &str, img: &[u8], sector: u32) -> Vec<u8> {
+    let theirs = ipodpatcher_delete(name, img, sector);
+    assert_eq!(theirs.code, 0, "{name}: ipodpatcher failed: {}", theirs.stderr);
+    let mut d = MemDisk(img.to_vec());
+    let r = remove::plan(&mut d, sector).unwrap_or_else(|e| panic!("{name}: {e}"));
+    remove::write(&mut d, &r).unwrap_or_else(|e| panic!("{name}: {e}"));
+    if let Some(i) = (0..img.len()).find(|&i| d.0[i] != theirs.image[i]) {
+        panic!("{name}: the images differ first at {i:#x}");
+    }
+    d.0
+}
+
+#[test]
+fn removal_as_ipodpatcher_removes() {
+    // ours written by ipodpatcher's own add, then taken out
+    let added = same("for-removal", &stock_owner(5), 2048, &our_file(), Policy::FirstInstallOnly);
+    let out = same_removal("owner", &added, 2048);
+    let mut r: &[u8] = &out;
+    let l = crate::fwpart::read_layout(&mut r, 2048).unwrap();
+    assert_eq!(l.images[0].entry_offset, 0);
+    // a 512-byte sector Video, Apple's length off a sector
+    let boot = bootloader(30_001, 52);
+    same_removal("512", &build(&Layout::sector512(0x61c000 + 30_001, 0x61c000), Some(&boot), 53), 512);
+    // the photo, its AUPD moved by the add
+    let photo = build(&Layout::photo_stock(), None, 60);
+    let file = ipod_file_for(PatcherModel::Photo, &bootloader(56_488, 61));
+    let added = same("photo-for-removal", &photo, 512, &file, Policy::Replaceable);
+    same_removal("photo", &added, 512);
+}
+
 fn writer(name: &str, img: &[u8], sector: u32, file: &[u8], policy: Policy) -> Result<Vec<u8>, String> {
     let f = parse_ipod_file(file).map_err(|e| e.to_string())?;
     let mut d = MemDisk(img.to_vec());
