@@ -5,7 +5,7 @@
 //! the temporary directory.
 
 use super::testimg::{around, bootloader, build, ipod_file, ipod_file_for, Layout};
-use crate::model::Model;
+use crate::model::PatcherModel;
 use super::*;
 use crate::testvol::scratch;
 use std::process::Command;
@@ -253,7 +253,7 @@ fn only_the_padding_comes_from_ipodpatchers_buffer() {
 // The iPod photo: AUPD right after OSOS, moved by every bootloader write
 
 fn photo_file(len: usize, seed: u64) -> Vec<u8> {
-    ipod_file_for(Model::Photo, &bootloader(len, seed))
+    ipod_file_for(PatcherModel::Photo, &bootloader(len, seed))
 }
 
 #[test]
@@ -350,7 +350,7 @@ fn v4_file() -> Vec<u8> {
 }
 
 fn rw_bl2() -> Vec<u8> {
-    crate::bootloaders::embedded(Model::Photo).expect("vendor/bootloader/bootloader-ipodcolor.ipod").to_vec()
+    crate::bootloaders::embedded(PatcherModel::Photo).expect("vendor/bootloader/bootloader-ipodcolor.ipod").to_vec()
 }
 
 fn partition(img: &[u8]) -> &[u8] {

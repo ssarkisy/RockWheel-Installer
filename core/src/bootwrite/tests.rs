@@ -4,7 +4,7 @@
 
 use super::testimg::{bootloader, build, ipod_file, ipod_file_for, Layout, PHOTO_AUPD_LEN};
 use super::*;
-use crate::model::Model;
+use crate::model::PatcherModel;
 use crate::testvol::scratch;
 
 /// The owner's Video without a bootloader: Apple's firmware ends 1000 bytes
@@ -194,7 +194,7 @@ fn policies_and_refusals() {
     let img = build(&l, None, 7);
     assert_eq!(
         plan(&mut MemDisk(img), 2048, None, &ours(), Policy::FirstInstallOnly),
-        Err(BootError::WrongModel { disk: Model::Photo, file: Model::Video })
+        Err(BootError::WrongModel { disk: PatcherModel::Photo, file: PatcherModel::Video })
     );
 }
 
@@ -756,7 +756,7 @@ fn hex_in_a_backup_is_ascii_only() {
 // The iPod photo: its AUPD follows OSOS directly, so a bootloader moves it
 
 fn photo_file(len: usize, seed: u64) -> BootFile {
-    parse_ipod_file(&ipod_file_for(Model::Photo, &bootloader(len, seed))).unwrap()
+    parse_ipod_file(&ipod_file_for(PatcherModel::Photo, &bootloader(len, seed))).unwrap()
 }
 
 /// The test table's bootloader to write on the photo (seed 402, rw-bl2's size)
@@ -879,11 +879,11 @@ fn what_a_first_install_of_rockwheel_replaces() {
     // a photo's bootloader on a Video's disk, and the other way round
     assert_eq!(
         plan(&mut MemDisk(stock_owner(26).1), 2048, None, &photo_ours(), Policy::Replaceable),
-        Err(BootError::WrongModel { disk: Model::Video, file: Model::Photo })
+        Err(BootError::WrongModel { disk: PatcherModel::Video, file: PatcherModel::Photo })
     );
     assert_eq!(
         plan(&mut MemDisk(build(&Layout::photo_stock(), None, 27)), 512, None, &ours(), Policy::Replaceable),
-        Err(BootError::WrongModel { disk: Model::Photo, file: Model::Video })
+        Err(BootError::WrongModel { disk: PatcherModel::Photo, file: PatcherModel::Video })
     );
 }
 
@@ -1503,7 +1503,7 @@ fn a_stale_or_planted_big_move_writes_nothing() {
 fn the_helpers_big_first_install_and_its_pending_backup() {
     // settle_pending takes the app's own table: the Video's bootloader built
     // in (a checkout without vendor/bootloader has none to test with)
-    let Some(boot) = crate::bootloaders::embedded(Model::Video).map(|b| known_file(b).unwrap()) else {
+    let Some(boot) = crate::bootloaders::embedded(PatcherModel::Video).map(|b| known_file(b).unwrap()) else {
         eprintln!("no Video bootloader built in: skipped");
         return;
     };

@@ -126,6 +126,7 @@ fn model_name(m: Option<Model>) -> Option<String> {
     m.map(|m| match m {
         Model::Video => "iPod Video".to_string(),
         Model::Photo => "iPod photo".to_string(),
+        Model::Classic => "iPod classic".to_string(),
     })
 }
 

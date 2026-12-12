@@ -6,7 +6,7 @@
 
 use crate::bootloaders::{self, Role};
 use crate::fwpart::{read_layout, Gap, Layout, LayoutError, Scheme, SectorRead};
-use crate::model::Model;
+use crate::model::PatcherModel;
 use serde::Serialize;
 
 /// No bootloader of this installer's era is anywhere near this
@@ -33,7 +33,7 @@ pub struct DiskInfo {
     pub model_number: u32,
     /// The iPod RockWheel runs on that number names (0xb0 the Video, 0x60
     /// the photo), if any
-    pub model: Option<Model>,
+    pub model: Option<PatcherModel>,
     /// OSOS's `vers`, and Apple's firmware version it means, where known
     pub osos_vers: u32,
     pub apple_software: Option<String>,
@@ -139,9 +139,9 @@ pub fn read_with(r: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>, 
         sector_size: sector,
         scheme: l.scheme,
         model_number: gap.model_number,
-        model: Model::from_fw_model(gap.model_number),
+        model: PatcherModel::from_fw_model(gap.model_number),
         osos_vers: l.osos().vers,
-        apple_software: Model::from_fw_model(gap.model_number)
+        apple_software: PatcherModel::from_fw_model(gap.model_number)
             .and_then(|m| m.apple_version(l.osos().vers))
             .map(str::to_string),
         osos_checksum: if checksum { osos_checksum(r, &l).ok() } else { None },
@@ -178,7 +178,7 @@ pub enum Readiness {
 }
 
 /// A bootloader of these bytes is one the table replaces on `model`
-pub fn is_replaced(model: Model, sha256: &str) -> bool {
+pub fn is_replaced(model: PatcherModel, sha256: &str) -> bool {
     bootloaders::by_payload_hash(sha256).is_some_and(|k| k.model == model && k.role == Role::Replaced)
 }
 
@@ -205,7 +205,7 @@ pub fn readiness(i: &DiskInfo) -> Readiness {
 
 /// What a disk that needs a bootloader may do: Apple's last firmware, and
 /// OSOS's checksum its bytes' (when it was read)
-pub fn to_write(model: Model, osos_vers: u32, checksum_ok: Option<bool>) -> Readiness {
+pub fn to_write(model: PatcherModel, osos_vers: u32, checksum_ok: Option<bool>) -> Readiness {
     if !model.has_latest_apple(osos_vers) {
         let has = model.apple_version(osos_vers).map(str::to_string).unwrap_or_else(|| format!("{osos_vers:#06x}"));
         Readiness::OldFirmware { has, needs: model.latest_apple().1.to_string() }
@@ -239,7 +239,7 @@ mod tests {
         let img = with_bootloader(&boot);
         let mut r: &[u8] = &img.data;
         let i = read(&mut r, 512, Some(img.data.len() as u64)).unwrap();
-        assert_eq!(i.model, Some(Model::Video));
+        assert_eq!(i.model, Some(PatcherModel::Video));
         assert_eq!(i.kind(), "winpod");
         match &i.bootloader {
             Bootloader::Installed { bytes, sha256, known } => {
@@ -287,7 +287,7 @@ mod tests {
         use crate::bootwrite::testimg::{bootloader, build, Layout};
         let mut r = crate::bootwrite::MemDisk(build(&Layout::photo_stock(), None, 1));
         let i = read(&mut r, 512, None).unwrap();
-        assert_eq!((i.model, i.model_number), (Some(Model::Photo), 0x60));
+        assert_eq!((i.model, i.model_number), (Some(PatcherModel::Photo), 0x60));
         assert_eq!(readiness(&i), Readiness::NeedsBootloader);
         for (len, seed, want) in [(49_988, 400, Readiness::NeedsBootloader), (56_232, 401, Readiness::Ready), (56_488, 402, Readiness::Ready), (50_000, 9, Readiness::Ready)] {
             let l = Layout::photo(0x523600 + len as u32, 0x523600, 0x534000);
@@ -295,7 +295,7 @@ mod tests {
             assert_eq!(readiness(&read(&mut r, 512, None).unwrap()), want, "{seed}");
         }
         // the Video's table entry isn't the photo's to replace
-        assert!(!is_replaced(Model::Video, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
-        assert!(is_replaced(Model::Photo, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
+        assert!(!is_replaced(PatcherModel::Video, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
+        assert!(is_replaced(PatcherModel::Photo, "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940"));
     }
 }

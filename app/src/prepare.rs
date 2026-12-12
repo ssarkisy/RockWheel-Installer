@@ -67,8 +67,7 @@ use rw_core::bootwrite::BootFile;
 use rw_core::diskinfo::Readiness;
 #[cfg(not(target_os = "linux"))]
 use rw_core::inspect::{Report, PENDING_DIR, RESULT_FILE};
-#[cfg(not(any(target_os = "macos", target_os = "linux")))]
-use rw_core::model::Model;
+use rw_core::model::PatcherModel;
 use rw_core::source::Files;
 use rw_core::state::IpodDisk;
 use std::path::{Path, PathBuf};
@@ -89,12 +88,12 @@ pub(crate) fn backups(data: &Path) -> PathBuf {
 /// must be in the app's table for that model. Read once, into memory.
 /// (Windows: the helper writes the one built into it.)
 #[cfg(any(target_os = "macos", target_os = "linux"))]
-fn boot_file(files: &Files) -> Result<BootFile, Stop> {
-    if let Some(b) = rw_core::bootloaders::embedded(files.model) {
+fn boot_file(files: &Files, model: PatcherModel) -> Result<BootFile, Stop> {
+    if let Some(b) = rw_core::bootloaders::embedded(model) {
         return bootwrite::known_file(b).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()));
     }
     let path = files.bootloader.clone().ok_or_else(|| {
-        fail("prepare", "no_bootloader_file", format!("the files have no {}", files.model.bootloader_file()))
+        fail("prepare", "no_bootloader_file", format!("the files have no {}", model.bootloader_file()))
     })?;
     let bytes = std::fs::read(&path).map_err(|e| fail("prepare", "no_bootloader_file", e.to_string()))?;
     bootwrite::known_file(&bytes).map_err(|e| fail("prepare", "unknown_bootloader", e.to_string()))
@@ -324,6 +323,7 @@ fn describe(o: &crate::elevate::Outcome) -> String {
 pub(crate) fn check_and_prepare(
     cx: &mut Ctx,
     ipod: &IpodDisk,
+    model: PatcherModel,
     want_write: bool,
     after_fda: bool,
     convert: bool,
@@ -336,7 +336,7 @@ pub(crate) fn check_and_prepare(
     #[cfg(target_os = "macos")]
     {
         let _ = hwnd;
-        mac::run(cx, ipod, want_write, after_fda, convert, files, data, cache, stop)
+        mac::run(cx, ipod, model, want_write, after_fda, convert, files, data, cache, stop)
     }
     #[cfg(target_os = "linux")]
     {
@@ -345,7 +345,7 @@ pub(crate) fn check_and_prepare(
         if convert {
             return Err(fail("ipod", "mac_formatted", "a conversion asked for on Linux"));
         }
-        linux::run(cx, ipod, files, data, stop)
+        linux::run(cx, ipod, model, files, data, stop)
     }
     #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
@@ -375,9 +375,9 @@ pub(crate) fn check_and_prepare(
         }
         let unusual = summary.direct_error.is_some();
         // the files must be for the disk's model before anything is written
-        if let Some(m) = summary.model_number.and_then(|n| Model::from_fw_model(n as u32)) {
-            if m != files.model {
-                return Err(Stop::WrongModel(m));
+        if let Some(m) = summary.model_number.and_then(|n| PatcherModel::from_fw_model(n as u32)) {
+            if m != model {
+                return Err(Stop::WrongModel(m.model()));
             }
         }
         let pending = pending_for(data, ipod.volume_serial);
@@ -675,6 +675,7 @@ mod mac {
         s: &mut Session,
         mut rd: Opened,
         ipod: &IpodDisk,
+        model: PatcherModel,
         files: &Files,
         cache: &Path,
         after_fda: bool,
@@ -696,7 +697,7 @@ mod mac {
                 plan.fat.clusters
             ),
         ));
-        let boot = boot_file(files)?;
+        let boot = boot_file(files, model)?;
         convert::follows(&mut rd, &plan, Some(&boot)).map_err(convert_stop)?;
         drop(rd);
         // Stop pressed meanwhile (during the password, the check): nothing
@@ -735,6 +736,7 @@ mod mac {
     pub(super) fn run(
         cx: &mut Ctx,
         ipod: &IpodDisk,
+        model: PatcherModel,
         want_write: bool,
         after_fda: bool,
         convert: bool,
@@ -760,18 +762,18 @@ mod mac {
         cx.details.push(("Firmware images".into(), rw_core::fwpart::images_text(&info.images)));
         // the files must be for the disk's model before anything is written
         if let Some(m) = info.model {
-            if m != files.model {
-                return Err(Stop::WrongModel(m));
+            if m != model {
+                return Err(Stop::WrongModel(m.model()));
             }
         }
         let mut readiness = rw_core::diskinfo::readiness(&info);
         if readiness == Readiness::MacFormatted && convert {
-            convert_disk(cx, &mut s, rd, ipod, files, cache, after_fda, stop)?;
+            convert_disk(cx, &mut s, rd, ipod, model, files, cache, after_fda, stop)?;
             // the disk as it is now: a winpod, the same iPod
             let disk_bytes = ipod.disk_bytes;
             (info, rd) = inspect_with(&mut s, disk_bytes).map_err(check_stop(after_fda, &said))?;
             cx.details.push(("Disk check".into(), format!("after the conversion: {:?} {:?} {:?}", info.scheme, info.model, info.bootloader)));
-            if info.scheme != Scheme::Dos || info.model != Some(files.model) {
+            if info.scheme != Scheme::Dos || info.model != Some(model) {
                 return Err(fail("ipod", "check_unknown", "the converted disk reads otherwise"));
             }
             readiness = rw_core::diskinfo::readiness(&info);
@@ -800,7 +802,7 @@ mod mac {
         writable(&mut s, &ipod.disk, after_fda)?;
 
         // plan and backup, through the read-only descriptor
-        let boot = boot_file(files)?;
+        let boot = boot_file(files, model)?;
         let (sector, bytes) = (rd.sector, rd.bytes);
         let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::Replaceable).map_err(plan_stop)?;
         let dir = backups(data).join(rw_core::install::stamp());
@@ -1050,7 +1052,7 @@ mod linux {
         Ok(changed)
     }
 
-    pub(super) fn run(cx: &mut Ctx, ipod: &IpodDisk, files: &Files, data: &Path, stop: &AtomicBool) -> Result<bool, Stop> {
+    pub(super) fn run(cx: &mut Ctx, ipod: &IpodDisk, model: PatcherModel, files: &Files, data: &Path, stop: &AtomicBool) -> Result<bool, Stop> {
         let _ = stop;
         let said = rw_core::model::said(ipod.usb_product, ipod.mount_point.as_deref());
         let mut s = Session::begin(&ipod.disk).map_err(open_stop("ipod"))?;
@@ -1065,8 +1067,8 @@ mod linux {
         cx.details.push(("Firmware images".into(), rw_core::fwpart::images_text(&info.images)));
         // the files must be for the disk's model before anything is written
         if let Some(m) = info.model {
-            if m != files.model {
-                return Err(Stop::WrongModel(m));
+            if m != model {
+                return Err(Stop::WrongModel(m.model()));
             }
         }
         match rw_core::diskinfo::readiness(&info) {
@@ -1081,7 +1083,7 @@ mod linux {
         cx.step("prepare", "now", None);
 
         // plan and backup, through the read-only descriptor
-        let boot = boot_file(files)?;
+        let boot = boot_file(files, model)?;
         let (sector, bytes) = (rd.sector, rd.bytes);
         let plan = bootwrite::plan(&mut rd, sector, bytes, &boot, bootwrite::Policy::Replaceable).map_err(plan_stop)?;
         let dir = backups(data).join(rw_core::install::stamp());

@@ -38,7 +38,7 @@ use crate::archive::sha256_bytes;
 use crate::bootwrite::{self, BootFile, Policy, SectorWrite};
 use crate::diskinfo::{self, Readiness};
 use crate::fwpart::{self, Scheme, SectorRead};
-use crate::model::Model;
+use crate::model::PatcherModel;
 use serde::Serialize;
 use std::fmt;
 use std::io;
@@ -60,7 +60,7 @@ const CHUNK: usize = 1 << 20;
 const MAX_MAP: u64 = 63;
 
 // newfs_msdos's constants (lib_newfs_msdos/newfs_data_types.h)
-const MINCLS32: u32 = 0xfff5;
+pub(crate) const MINCLS32: u32 = 0xfff5;
 const MAXCLS32: u32 = 0xffffff4;
 const RESFTE: u32 = 2;
 const BACKUP_BOOT_SECTOR: u32 = 6;
@@ -175,13 +175,7 @@ pub fn fat_params(bps: u32, hidden: u64, sectors: u64) -> Result<FatParams, Conv
     let (c, r, a) = install_sh_args(bps as u64, hidden as u64 * bps as u64, sectors * bps as u64);
     let (spc, res, bspf) = (c as u32, r as u32, u32::try_from(a).map_err(|_| ConvertError::Layout("the FAT is too big".into()))?);
     let (bsec, cls) = newfs_clusters(bps, bsec0, spc, res, bspf)?;
-    let heads = match sectors {
-        s if s < 8 * 32 * 1024 => 16,
-        s if s < 16 * 32 * 1024 => 32,
-        s if s < 32 * 32 * 1024 => 54,
-        s if s < 64 * 32 * 1024 => 128,
-        _ => 255,
-    };
+    let (heads, per_track) = newfs_geometry(sectors);
     Ok(FatParams {
         bytes_per_sector: bps,
         hidden,
@@ -192,8 +186,21 @@ pub fn fat_params(bps: u32, hidden: u64, sectors: u64) -> Result<FatParams, Conv
         total: bsec,
         clusters: cls,
         heads,
-        per_track: 32,
+        per_track,
     })
+}
+
+/// getdiskinfo's made-up geometry for a disk that gives none, by its
+/// sectors: (heads, sectors per track)
+pub(crate) fn newfs_geometry(sectors: u64) -> (u32, u32) {
+    let heads = match sectors {
+        s if s < 8 * 32 * 1024 => 16,
+        s if s < 16 * 32 * 1024 => 32,
+        s if s < 32 * 32 * 1024 => 54,
+        s if s < 64 * 32 * 1024 => 128,
+        _ => 255,
+    };
+    (heads, 32)
 }
 
 /// newfs_msdos's FAT32 sizing for given options: the file system's sectors
@@ -319,7 +326,7 @@ pub struct ConvertPlan {
     pub fw_sectors: u64,
     pub data_start: u64,
     pub data_sectors: u64,
-    pub model: Model,
+    pub model: PatcherModel,
     /// Sectors 0 up to the firmware partition as they are: the map, written
     /// back if the new table doesn't take
     #[serde(skip)]
@@ -509,7 +516,7 @@ pub fn plan(d: &mut impl SectorRead, sector: u32, disk_bytes: Option<u64>) -> Re
     {
         return Err(ConvertError::Layout("ipodpatcher would read other partitions".into()));
     }
-    let model = Model::from_fw_model(layout.osos().vers >> 8).ok_or(ConvertError::NotSupported)?;
+    let model = PatcherModel::from_fw_model(layout.osos().vers >> 8).ok_or(ConvertError::NotSupported)?;
     let fat = fat_params(sector, data.0, data.1)?;
     let head = read(d, 0, (fw.0 * ss) as usize)?;
     let data_head = read(d, data.0 * ss, DATA_HEAD.max(ss) as usize)?;
@@ -819,7 +826,7 @@ impl WriteError {
     }
 }
 
-fn write_all_at(d: &mut impl SectorWrite, offset: u64, buf: &[u8]) -> io::Result<()> {
+pub(crate) fn write_all_at(d: &mut impl SectorWrite, offset: u64, buf: &[u8]) -> io::Result<()> {
     let mut done = 0;
     while done < buf.len() {
         match d.write_at(offset + done as u64, &buf[done..]) {
@@ -979,6 +986,6 @@ pub(crate) fn write_table(d: &mut impl SectorWrite, p: &ConvertPlan) -> io::Resu
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 #[cfg(all(test, unix))]
-mod oracle;
+pub(crate) mod oracle;

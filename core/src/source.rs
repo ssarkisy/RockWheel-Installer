@@ -11,9 +11,11 @@
 //!
 //! Each iPod model has its own files ([`Model`]): the Video's rockbox.zip and
 //! bootloader-ipodvideo.ipod, the photo's rockbox-ipodcolor.zip and
-//! bootloader-ipodcolor.ipod, side by side in one release and one SHA256SUMS;
-//! the extra games in SHA256SUMS-games. A build folder's rockbox.zip is
-//! either model's: its rockbox-info.txt says which.
+//! bootloader-ipodcolor.ipod, the classic's rockbox-ipod6g.zip and its two
+//! DFU images (bootloader-ipod6g-install.dfu and -uninstall.dfu), side by
+//! side in one release and one SHA256SUMS; the extra games in
+//! SHA256SUMS-games. A build folder's rockbox.zip is any model's: its
+//! rockbox-info.txt says which.
 
 use crate::archive::{sha256_file, Archive, ArchiveError};
 use crate::bootloaders;
@@ -47,6 +49,8 @@ pub struct Files {
     pub firmware_sha256: String,
     pub games: Option<PathBuf>,
     pub bootloader: Option<PathBuf>,
+    /// The classic's uninstall image
+    pub uninstall: Option<PathBuf>,
     /// rockbox-info.txt's `Version:` in rockbox.zip
     pub version: Option<VersionKind>,
     /// The release tag; none for a folder
@@ -153,15 +157,17 @@ fn check_sum(sums: &BTreeMap<String, String>, dir: &Path, name: &str) -> Result<
     }
 }
 
-/// Whether a bootloader file's SHA-256 is one the app writes for the model
-type Known<'a> = &'a dyn Fn(Model, &str) -> bool;
+/// Whether a bootloader file (its name and SHA-256) is one the app writes
+/// for the model
+type Known<'a> = &'a dyn Fn(Model, &str, &str) -> bool;
 
-fn in_table(model: Model, sha256: &str) -> bool {
-    bootloaders::by_file_hash(model, sha256).is_some()
+fn in_table(model: Model, name: &str, sha256: &str) -> bool {
+    bootloaders::writes_file(model, name, sha256)
 }
 
 fn check_bootloader(path: &Path, model: Model, known: Known) -> Result<(), SourceError> {
-    if known(model, &sha256_file(path)?) {
+    let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+    if known(model, name, &sha256_file(path)?) {
         Ok(())
     } else {
         Err(SourceError::UnknownBootloader)
@@ -190,6 +196,7 @@ fn from_folder_with(path: &Path, model: Model, known: Known) -> Result<Files, So
             firmware_sha256: sha,
             games: None,
             bootloader: None,
+            uninstall: None,
             tag: None,
         });
     }
@@ -199,20 +206,21 @@ fn from_folder_with(path: &Path, model: Model, known: Known) -> Result<Files, So
     if !firmware.is_file() {
         return Err(SourceError::Missing(model.firmware_zip().into()));
     }
-    let boot_name = model.bootloader_file();
-    let bootloader = Some(path.join(boot_name)).filter(|p| p.is_file());
-    let games = Some(path.join(model.games_zip())).filter(|p| p.is_file());
+    let present = |n: &str| Some(path.join(n)).filter(|p| p.is_file());
+    let bootloader = present(model.bootloader_file());
+    let uninstall = model.uninstall_file().and_then(present);
+    let games = present(model.games_zip());
     let firmware_sha256 = match read_sums(&path.join(SUMS))? {
         Some(sums) => {
             let sha = check_sum(&sums, path, name)?;
-            if bootloader.is_some() {
-                check_sum(&sums, path, boot_name)?;
+            for b in bootloader.iter().chain(uninstall.iter()) {
+                check_sum(&sums, path, &b.file_name().unwrap_or_default().to_string_lossy())?;
             }
             sha
         }
         None => sha256_file(&firmware)?,
     };
-    if let Some(b) = &bootloader {
+    for b in bootloader.iter().chain(uninstall.iter()) {
         check_bootloader(b, model, known)?;
     }
     if games.is_some() {
@@ -221,7 +229,7 @@ fn from_folder_with(path: &Path, model: Model, known: Known) -> Result<Files, So
         }
         Archive::open(&path.join(model.games_zip()))?;
     }
-    Ok(Files { model, version: firmware_version(&firmware, model)?, firmware, firmware_sha256, games, bootloader, tag: None })
+    Ok(Files { model, version: firmware_version(&firmware, model)?, firmware, firmware_sha256, games, bootloader, uninstall, tag: None })
 }
 
 fn read_sums(path: &Path) -> Result<Option<BTreeMap<String, String>>, SourceError> {
@@ -448,12 +456,17 @@ fn fetch_release_with(
     let need = |found: bool, name: &str| if found { Ok(()) } else { Err(SourceError::NotFound(name.to_string())) };
     need(fetch_one(&place, SUMS, LIMIT_SMALL, each)?, SUMS)?;
     need(fetch_one(&place, fw_name, LIMIT_ZIP, each)?, fw_name)?;
-    need(fetch_one(&place, boot_name, LIMIT_SMALL, each)?, boot_name)?;
+    let boot_names: Vec<&str> = std::iter::once(boot_name).chain(model.uninstall_file()).collect();
+    for b in &boot_names {
+        need(fetch_one(&place, b, LIMIT_SMALL, each)?, b)?;
+    }
     let sums = read_sums(&dir.join(SUMS))?.unwrap_or_default();
     let mut verified = BTreeMap::new();
     verified.insert(fw_name.to_string(), check_sum(&sums, &dir, fw_name)?);
-    verified.insert(boot_name.to_string(), check_sum(&sums, &dir, boot_name)?);
-    check_bootloader(&dir.join(boot_name), model, known)?;
+    for b in &boot_names {
+        verified.insert(b.to_string(), check_sum(&sums, &dir, b)?);
+        check_bootloader(&dir.join(b), model, known)?;
+    }
     // The games have a checksum file of their own; a release without them
     // (1.2 and older), or without the model's, just has none
     let games_sums = fetch_one(&place, SUMS_GAMES, LIMIT_SMALL, each)?;
@@ -483,6 +496,7 @@ fn files_of(dir: &Path, v: &Verified, version: Option<VersionKind>, model: Model
         firmware_sha256: v.files.get(fw).cloned().unwrap_or_default(),
         games: v.files.contains_key(games).then(|| dir.join(games)),
         bootloader: v.files.contains_key(boot).then(|| dir.join(boot)),
+        uninstall: model.uninstall_file().filter(|u| v.files.contains_key(*u)).map(|u| dir.join(u)),
         version,
         tag: Some(v.tag.clone()),
     }
@@ -577,8 +591,8 @@ mod tests {
     const BOOT: &str = "bootloader-ipodvideo.ipod";
 
     /// The app's table, plus the test bootloader
-    fn known(m: Model, sha: &str) -> bool {
-        in_table(m, sha) || sha == crate::archive::sha256_bytes(TEST_BOOT)
+    fn known(m: Model, name: &str, sha: &str) -> bool {
+        in_table(m, name, sha) || sha == crate::archive::sha256_bytes(TEST_BOOT)
     }
 
     fn fetch(net: &FakeNet, cache: &Path, stop: &AtomicBool, each: &mut dyn FnMut(&Fetching)) -> Result<Files, SourceError> {

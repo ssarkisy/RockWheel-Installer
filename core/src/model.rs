@@ -1,9 +1,9 @@
-//! The iPods RockWheel runs on: the iPod Video (5th and 5.5th generation)
-//! and, since 2.0, the iPod photo (4th generation with a colour screen, the
-//! iPod color). Everything that differs between them is here: the target
-//! the firmware names, the model number in the firmware partition, the
-//! `.ipod` file's header, the release's file names, and how a volume tells
-//! which one it is.
+//! The iPods RockWheel runs on: the iPod Video (5th and 5.5th generation),
+//! since 2.0 the iPod photo (4th generation with a colour screen, the iPod
+//! color), and since 3.0 the iPod classic. Everything that differs between
+//! them is here: the target the firmware names, the model number in the
+//! firmware partition, the `.ipod` file's header, the release's file names,
+//! and how a volume tells which one it is.
 
 use crate::sysinfo::Family;
 use serde::{Deserialize, Serialize};
@@ -14,16 +14,37 @@ use std::path::Path;
 pub enum Model {
     Video,
     Photo,
+    /// The iPod classic (6th, 6.5th and 7th generation): its bootloader goes
+    /// into the NOR by DFU, never through the disk
+    Classic,
+}
+
+/// The iPods whose bootloader ipodpatcher's steps write into the disk's
+/// firmware partition. Only these reach ipodpatcher, bootwrite, diskinfo and
+/// the APM conversion: a classic can't be passed to them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PatcherModel {
+    Video,
+    Photo,
+}
+
+/// How an iPod's bootloader goes on
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BootPath {
+    Patcher(PatcherModel),
+    Dfu,
 }
 
 impl Model {
-    pub const ALL: [Model; 2] = [Model::Video, Model::Photo];
+    pub const ALL: [Model; 3] = [Model::Video, Model::Photo, Model::Classic];
 
     /// The target rockbox-info.txt names (tools/configure's)
     pub fn target(self) -> &'static str {
         match self {
             Model::Video => "ipodvideo",
             Model::Photo => "ipodcolor",
+            Model::Classic => "ipod6g",
         }
     }
 
@@ -31,36 +52,19 @@ impl Model {
         Model::ALL.into_iter().find(|m| m.target() == t)
     }
 
-    /// `getmodel`'s number: the OSOS image's `vers >> 8` (ipodpatcher.c)
-    pub fn fw_model(self) -> u32 {
+    pub fn patcher(self) -> Option<PatcherModel> {
         match self {
-            Model::Video => 0xb0,
-            Model::Photo => 0x60,
+            Model::Video => Some(PatcherModel::Video),
+            Model::Photo => Some(PatcherModel::Photo),
+            Model::Classic => None,
         }
     }
 
-    pub fn from_fw_model(n: u32) -> Option<Model> {
-        Model::ALL.into_iter().find(|m| m.fw_model() == n)
-    }
-
-    /// The `.ipod` file's header: its model name, and the number its
-    /// checksum starts from (ipodpatcher's `modelname`, `modelnum`)
-    pub fn ipod_name(self) -> &'static [u8; 4] {
-        match self {
-            Model::Video => b"ipvd",
-            Model::Photo => b"ipco",
+    pub fn boot_path(self) -> BootPath {
+        match self.patcher() {
+            Some(p) => BootPath::Patcher(p),
+            None => BootPath::Dfu,
         }
-    }
-
-    pub fn ipod_num(self) -> u32 {
-        match self {
-            Model::Video => 5,
-            Model::Photo => 3,
-        }
-    }
-
-    pub fn from_ipod_name(name: &[u8]) -> Option<Model> {
-        Model::ALL.into_iter().find(|m| &m.ipod_name()[..] == name)
     }
 
     /// The release's firmware archive. The Video's keeps its old name, which
@@ -69,14 +73,25 @@ impl Model {
         match self {
             Model::Video => "rockbox.zip",
             Model::Photo => "rockbox-ipodcolor.zip",
+            Model::Classic => "rockbox-ipod6g.zip",
         }
     }
 
-    /// The release's bootloader file
+    /// The release's bootloader file: the `.ipod` ipodpatcher writes, or the
+    /// classic's DFU image that installs it into the NOR
     pub fn bootloader_file(self) -> &'static str {
         match self {
             Model::Video => "bootloader-ipodvideo.ipod",
             Model::Photo => "bootloader-ipodcolor.ipod",
+            Model::Classic => "bootloader-ipod6g-install.dfu",
+        }
+    }
+
+    /// The release's DFU image that takes the bootloader out of the NOR
+    pub fn uninstall_file(self) -> Option<&'static str> {
+        match self {
+            Model::Classic => Some("bootloader-ipod6g-uninstall.dfu"),
+            _ => None,
         }
     }
 
@@ -85,24 +100,100 @@ impl Model {
         match self {
             Model::Video => "rockbox-games.zip",
             Model::Photo => "rockbox-games-ipodcolor.zip",
+            Model::Classic => "rockbox-games-ipod6g.zip",
         }
+    }
+
+    pub fn from_family(f: Family) -> Option<Model> {
+        match f {
+            Family::Video => Some(Model::Video),
+            Family::Photo => Some(Model::Photo),
+            Family::Classic => Some(Model::Classic),
+            Family::Other => None,
+        }
+    }
+
+    /// The iPod's USB product ID (Apple's vendor ID, 0x05ac): RockWheel's
+    /// firmware and Apple's both give the same one
+    /// (firmware/export/config: USB_PRODUCT_ID)
+    pub fn usb_product(self) -> u16 {
+        match self {
+            Model::Video => 0x1209,
+            Model::Photo => 0x1204,
+            Model::Classic => 0x1261,
+        }
+    }
+
+    pub fn from_usb(product: u16) -> Option<Model> {
+        Model::ALL.into_iter().find(|m| m.usb_product() == product)
+    }
+}
+
+impl PatcherModel {
+    pub const ALL: [PatcherModel; 2] = [PatcherModel::Video, PatcherModel::Photo];
+
+    pub fn model(self) -> Model {
+        match self {
+            PatcherModel::Video => Model::Video,
+            PatcherModel::Photo => Model::Photo,
+        }
+    }
+
+    pub fn target(self) -> &'static str {
+        self.model().target()
+    }
+
+    pub fn bootloader_file(self) -> &'static str {
+        self.model().bootloader_file()
+    }
+
+    /// `getmodel`'s number: the OSOS image's `vers >> 8` (ipodpatcher.c)
+    pub fn fw_model(self) -> u32 {
+        match self {
+            PatcherModel::Video => 0xb0,
+            PatcherModel::Photo => 0x60,
+        }
+    }
+
+    pub fn from_fw_model(n: u32) -> Option<PatcherModel> {
+        PatcherModel::ALL.into_iter().find(|m| m.fw_model() == n)
+    }
+
+    /// The `.ipod` file's header: its model name, and the number its
+    /// checksum starts from (ipodpatcher's `modelname`, `modelnum`)
+    pub fn ipod_name(self) -> &'static [u8; 4] {
+        match self {
+            PatcherModel::Video => b"ipvd",
+            PatcherModel::Photo => b"ipco",
+        }
+    }
+
+    pub fn ipod_num(self) -> u32 {
+        match self {
+            PatcherModel::Video => 5,
+            PatcherModel::Photo => 3,
+        }
+    }
+
+    pub fn from_ipod_name(name: &[u8]) -> Option<PatcherModel> {
+        PatcherModel::ALL.into_iter().find(|m| &m.ipod_name()[..] == name)
     }
 
     /// ipodpatcher's `--list` model line (its `modelstr`)
     pub fn patcher_name(self) -> &'static str {
         match self {
-            Model::Video => "Video (aka 5th Generation)",
-            Model::Photo => "Photo/Color",
+            PatcherModel::Video => "Video (aka 5th Generation)",
+            PatcherModel::Photo => "Photo/Color",
         }
     }
 
     /// The model a `--list` line names: the scripts match `Video`; the photo
     /// is ipodpatcher's `Photo/Color`
-    pub fn from_patcher(model: &str) -> Option<Model> {
+    pub fn from_patcher(model: &str) -> Option<PatcherModel> {
         if model.contains("Video") {
-            Some(Model::Video)
+            Some(PatcherModel::Video)
         } else if model.contains("Photo/Color") {
-            Some(Model::Photo)
+            Some(PatcherModel::Photo)
         } else {
             None
         }
@@ -117,8 +208,8 @@ impl Model {
     /// it hung on Apple's logo.
     pub fn latest_apple(self) -> (u32, &'static str) {
         match self {
-            Model::Video => (0x12, "1.3"),
-            Model::Photo => (0x13, "1.2.1"),
+            PatcherModel::Video => (0x12, "1.3"),
+            PatcherModel::Photo => (0x13, "1.2.1"),
         }
     }
 
@@ -130,33 +221,11 @@ impl Model {
     /// Apple's version for OSOS's `vers`, where it is known
     pub fn apple_version(self, vers: u32) -> Option<&'static str> {
         match (self, vers & 0xff) {
-            (Model::Photo, 0x00) => Some("1.0"),
-            (Model::Photo, 0x13) => Some("1.2.1"),
-            (Model::Video, 0x12) => Some("1.3"),
+            (PatcherModel::Photo, 0x00) => Some("1.0"),
+            (PatcherModel::Photo, 0x13) => Some("1.2.1"),
+            (PatcherModel::Video, 0x12) => Some("1.3"),
             _ => None,
         }
-    }
-
-    pub fn from_family(f: Family) -> Option<Model> {
-        match f {
-            Family::Video => Some(Model::Video),
-            Family::Photo => Some(Model::Photo),
-            Family::Classic | Family::Other => None,
-        }
-    }
-
-    /// The iPod's USB product ID (Apple's vendor ID, 0x05ac): RockWheel's
-    /// firmware and Apple's both give the Video's and the photo's
-    /// (firmware/export/config: USB_PRODUCT_ID)
-    pub fn usb_product(self) -> u16 {
-        match self {
-            Model::Video => 0x1209,
-            Model::Photo => 0x1204,
-        }
-    }
-
-    pub fn from_usb(product: u16) -> Option<Model> {
-        Model::ALL.into_iter().find(|m| m.usb_product() == product)
     }
 }
 
@@ -174,7 +243,6 @@ const USB_OTHERS: &[(u16, &str)] = &[
     (0x1205, "iPod mini"),
     (0x120a, "iPod nano (1st generation)"),
     (0x1260, "iPod nano (2nd generation)"),
-    (0x1261, "iPod classic"),
     (0x1262, "iPod nano (3rd generation)"),
     (0x1263, "iPod nano (4th generation)"),
     (0x1265, "iPod nano (5th generation)"),
@@ -193,11 +261,11 @@ pub fn usb_other(product: u16) -> Option<&'static str> {
 
 /// The family the device card draws for a USB product ID
 pub fn usb_family(product: u16) -> Option<Family> {
-    match (Model::from_usb(product), product) {
-        (Some(Model::Video), _) => Some(Family::Video),
-        (Some(Model::Photo), _) => Some(Family::Photo),
-        (None, 0x1261) => Some(Family::Classic),
-        (None, p) => usb_other(p).map(|_| Family::Other),
+    match Model::from_usb(product) {
+        Some(Model::Video) => Some(Family::Video),
+        Some(Model::Photo) => Some(Family::Photo),
+        Some(Model::Classic) => Some(Family::Classic),
+        None => usb_other(product).map(|_| Family::Other),
     }
 }
 
@@ -265,7 +333,6 @@ pub fn said(usb_product: Option<u16>, root: Option<&Path>) -> Said {
         return Said::Other { what: format!("firmware for {t} on its volume") };
     }
     match crate::sysinfo::read_family(root) {
-        Some(Family::Classic) => Said::Other { what: "iPod classic, by its SysInfoExtended".into() },
         Some(Family::Other) => Said::Other { what: "another iPod, by its SysInfoExtended".into() },
         _ => Said::Unknown,
     }
@@ -309,31 +376,44 @@ mod tests {
     use super::*;
 
     #[test]
-    fn both_models_round_trip() {
+    fn every_model_round_trips() {
         for m in Model::ALL {
             assert_eq!(Model::from_target(m.target()), Some(m));
-            assert_eq!(Model::from_fw_model(m.fw_model()), Some(m));
-            assert_eq!(Model::from_ipod_name(m.ipod_name()), Some(m));
-            assert_eq!(Model::from_patcher(m.patcher_name()), Some(m));
+            assert_eq!(Model::from_usb(m.usb_product()), Some(m));
         }
+        for m in PatcherModel::ALL {
+            assert_eq!(PatcherModel::from_fw_model(m.fw_model()), Some(m));
+            assert_eq!(PatcherModel::from_ipod_name(m.ipod_name()), Some(m));
+            assert_eq!(PatcherModel::from_patcher(m.patcher_name()), Some(m));
+            assert_eq!(m.model().patcher(), Some(m));
+            assert_eq!(m.model().boot_path(), BootPath::Patcher(m));
+        }
+        assert_eq!(Model::Classic.patcher(), None);
+        assert_eq!(Model::Classic.boot_path(), BootPath::Dfu);
         assert_eq!(Model::from_target("ipod4g"), None);
-        assert_eq!(Model::from_fw_model(0x30), None);
-        assert_eq!(Model::from_patcher("Nano"), None);
+        assert_eq!(PatcherModel::from_fw_model(0x30), None);
+        assert_eq!(PatcherModel::from_patcher("Nano"), None);
         // the Video's names are the ones older releases have
         assert_eq!(Model::Video.firmware_zip(), "rockbox.zip");
         assert_eq!(Model::Video.games_zip(), "rockbox-games.zip");
+        // the classic's release assets (C6)
+        assert_eq!(Model::Classic.firmware_zip(), "rockbox-ipod6g.zip");
+        assert_eq!(Model::Classic.games_zip(), "rockbox-games-ipod6g.zip");
+        assert_eq!(Model::Classic.bootloader_file(), "bootloader-ipod6g-install.dfu");
+        assert_eq!(Model::Classic.uninstall_file(), Some("bootloader-ipod6g-uninstall.dfu"));
+        assert_eq!(Model::Video.uninstall_file(), None);
     }
 
     #[test]
     fn apple_s_last_firmware() {
-        assert!(Model::Photo.has_latest_apple(0x6013));
-        assert!(!Model::Photo.has_latest_apple(0x6000), "the photo's 1.0");
-        assert!(Model::Video.has_latest_apple(0xb012));
-        assert!(!Model::Video.has_latest_apple(0xb011));
-        assert_eq!(Model::Photo.apple_version(0x6000), Some("1.0"));
-        assert_eq!(Model::Photo.apple_version(0x6013), Some("1.2.1"));
-        assert_eq!(Model::Video.apple_version(0xb012), Some("1.3"));
-        assert_eq!(Model::Video.apple_version(0xb011), None);
+        assert!(PatcherModel::Photo.has_latest_apple(0x6013));
+        assert!(!PatcherModel::Photo.has_latest_apple(0x6000), "the photo's 1.0");
+        assert!(PatcherModel::Video.has_latest_apple(0xb012));
+        assert!(!PatcherModel::Video.has_latest_apple(0xb011));
+        assert_eq!(PatcherModel::Photo.apple_version(0x6000), Some("1.0"));
+        assert_eq!(PatcherModel::Photo.apple_version(0x6013), Some("1.2.1"));
+        assert_eq!(PatcherModel::Video.apple_version(0xb012), Some("1.3"));
+        assert_eq!(PatcherModel::Video.apple_version(0xb011), None);
     }
 
     #[test]
@@ -348,22 +428,18 @@ mod tests {
     }
 
     /// The classic of the user's report (2026-11-18): an iPod classic 160 GB
-    /// on Apple's 2.0.4, its layout not an iPod Video's (here a FAT32
-    /// partition first), and its volume with or without a SysInfoExtended
+    /// on Apple's 2.0.4. Since 3.0 it is one of RockWheel's iPods, by its
+    /// USB product ID or its volume's SysInfoExtended.
     #[test]
-    fn an_ipod_classic_isn_t_supported() {
+    fn an_ipod_classic_is_one_of_ours() {
         let d = crate::testvol::scratch("said-classic");
         std::fs::create_dir_all(d.join("iPod_Control/Device")).unwrap();
-        // its USB product ID alone says so, before anything is read
-        assert!(matches!(said(Some(0x1261), Some(&d)), Said::Other { ref what } if what.contains("classic")));
-        assert!(matches!(said(Some(0x1261), None), Said::Other { .. }));
-        // nothing from the system: its SysInfoExtended, by FamilyID or serial
+        assert_eq!(said(Some(0x1261), Some(&d)), Said::Ours { model: Model::Classic });
+        assert_eq!(usb_says(Some(0x1261)), Said::Ours { model: Model::Classic });
         assert_eq!(said(None, Some(&d)), Said::Unknown);
         let plist = |body: &str| format!("<?xml version=\"1.0\"?><plist version=\"1.0\"><dict>{body}</dict></plist>");
         std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>FamilyID</key><integer>11</integer>")).unwrap();
-        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
-        std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>SerialNumber</key><string>8J842XYZ9ZU</string>")).unwrap();
-        assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
+        assert_eq!(said(None, Some(&d)), Said::Ours { model: Model::Classic });
         // a nano's family
         std::fs::write(d.join(crate::sysinfo::SYSINFO_EXTENDED), plist("<key>FamilyID</key><integer>12</integer>")).unwrap();
         assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
@@ -372,16 +448,9 @@ mod tests {
         assert!(matches!(said(Some(0x1206), Some(&d)), Said::Other { .. }));
         assert_eq!(usb_says(Some(0x1206)), Said::Unknown);
         assert_eq!(usb_says(None), Said::Unknown);
-        assert!(matches!(usb_says(Some(0x1261)), Said::Other { .. }));
+        assert!(matches!(usb_says(Some(0x1263)), Said::Other { .. }));
         assert_eq!(usb_says(Some(0x1209)), Said::Ours { model: Model::Video });
-        // its layout, read: not an iPod Video's or photo's
-        let mut img = crate::fwpart::synth::winpod(512, 63, 160587, &crate::fwpart::synth::video_entries(0, 0));
-        img.data[0x1be + 4] = 0x0b;
-        let mut r: &[u8] = &img.data;
-        let e = crate::fwpart::read_layout(&mut r, 512).unwrap_err();
-        assert!(e.not_an_ipods());
-        assert_eq!(said(Some(0x1261), None).odd_layout_code(), "not_supported");
-        assert_eq!(said(None, None).odd_layout_code(), "not_supported_layout");
+        assert_eq!(usb_other(0x1261), None);
         std::fs::remove_dir_all(&d).unwrap();
     }
 
@@ -402,7 +471,7 @@ mod tests {
         std::fs::write(d.join(crate::state::ROCKBOX_INFO), "Target: ipodvideo\nVersion: 2.0\n").unwrap();
         assert_eq!(said(None, Some(&d)), Said::Ours { model: Model::Video });
         // another player's firmware on the volume
-        std::fs::write(d.join(crate::state::ROCKBOX_INFO), "Target: ipod6g\n").unwrap();
+        std::fs::write(d.join(crate::state::ROCKBOX_INFO), "Target: ipodnano2g\n").unwrap();
         assert!(matches!(said(None, Some(&d)), Said::Other { .. }));
         // none of the refused product IDs is a Video's or a photo's, nor any
         // the photo's or the Video's own firmware gives

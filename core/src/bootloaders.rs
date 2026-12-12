@@ -2,8 +2,12 @@
 //! for each iPod RockWheel runs on. A bootloader file is written only when
 //! its SHA-256 is in this table as one to write for that model, and a
 //! bootloader found on an iPod is named only by the hash of its bytes.
+//!
+//! The classic's are a table of their own ([`CLASSIC`]): its bootloader goes
+//! into the NOR by a DFU image, and the firmware names the one there by its
+//! size and CRC-32 in `.rockbox/bootloader-info.txt` (C4).
 
-use crate::model::Model;
+use crate::model::{Model, PatcherModel};
 
 /// What a known bootloader is to this installer
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,7 +24,7 @@ pub enum Role {
 }
 
 pub struct Known {
-    pub model: Model,
+    pub model: PatcherModel,
     pub name: &'static str,
     /// SHA-256 of the `.ipod` file, with its 8-byte header
     pub file_sha256: &'static str,
@@ -36,7 +40,7 @@ pub const KNOWN: &[Known] = &[
     // install and Rockbox Utility installs. Checked against RockWheel 1.4.1's
     // file (install.sh's BOOTLOADER_SHA256) and the owner's iPod (51,988 bytes).
     Known {
-        model: Model::Video,
+        model: PatcherModel::Video,
         name: "Rockbox bootloader v4.0",
         file_sha256: "19dfa0e930689f5afdeaae18f4c56b472cbed9c6c3a7039bb32b646d8040298f",
         payload_sha256: "5f54e2e43005dd49e72903fbb7c8eb42980044cf9011746a6e69a202f32100ae",
@@ -48,7 +52,7 @@ pub const KNOWN: &[Known] = &[
     // device test: version string rw-bl2-71d27cdff9M. The release's file,
     // rebuilt from the commit after that test, goes beside it.
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "RockWheel bootloader rw-bl2",
         file_sha256: "ff9f7be5a7c85832443ef188e8655de82249c84bf9c1f1202f9bdc8b01f4e1cc",
         payload_sha256: "b52cf76e17e7c2b2ec3f334892f2ff8241e94a9ca88bc1846824d7a4df596c2c",
@@ -58,7 +62,7 @@ pub const KNOWN: &[Known] = &[
     // rw-bl2 as built on 2026-11-15 (rw-bl2-0c02f94422M), on the owner's
     // photo since
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "RockWheel bootloader rw-bl2 (2026-11-15)",
         file_sha256: "ce75cc55b52768488bf5699f38360203bdf90ed2e20142a5d37d04f0c1da24da",
         payload_sha256: "6fc8d85335ca7d152c407b7dd10285e2f4062fb3ef95d940479a9375d961adb3",
@@ -68,7 +72,7 @@ pub const KNOWN: &[Known] = &[
     // Upstream's v4.0 for the photo (download.rockbox.org, 2010), as Rockbox
     // Utility installs it
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "Rockbox bootloader v4.0",
         file_sha256: "fcf86669a91aa4dfb5cbbad58467565d666606871fd45d98412c60416c59257b",
         payload_sha256: "5c47d85d9d0346fcbb17ac2847ca5d97c1ef0cea055b6d1fd9778135be8aba6f",
@@ -80,10 +84,10 @@ pub const KNOWN: &[Known] = &[
 /// The bootloader built into this build for `model` (vendor/bootloader/, see
 /// build.rs), if any; the caller checks it against the table like any other
 /// file
-pub fn embedded(model: Model) -> Option<&'static [u8]> {
+pub fn embedded(model: PatcherModel) -> Option<&'static [u8]> {
     let b: &'static [u8] = match model {
-        Model::Video => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodvideo.ipod")),
-        Model::Photo => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodcolor.ipod")),
+        PatcherModel::Video => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodvideo.ipod")),
+        PatcherModel::Photo => include_bytes!(concat!(env!("OUT_DIR"), "/bootloader-ipodcolor.ipod")),
     };
     (!b.is_empty()).then_some(b)
 }
@@ -102,7 +106,7 @@ const TEST_ONLY: &[Known] = &[];
 #[cfg(test)]
 pub(crate) const TEST_ONLY: &[Known] = &[
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "test: replaced",
         file_sha256: "e995ad16b3d8ce6022c4b9030fde66638cdc614f49b3c9f4caf9adb3f1329af9",
         payload_sha256: "d97cf7cfd1c270d35cbaf817bdee6d480461d715b5b246d59987de3af3349940",
@@ -110,7 +114,7 @@ pub(crate) const TEST_ONLY: &[Known] = &[
         role: Role::Replaced,
     },
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "test: kept",
         file_sha256: "d82192b14a67957137b0c308e281220ec6e509826650a76312acd178e5f973b4",
         payload_sha256: "89d18e8a08d89cc4732c68b10a4e354c1408de1606389e995e82b3c3aaa53e0c",
@@ -118,7 +122,7 @@ pub(crate) const TEST_ONLY: &[Known] = &[
         role: Role::Kept,
     },
     Known {
-        model: Model::Photo,
+        model: PatcherModel::Photo,
         name: "test: writes",
         file_sha256: "84c17c1dcf0c210e5abd5aacca288b9e64b47117a59f6bee23603c228b22b890",
         payload_sha256: "97ce9452d8b7e2a9366c6c9224bc809b22966e018800ee70a72efb90fb648cc9",
@@ -128,13 +132,141 @@ pub(crate) const TEST_ONLY: &[Known] = &[
 ];
 
 /// A file this installer would write for `model`, by its SHA-256
-pub fn by_file_hash(model: Model, sha256: &str) -> Option<&'static Known> {
+pub fn by_file_hash(model: PatcherModel, sha256: &str) -> Option<&'static Known> {
     all().find(|k| k.model == model && k.role == Role::Writes && k.file_sha256 == sha256)
 }
 
 /// A bootloader on an iPod, by the SHA-256 of its bytes
 pub fn by_payload_hash(sha256: &str) -> Option<&'static Known> {
     all().find(|k| k.payload_sha256 == sha256)
+}
+
+/// A classic's bootloader: the `.ipod` it is built from, what the
+/// firmware's report says of it in the NOR, and the DFU images that put it
+/// there and take it out
+pub struct KnownNor {
+    pub name: &'static str,
+    /// SHA-256 of the `.ipod` file, with its 8-byte header
+    pub file_sha256: &'static str,
+    /// C4's `Size:` and `CRC-32:`: the `.ipod` without its header, padded
+    /// with zeros to 16 bytes (the IM3 data the installer writes), and its
+    /// CRC-32/MPEG-2 ([`nor_crc32`])
+    pub size: u32,
+    pub crc32: u32,
+    /// The release's bootloader-ipod6g-install.dfu made from it
+    pub install_dfu_sha256: Option<&'static str>,
+    /// The release's bootloader-ipod6g-uninstall.dfu beside it
+    pub uninstall_dfu_sha256: Option<&'static str>,
+    pub role: Role,
+}
+
+/// The release's images go in as Writes when they are built (release
+/// tooling's SHA256SUMS); until then a classic release is refused.
+pub const CLASSIC: &[KnownNor] = &[
+    // ipod-native's bootloader A′ (install-boot-fit), on the owner's classic
+    // since 2026-12-03; its installer is mks5lboot's --mkdfu-inst of it
+    KnownNor {
+        name: "RockWheel bootloader A′ (2026-12-03)",
+        file_sha256: "a23a44f1f9148e2ad2e5afbfe40d6d28b8bcb74494ed292dc425813699630d85",
+        size: 100_352,
+        crc32: 0xc85b_b05c,
+        install_dfu_sha256: Some("4d9006f7e1e79eb0da13d91a1bc1b6511f3169b6b1b2f8a787f1900830ab543a"),
+        uninstall_dfu_sha256: None,
+        role: Role::Kept,
+    },
+    // Upstream's 2017 bootloader for the classic (Rockbox Utility's)
+    KnownNor {
+        name: "Rockbox bootloader (2017)",
+        file_sha256: "d5a18e56b46ec8a509471720ffe0900328f60ab3dd9d5d7d0c38fe74ff712176",
+        size: 102_336,
+        crc32: 0x03cb_2aee,
+        install_dfu_sha256: None,
+        uninstall_dfu_sha256: None,
+        role: Role::Replaced,
+    },
+];
+
+#[cfg(not(test))]
+const CLASSIC_TEST_ONLY: &[KnownNor] = &[];
+
+/// A release's pair for the tests: classic::dfu::mock's images with the
+/// seeds 500 (install) and 501 (uninstall), of testimg `bootloader(96_000, 500)`
+#[cfg(test)]
+pub(crate) const CLASSIC_TEST_ONLY: &[KnownNor] = &[KnownNor {
+    name: "test: classic writes",
+    file_sha256: "",
+    size: 96_000,
+    crc32: TEST_CLASSIC_CRC,
+    install_dfu_sha256: Some(TEST_CLASSIC_INSTALL),
+    uninstall_dfu_sha256: Some(TEST_CLASSIC_UNINSTALL),
+    role: Role::Writes,
+}];
+
+#[cfg(test)]
+pub(crate) const TEST_CLASSIC_CRC: u32 = 0;
+#[cfg(test)]
+pub(crate) const TEST_CLASSIC_INSTALL: &str = "";
+#[cfg(test)]
+pub(crate) const TEST_CLASSIC_UNINSTALL: &str = "";
+
+fn classic_all() -> impl Iterator<Item = &'static KnownNor> {
+    CLASSIC.iter().chain(CLASSIC_TEST_ONLY)
+}
+
+/// Which of a classic's two images a file is
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DfuKind {
+    Install,
+    Uninstall,
+}
+
+/// A classic image this installer would send, by its SHA-256
+pub fn classic_dfu(kind: DfuKind, sha256: &str) -> Option<&'static KnownNor> {
+    classic_all().filter(|k| k.role == Role::Writes).find(|k| {
+        let h = match kind {
+            DfuKind::Install => k.install_dfu_sha256,
+            DfuKind::Uninstall => k.uninstall_dfu_sha256,
+        };
+        h == Some(sha256)
+    })
+}
+
+/// The bootloader the firmware's report names, by its size and CRC-32
+pub fn classic_by_report(size: u32, crc32: u32) -> Option<&'static KnownNor> {
+    classic_all().find(|k| k.size == size && k.crc32 == crc32)
+}
+
+/// Whether a release's bootloader file is one this installer writes for
+/// `model`: the `.ipod` ipodpatcher's steps write, or the classic's images
+pub fn writes_file(model: Model, name: &str, sha256: &str) -> bool {
+    match model.patcher() {
+        Some(p) => name == p.bootloader_file() && by_file_hash(p, sha256).is_some(),
+        None if Some(name) == model.uninstall_file() => classic_dfu(DfuKind::Uninstall, sha256).is_some(),
+        None => name == model.bootloader_file() && classic_dfu(DfuKind::Install, sha256).is_some(),
+    }
+}
+
+/// The CRC the firmware's report gives: Rockbox's `crc_32()` from
+/// 0xffffffff (firmware/common/crc32.c), MSB first with the polynomial
+/// 0x04C11DB7 and no final inversion, which is CRC-32/MPEG-2
+pub fn nor_crc32(data: &[u8]) -> u32 {
+    let mut c: u32 = 0xffff_ffff;
+    for &b in data {
+        c ^= (b as u32) << 24;
+        for _ in 0..8 {
+            c = if c & 0x8000_0000 != 0 { (c << 1) ^ 0x04c1_1db7 } else { c << 1 };
+        }
+    }
+    c
+}
+
+/// C4's `Size:` and `CRC-32:` for a classic's `.ipod` file: the payload
+/// after the 8-byte header, padded with zeros to 16 bytes
+pub fn nor_size_crc(ipod_file: &[u8]) -> Option<(u32, u32)> {
+    let payload = ipod_file.get(8..)?;
+    let mut data = payload.to_vec();
+    data.resize(payload.len().div_ceil(16) * 16, 0);
+    Some((u32::try_from(data.len()).ok()?, nor_crc32(&data)))
 }
 
 #[cfg(test)]
@@ -149,7 +281,7 @@ mod tests {
                 assert!(h.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
             }
         }
-        for m in Model::ALL {
+        for m in PatcherModel::ALL {
             let writes: Vec<_> = KNOWN.iter().filter(|k| k.model == m && k.role == Role::Writes).collect();
             assert!(!writes.is_empty(), "{m:?} has a bootloader to write");
             assert!(by_file_hash(m, writes[0].file_sha256).is_some());
@@ -157,7 +289,7 @@ mod tests {
             assert!(by_file_hash(m, writes[0].payload_sha256).is_none());
         }
         // a model's file isn't the other's, and kept or replaced ones are never written
-        assert!(by_file_hash(Model::Photo, KNOWN[0].file_sha256).is_none());
+        assert!(by_file_hash(PatcherModel::Photo, KNOWN[0].file_sha256).is_none());
         for k in KNOWN.iter().filter(|k| k.role != Role::Writes) {
             assert!(by_file_hash(k.model, k.file_sha256).is_none(), "{}", k.name);
             assert!(by_payload_hash(k.payload_sha256).is_some(), "{} is recognised", k.name);
@@ -171,14 +303,14 @@ mod tests {
         for (k, seed) in TEST_ONLY.iter().zip(400..) {
             let p = bootloader(k.payload_len as usize, seed);
             assert_eq!(crate::archive::sha256_bytes(&p), k.payload_sha256, "{}", k.name);
-            assert_eq!(crate::archive::sha256_bytes(&ipod_file_for(Model::Photo, &p)), k.file_sha256, "{}", k.name);
+            assert_eq!(crate::archive::sha256_bytes(&ipod_file_for(PatcherModel::Photo, &p)), k.file_sha256, "{}", k.name);
         }
     }
 
     /// The built-in files, when this build has them, are the table's
     #[test]
     fn built_in_files_are_known() {
-        for m in Model::ALL {
+        for m in PatcherModel::ALL {
             if let Some(b) = embedded(m) {
                 let f = crate::bootwrite::known_file(b).unwrap_or_else(|e| panic!("{m:?}: {e}"));
                 assert_eq!(f.model, m);

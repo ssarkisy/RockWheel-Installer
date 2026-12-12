@@ -5,7 +5,7 @@
 //! partition's start.
 
 use crate::fwpart::synth::firmware_head;
-use crate::model::Model;
+use crate::model::PatcherModel;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Image {
@@ -255,11 +255,11 @@ pub fn around(fw: &[u8], ss: usize, fw_lba: u32, seed: u64) -> Vec<u8> {
 /// A `.ipod` file for the Video: the checksum (5 + the sum of the bytes),
 /// big-endian, then "ipvd", then the bytes
 pub fn ipod_file(payload: &[u8]) -> Vec<u8> {
-    ipod_file_for(Model::Video, payload)
+    ipod_file_for(PatcherModel::Video, payload)
 }
 
 /// A `.ipod` file for `model` (the photo's: 3 + the sum, "ipco")
-pub fn ipod_file_for(model: Model, payload: &[u8]) -> Vec<u8> {
+pub fn ipod_file_for(model: PatcherModel, payload: &[u8]) -> Vec<u8> {
     let sum = payload.iter().fold(model.ipod_num(), |s, &b| s.wrapping_add(b as u32));
     let mut v = sum.to_be_bytes().to_vec();
     v.extend_from_slice(model.ipod_name());

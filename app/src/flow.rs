@@ -444,6 +444,12 @@ fn room_for(mount: &std::path::Path, fw: &Archive, games: Option<&Archive>, choi
     Ok(())
 }
 
+/// The model of a run that writes its bootloader by ipodpatcher's steps:
+/// the classic's run (crate::classic) never comes here
+fn patcher_model(files: &Files) -> Result<rw_core::model::PatcherModel, Stop> {
+    files.model.patcher().ok_or_else(|| fail("ipod", "generic", "the classic's files in the Video's run"))
+}
+
 /// The run's files, for the report
 fn installing(files: &Files) -> String {
     format!("{}, {} {}", files.version_text(), files.model.firmware_zip(), files.firmware_sha256)
@@ -540,7 +546,8 @@ fn flow(
     // written now for a first install
     cx.step("ipod", "now", None);
     let first_install = if dev_volume().is_none() {
-        match crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd) {
+        let pm = patcher_model(&files)?;
+        match crate::prepare::check_and_prepare(cx, &ipod, pm, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd) {
             // the volume said nothing, or something else than the disk:
             // nothing was written; that model's files, and the check again
             Err(Stop::WrongModel(model)) => {
@@ -561,7 +568,7 @@ fn flow(
                     room_for(m, &fw, games.as_ref(), choice)?;
                 }
                 cx.step("ipod", "now", None);
-                crate::prepare::check_and_prepare(cx, &ipod, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd)?
+                crate::prepare::check_and_prepare(cx, &ipod, patcher_model(&files)?, want_write, after_fda, converting, &files, &data, &cache, stop, hwnd)?
             }
             r => r?,
         }

@@ -335,7 +335,7 @@ impl Summary {
     /// couldn't tell (a refused read is never taken for "no bootloader")
     pub fn readiness(&self) -> Option<crate::diskinfo::Readiness> {
         use crate::diskinfo::{is_replaced, Readiness};
-        let model = self.model_number.and_then(|n| crate::model::Model::from_fw_model(n as u32));
+        let model = self.model_number.and_then(|n| crate::model::PatcherModel::from_fw_model(n as u32));
         // a bootloader the table replaces (the photo's v4.0) is as none
         let replaced = match (model, &self.bootloader_sha256) {
             (Some(m), Some(sha)) => is_replaced(m, sha),
@@ -448,7 +448,7 @@ pub fn summarize(json: &str) -> Result<Summary, String> {
         osos_vers: u("/direct/gap/osos_vers"),
         apple_software: u("/direct/gap/model_number")
             .zip(u("/direct/gap/osos_vers"))
-            .and_then(|(n, v)| crate::model::Model::from_fw_model(n as u32)?.apple_version(v as u32))
+            .and_then(|(n, v)| crate::model::PatcherModel::from_fw_model(n as u32)?.apple_version(v as u32))
             .map(str::to_string),
         osos_checksum_matches: v.pointer("/direct/osos_checksum/matches").and_then(|x| x.as_bool()),
         bootloader_known: s("/direct/bootloader/known"),

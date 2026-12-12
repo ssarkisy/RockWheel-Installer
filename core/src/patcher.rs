@@ -46,7 +46,7 @@ pub struct PatcherList {
     pub is_video: bool,
     /// The iPod RockWheel runs on that `model` names: `Video`, or
     /// `Photo/Color`
-    pub ipod: Option<crate::model::Model>,
+    pub ipod: Option<crate::model::PatcherModel>,
     pub ram_mb: Option<u32>,
     /// `Third-party bootloader` appears. None when ipodpatcher didn't
     /// recognise the disk: then nothing is known, and "no" would be wrong
@@ -78,7 +78,7 @@ pub fn parse_list(text: &str) -> PatcherList {
             if let Some((model, kind)) = model_line(line) {
                 out.ram_mb = ram_mb(&model);
                 out.is_video = model.contains("Video");
-                out.ipod = crate::model::Model::from_patcher(&model);
+                out.ipod = crate::model::PatcherModel::from_patcher(&model);
                 out.model = Some(model);
                 out.kind = Some(kind);
             }
@@ -372,7 +372,7 @@ mod tests {
         let l = parse_list(text);
         assert_eq!(l.model.as_deref(), Some("Photo/Color"));
         assert_eq!(l.kind, Some(PodKind::Winpod));
-        assert_eq!(l.ipod, Some(crate::model::Model::Photo));
+        assert_eq!(l.ipod, Some(crate::model::PatcherModel::Photo));
         assert!(!l.is_video);
         assert_eq!(l.ram_mb, None);
         assert_eq!(l.has_bootloader, Some(true));

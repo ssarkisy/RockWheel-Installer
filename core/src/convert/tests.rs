@@ -97,11 +97,11 @@ impl SectorWrite for Sparse {
 }
 
 /// The music partition as a std file for the fatfs crate
-struct Part<'a> {
-    d: &'a mut Sparse,
-    base: u64,
-    len: u64,
-    pos: u64,
+pub(crate) struct Part<'a> {
+    pub d: &'a mut Sparse,
+    pub base: u64,
+    pub len: u64,
+    pub pos: u64,
 }
 
 impl Read for Part<'_> {
@@ -231,7 +231,7 @@ fn clock() -> Clock {
     Clock::utc(1_795_000_000, 123_456)
 }
 
-fn boot_for(model: Model) -> BootFile {
+fn boot_for(model: PatcherModel) -> BootFile {
     bootwrite::parse_ipod_file(&ipod_file_for(model, &bootloader(51_988, 7))).unwrap()
 }
 
@@ -378,7 +378,7 @@ fn plans_each_layout() {
         assert_eq!((p.fw_start, p.fw_sectors), (l.fw_lba as u64, l.fw_sectors as u64), "{name}");
         assert_eq!((p.data_start, p.data_sectors), m.data, "{name}");
         assert_eq!(p.head.len(), l.fw_start(), "{name}");
-        assert_eq!(p.model, if name == "photo" { Model::Photo } else { Model::Video });
+        assert_eq!(p.model, if name == "photo" { PatcherModel::Photo } else { PatcherModel::Video });
         // the MBR: entries 0 and 1, 0x55aa, nothing else in sector 0
         let s0 = &p.new_head[..l.sector as usize];
         assert_eq!(&s0[0x1be + 4..0x1be + 16], &[0, 0, 0, 0, l.fw_lba as u8, (l.fw_lba >> 8) as u8, 0, 0, l.fw_sectors as u8, (l.fw_sectors >> 8) as u8, (l.fw_sectors >> 16) as u8, 0][..]);
@@ -458,7 +458,7 @@ fn the_firmware_must_take_the_bootloader() {
     let m = finder(&l, 58_605_120);
     let mut d = disk(&l, &m, 4);
     let p = plan_sized(&mut d, 512).unwrap();
-    assert_eq!(follows(&mut d, &p, Some(&boot_for(Model::Photo))), Err(ConvertError::OldFirmware { has: "1.0".into(), needs: "1.2.1".into() }));
+    assert_eq!(follows(&mut d, &p, Some(&boot_for(PatcherModel::Photo))), Err(ConvertError::OldFirmware { has: "1.0".into(), needs: "1.2.1".into() }));
     // a Nano's firmware: not converted at all
     let (mut l, _) = video512();
     l.images[0].vers = 0x62 << 8;
@@ -472,7 +472,7 @@ fn the_firmware_must_take_the_bootloader() {
     img[dir + 28] ^= 1;
     let mut d = Sparse::new(img, m.disk_sectors * 512);
     let p = plan_sized(&mut d, 512).unwrap();
-    assert!(matches!(follows(&mut d, &p, Some(&boot_for(Model::Video))), Err(ConvertError::Unusual(_))));
+    assert!(matches!(follows(&mut d, &p, Some(&boot_for(PatcherModel::Video))), Err(ConvertError::Unusual(_))));
     // a bootloader there that RockWheel keeps (one it doesn't know): after
     // the conversion the iPod is Ready, and a first install writes none
     let len = 51_988u32;
@@ -484,7 +484,7 @@ fn the_firmware_must_take_the_bootloader() {
     head[fw.clone()].copy_from_slice(&with_boot[fw]);
     let mut d = Sparse::new(head, m.disk_sectors * 512);
     let p = plan_sized(&mut d, 512).unwrap();
-    assert_eq!(follows(&mut d, &p, Some(&boot_for(Model::Photo))), Ok(Readiness::Ready));
+    assert_eq!(follows(&mut d, &p, Some(&boot_for(PatcherModel::Photo))), Ok(Readiness::Ready));
 }
 
 /// The FAT32 the conversion leaves, read by the fatfs crate: its label, an

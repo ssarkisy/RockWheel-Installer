@@ -150,10 +150,10 @@ fn the_owners_video_before_its_conversion() {
         ]
     );
     let p = plan(&mut d, 2048, size_of(&img)).unwrap();
-    assert_eq!(p.model, Model::Video);
+    assert_eq!(p.model, PatcherModel::Video);
     assert_eq!(p.fat.newfs_args(), "newfs_msdos -F 32 -c 16 -r 1984 -a 15360 -v IPOD");
     // the bootloader would follow: Apple's firmware on it, its checksum its bytes'
-    let boot = crate::bootloaders::embedded(Model::Video).map(|b| bootwrite::known_file(b).unwrap());
+    let boot = crate::bootloaders::embedded(PatcherModel::Video).map(|b| bootwrite::known_file(b).unwrap());
     assert_eq!(follows(&mut d, &p, boot.as_ref()).unwrap(), Readiness::NeedsBootloader);
     same("owner", &img, 2048);
 }
@@ -237,17 +237,24 @@ fn bytes_of(f: &fs::File, at: u64, len: u64) -> Vec<u8> {
 /// Apple's newfs_msdos and this, on a partition of `sectors` sectors of
 /// `ss` bytes at sector `start`: the same sectors written, the same bytes
 fn same_format(name: &str, ss: u32, start: u64, sectors: u64) {
+    let f = fat_params(ss, start, sectors).unwrap();
+    same_format_as(name, &f, &f.newfs_args());
+}
+
+/// Apple's newfs_msdos run with `args` (its command line, `newfs_msdos`
+/// first) and this format for `f`, on a partition image each: the same
+/// sectors written, the same bytes, the boot sector last
+pub(crate) fn same_format_as(name: &str, f: &FatParams, args: &str) {
     let n = newfs();
     let dir = scratch(&format!("newfs-{name}"));
+    let (ss, start, sectors) = (f.bytes_per_sector, f.hidden as u64, f.partition_sectors as u64);
     let len = sectors * ss as u64;
-    let f = fat_params(ss, start, sectors).unwrap();
     let secs = 1_795_000_000i64;
     let clock = Clock::utc(secs, 123_456);
 
     let theirs = dir.join("newfs.img");
     let tf = sparse_file(&theirs, len);
     let log = dir.join("newfs.log");
-    let args = f.newfs_args();
     let out = Command::new(&n.bin)
         .args(args.split_whitespace().skip(1))
         .arg(&theirs)
@@ -284,7 +291,7 @@ fn same_format(name: &str, ss: u32, start: u64, sectors: u64) {
     let mine = dir.join("ours.img");
     let base = start * ss as u64;
     let mut d = FileDisk { f: sparse_file(&mine, len), base, log: Vec::new() };
-    format(&mut d, base, &f, &clock, &mut |_| {}).unwrap();
+    format(&mut d, base, f, &clock, &mut |_| {}).unwrap();
 
     let a = merged(their_writes.clone());
     let b = merged(d.log.clone());

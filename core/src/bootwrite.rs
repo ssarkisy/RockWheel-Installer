@@ -58,7 +58,7 @@
 use crate::archive::{hex, sha256_bytes};
 use crate::bootloaders;
 use crate::fwpart::{read_layout, Layout, LayoutError, Scheme, SectorRead};
-use crate::model::Model;
+use crate::model::PatcherModel;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::fs;
@@ -116,7 +116,7 @@ pub enum BootError {
     /// Neither a Video nor a photo
     NotSupported,
     /// The file is the other model's
-    WrongModel { disk: Model, file: Model },
+    WrongModel { disk: PatcherModel, file: PatcherModel },
     /// Apple's firmware on it is older than its last, which RockWheel's
     /// bootloader needs (Policy::Replaceable, the app's)
     OldFirmware { has: String, needs: String },
@@ -164,7 +164,7 @@ impl std::error::Error for BootError {}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BootFile {
     /// The model its header names
-    pub model: Model,
+    pub model: PatcherModel,
     pub payload: Vec<u8>,
     pub file_sha256: String,
     pub payload_sha256: String,
@@ -174,7 +174,7 @@ pub fn parse_ipod_file(bytes: &[u8]) -> Result<BootFile, BootError> {
     if bytes.len() <= 8 || bytes.len() - 8 > MAX_BOOTLOADER {
         return Err(BootError::BadFile(format!("{} bytes", bytes.len())));
     }
-    let Some(model) = Model::from_ipod_name(&bytes[4..8]) else {
+    let Some(model) = PatcherModel::from_ipod_name(&bytes[4..8]) else {
         return Err(BootError::BadFile("its model is neither the iPod Video's nor the iPod photo's".into()));
     };
     let want = u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]) as u64;
@@ -490,7 +490,7 @@ pub fn plan(
     if l.scheme != Scheme::Dos {
         return Err(BootError::MacFormatted);
     }
-    let Some(model) = Model::from_fw_model(l.osos().vers >> 8) else {
+    let Some(model) = PatcherModel::from_fw_model(l.osos().vers >> 8) else {
         return Err(BootError::NotSupported);
     };
     if boot.model != model {
@@ -906,7 +906,7 @@ fn check_plan_with(d: &mut impl SectorRead, p: &Plan, disk_bytes: Option<u64>, k
         _ => return Err("the regions aren't the ones a plan makes".into()),
     };
     let l = read_layout(d, p.sector).map_err(|e| e.to_string())?;
-    let model = Model::from_fw_model(l.osos().vers >> 8);
+    let model = PatcherModel::from_fw_model(l.osos().vers >> 8);
     if l.scheme != Scheme::Dos || l.osos_index != 0 || model.is_none() {
         return Err("not an iPod Video's or an iPod photo's layout".into());
     }

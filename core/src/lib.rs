@@ -8,6 +8,8 @@
 //!   [`patcher`] and [`inspect`] for the helper.
 //! - The bootloader's write, by ipodpatcher's steps: [`bootwrite`]; a
 //!   Mac-formatted iPod converted to FAT32 first: [`convert`].
+//! - The iPod classic: its views and layouts, its conversion, Apple's
+//!   description, the firmware's bootloader report and the DFU: [`classic`].
 //! - The copy and its check: [`archive`], [`volume`], [`install`]; then
 //!   [`eject`].
 //! - Playlist folders from Music or iTunes: [`folders`].
@@ -23,6 +25,7 @@ pub mod archive;
 pub mod authopen;
 pub mod bootloaders;
 pub mod bootwrite;
+pub mod classic;
 pub mod convert;
 #[cfg(feature = "covers")]
 pub mod covers;
