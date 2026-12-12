@@ -43,6 +43,19 @@ pub enum Action {
     /// HFS+ volume's head), so that a disk swapped or changed since is left
     /// alone. Mac only; the app asks for it only after the person typed ERASE.
     Convert { identity: [u8; 32] },
+    /// The iPod classic's conversion to Apple's layout by rwclassic's
+    /// convert: only the one classic candidate, only with this plan
+    /// identity, after the person typed ERASE. Windows, and a Mac where
+    /// authopen can't write.
+    ClassicConvert { identity: [u8; 32] },
+    /// The iPod classic's description through SCSI pass-through, by
+    /// rwclassic's describe, into `describe.xml` in the launch folder, then
+    /// its conversion plan, whose identity classic-convert takes (Windows,
+    /// where only an administrator reads either)
+    ClassicDescribe,
+    /// A Video's or a photo's bootloader taken out, as ipodpatcher's
+    /// `--delete-bootloader` (Windows, and a Mac where authopen can't write)
+    RemoveBootloader,
 }
 
 impl Action {
@@ -51,7 +64,27 @@ impl Action {
             Action::Inspect => "inspect",
             Action::AddBootloader { .. } => "add-bootloader",
             Action::Convert { .. } => "convert",
+            Action::ClassicConvert { .. } => "classic-convert",
+            Action::ClassicDescribe => "classic-describe",
+            Action::RemoveBootloader => "remove-bootloader",
         }
+    }
+}
+
+/// The classic's description, as classic-describe leaves it in the launch folder
+pub const DESCRIBE_FILE: &str = "describe.xml";
+
+/// What one rwclassic command printed in the helper, and its exit code
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ClassicRun {
+    pub command: String,
+    pub code: u8,
+    pub lines: Vec<String>,
+}
+
+impl ClassicRun {
+    pub fn value(&self, key: &str) -> Option<&str> {
+        self.lines.iter().find_map(|l| l.strip_prefix(key)?.strip_prefix('='))
     }
 }
 
@@ -187,10 +220,12 @@ pub fn parse_identity(text: &str) -> Result<[u8; 32], ArgError> {
 }
 
 /// The helper's command line without the program name:
-/// `inspect <disk>`, `add-bootloader <disk> <serial>` or (Mac) `convert
-/// <disk> <identity>`
+/// `inspect <disk>`, `add-bootloader <disk> <serial>`, (Mac) `convert
+/// <disk> <identity>`, `classic-convert <disk> <identity>`, (Windows)
+/// `classic-describe <disk>`, or `remove-bootloader <disk>`
 pub fn parse_args(args: &[String], platform: Platform) -> Result<(Action, Disk), ArgError> {
-    let known = |a: &str| a == "inspect" || a == "add-bootloader" || (a == "convert" && platform == Platform::Mac);
+    let classic = |a: &str| (a == "classic-convert" || a == "remove-bootloader") || (a == "classic-describe" && platform == Platform::Windows);
+    let known = |a: &str| a == "inspect" || a == "add-bootloader" || (a == "convert" && platform == Platform::Mac) || classic(a);
     match args {
         [] | [_] => Err(ArgError::Usage),
         [action, ..] if !known(action) => Err(ArgError::UnknownAction(action.to_string())),
@@ -199,6 +234,13 @@ pub fn parse_args(args: &[String], platform: Platform) -> Result<(Action, Disk),
         [action, disk, serial] if action == "add-bootloader" => {
             let disk = parse_disk(disk, platform)?;
             Ok((Action::AddBootloader { serial: parse_serial(serial)? }, disk))
+        }
+        [action, disk] if action == "classic-describe" => Ok((Action::ClassicDescribe, parse_disk(disk, platform)?)),
+        [action, disk] if action == "remove-bootloader" => Ok((Action::RemoveBootloader, parse_disk(disk, platform)?)),
+        [action, _] if action == "classic-convert" => Err(ArgError::Usage),
+        [action, disk, id] if action == "classic-convert" => {
+            let disk = parse_disk(disk, platform)?;
+            Ok((Action::ClassicConvert { identity: parse_identity(id)? }, disk))
         }
         [action, _] if action == "convert" => Err(ArgError::Usage),
         [action, disk, id] if action == "convert" => {
@@ -272,6 +314,12 @@ pub struct Report {
     /// convert: what happened to the disk
     #[serde(default)]
     pub convert: Option<ConvertOutcome>,
+    /// classic-convert and classic-describe: each rwclassic command run
+    #[serde(default)]
+    pub classic: Vec<ClassicRun>,
+    /// remove-bootloader: what happened to the disk
+    #[serde(default)]
+    pub removed: Option<ConvertOutcome>,
 }
 
 /// The helper's conversion: "converted"; nothing written: "busy" and
@@ -580,6 +628,15 @@ mod tests {
         }
         assert_eq!(parse_args(&args(&["convert", "disk4"]), Platform::Mac), Err(ArgError::Usage));
         assert_eq!(parse_args(&args(&["convert", "2", &id]), Platform::Windows), Err(ArgError::UnknownAction("convert".into())));
+        // the classic's and the removal
+        let (a, d) = parse_args(&args(&["classic-convert", "PhysicalDrive2", &id]), Platform::Windows).unwrap();
+        assert!(matches!(a, Action::ClassicConvert { identity } if identity[0] == 0x01) && d.name() == "PhysicalDrive2");
+        assert!(parse_args(&args(&["classic-convert", "disk4", &id]), Platform::Mac).is_ok());
+        assert_eq!(parse_args(&args(&["classic-convert", "disk4"]), Platform::Mac), Err(ArgError::Usage));
+        assert_eq!(parse_args(&args(&["classic-describe", "2"]), Platform::Windows).unwrap().0, Action::ClassicDescribe);
+        assert_eq!(parse_args(&args(&["classic-describe", "disk4"]), Platform::Mac), Err(ArgError::UnknownAction("classic-describe".into())));
+        assert_eq!(parse_args(&args(&["remove-bootloader", "disk4"]), Platform::Mac).unwrap().0, Action::RemoveBootloader);
+        assert_eq!(parse_args(&args(&["remove-bootloader", "disk4", "x"]), Platform::Mac), Err(ArgError::TooMany));
         assert_eq!(
             parse_args(&args(&["inspect", "disk4", "/tmp/out"]), Platform::Mac),
             Err(ArgError::TooMany)
@@ -658,6 +715,8 @@ mod tests {
             write: None,
             settled: None,
             convert: None,
+            classic: Vec::new(),
+            removed: None,
         };
         let json = serde_json::to_string(&report).unwrap();
         let s = summarize(&json).unwrap();

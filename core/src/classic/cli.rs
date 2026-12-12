@@ -314,19 +314,17 @@ fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: 
     }
     let mut usb = env.usb();
     let mut clock = env.clock();
-    let mut lines = Vec::new();
+    // each line as it happens: the scripts say "Let go" on dfu=seen
     let ended = dfu::session(&mut *usb, &mut *clock, t, Image { kind, data: &data }, &mut named, &AtomicBool::new(false), &mut |p| {
-        lines.push(match p {
+        let line = match p {
             Progress::Waiting => "waiting=1",
             Progress::Seen => "dfu=seen\nrelease=1",
             Progress::Sent => "sent=1",
             Progress::Left => "left=1",
-            Progress::DiskLeft | Progress::Sending => "",
-        })
+            Progress::DiskLeft | Progress::Sending => return,
+        };
+        line.lines().for_each(|l| env.out(l));
     });
-    for l in lines.into_iter().filter(|l| !l.is_empty()) {
-        env.out(l);
-    }
     for m in &ended.log {
         env.out(&format!("log={} {}", m.ms, clean(&m.what)));
     }

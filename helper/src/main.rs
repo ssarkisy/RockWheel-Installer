@@ -8,6 +8,11 @@
 //!                                              can't write)
 //!   rw-helper convert disk4 <identity>        (a Mac where authopen can't
 //!                                              write)
+//!   rw-helper classic-convert PhysicalDrive2 <identity>   (Windows; a Mac
+//!                                              where authopen can't write)
+//!   rw-helper classic-describe PhysicalDrive2             (Windows)
+//!   rw-helper remove-bootloader PhysicalDrive2            (Windows; a Mac
+//!                                              where authopen can't write)
 //!
 //! It takes an action and a disk number (and, for add-bootloader, the music
 //! volume's serial number), nothing else, and writes its report as
@@ -71,12 +76,17 @@ fn main() -> ExitCode {
         Action::Inspect => inspect(disk),
         Action::AddBootloader { serial } => add_bootloader(disk, serial),
         Action::Convert { identity } => convert(disk, identity),
+        Action::ClassicConvert { identity } => classic(action, &disk, Some(identity)),
+        Action::ClassicDescribe => classic(action, &disk, None),
+        Action::RemoveBootloader => remove_bootloader(disk),
     };
     let ok = report.refused.is_none()
         && report.patcher.error.is_none()
         && report.direct.error.is_none()
         && report.write.as_ref().is_none_or(|w| w.outcome == "written" || w.outcome == "kept")
-        && report.convert.as_ref().is_none_or(|c| c.outcome == "converted");
+        && report.convert.as_ref().is_none_or(|c| c.outcome == "converted")
+        && report.classic.iter().all(|c| c.code == 0 || c.command == "plan")
+        && report.removed.as_ref().is_none_or(|c| c.outcome == "removed");
     if let Err(e) = write_report(&report) {
         eprintln!("rw-helper: couldn't write {RESULT_FILE}: {e}");
         return ExitCode::from(4);
@@ -344,6 +354,92 @@ fn convert(disk: Disk, identity: [u8; 32]) -> Report {
         Err(e @ WriteError::Format(_)) => ("format_failed", Some(e.to_string())),
     };
     report.convert = Some(ConvertOutcome { outcome: outcome.into(), detail });
+    drop(dev);
+    report.direct = read_direct(&disk);
+    report
+}
+
+/// rwclassic's command on the one classic candidate, which must be this
+/// disk: the same code the scripts run (rw_core::classic::cli), its lines
+/// kept for the report
+fn classic(action: Action, disk: &Disk, identity: Option<[u8; 32]>) -> Report {
+    use rw_core::classic::cli::{self, Env};
+    struct Collect(cli::System, Vec<String>);
+    impl Env for Collect {
+        fn disks(&mut self) -> Result<Vec<rw_core::state::IpodDisk>, String> {
+            self.0.disks()
+        }
+        fn open(&mut self, d: &rw_core::state::IpodDisk, write: bool) -> std::io::Result<Box<dyn cli::Disk>> {
+            self.0.open(d, write)
+        }
+        fn unmount(&mut self, d: &rw_core::state::IpodDisk) -> Result<Box<dyn std::any::Any>, String> {
+            self.0.unmount(d)
+        }
+        fn rescan(&mut self, d: &rw_core::state::IpodDisk) -> Result<(), String> {
+            self.0.rescan(d)
+        }
+        fn describe(&mut self, d: &rw_core::state::IpodDisk) -> Result<Vec<u8>, String> {
+            self.0.describe(d)
+        }
+        fn usb(&mut self) -> Box<dyn rw_core::classic::dfu::Usb> {
+            self.0.usb()
+        }
+        fn clock(&mut self) -> Box<dyn rw_core::classic::dfu::Clock> {
+            self.0.clock()
+        }
+        fn sleep(&mut self, ms: u64) {
+            self.0.sleep(ms)
+        }
+        fn out(&mut self, line: &str) {
+            self.1.extend(line.lines().map(str::to_string));
+        }
+    }
+    let mut report = new_report(action, disk);
+    let name = disk.name();
+    let words = |w: &[&str]| -> Vec<String> { w.iter().map(|s| s.to_string()).collect() };
+    let commands = match identity {
+        Some(id) => {
+            let hex: String = id.iter().map(|b| format!("{b:02x}")).collect();
+            vec![words(&["convert", "--disk", &name, "--identity", &hex, "--confirm", "ERASE"])]
+        }
+        // the plan may refuse (a layout that isn't converted): its lines say so
+        None => vec![words(&["describe", "--disk", &name, "--out", rw_core::inspect::DESCRIBE_FILE]), words(&["plan", "--disk", &name])],
+    };
+    for args in commands {
+        let mut env = Collect(cli::System, Vec::new());
+        let code = cli::run(&args, &mut env);
+        report.classic.push(rw_core::inspect::ClassicRun { command: args[0].clone(), code, lines: env.1 });
+    }
+    report
+}
+
+/// The Video's or the photo's bootloader taken out of its firmware
+/// partition (rw_core::bootwrite::remove), the disk being one discovery
+/// calls an iPod
+fn remove_bootloader(disk: Disk) -> Report {
+    use rw_core::bootwrite::remove::{self, RemoveError};
+    use rw_core::inspect::ConvertOutcome;
+    let mut report = new_report(Action::RemoveBootloader, &disk);
+    if !check_disk(&mut report, &disk) {
+        return report;
+    }
+    let said = |report: &mut Report, outcome: &str, detail: Option<String>| {
+        report.removed = Some(ConvertOutcome { outcome: outcome.into(), detail });
+    };
+    let mut dev = match RawDisk::open_rw(&disk.raw_device_path()) {
+        Ok(d) => d,
+        Err(e) => {
+            said(&mut report, not_opened(&e), Some(format!("couldn't open {} for writing: {e}", disk.raw_device_path())));
+            return report;
+        }
+    };
+    let sector = dev.sector_size();
+    match remove::plan(&mut dev, sector).map_err(RemoveError::Refused).and_then(|r| remove::write(&mut dev, &r)) {
+        Ok(()) => said(&mut report, "removed", None),
+        Err(e @ RemoveError::Refused(_)) => said(&mut report, "refused", Some(e.to_string())),
+        Err(e @ RemoveError::Unchanged(_)) => said(&mut report, "unchanged", Some(e.to_string())),
+        Err(e @ RemoveError::Damaged(_)) => said(&mut report, "damaged", Some(e.to_string())),
+    }
     drop(dev);
     report.direct = read_direct(&disk);
     report
