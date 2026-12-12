@@ -13,6 +13,7 @@
 //! never by a partition number (partition 2 there is Apple's firmware).
 
 pub mod convert;
+pub mod dfu;
 pub mod layout;
 #[cfg(all(test, target_os = "macos"))]
 mod oracle;

@@ -273,7 +273,7 @@ pub fn write(d: &mut impl SectorWrite, p: &Plan, now: Now, clock: &Clock, progre
 mod tests;
 
 /// Image files for the oracle: a window laid out as Finder leaves a classic
-#[cfg(all(test, unix))]
+#[cfg(all(test, target_os = "macos"))]
 pub(crate) mod tests_support {
     use super::*;
     use crate::classic::{Facts, Part, Scheme};

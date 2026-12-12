@@ -343,7 +343,7 @@ fn linux_root_the_bootloader_through_udisks_as_ipodpatcher() {
     }
     let patcher = std::env::var("RW_IPODPATCHER").expect("RW_IPODPATCHER: ipodpatcher for Linux");
     let images = PathBuf::from(std::env::var("RW_TEST_IMAGES").expect("RW_TEST_IMAGES: the stock images"));
-    let boot = crate::bootloaders::embedded(crate::model::Model::Video).expect("vendor/bootloader built in");
+    let boot = crate::bootloaders::embedded(crate::model::PatcherModel::Video).expect("vendor/bootloader built in");
     for (name, sector) in [("video-2048-stock.img", 2048u32), ("video-512-stock.img", 512)] {
         let dir = scratch(&format!("boot-{sector}"));
         let ours = dir.join("ours.img");
@@ -360,7 +360,7 @@ fn linux_root_the_bootloader_through_udisks_as_ipodpatcher() {
             let (info, mut rd) = crate::linux_disk::inspect_with(&mut s, None).unwrap();
             assert!(rd.direct, "O_DIRECT through udisks");
             assert_eq!(rd.sector, sector);
-            assert_eq!(info.model, Some(crate::model::Model::Video));
+            assert_eq!(info.model, Some(crate::model::PatcherModel::Video));
             assert_eq!(crate::diskinfo::readiness(&info), crate::diskinfo::Readiness::NeedsBootloader);
             let file = crate::bootwrite::known_file(boot).unwrap();
             let (ss, bytes) = (rd.sector, rd.bytes);
@@ -441,7 +441,7 @@ fn linux_root_a_volume_mounted_at_the_plan_is_written_after_its_unmount() {
         return;
     }
     let images = PathBuf::from(std::env::var("RW_TEST_IMAGES").expect("RW_TEST_IMAGES: the stock images"));
-    let boot = crate::bootloaders::embedded(crate::model::Model::Video).expect("vendor/bootloader built in");
+    let boot = crate::bootloaders::embedded(crate::model::PatcherModel::Video).expect("vendor/bootloader built in");
     let file = crate::bootwrite::known_file(boot).unwrap();
     for another in [false, true] {
         let dir = scratch(&format!("dirty-{another}"));

@@ -164,15 +164,17 @@ pub struct KnownNor {
 /// tooling's SHA256SUMS); until then a classic release is refused.
 pub const CLASSIC: &[KnownNor] = &[
     // ipod-native's bootloader A′ (install-boot-fit), on the owner's classic
-    // since 2026-12-03; its installer is mks5lboot's --mkdfu-inst of it
+    // since 2026-12-03; its images are mks5lboot's --mkdfu-inst of it and
+    // --mkdfu-uninst ipod6g. A test build, which installs from a test
+    // release folder, writes it.
     KnownNor {
         name: "RockWheel bootloader A′ (2026-12-03)",
         file_sha256: "a23a44f1f9148e2ad2e5afbfe40d6d28b8bcb74494ed292dc425813699630d85",
         size: 100_352,
         crc32: 0xc85b_b05c,
         install_dfu_sha256: Some("4d9006f7e1e79eb0da13d91a1bc1b6511f3169b6b1b2f8a787f1900830ab543a"),
-        uninstall_dfu_sha256: None,
-        role: Role::Kept,
+        uninstall_dfu_sha256: Some("203e836412b71d3a16b3b57a5bf7ef034a0f5dcae1ca193685b8bfee33868a3a"),
+        role: if cfg!(feature = "test-release-source") { Role::Writes } else { Role::Kept },
     },
     // Upstream's 2017 bootloader for the classic (Rockbox Utility's)
     KnownNor {
@@ -189,8 +191,9 @@ pub const CLASSIC: &[KnownNor] = &[
 #[cfg(not(test))]
 const CLASSIC_TEST_ONLY: &[KnownNor] = &[];
 
-/// A release's pair for the tests: classic::dfu::mock's images with the
-/// seeds 500 (install) and 501 (uninstall), of testimg `bootloader(96_000, 500)`
+/// A release's pair for the tests: classic::dfu::mock's `image(108_496, 500)`
+/// (install) and `image(53_248, 501)` (uninstall); the report's numbers are
+/// testimg's `bootloader(96_000, 500)`
 #[cfg(test)]
 pub(crate) const CLASSIC_TEST_ONLY: &[KnownNor] = &[KnownNor {
     name: "test: classic writes",
@@ -203,11 +206,11 @@ pub(crate) const CLASSIC_TEST_ONLY: &[KnownNor] = &[KnownNor {
 }];
 
 #[cfg(test)]
-pub(crate) const TEST_CLASSIC_CRC: u32 = 0;
+pub(crate) const TEST_CLASSIC_CRC: u32 = 0xd805_c09b;
 #[cfg(test)]
-pub(crate) const TEST_CLASSIC_INSTALL: &str = "";
+pub(crate) const TEST_CLASSIC_INSTALL: &str = "d68cc1394886c8566bb46145bec4e59feedbebc7dd478afb8264cc5547806176";
 #[cfg(test)]
-pub(crate) const TEST_CLASSIC_UNINSTALL: &str = "";
+pub(crate) const TEST_CLASSIC_UNINSTALL: &str = "f13630ea14cc87989bdd207a5fa4f494aa3b8237a0565b9ba450c95518198b3a";
 
 fn classic_all() -> impl Iterator<Item = &'static KnownNor> {
     CLASSIC.iter().chain(CLASSIC_TEST_ONLY)
@@ -304,6 +307,35 @@ mod tests {
             let p = bootloader(k.payload_len as usize, seed);
             assert_eq!(crate::archive::sha256_bytes(&p), k.payload_sha256, "{}", k.name);
             assert_eq!(crate::archive::sha256_bytes(&ipod_file_for(PatcherModel::Photo, &p)), k.file_sha256, "{}", k.name);
+        }
+    }
+
+    /// The classic's test pair is the DFU mock's images, and a release's
+    /// files are known by name and hash, never by one alone
+    #[test]
+    fn the_classic_s_images() {
+        use crate::classic::dfu::mock::image;
+        let (i, u) = (image(108_496, 500), image(53_248, 501));
+        assert_eq!(crate::archive::sha256_bytes(&i), TEST_CLASSIC_INSTALL);
+        assert_eq!(crate::archive::sha256_bytes(&u), TEST_CLASSIC_UNINSTALL);
+        let b = crate::bootwrite::testimg::bootloader(96_000, 500);
+        assert_eq!(nor_crc32(&b), TEST_CLASSIC_CRC);
+        assert_eq!(classic_by_report(96_000, TEST_CLASSIC_CRC).map(|k| k.name), Some("test: classic writes"));
+        assert!(classic_dfu(DfuKind::Install, TEST_CLASSIC_UNINSTALL).is_none());
+        assert!(classic_dfu(DfuKind::Uninstall, TEST_CLASSIC_INSTALL).is_none());
+        assert!(writes_file(Model::Classic, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_INSTALL));
+        assert!(writes_file(Model::Classic, "bootloader-ipod6g-uninstall.dfu", TEST_CLASSIC_UNINSTALL));
+        assert!(!writes_file(Model::Classic, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_UNINSTALL));
+        assert!(!writes_file(Model::Classic, "bootloader-ipod6g.ipod", TEST_CLASSIC_INSTALL));
+        assert!(!writes_file(Model::Video, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_INSTALL));
+        // A′ is kept, and written only by a test build
+        let a = classic_by_report(100_352, 0xc85b_b05c).unwrap();
+        assert_eq!(a.role == Role::Writes, cfg!(feature = "test-release-source"));
+        for k in CLASSIC {
+            for h in [Some(k.file_sha256), k.install_dfu_sha256, k.uninstall_dfu_sha256].into_iter().flatten() {
+                assert_eq!(h.len(), 64);
+                assert!(h.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
+            }
         }
     }
 
