@@ -7,6 +7,31 @@
 //! refused before anything is opened. The system's side is behind [`Env`]:
 //! the tests give it image files they created, and the system's own
 //! ([`System`]) opens no device in a test build.
+//!
+//! C7 as amended on 2026-12-12:
+//! - `find` adds `bootloader_role=writes|kept|replaced` after
+//!   `bootloader=known:<name>` (empty for any other `bootloader=`): this
+//!   installer's role for it (rw_core::bootloaders::Role), which §1.4's
+//!   action follows.
+//! - `convert`: exit 2 is `state=unchanged`, nothing written. Exit 3 comes
+//!   after the first write, with `state=restored` (the old blocks are back
+//!   and read back: as it was), `unfinished` (erased, our MBR without a
+//!   FAT32), `converted` (converted, but its FAT32 wasn't seen mounted
+//!   within half a minute: unplug it and connect it again) or `other`
+//!   (neither format whole: a restore). Exit 0 is `state=converted` with
+//!   `mount=` its mount point.
+//! - `describe` writes FILE only with what passes C5's checks, the same
+//!   bytes the app writes as SysInfoExtended: the description whole (it
+//!   ends with `</plist>`), at most 15,376 bytes, FamilyID 11, and its
+//!   FireWireGUID equal to the USB serial, cut after `</plist>` with one
+//!   newline. Then exit 0. A description read that fails them: no FILE,
+//!   `error=`, exit 2. Either way `family= version= latest= ok=` follow
+//!   when a description was read.
+//! - `dfu` takes a 05ac:1223 only after the classic's disk was seen in
+//!   this run and left: seen by this command at its start and then gone, or,
+//!   with `--seen`, seen by the caller, which found it with `find` and
+//!   ejected it before starting `dfu` (the scripts' and the app's order).
+//!   Without `--seen` and without the disk at the start: exit 2.
 
 use super::dfu::{self, Clock, Image, Kind, Progress, Timers, Usb};
 use super::{classify, describe, report, Classified, Content, View};
@@ -122,6 +147,11 @@ fn find(env: &mut dyn Env) -> u8 {
         _ => super::Boot::Unread,
     };
     say(env, "bootloader", boot.code());
+    let role = match &boot {
+        super::Boot::Known { role, .. } => role.name(),
+        _ => "",
+    };
+    say(env, "bootloader_role", role);
     exit::DONE
 }
 
@@ -154,23 +184,29 @@ fn describe_cmd(env: &mut dyn Env, disk: &str, out: &Path) -> u8 {
         }
     };
     let serial = f.serial.clone().unwrap_or_default();
-    let mine = crate::sysinfo::top_level(&xml).and_then(|t| t.firewire_guid).is_some_and(|g| g.eq_ignore_ascii_case(&serial));
-    if !mine {
-        drop(file);
-        let _ = std::fs::remove_file(out);
-        say(env, "error", "the description isn't this iPod's");
-        return exit::REFUSED;
-    }
-    if let Err(e) = io::Write::write_all(&mut &file, &xml).and_then(|_| file.sync_all()) {
-        say(env, "error", format!("{}: {e}", out.display()));
-        return exit::USAGE;
-    }
+    let code = match describe::writable(&xml, &serial) {
+        Ok(()) => match io::Write::write_all(&mut &file, &describe::file_bytes(&xml)).and_then(|_| file.sync_all()) {
+            Ok(()) => exit::DONE,
+            Err(e) => {
+                drop(file);
+                let _ = std::fs::remove_file(out);
+                say(env, "error", format!("{}: {e}", out.display()));
+                exit::USAGE
+            }
+        },
+        Err(e) => {
+            drop(file);
+            let _ = std::fs::remove_file(out);
+            say(env, "error", e);
+            exit::REFUSED
+        }
+    };
     let g = describe::gate(Some(&xml));
     say(env, "family", g.family.map(|n| n.to_string()).unwrap_or_default());
     say(env, "version", g.version.unwrap_or_default());
     say(env, "latest", g.latest.unwrap_or_default());
     say(env, "ok", g.ok.code());
-    exit::DONE
+    code
 }
 
 /// Its reader for the plan: any disk as SectorRead
@@ -258,9 +294,8 @@ fn convert_cmd(env: &mut dyn Env, disk: &str, identity: &str) -> u8 {
     if let Err(e) = r {
         say(env, "error", e.to_string());
         say(env, "state", e.state());
-        return if e.erased() { exit::FAILED_AFTER_WRITE } else { exit::REFUSED };
+        return if e.written() { exit::FAILED_AFTER_WRITE } else { exit::REFUSED };
     }
-    say(env, "state", "converted");
     if let Err(e) = env.rescan(&d) {
         say(env, "rescan", e);
     }
@@ -269,27 +304,20 @@ fn convert_cmd(env: &mut dyn Env, disk: &str, identity: &str) -> u8 {
         let now = env.disks().unwrap_or_default().into_iter().find_map(|d| d.classic).map(|f| classify(&f));
         if let Some(c) = now.filter(|c| c.layout == super::Layout::AppleFat) {
             if let Some(m) = c.mount() {
+                say(env, "state", "converted");
                 say(env, "mount", m.display());
                 return exit::DONE;
             }
         }
         env.sleep(1000);
     }
+    say(env, "error", "the new FAT32 wasn't seen mounted within 30 s");
+    say(env, "state", "converted");
     say(env, "mount", "");
-    exit::DONE
+    exit::FAILED_AFTER_WRITE
 }
 
-/// The report's answer when the P view returns
-struct Named(Option<&'static crate::bootloaders::KnownNor>);
-
-impl dfu::Returned for Named {
-    fn names_sent(&mut self, mount: &Path) -> Option<bool> {
-        let sent = self.0?;
-        Some(report::names(&report::read(mount)??, sent))
-    }
-}
-
-fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: Option<u64>) -> u8 {
+fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: Option<u64>, seen: bool) -> u8 {
     let image = match std::fs::read(file) {
         Ok(b) => b,
         Err(e) => {
@@ -306,7 +334,19 @@ fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: 
         Kind::Install => crate::bootloaders::DfuKind::Install,
         Kind::Uninstall => crate::bootloaders::DfuKind::Uninstall,
     };
-    let mut named = Named(crate::bootloaders::classic_dfu(dk, &sha256.to_ascii_lowercase()));
+    // the nano 3G shows 1223 too: a classic's disk seen in this run first
+    let left = if seen {
+        true
+    } else {
+        match env.disks() {
+            Ok(d) if d.iter().any(|d| d.classic.is_some()) => false,
+            _ => {
+                say(env, "error", "no classic seen in this run: connect it in disk mode, or pass --seen after rwclassic find and the eject");
+                return exit::REFUSED;
+            }
+        }
+    };
+    let mut named = report::Names(crate::bootloaders::classic_dfu(dk, &sha256.to_ascii_lowercase()));
     let data = dfu::with_trailer(&image);
     let mut t = Timers::default();
     if let Some(s) = timeout_s {
@@ -315,7 +355,7 @@ fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: 
     let mut usb = env.usb();
     let mut clock = env.clock();
     // each line as it happens: the scripts say "Let go" on dfu=seen
-    let ended = dfu::session(&mut *usb, &mut *clock, t, Image { kind, data: &data }, &mut named, &AtomicBool::new(false), &mut |p| {
+    let ended = dfu::session(&mut *usb, &mut *clock, t, Image { kind, data: &data }, left, &mut named, &AtomicBool::new(false), &mut |p| {
         let line = match p {
             Progress::Waiting => "waiting=1",
             Progress::Seen => "dfu=seen\nrelease=1",
@@ -347,15 +387,17 @@ const USAGE: &str = "usage: rwclassic find
        rwclassic describe --disk D --out FILE
        rwclassic plan --disk D
        rwclassic convert --disk D --identity HEX --confirm ERASE
-       rwclassic dfu (--install|--uninstall) FILE --sha256 HEX [--timeout S]";
+       rwclassic dfu (--install|--uninstall) FILE --sha256 HEX [--timeout S] [--seen]";
 
 /// One command; its exit code
 pub fn run(args: &[String], env: &mut dyn Env) -> u8 {
     let mut flags = std::collections::BTreeMap::new();
     let mut it = args.iter().skip(1);
     let mut bad = false;
+    let mut seen = false;
     while let Some(a) = it.next() {
         match a.as_str() {
+            "--seen" if !seen => seen = true,
             "--disk" | "--out" | "--identity" | "--confirm" | "--install" | "--uninstall" | "--sha256" | "--timeout" => match it.next() {
                 Some(v) if flags.insert(a.as_str(), v.as_str()).is_none() => {}
                 _ => bad = true,
@@ -374,7 +416,7 @@ pub fn run(args: &[String], env: &mut dyn Env) -> u8 {
             return exit::USAGE;
         }
     };
-    if bad || flags.keys().any(|k| !allowed.contains(k)) {
+    if bad || flags.keys().any(|k| !allowed.contains(k)) || (seen && args[0] != "dfu") {
         env.out(USAGE);
         return exit::USAGE;
     }
@@ -416,8 +458,8 @@ pub fn run(args: &[String], env: &mut dyn Env) -> u8 {
                 }
             };
             match (need("--install"), need("--uninstall"), need("--sha256")) {
-                (Some(f), None, Some(h)) => dfu_cmd(env, Kind::Install, &PathBuf::from(f), h, timeout),
-                (None, Some(f), Some(h)) => dfu_cmd(env, Kind::Uninstall, &PathBuf::from(f), h, timeout),
+                (Some(f), None, Some(h)) => dfu_cmd(env, Kind::Install, &PathBuf::from(f), h, timeout, seen),
+                (None, Some(f), Some(h)) => dfu_cmd(env, Kind::Uninstall, &PathBuf::from(f), h, timeout, seen),
                 _ => {
                     env.out(USAGE);
                     exit::USAGE

@@ -110,6 +110,17 @@ pub fn names(report: &Report, sent: &bootloaders::KnownNor) -> bool {
     report.crc32 == Some(sent.crc32) && report.size == sent.size
 }
 
+/// The DFU session's answer when the P view returns: whether the report
+/// on it names the image sent, the install image's entry
+pub struct Names(pub Option<&'static bootloaders::KnownNor>);
+
+impl super::dfu::Returned for Names {
+    fn names_sent(&mut self, mount: &Path) -> Option<bool> {
+        let sent = self.0?;
+        Some(names(&read(mount)??, sent))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

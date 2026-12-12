@@ -130,6 +130,18 @@ pub struct Gate {
     pub ok: Verdict,
 }
 
+/// Every generation's last version, for a description that names none
+const EVERY_LATEST: &str = "1.1.2 / 2.0.1 / 2.0.4 / 2.0.5";
+
+impl Gate {
+    /// What Settings › About must say when the gate can't tell: its
+    /// generation's last, or any generation's last when its family is
+    /// unknown, since each line of versions is one generation's own
+    pub fn needs(&self) -> &'static str {
+        self.latest.unwrap_or(EVERY_LATEST)
+    }
+}
+
 pub fn gate(xml: Option<&[u8]>) -> Gate {
     let top = xml.and_then(top_level).unwrap_or_default();
     let family = top.updater_family;
@@ -191,10 +203,15 @@ pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool>
         return Ok(false);
     }
     vol.create_dir_all("iPod_Control/Device")?;
+    crate::install::write_bytes(vol, SYSINFO_EXTENDED, &file_bytes(xml))?;
+    Ok(true)
+}
+
+/// The file's bytes: the description cut after `</plist>`, and a newline
+pub fn file_bytes(xml: &[u8]) -> Vec<u8> {
     let mut bytes = trimmed(xml).to_vec();
     bytes.push(b'\n');
-    crate::install::write_bytes(vol, SYSINFO_EXTENDED, &bytes)?;
-    Ok(true)
+    bytes
 }
 
 /// macOS: Apple's iPod driver offers the iPod's SCSI device to programs

@@ -325,6 +325,17 @@ pub enum KnownRole {
     Replaced,
 }
 
+impl KnownRole {
+    /// C7's `bootloader_role=`
+    pub fn name(self) -> &'static str {
+        match self {
+            KnownRole::Writes => "writes",
+            KnownRole::Kept => "kept",
+            KnownRole::Replaced => "replaced",
+        }
+    }
+}
+
 impl From<Role> for KnownRole {
     fn from(r: Role) -> KnownRole {
         match r {
@@ -393,8 +404,10 @@ pub fn action(c: &Classified, content: Content) -> Action {
 /// - a first install and over plain Rockbox, always;
 /// - an update in the P view when the report doesn't name RockWheel's own
 ///   bootloader (missing, unknown, unread, or a Rockbox one to replace);
-/// - an update in the W view, never: the NOR can't be seen there and the
-///   update keeps what is in it ("Reinstall Bootloader…" stays offered);
+/// - an update in the W view when no report is on the volume (C4 none): no
+///   RockWheel bootloader that reports has started from it; otherwise
+///   never, since the NOR can't be seen there ("Reinstall Bootloader…"
+///   stays offered);
 /// - an unfinished install of ours, when the report doesn't name ours: the
 ///   DFU didn't happen or wasn't seen to.
 pub fn needs_dfu(c: &Classified, content: Content, boot: &Boot, unfinished: bool) -> bool {
@@ -403,9 +416,17 @@ pub fn needs_dfu(c: &Classified, content: Content, boot: &Boot, unfinished: bool
         // a bootloader's USB mode shows the P view with nothing on the volume
         Action::FirstInstall => c.view != View::Physical || !boot.is_ours(),
         Action::Update if unfinished => !boot.is_ours(),
-        Action::Update => c.view == View::Physical && !boot.is_ours(),
+        Action::Update => (c.view == View::Physical && !boot.is_ours()) || (c.view == View::Window && *boot == Boot::None),
         Action::NeedsDiskMode | Action::OtherModel | Action::Refuse => false,
     }
+}
+
+/// The classic's disk now, for a DFU session: its view and its FAT32's mount
+pub fn now() -> Option<(View, Option<PathBuf>)> {
+    let disks = crate::discover::find_ipods().ok()?;
+    let f = disks.into_iter().find_map(|d| d.classic)?;
+    let c = classify(&f);
+    Some((c.view, c.mount().cloned()))
 }
 
 /// The candidates among a list of disks: exactly one is needed

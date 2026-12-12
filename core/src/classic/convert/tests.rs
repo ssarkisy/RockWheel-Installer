@@ -182,7 +182,7 @@ fn g7_right_before_the_first_write() {
     d.write_at(10 * B, &[1; 4096]).unwrap();
     d.log.clear();
     let e = write(&mut d, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
-    assert!(matches!(e, WriteError::NotTheSameDisk(_)) && !e.erased() && e.state() == "unchanged");
+    assert!(matches!(e, WriteError::NotTheSameDisk(_)) && !e.erased() && !e.written() && e.state() == "unchanged");
     assert!(d.log.is_empty());
     // another iPod's serial, another size
     let mut d = mac_disk(T);
@@ -241,14 +241,14 @@ fn step_2_reads_back_or_is_put_back() {
     let before = d.bytes(0, KEPT);
     let mut g = Faulty { d, fail_at: None, writes: 0, garble: true, fail_reads: false };
     let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
-    assert!(matches!(e, WriteError::Restored(_)) && !e.erased() && e.state() == "unchanged", "{e}");
+    assert!(matches!(e, WriteError::Restored(_)) && !e.erased() && e.state() == "restored" && e.written(), "{e}");
     assert_eq!(g.d.bytes(0, KEPT), before, "the 4 MiB are back");
     // and when the put-back fails too
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);
     let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: true, fail_reads: false };
     let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
-    assert!(matches!(e, WriteError::PutBackFailed(_)) && e.erased() && e.state() == "damaged", "{e}");
+    assert!(matches!(e, WriteError::PutBackFailed(_)) && e.erased() && e.state() == "other", "{e}");
     // unplugged after the first write: the read-back fails, the put-back too
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);

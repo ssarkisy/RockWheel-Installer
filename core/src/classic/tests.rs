@@ -183,10 +183,12 @@ fn actions_and_the_dfu() {
     assert_eq!(action(&classify(&cut), Content::NoVolume), Action::Reformat);
 
     let rw = Content::Rockwheel;
-    // W view: an update copies files only, whatever the report
-    for b in [Boot::None, Boot::Unknown, Boot::Unread, known(KnownRole::Replaced), known(KnownRole::Writes)] {
+    // W view: an update copies files only, but with no report at all on
+    // the volume (C7 amendment 5)
+    for b in [Boot::Unknown, Boot::Unread, known(KnownRole::Replaced), known(KnownRole::Writes)] {
         assert!(!needs_dfu(&w, rw, &b, false), "{b:?}");
     }
+    assert!(needs_dfu(&w, rw, &Boot::None, false));
     // P view: DFU unless the report names ours
     assert!(!needs_dfu(&p, rw, &known(KnownRole::Writes), false));
     assert!(!needs_dfu(&p, rw, &known(KnownRole::Kept), false));

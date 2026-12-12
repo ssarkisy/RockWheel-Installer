@@ -212,6 +212,9 @@ fn update_keeps_settings_and_updates_games_that_are_there() {
     let mut vol = DirVolume::new(volume_dir(&k));
     run(&mut vol, &k.fw, Some(&k.games), GamesChoice::Add, "1.4.0").unwrap();
     std::fs::write(vol.root().join(".rockbox/config.cfg"), b"volume: -20\n").unwrap();
+    // the classic's bootloader report and the firmware's cache of it (C4)
+    std::fs::write(vol.root().join(".rockbox/bootloader-info.txt"), b"Format: 1\n").unwrap();
+    std::fs::write(vol.root().join(".rockbox/bootloader-info.dat"), b"RWB1").unwrap();
 
     let k2 = kit("update-new", "1.4.1", 9);
     let out = run(&mut vol, &k2.fw, Some(&k2.games), GamesChoice::Keep, "1.4.1").unwrap();
@@ -219,6 +222,8 @@ fn update_keeps_settings_and_updates_games_that_are_there() {
     assert_eq!(out.files_written, 7 + 3);
     assert_has(&vol, &expected(&k2.fw, Some(&k2.games)));
     assert_eq!(std::fs::read(vol.root().join(".rockbox/config.cfg")).unwrap(), b"volume: -20\n");
+    assert_eq!(std::fs::read(vol.root().join(".rockbox/bootloader-info.txt")).unwrap(), b"Format: 1\n");
+    assert_eq!(std::fs::read(vol.root().join(".rockbox/bootloader-info.dat")).unwrap(), b"RWB1");
     assert_clean(&vol);
     std::fs::remove_dir_all(&k.dir).unwrap();
     std::fs::remove_dir_all(&k2.dir).unwrap();

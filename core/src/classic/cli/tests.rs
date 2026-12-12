@@ -152,11 +152,18 @@ fn find_s_lines() {
     let v = |k| value(&e.out, k).unwrap_or_else(|| panic!("{k}"));
     assert_eq!((v("disk"), v("usb"), v("view"), v("layout")), ("disk4", "05ac:1261", "physical", "physical"));
     assert_eq!((v("block"), v("window_offset"), v("content"), v("target"), v("version")), ("4096", "49215", "rockwheel", "ipod6g", "3.0.0"));
-    assert_eq!(v("bootloader"), "none");
+    assert_eq!((v("bootloader"), v("bootloader_role")), ("none", ""));
     assert_eq!(v("mount"), root.display().to_string());
     // nothing private: no serial on any line
     assert!(!e.out.iter().any(|l| l.contains("1C2D3E4F")));
     assert!(e.opened.is_empty(), "find opens nothing");
+    // a report naming A′: known, and kept
+    std::fs::write(root.join(".rockbox/bootloader-info.txt"), "Format: 1\nSize: 100352\nCRC-32: c85bb05c\n").unwrap();
+    let mut e = Images { disks: e.disks.clone(), ..Default::default() };
+    assert_eq!(run(&args("find"), &mut e), exit::DONE);
+    let v = |k| value(&e.out, k).unwrap_or_else(|| panic!("{k}"));
+    assert!(v("bootloader").starts_with("known:RockWheel bootloader A"));
+    assert_eq!(v("bootloader_role"), "kept");
     let _ = std::fs::remove_dir_all(&root);
 }
 
@@ -244,11 +251,17 @@ fn describe_writes_a_new_file_only() {
     let a = |p: &Path| -> Vec<String> { vec!["describe".into(), "--disk".into(), "image0".into(), "--out".into(), p.display().to_string()] };
     assert_eq!(run(&a(&out), &mut e), exit::DONE);
     assert_eq!((value(&e.out, "family"), value(&e.out, "version"), value(&e.out, "latest"), value(&e.out, "ok")), (Some("33"), Some("2.0"), Some("2.0.1"), Some("old")));
-    assert_eq!(std::fs::read(&out).unwrap(), mine);
+    // the bytes the app writes as SysInfoExtended
+    assert_eq!(std::fs::read(&out).unwrap(), [&mine[..], b"\n"].concat());
     // never over an existing file
     let mut e = Images { disks: vec![disk("image0", Some(f.clone()))], xml: Some(xml("FFFF")), ..Default::default() };
     assert_eq!(run(&a(&out), &mut e), exit::REFUSED);
-    assert_eq!(std::fs::read(&out).unwrap(), mine);
+    assert_eq!(std::fs::read(&out).unwrap(), [&mine[..], b"\n"].concat());
+    // not whole: no file, the version's lines all the same
+    let cut = root.join("c.xml");
+    let mut e = Images { disks: vec![disk("image0", Some(f.clone()))], xml: Some(mine[..mine.len() - 8].to_vec()), ..Default::default() };
+    assert_eq!(run(&a(&cut), &mut e), exit::REFUSED);
+    assert!(!cut.exists() && value(&e.out, "error").is_some() && value(&e.out, "ok").is_some());
     // another iPod's: refused, no file left
     let other = root.join("o.xml");
     let mut e = Images { disks: vec![disk("image0", Some(f.clone()))], xml: Some(xml("000A270000000000")), ..Default::default() };
@@ -275,15 +288,24 @@ fn dfu_s_lines() {
         (clock, s)
     };
     let a = |sha: &str| -> Vec<String> { vec!["dfu".into(), "--install".into(), file.display().to_string(), "--sha256".into(), sha.into()] };
-    let mut e = Images { usb: Some(script(mock::disk(View::Physical, Some("/Volumes/IPOD")))), ..Default::default() };
+    let classic = || vec![disk("image0", Some(mac_facts()))];
+    let mut e = Images { disks: classic(), usb: Some(script(mock::disk(View::Physical, Some("/Volumes/IPOD")))), ..Default::default() };
     assert_eq!(run(&a(&sha), &mut e), exit::DONE, "{:?}", e.out);
     let lines: Vec<&str> = e.out.iter().map(String::as_str).filter(|l| !l.starts_with("log=") && !l.starts_with("seconds=")).collect();
     assert_eq!(lines, ["waiting=1", "dfu=seen", "release=1", "sent=1", "left=1", "outcome=installed", "returned=physical"]);
     assert!(value(&e.out, "seconds").unwrap().parse::<u64>().unwrap() <= 15);
     // a W view back: refused, exit 7
-    let mut e = Images { usb: Some(script(mock::disk(View::Window, None))), ..Default::default() };
+    let mut e = Images { disks: classic(), usb: Some(script(mock::disk(View::Window, None))), ..Default::default() };
     assert_eq!(run(&a(&sha), &mut e), exit::DFU);
     assert_eq!(value(&e.out, "outcome"), Some("refused"));
+    // no classic seen: refused, unless the caller saw it and ejected it
+    let mut e = Images { usb: Some(script(mock::disk(View::Physical, Some("/Volumes/IPOD")))), ..Default::default() };
+    assert_eq!(run(&a(&sha), &mut e), exit::REFUSED);
+    let mut seen = a(&sha);
+    seen.push("--seen".into());
+    let mut e = Images { usb: Some(script(mock::disk(View::Physical, Some("/Volumes/IPOD")))), ..Default::default() };
+    assert_eq!(run(&seen, &mut e), exit::DONE, "{:?}", e.out);
+    assert_eq!(run(&args("find --seen"), &mut Images::default()), exit::USAGE);
     // an image whose hash isn't the one given: nothing waited for
     let mut e = Images::default();
     assert_eq!(run(&a(&"0".repeat(64)), &mut e), exit::DFU);

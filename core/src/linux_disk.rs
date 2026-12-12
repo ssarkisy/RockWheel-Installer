@@ -239,6 +239,11 @@ impl Opened {
         Ok(Opened { fd, sector, bytes, direct, via, flush_note: None, buf, at })
     }
 
+    /// For SCSI pass-through on the same descriptor (the classic's description)
+    pub fn raw_fd(&self) -> RawFd {
+        self.fd.as_raw_fd()
+    }
+
     /// Whole sectors when reads and writes bypass the cache
     fn align(&self) -> u64 {
         if self.direct {

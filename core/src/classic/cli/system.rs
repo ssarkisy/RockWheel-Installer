@@ -4,11 +4,9 @@
 
 use super::Env;
 use crate::classic::dfu::{Clock, RealClock, SystemUsb, Usb};
-use crate::classic::{classify, View};
 use crate::rawdisk::RawDisk;
 use crate::state::IpodDisk;
 use std::io;
-use std::path::PathBuf;
 
 pub struct System;
 
@@ -37,14 +35,6 @@ fn device(disk: &IpodDisk, raw: bool) -> io::Result<String> {
         let n = disk.disk.strip_prefix("PhysicalDrive").filter(|n| !n.is_empty() && n.len() <= 3 && n.bytes().all(|b| b.is_ascii_digit()));
         n.map(|n| format!(r"\\.\PhysicalDrive{n}")).ok_or_else(bad)
     }
-}
-
-/// The classic's disk now, for the DFU session: its view and its FAT32's mount
-fn classic_now() -> Option<(View, Option<PathBuf>)> {
-    let disks = crate::discover::find_ipods().ok()?;
-    let f = disks.into_iter().find_map(|d| d.classic)?;
-    let c = classify(&f);
-    Some((c.view, c.mount().cloned()))
 }
 
 #[cfg(windows)]
@@ -171,7 +161,7 @@ impl Env for System {
     }
 
     fn usb(&mut self) -> Box<dyn Usb> {
-        Box::new(SystemUsb::new(Box::new(classic_now)))
+        Box::new(SystemUsb::new(Box::new(crate::classic::now)))
     }
 
     fn clock(&mut self) -> Box<dyn Clock> {

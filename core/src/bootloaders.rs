@@ -160,21 +160,45 @@ pub struct KnownNor {
     pub role: Role,
 }
 
-/// The release's images go in as Writes when they are built (release
-/// tooling's SHA256SUMS); until then a classic release is refused.
+/// The uninstall image, mks5lboot's --mkdfu-uninst ipod6g: the same for
+/// every bootloader
+const CLASSIC_UNINSTALL: &str = "203e836412b71d3a16b3b57a5bf7ef034a0f5dcae1ca193685b8bfee33868a3a";
+
+/// The release's images go in as Writes, pinned from the release's own
+/// SHA256SUMS: its version string is in the bootloader's bytes.
 pub const CLASSIC: &[KnownNor] = &[
+    // main's 3.0 bootloader (neutral logo), as B built it on 2026-12-12;
+    // re-pinned from the release itself when it is built
+    KnownNor {
+        name: "RockWheel bootloader 3.0",
+        file_sha256: "351e353c593a43eaaedd92aea734096ffab853c25155641b79181e881bccfd2e",
+        size: 103_168,
+        crc32: 0x4f49_f544,
+        install_dfu_sha256: Some("4608f18862babc3ceb21d7b490bda6f66cc8a6fae6d7bf29461d7f76e490a852"),
+        uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
+        role: if cfg!(feature = "test-release-source") { Role::Kept } else { Role::Writes },
+    },
+    // ipod-native's 3.0 bootloader (Apple's logo), the device sessions':
+    // a test build, which installs from a test release folder, writes it
+    KnownNor {
+        name: "RockWheel bootloader 3.0 (ipod-native)",
+        file_sha256: "a547b7d6d0bd9682b233c2a7e650b24c2f19fd8eaed6cdd0716e583632f2e0fd",
+        size: 104_320,
+        crc32: 0xb593_e28b,
+        install_dfu_sha256: Some("3b62f04c999ff9c5801ebcc566e25c19d768e2ccb283d259e50e8a5ef7bb66d7"),
+        uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
+        role: if cfg!(feature = "test-release-source") { Role::Writes } else { Role::Kept },
+    },
     // ipod-native's bootloader A′ (install-boot-fit), on the owner's classic
-    // since 2026-12-03; its images are mks5lboot's --mkdfu-inst of it and
-    // --mkdfu-uninst ipod6g. A test build, which installs from a test
-    // release folder, writes it.
+    // since 2026-12-03
     KnownNor {
         name: "RockWheel bootloader A′ (2026-12-03)",
         file_sha256: "a23a44f1f9148e2ad2e5afbfe40d6d28b8bcb74494ed292dc425813699630d85",
         size: 100_352,
         crc32: 0xc85b_b05c,
         install_dfu_sha256: Some("4d9006f7e1e79eb0da13d91a1bc1b6511f3169b6b1b2f8a787f1900830ab543a"),
-        uninstall_dfu_sha256: Some("203e836412b71d3a16b3b57a5bf7ef034a0f5dcae1ca193685b8bfee33868a3a"),
-        role: if cfg!(feature = "test-release-source") { Role::Writes } else { Role::Kept },
+        uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
+        role: Role::Kept,
     },
     // Upstream's 2017 bootloader for the classic (Rockbox Utility's)
     KnownNor {
@@ -328,13 +352,38 @@ mod tests {
         assert!(!writes_file(Model::Classic, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_UNINSTALL));
         assert!(!writes_file(Model::Classic, "bootloader-ipod6g.ipod", TEST_CLASSIC_INSTALL));
         assert!(!writes_file(Model::Video, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_INSTALL));
-        // A′ is kept, and written only by a test build
-        let a = classic_by_report(100_352, 0xc85b_b05c).unwrap();
-        assert_eq!(a.role == Role::Writes, cfg!(feature = "test-release-source"));
+        // A′ is kept; a test build writes ipod-native's 3.0, a real one main's
+        assert_eq!(classic_by_report(100_352, 0xc85b_b05c).unwrap().role, Role::Kept);
+        let native = classic_by_report(104_320, 0xb593_e28b).unwrap();
+        let main = classic_by_report(103_168, 0x4f49_f544).unwrap();
+        assert_eq!(native.role == Role::Writes, cfg!(feature = "test-release-source"));
+        assert_eq!(main.role == Role::Writes, !cfg!(feature = "test-release-source"));
+        assert_eq!(native.uninstall_dfu_sha256, main.uninstall_dfu_sha256);
         for k in CLASSIC {
             for h in [Some(k.file_sha256), k.install_dfu_sha256, k.uninstall_dfu_sha256].into_iter().flatten() {
                 assert_eq!(h.len(), 64);
                 assert!(h.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
+            }
+        }
+    }
+
+    /// The release tooling's images (RW_CLASSIC_IMAGES: a folder with
+    /// native/ and main/, each with bootloader-ipod6g.ipod and its two .dfu)
+    /// are the table's entries, their report's size and CRC included
+    #[test]
+    #[ignore]
+    fn the_release_images_are_the_table_s() {
+        let dir = std::path::PathBuf::from(std::env::var_os("RW_CLASSIC_IMAGES").expect("RW_CLASSIC_IMAGES"));
+        for kind in ["native", "main"] {
+            let d = dir.join(kind);
+            let ipod = std::fs::read(d.join("bootloader-ipod6g.ipod")).unwrap();
+            let k = CLASSIC.iter().find(|k| k.file_sha256 == crate::archive::sha256_bytes(&ipod)).unwrap_or_else(|| panic!("{kind}'s .ipod"));
+            let mut data = ipod[8..].to_vec();
+            data.resize(data.len().div_ceil(16) * 16, 0);
+            assert_eq!((k.size as usize, k.crc32), (data.len(), nor_crc32(&data)), "{kind}");
+            for (f, want) in [("install", k.install_dfu_sha256), ("uninstall", k.uninstall_dfu_sha256)] {
+                let b = std::fs::read(d.join(format!("bootloader-ipod6g-{f}.dfu"))).unwrap();
+                assert_eq!(Some(crate::archive::sha256_bytes(&b).as_str()), want, "{kind} {f}");
             }
         }
     }

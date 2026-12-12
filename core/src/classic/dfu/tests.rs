@@ -103,7 +103,7 @@ fn run(start: Bus, timeline: Vec<(u64, Bus)>, quirk: Quirk, kind: Kind, report: 
     let mut usb = Script::new(&clock, start, timeline, Device::new(quirk));
     let data = with_trailer(&image(20_000, 4));
     let mut seen = vec![];
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind, data: &data }, &mut Report(report), &AtomicBool::new(false), &mut |p| seen.push(p));
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind, data: &data }, false, &mut Report(report), &AtomicBool::new(false), &mut |p| seen.push(p));
     let sent = usb.device.borrow().received.len();
     (e, seen, sent)
 }
@@ -192,15 +192,30 @@ fn open_failures_and_cancel() {
         let mut clock = TestClock::default();
         let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
         usb.open_error = Some(err);
-        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         assert_eq!(e.outcome, want);
     }
     // cancelled while waiting: nothing opened
     let mut clock = TestClock::default();
     let mut usb = Script::new(&clock, w(), vec![], Device::new(Quirk::None));
     let stop = AtomicBool::new(true);
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, &mut Report(None), &stop, &mut |_| {});
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &stop, &mut |_| {});
     assert_eq!((e.outcome, usb.opened), (Outcome::Cancelled, 0));
+}
+
+/// The nano 3G shows 1223 too: one counts only after a classic's disk was
+/// seen in this run and left, by the session or, `left`, by its caller
+#[test]
+fn a_1223_without_a_classic_seen_first() {
+    let dfu = || Bus { dfu: 1, ..Bus::default() };
+    let data = with_trailer(&image(20_000, 4));
+    for (left, want, sent) in [(false, Outcome::NoDevice, 0), (true, Outcome::Installed, 1)] {
+        let mut clock = TestClock::default();
+        let mut usb = Script::new(&clock, dfu(), steps(p()).into_iter().skip_while(|(_, b)| b.dfu == 0).collect(), Device::new(Quirk::None));
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, left, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        assert_eq!(e.outcome, want, "left {left}");
+        assert_eq!(usb.opened.min(1), sent, "left {left}");
+    }
 }
 
 #[test]

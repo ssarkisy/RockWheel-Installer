@@ -435,13 +435,17 @@ pub struct Image<'a> {
 }
 
 /// One attempt: wait for the classic's disk to leave and the DFU device to
-/// come, send at once, watch it leave and the disk come back. `stop`
-/// cancels until the send begins.
+/// come, send at once, watch it leave and the disk come back. `left`: the
+/// caller saw the classic's disk in this run and ejected it; otherwise the
+/// session must see it and see it leave before a 1223 counts (the nano 3G
+/// shows 1223 too). `stop` cancels until the send begins.
+#[allow(clippy::too_many_arguments)]
 pub fn session(
     usb: &mut dyn Usb,
     clock: &mut dyn Clock,
     t: Timers,
     image: Image,
+    left: bool,
     report: &mut dyn Returned,
     stop: &AtomicBool,
     progress: &mut dyn FnMut(Progress),
@@ -452,7 +456,8 @@ pub fn session(
     progress(Progress::Waiting);
     mark(clock, &mut log, "waiting".into());
     let mut disk_gone = false;
-    // 1. the wait for exactly one 1223, after the disk left
+    let mut seen = left;
+    // 1. the wait for exactly one 1223, after the disk was seen and left
     loop {
         if stop.load(Ordering::SeqCst) {
             return end(Outcome::Cancelled, log, None);
@@ -465,7 +470,8 @@ pub fn session(
             mark(clock, &mut log, format!("recovery 05ac:{p:04x}"));
             return end(Outcome::TakenOver, log, None);
         }
-        if !disk_gone && bus.classic.is_none() {
+        seen |= bus.classic.is_some();
+        if seen && !disk_gone && bus.classic.is_none() {
             disk_gone = true;
             progress(Progress::DiskLeft);
             mark(clock, &mut log, "the disk left".into());

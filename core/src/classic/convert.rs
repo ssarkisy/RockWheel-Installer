@@ -191,11 +191,17 @@ impl WriteError {
         matches!(self, WriteError::Format(_) | WriteError::PutBackFailed(_))
     }
 
+    /// The first write was made: C7's exit 3
+    pub fn written(&self) -> bool {
+        !matches!(self, WriteError::NotTheSameDisk(_))
+    }
+
     /// C7's `state=` after a failed write
     pub fn state(&self) -> &'static str {
         match self {
-            WriteError::NotTheSameDisk(_) | WriteError::Restored(_) => "unchanged",
-            WriteError::PutBackFailed(_) => "damaged",
+            WriteError::NotTheSameDisk(_) => "unchanged",
+            WriteError::Restored(_) => "restored",
+            WriteError::PutBackFailed(_) => "other",
             WriteError::Format(_) => "unfinished",
         }
     }
