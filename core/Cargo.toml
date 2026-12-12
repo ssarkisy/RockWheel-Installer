@@ -16,6 +16,12 @@ name = "rw-core-cli"
 path = "src/bin/rw-core-cli.rs"
 required-features = ["net", "covers"]
 
+# The classic's engine for install.sh and install.ps1 (SPEC C7): built for
+# release with no default features but udisks on Linux
+[[bin]]
+name = "rwclassic"
+path = "src/bin/rwclassic.rs"
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true

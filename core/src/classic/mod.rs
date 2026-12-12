@@ -12,6 +12,7 @@
 //! no raw write, no format. The FAT32 is chosen by its type and byte offset,
 //! never by a partition number (partition 2 there is Apple's firmware).
 
+pub mod cli;
 pub mod convert;
 pub mod describe;
 pub mod dfu;
@@ -417,4 +418,4 @@ pub fn one<T>(mut v: Vec<T>) -> Result<T, usize> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

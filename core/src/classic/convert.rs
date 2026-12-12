@@ -270,7 +270,7 @@ pub fn write(d: &mut impl SectorWrite, p: &Plan, now: Now, clock: &Clock, progre
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 /// Image files for the oracle: a window laid out as Finder leaves a classic
 #[cfg(all(test, target_os = "macos"))]

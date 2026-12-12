@@ -34,8 +34,6 @@
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
-mod device;
-
 use rw_core::bootwrite;
 use rw_core::fwpart;
 use rw_core::diskinfo::{self, Readiness};
@@ -44,6 +42,7 @@ use rw_core::inspect::{
     PENDING_FILES, RESULT_FILE,
 };
 use rw_core::patcher::parse_list;
+use rw_core::rawdisk::RawDisk;
 use std::fs::OpenOptions;
 use std::io::{Read, Write};
 use std::path::PathBuf;
@@ -228,7 +227,7 @@ fn add_bootloader(disk: Disk, serial: u32) -> Report {
             return report;
         }
     };
-    let mut dev = match device::RawDisk::open_rw(&disk) {
+    let mut dev = match RawDisk::open_rw(&disk.raw_device_path()) {
         Ok(d) => d,
         Err(e) => {
             report.refused = Some(format!("couldn't open {} for writing: {e}", disk.raw_device_path()));
@@ -304,7 +303,7 @@ fn convert(disk: Disk, identity: [u8; 32]) -> Report {
     let said = |report: &mut Report, outcome: &str, detail: String| {
         report.convert = Some(ConvertOutcome { outcome: outcome.into(), detail: Some(detail) });
     };
-    let mut dev = match device::RawDisk::open_rw(&disk) {
+    let mut dev = match RawDisk::open_rw(&disk.raw_device_path()) {
         Ok(d) => d,
         Err(e) => {
             said(&mut report, not_opened(&e), format!("couldn't open {} for writing: {e}", disk.raw_device_path()));
@@ -436,7 +435,7 @@ fn run_patcher(disk: &Disk, args: &[&str], timeout: Option<Duration>) -> Patcher
 /// The partition table and image directory, read here: a few sectors
 fn read_direct(disk: &Disk) -> DirectRead {
     let mut direct = DirectRead::default();
-    let mut dev = match device::RawDisk::open(disk) {
+    let mut dev = match RawDisk::open(&disk.device_path()) {
         Ok(d) => d,
         Err(e) => {
             direct.error = Some(format!("couldn't open {}: {e}", disk.device_path()));

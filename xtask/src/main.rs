@@ -27,6 +27,14 @@
 //!       app/binaries/agent/rw-lastfm-agent.exe. RW_LASTFM_CONFIG, the path of
 //!       a cargo config file, gives that build the Last.fm API account.
 //!
+//!   cargo xtask rwclassic <target triple> [<out dir>]
+//!       The iPod classic's engine for the scripts (SPEC C6, C7), in release
+//!       for the triple with the home folder remapped out as `build` does,
+//!       under its release name in <out dir> (target/rwclassic by default):
+//!       rwclassic for universal-apple-darwin (both architectures joined),
+//!       rwclassic-linux-x86_64, rwclassic-linux-aarch64, rwclassic.exe.
+//!       No default features: on Linux only udisks. Prints its SHA-256.
+//!
 //!   cargo xtask dmg [<path to .app>]
 //!       Makes a compressed .dmg of a built .app with `hdiutil makehybrid` and
 //!       `hdiutil convert`, which don't mount anything.
@@ -217,6 +225,48 @@ fn build_helper(triple: &str) -> PathBuf {
         .arg(&target_dir));
     let exe = if triple.contains("windows") { "rw-helper.exe" } else { "rw-helper" };
     target_dir.join(triple).join("release").join(exe)
+}
+
+/// C6's name for rwclassic built for `triple`
+fn rwclassic_name(triple: &str) -> Option<&'static str> {
+    match triple {
+        UNIVERSAL => Some("rwclassic"),
+        "x86_64-unknown-linux-gnu" => Some("rwclassic-linux-x86_64"),
+        "aarch64-unknown-linux-gnu" => Some("rwclassic-linux-aarch64"),
+        t if t.starts_with("x86_64-pc-windows") => Some("rwclassic.exe"),
+        _ => None,
+    }
+}
+
+fn build_rwclassic_for(arch: &str) -> PathBuf {
+    let target_dir = root().join("target/rwclassic-build");
+    let home = std::env::var("HOME").or_else(|_| std::env::var("USERPROFILE")).ok();
+    let flags = remap_flags(home.as_deref(), std::env::var("CARGO_HOME").ok().as_deref());
+    let mut cmd = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
+    cmd.current_dir(root())
+        .args(["build", "--release", "-p", "rw-core", "--bin", "rwclassic", "--no-default-features", "--target", arch, "--target-dir"])
+        .arg(&target_dir)
+        .env("CARGO_ENCODED_RUSTFLAGS", flags.join("\x1f"))
+        .env_remove("RUSTFLAGS");
+    if arch.contains("linux") {
+        cmd.args(["--features", "udisks"]);
+    }
+    run(&mut cmd);
+    let exe = if arch.contains("windows") { "rwclassic.exe" } else { "rwclassic" };
+    target_dir.join(arch).join("release").join(exe)
+}
+
+fn rwclassic(triple: &str, out: &Path) {
+    let name = rwclassic_name(triple).unwrap_or_else(|| die(&format!("no rwclassic for {triple}")));
+    fs::create_dir_all(out).unwrap_or_else(|e| die(&e.to_string()));
+    let dst = out.join(name);
+    if triple == UNIVERSAL {
+        let built: Vec<PathBuf> = MAC_ARCHS.iter().map(|a| build_rwclassic_for(a)).collect();
+        run(Command::new("lipo").arg("-create").arg("-output").arg(&dst).args(&built));
+    } else {
+        copy_exec(&build_rwclassic_for(triple), &dst);
+    }
+    println!("{}  {name}", sha256(&dst));
 }
 
 /// The Last.fm helper in release for `triple`. With RW_LASTFM_CONFIG set to
@@ -813,12 +863,14 @@ fn main() {
             prepare(&t)
         }
         ["prepare", triple] => prepare(triple),
+        ["rwclassic", triple] => rwclassic(triple, &root().join("target/rwclassic")),
+        ["rwclassic", triple, out] => rwclassic(triple, Path::new(out)),
         ["dmg", app] => dmg(Path::new(app)),
         ["dmg"] => dmg(&root().join(format!(
             "target/{UNIVERSAL}/release/bundle/macos/RockWheel.app"
         ))),
         _ => die(
-            "usage: cargo xtask record-patcher <dir> | prepare [<triple>] | dmg [<app>] | build [--local] <tauri build args> \
+            "usage: cargo xtask record-patcher <dir> | prepare [<triple>] | rwclassic <triple> [<out>] | dmg [<app>] | build [--local] <tauri build args> \
              | check-built <app> [--local] | updater-archive <app> [<out>] | updater-sign <file> \
              | latest-json --tag <tag> [--mac <file>] [--windows <file>] [--linux-x86_64 <file>] …",
         ),

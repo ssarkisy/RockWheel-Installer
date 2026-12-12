@@ -45,6 +45,7 @@ pub mod model;
 #[cfg(target_os = "macos")]
 pub mod mac_volume;
 pub mod patcher;
+pub mod rawdisk;
 pub mod release;
 pub mod report;
 pub mod source;
