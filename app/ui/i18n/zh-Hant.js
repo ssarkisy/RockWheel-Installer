@@ -36,13 +36,27 @@ I18N.add("zh-Hant", {
  "erase": {
   "head": "要為 RockWheel 清除這部 iPod 嗎？",
   "text": "{name, select, none {將 iPod 改為 Windows 格式（FAT32）會清除上面的所有內容：音樂、照片、Podcast 以及你存放在上面的任何檔案。} other {將「{name}」改為 Windows 格式（FAT32）會清除上面的所有內容：音樂、照片、Podcast 以及你存放在上面的任何檔案。}}",
-  "steps": [
-   "請先與 Finder 同步：只有這樣，上次同步後的播放次數和評分才會傳到 Mac。",
-   "RockWheel 安裝好後，請再同步一次：音樂會從 Mac 回來。只存在 iPod 上的照片和檔案不會回來。"
-  ],
-  "stays": "{model, select, photo {Apple 的軟體會保留在 iPod photo 上，與 RockWheel 並存。} other {Apple 的軟體會保留在 iPod Video 上，與 RockWheel 並存。}}",
+  "steps": {
+   "mac": [
+    "請先與 Finder 同步：只有這樣，上次同步後的播放次數和評分才會傳到 Mac。",
+    "RockWheel 安裝好後，請再同步一次：音樂會從 Mac 回來。只存在 iPod 上的照片和檔案不會回來。"
+   ],
+   "windows": [
+    "請先與 iTunes 同步：上次同步以來的播放次數和評分只有這樣才能傳到你的 PC。",
+    "RockWheel 安裝好後，請再同步一次：音樂會從你的 PC 回來。只存在 iPod 上的照片和檔案不會回來。"
+   ],
+   "linux": [
+    "請先在與它同步的電腦上用 Finder 或 iTunes 同步：上次同步以來的播放次數和評分只有這樣才能傳到那台電腦。",
+    "RockWheel 安裝好後，請在那裡再同步一次：音樂會回來。只存在 iPod 上的照片和檔案不會回來。"
+   ]
+  },
+  "stays": "{model, select, photo {Apple 的軟體會保留在 iPod photo 上，與 RockWheel 並存。} classic {Apple 的軟體會保留在 iPod classic 上，與 RockWheel 並存。} other {Apple 的軟體會保留在 iPod Video 上，與 RockWheel 並存。}}",
   "label": "輸入 ERASE 以確認",
-  "note": "在清除任何內容之前，macOS 會詢問你的密碼。在 RockWheel 告知完成之前，請保持 iPod 連接。",
+  "note": {
+   "mac": "在清除任何內容之前，macOS 會詢問你的密碼。在 RockWheel 告知完成之前，請保持 iPod 連接。",
+   "windows": "在清除任何內容之前，Windows 會要求許可。在 RockWheel 告知完成之前，請保持 iPod 連接。",
+   "linux": "在清除任何內容之前，系統會詢問你的密碼。在 RockWheel 告知完成之前，請保持 iPod 連接。"
+  },
   "cancel": "取消",
   "button": "清除並安裝"
  },
@@ -146,7 +160,8 @@ I18N.add("zh-Hant", {
  "methods": {
   "authopen": "macOS 的 authopen",
   "direct": "直接讀取",
-  "helper": "輔助程式"
+  "helper": "輔助程式",
+  "classic": "iPod 自身的檔案"
  },
  "run": {
   "headUpdate": "正在更新到 {version}",
@@ -167,14 +182,14 @@ I18N.add("zh-Hant", {
     "linux": "系統正在要求輸入密碼"
    },
    "done": "iPod 已檢查",
-   "doneNote": "{model, select, photo {iPod photo，已準備好更新} other {iPod Video，已準備好更新}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo，已準備好安裝 RockWheel} other {iPod Video，已準備好安裝 RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo，已準備好更新} classic {iPod classic，已準備好更新} other {iPod Video，已準備好更新}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo，已準備好安裝 RockWheel} classic {iPod classic，已準備好安裝 RockWheel} other {iPod Video，已準備好安裝 RockWheel}}"
   },
   "erase": {
    "now": "正在清除 iPod 並格式化為 Windows 格式",
    "nowNote": "請勿拔除 iPod",
    "done": "已清除並格式化為 Windows 格式",
-   "checked": "{model, select, photo {iPod photo，Mac 格式} other {iPod Video，Mac 格式}}"
+   "checked": "{model, select, photo {iPod photo，Mac 格式} classic {iPod classic，已準備好格式化} other {iPod Video，Mac 格式}}"
   },
   "prepare": {
    "now": "正在準備 iPod 以啟動 RockWheel",
@@ -221,10 +236,17 @@ I18N.add("zh-Hant", {
    ]
   },
   "convertedStep": "重新連接它。它會在 Finder 中顯示為 iPod：在那裡同步，你的音樂就會從 Mac 回來。不要在 Finder 中選擇「回復」：那會抹除 iPod 並移除 RockWheel。",
-  "firstNote": "{model, select, photo {若要改為啟動原廠韌體，請在啟動時打開 Hold 開關。} other {若要改為啟動原廠韌體（例如為了影片），請在啟動時打開 Hold 開關。}}",
+  "firstNote": "{model, select, photo {若要改為啟動原廠韌體，請在啟動時打開 Hold 開關。} classic {若要改為啟動 Apple 的軟體，請在啟動時打開 Hold 開關。} other {若要改為啟動原廠韌體（例如為了影片），請在啟動時打開 Hold 開關。}}",
   "rewritten": "{n, plural, other {有 # 個檔案寫入了兩次：第一次的拷貝讀回時不一致。}}",
   "gamesMissing": "這些檔案不含額外遊戲，因此遊戲維持原樣。",
-  "button": "完成"
+  "button": "完成",
+  "classicNote": {
+   "mac": "不要在 Finder 中選擇「更新」或「回復」：更新會移除 RockWheel 的開機載入程式，回復會清除 iPod。",
+   "windows": "不要在 iTunes 中選擇「更新」或「回復」：更新會移除 RockWheel 的開機載入程式，回復會清除 iPod。",
+   "linux": "不要在 Finder 或 iTunes 中選擇「更新」或「回復」：更新會移除 RockWheel 的開機載入程式，回復會清除 iPod。"
+  },
+  "bootloaderOffered": "這台 iPod 的開機載入程式可能還不是 RockWheel 自己的：「重新安裝開機載入程式…」會透過 iPod 的更新模式把它裝進去。",
+  "bootloaderIfApple": "拔除 iPod。它的檔案已更新。如果之後它啟動的是 Apple 的軟體，「重新安裝開機載入程式…」會把 RockWheel 的開機載入程式裝進去。"
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("zh-Hant", {
   },
   "convert_refused": {
    "head": "RockWheel 無法更改這部 iPod 的格式",
-   "text": "它的磁碟配置與 RockWheel 預期的不同，因此沒有清除任何內容。請拷貝報告以提交 issue。"
+   "text": "它的磁碟配置與 RockWheel 對 iPod Video、photo 或 classic 預期的不同，因此沒有清除任何內容。請拷貝報告以提交 issue。"
   },
   "not_supported": {
    "head": "不支援這部 iPod",
-   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）和 iPod photo 上執行。 未更改任何內容。"
+   "text": "RockWheel 可在 iPod Video（第 5 代和第 5.5 代）、iPod photo 和 iPod classic 上執行。未更改任何內容。"
   },
   "not_supported_layout": {
    "head": "不支援這部 iPod",
@@ -324,7 +346,8 @@ I18N.add("zh-Hant", {
     "mac": "它的 Apple 軟體是 {has}，而 RockWheel 需要 {needs}。請在 Finder 中選擇 iPod 並按一下「更新」，不要按「回復」：更新會保留你的音樂。然後再次執行 RockWheel。未更改任何內容。",
     "windows": "它的 Apple 軟體是 {has}，而 RockWheel 需要 {needs}。請在 iTunes 中選擇 iPod 並按一下「更新」，不要按「回復」：更新會保留你的音樂。然後再次執行 RockWheel。未更改任何內容。",
     "linux": "它的 Apple 軟體是 {has}，而 RockWheel 需要 {needs}。請在 Mac 的 Finder 或 PC 的 iTunes 中選擇 iPod 並按一下「更新」，不要按「回復」：更新會保留你的音樂。然後再次執行 RockWheel。未更改任何內容。"
-   }
+   },
+   "classicWhy": "請在安裝 RockWheel 之前更新它：之後再更新會移除 RockWheel 的開機載入程式。"
   },
   "unreadable": {
    "head": "無法讀取 iPod",
@@ -441,7 +464,35 @@ I18N.add("zh-Hant", {
   "afterErase": "iPod 已被清除，現在是 Windows 格式；Apple 的軟體仍能在上面啟動。按一下「繼續」以安裝 RockWheel。安裝好後，請將 iPod 與 Finder 同步以找回音樂。",
   "erasedNote": "iPod 已被清除，現在是 Windows 格式：RockWheel 安裝好後，請與 Finder 同步以找回音樂。",
   "nothingChanged": "未更改任何內容。",
-  "cancelledHead": "密碼對話框已取消"
+  "cancelledHead": "密碼對話框已取消",
+  "classic_erase_failed": {
+   "head": "無法清除 iPod",
+   "text": "新的格式沒有生效，所以 RockWheel 恢復了舊的格式：iPod 和原來一樣，音樂也在。請重新連接它，然後再試一次。"
+  },
+  "classic_unfinished": {
+   "head": "iPod 改為 Windows 格式的過程沒有完成",
+   "text": "iPod 已被清除。請以 Apple 的磁碟模式重新連接它並執行 RockWheel：它會再格式化 iPod 一次。不要在 Windows 中格式化它。"
+  },
+  "classic_damaged": {
+   "head": "無法把 iPod 的磁碟恢復原狀",
+   "text": "iPod 已被清除。請在 Finder 或 iTunes 中回復它：這會重新格式化它，同步後音樂會回來。請拷貝報告以提交 issue。"
+  },
+  "classic_not_seen": {
+   "head": "電腦沒有看到 iPod 的新格式",
+   "text": "iPod 已被清除並格式化為 Windows 格式。請拔除它，以 Apple 的磁碟模式重新連接並執行 RockWheel：它會從那裡繼續安裝。"
+  },
+  "remove_failed": {
+   "head": "無法移除 RockWheel",
+   "text": "未更改任何內容。「詳細資訊」中說明了原因。"
+  },
+  "remove_damaged": {
+   "head": "iPod 的韌體分割區可能已損壞",
+   "text": "寫入的內容讀回時不一致，舊的內容也無法放回。請在 Finder 或 iTunes 中回復 iPod：這會清除它，同步後音樂會回來。請拷貝報告以提交 issue。"
+  },
+  "remove_nothing": {
+   "head": "這台 iPod 上沒有 RockWheel 的開機載入程式",
+   "text": "它已經在啟動 Apple 的軟體。未更改任何內容。"
+  }
  },
  "stopped": {
   "head": "已停止",
@@ -847,7 +898,8 @@ I18N.add("zh-Hant", {
   "menu_minimize": "縮到最小",
   "menu_zoom": "縮放",
   "menu_help": "輔助說明",
-  "menu_send_logs": "傳送 iPod 記錄檔⋯"
+  "menu_send_logs": "傳送 iPod 記錄檔⋯",
+  "prompt_remove": "RockWheel 想從你的 iPod 磁碟中移除它的開機載入程式。"
  },
  "eject": {
   "button": "退出 iPod",
@@ -875,5 +927,75 @@ I18N.add("zh-Hant", {
    "windows": "無法安全移除 iPod：{error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel 需要 Windows 格式（FAT32）。改成這種格式會清除 iPod 上的所有內容；RockWheel 安裝好後，與 iTunes 同步即可取回音樂。",
+  "linux": "RockWheel 需要 Windows 格式（FAT32）。改成這種格式會清除 iPod 上的所有內容；RockWheel 安裝好後，與 Mac 上的 Finder 或 PC 上的 iTunes 同步即可取回音樂。"
+ },
+ "misplacedHead": "這台 iPod 的音樂卷宗不在 iPod classic 需要的位置",
+ "misplacedText": "RockWheel 只能從 Apple 放置卷宗的位置啟動。在那裡重新格式化會清除 iPod 上的所有內容。",
+ "diskModeHead": "請先讓 iPod 以 Apple 的磁碟模式啟動",
+ "diskModeText": "關閉 iPod（按住 Play）。開啟它，並立即按住中央按鈕和 Play，直到出現磁碟模式畫面。然後連接它。",
+ "unfinishedHead": "iPod 改為 Windows 格式的過程沒有完成",
+ "unfinishedText": "RockWheel 可以再做一次；這會清除 iPod。不要在 Windows 中格式化它。",
+ "versionAsk": {
+  "head": "RockWheel 無法讀取這台 iPod 上是哪個版本的 Apple 軟體",
+  "text": "在 iPod 上打開「設定 › 關於本機」。「版本」一行必須顯示 {needs}。",
+  "yes": "顯示 {needs}"
+ },
+ "bootloaderReplace": "RockWheel 的開機載入程式會取代 Rockbox 的：它會安靜地以 Apple 標誌啟動，Hold 會啟動 Apple 的軟體。",
+ "reinstall": {
+  "button": "重新安裝開機載入程式…"
+ },
+ "remove": {
+  "button": "移除 RockWheel…",
+  "head": "要從這台 iPod 移除 RockWheel 嗎？",
+  "text": {
+   "mac": "iPod 將再次啟動 Apple 的軟體。你的音樂會保留。RockWheel 的檔案夾也會保留：如有需要，可在 Finder 中刪除。",
+   "windows": "iPod 將再次啟動 Apple 的軟體。你的音樂會保留。RockWheel 的檔案夾也會保留：如有需要，可在檔案總管中刪除。",
+   "linux": "iPod 將再次啟動 Apple 的軟體。你的音樂會保留。RockWheel 的檔案夾也會保留：如有需要，可在檔案管理員中刪除。"
+  },
+  "go": "移除",
+  "done": "RockWheel 已移除",
+  "doneText": "從現在起，iPod 會啟動 Apple 的軟體。你的音樂仍在上面。"
+ },
+ "dfu": {
+  "head": "讓 iPod 進入更新模式",
+  "why": "RockWheel 的開機載入程式會寫入 iPod 自身的記憶體，與 Apple 的軟體並存。",
+  "whyRemove": "RockWheel 的開機載入程式會從 iPod 自身的記憶體中移除，Apple 的軟體會像以前一樣啟動。",
+  "steps": [
+   "保持 iPod 連接。",
+   "把 Hold 開關打開，再關閉。",
+   "按住 Menu 和中央按鈕。大約 6 秒後 iPod 會重新啟動。",
+   "繼續按住大約 8 秒，直到螢幕保持黑色。然後放開。"
+  ],
+  "waiting": "正在等待處於更新模式的 iPod…",
+  "release": "放開按鈕。",
+  "sending": "正在傳送 RockWheel 的開機載入程式",
+  "sendingRemove": "正在移除 RockWheel 的開機載入程式",
+  "listen": "你會聽到一聲短促的高音，接著是一低一高兩聲，iPod 隨即重新啟動。",
+  "restarting": "iPod 正在重新啟動",
+  "done": "RockWheel 的開機載入程式已安裝",
+  "linuxAsk": "系統會詢問一次你的密碼，讓 RockWheel 在這台電腦重新啟動之前可以使用 iPod 的更新模式。",
+  "refused": "iPod 沒有接受開機載入程式，它會像以前一樣啟動。你聽到的是一聲低音，還是兩聲？",
+  "oneTone": "一聲",
+  "twoTones": "兩聲",
+  "refusedOne": "未更改任何內容。按住 Menu 和中央按鈕直到 iPod 重新啟動，然後再試一次。",
+  "refusedTwo": "iPod 的記憶體中沒有它的空間。請傳送記錄；未更改任何內容。",
+  "outcomes": {
+   "taken_over": {
+    "mac": "你的 Mac 先接管了 iPod。iPod 進入更新模式片刻之後，macOS 會把 Apple 的回復程式載入其中，這時 RockWheel 就無法使用它。未更改任何內容。按住 Menu 和中央按鈕直到 iPod 重新啟動，然後再試一次。",
+    "windows": "你的 PC 先接管了 iPod。iPod 進入更新模式片刻之後，Windows 會把 Apple 的回復程式載入其中，這時 RockWheel 就無法使用它。未更改任何內容。按住 Menu 和中央按鈕直到 iPod 重新啟動，然後再試一次。"
+   },
+   "not_sent": "開機載入程式沒有到達 iPod。未更改任何內容。按住 Menu 和中央按鈕直到 iPod 重新啟動，然後再試一次。",
+   "damaged": "iPod 的啟動記憶體可能已損壞。請在 Finder 或 iTunes 中回復它：這會清除它。同步後音樂會回來。",
+   "no_return": "iPod 沒有回來。如果它的螢幕顯示 RockWheel，表示開機載入程式已安裝：在 iPod 上選擇「同步」，或把「設定 › 連接 › USB」設為「同步」。",
+   "no_device": "iPod 沒有以更新模式出現。請再試一次這些步驟。",
+   "driver_missing": "Windows 沒有 iPod 更新模式的驅動程式。請從 Apple 網站安裝 iTunes，然後再試一次。",
+   "permission": "RockWheel 未獲准使用 iPod 的更新模式。",
+   "several_devices": "有不只一台裝置處於更新模式。只讓這台 iPod 保持連接，然後再試一次。",
+   "wrong_image": "這些檔案中的開機載入程式不是這個 RockWheel 傳送的那種。未更改任何內容。"
+  }
+ }
 });

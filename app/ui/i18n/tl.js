@@ -36,13 +36,27 @@ I18N.add("tl", {
  "erase": {
   "head": "Burahin ang iPod na ito para sa RockWheel?",
   "text": "{name, select, none {Ang paglipat ng iPod sa format ng Windows (FAT32) ay bumubura sa lahat ng nasa loob nito: musika, larawan, podcast at anumang file na itinatago mo roon.} other {Ang paglipat ng “{name}” sa format ng Windows (FAT32) ay bumubura sa lahat ng nasa loob nito: musika, larawan, podcast at anumang file na itinatago mo roon.}}",
-  "steps": [
-   "I-sync muna ito sa Finder: sa ganitong paraan lang makakarating sa Mac mo ang mga play at rating mula sa huling sync.",
-   "Kapag naka-install na ang RockWheel, i-sync itong muli: babalik ang musika mo mula sa Mac. Hindi babalik ang mga larawan at file na nasa iPod lang."
-  ],
-  "stays": "{model, select, photo {Mananatili ang software ng Apple sa iPod photo, katabi ng RockWheel.} other {Mananatili ang software ng Apple sa iPod Video, katabi ng RockWheel.}}",
+  "steps": {
+   "mac": [
+    "I-sync muna ito sa Finder: sa ganitong paraan lang makakarating sa Mac mo ang mga play at rating mula sa huling sync.",
+    "Kapag naka-install na ang RockWheel, i-sync itong muli: babalik ang musika mo mula sa Mac. Hindi babalik ang mga larawan at file na nasa iPod lang."
+   ],
+   "windows": [
+    "I-sync muna ito sa iTunes: sa ganitong paraan lang makakarating sa PC mo ang mga play at rating mula sa huling sync.",
+    "Kapag naka-install na ang RockWheel, i-sync itong muli: babalik ang musika mo mula sa PC mo. Hindi babalik ang mga larawan at file na nasa iPod lang."
+   ],
+   "linux": [
+    "I-sync muna ito sa Finder o iTunes, sa computer na kasabay nitong nagsi-sync: sa ganitong paraan lang makakarating sa computer na iyon ang mga play at rating mula sa huling sync.",
+    "Kapag naka-install na ang RockWheel, i-sync itong muli roon: babalik ang musika mo. Hindi babalik ang mga larawan at file na nasa iPod lang."
+   ]
+  },
+  "stays": "{model, select, photo {Mananatili ang software ng Apple sa iPod photo, katabi ng RockWheel.} classic {Mananatili ang software ng Apple sa iPod classic, katabi ng RockWheel.} other {Mananatili ang software ng Apple sa iPod Video, katabi ng RockWheel.}}",
   "label": "I-type ang ERASE para kumpirmahin",
-  "note": "Hihingin ng macOS ang password mo bago may mabura. Panatilihing nakakonekta ang iPod hanggang sabihin ng RockWheel na tapos na.",
+  "note": {
+   "mac": "Hihingin ng macOS ang password mo bago may mabura. Panatilihing nakakonekta ang iPod hanggang sabihin ng RockWheel na tapos na.",
+   "windows": "Hihingi ng pahintulot ang Windows bago may mabura. Panatilihing nakakonekta ang iPod hanggang sabihin ng RockWheel na tapos na.",
+   "linux": "Hihingin ng system ang password mo bago may mabura. Panatilihing nakakonekta ang iPod hanggang sabihin ng RockWheel na tapos na."
+  },
   "cancel": "Kanselahin",
   "button": "Burahin at I-install"
  },
@@ -146,7 +160,8 @@ I18N.add("tl", {
  "methods": {
   "authopen": "authopen ng macOS",
   "direct": "direktang pagbasa",
-  "helper": "ang helper"
+  "helper": "ang helper",
+  "classic": "ang sariling mga file ng iPod"
  },
  "run": {
   "headUpdate": "Ina-update sa {version}",
@@ -167,14 +182,14 @@ I18N.add("tl", {
     "linux": "Humihingi ang system ng password mo"
    },
    "done": "Nasuri ang iPod",
-   "doneNote": "{model, select, photo {iPod photo, handa na sa update} other {iPod Video, handa na sa update}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, handa na para sa RockWheel} other {iPod Video, handa na para sa RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, handa na sa update} classic {iPod classic, handa na sa update} other {iPod Video, handa na sa update}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, handa na para sa RockWheel} classic {iPod classic, handa na para sa RockWheel} other {iPod Video, handa na para sa RockWheel}}"
   },
   "erase": {
    "now": "Binubura ang iPod at ifino-format para sa Windows",
    "nowNote": "Huwag tanggalin ang iPod",
    "done": "Nabura at na-format para sa Windows",
-   "checked": "{model, select, photo {iPod photo, naka-format para sa Mac} other {iPod Video, naka-format para sa Mac}}"
+   "checked": "{model, select, photo {iPod photo, naka-format para sa Mac} classic {iPod classic, handa nang i-format} other {iPod Video, naka-format para sa Mac}}"
   },
   "prepare": {
    "now": "Inihahanda ang iPod para buksan ang RockWheel",
@@ -221,10 +236,17 @@ I18N.add("tl", {
    ]
   },
   "convertedStep": "Ikonekta ito ulit. Lalabas ito sa Finder bilang iPod: doon ito i-sync, at babalik ang musika mo mula sa Mac. Huwag piliin ang Restore sa Finder: binubura nito ang iPod at tinatanggal ang RockWheel.",
-  "firstNote": "{model, select, photo {Para buksan ang orihinal na firmware, i-on ang Hold switch habang nagbubukas ito.} other {Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.}}",
+  "firstNote": "{model, select, photo {Para buksan ang orihinal na firmware, i-on ang Hold switch habang nagbubukas ito.} classic {Para buksan ang software ng Apple sa halip, i-on ang Hold switch habang nagbubukas ito.} other {Para buksan ang orihinal na firmware, halimbawa para sa video, i-on ang Hold switch habang nagbubukas ito.}}",
   "rewritten": "{n, plural, one {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.} other {# file ang isinulat nang dalawang beses: hindi pareho ang nabasa sa unang kopya.}}",
   "gamesMissing": "Walang dagdag na laro ang mga file na ito, kaya hindi ginalaw ang mga laro.",
-  "button": "Tapos"
+  "button": "Tapos",
+  "classicNote": {
+   "mac": "Huwag piliin ang Update o Restore sa Finder: inaalis ng Update ang bootloader ng RockWheel, at binubura ng Restore ang iPod.",
+   "windows": "Huwag piliin ang Update o Restore sa iTunes: inaalis ng Update ang bootloader ng RockWheel, at binubura ng Restore ang iPod.",
+   "linux": "Huwag piliin ang Update o Restore sa Finder o iTunes: inaalis ng Update ang bootloader ng RockWheel, at binubura ng Restore ang iPod."
+  },
+  "bootloaderOffered": "Maaaring hindi pa sariling bootloader ng RockWheel ang bootloader ng iPod na ito: inilalagay ito ng I-install Muli ang Bootloader… sa pamamagitan ng update mode ng iPod.",
+  "bootloaderIfApple": "Tanggalin ang iPod. Na-update na ang mga file nito. Kung software ng Apple ang buksan nito pagkatapos, ilalagay ng I-install Muli ang Bootloader… ang bootloader ng RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("tl", {
   },
   "convert_refused": {
    "head": "Hindi mapalitan ng RockWheel ang format ng iPod na ito",
-   "text": "Hindi nakaayos ang disk nito gaya ng inaasahan ng RockWheel, kaya walang nabura. Kopyahin ang ulat para sa isang issue."
+   "text": "Hindi nakaayos ang disk nito gaya ng inaasahan ng RockWheel para sa isang iPod Video, photo o classic, kaya walang nabura. Kopyahin ang ulat para sa isang issue."
   },
   "not_supported": {
    "head": "Hindi suportado ang iPod na ito",
-   "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon) at sa iPod photo. Walang binago."
+   "text": "Gumagana ang RockWheel sa iPod Video (ika-5 at ika-5.5 na henerasyon), sa iPod photo at sa iPod classic. Walang binago."
   },
   "not_supported_layout": {
    "head": "Hindi suportado ang iPod na ito",
@@ -324,7 +346,8 @@ I18N.add("tl", {
     "mac": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa Finder at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago.",
     "windows": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa iTunes at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago.",
     "linux": "May software ito ng Apple na {has}, at kailangan ng RockWheel ang {needs}. Piliin ang iPod sa Finder sa Mac o sa iTunes sa PC at i-click ang Update, hindi Restore: pinapanatili ng Update ang musika mo. Pagkatapos, patakbuhin muli ang RockWheel. Walang binago."
-   }
+   },
+   "classicWhy": "I-update ito bago ilagay ang RockWheel: inaalis ng susunod na Update ang bootloader ng RockWheel."
   },
   "unreadable": {
    "head": "Hindi mabasa ang iPod",
@@ -441,7 +464,35 @@ I18N.add("tl", {
   "afterErase": "Nabura na ang iPod at nasa format na ng Windows; tumatakbo pa rin dito ang software ng Apple. Pindutin ang Magpatuloy para i-install ang RockWheel. Kapag naka-install na, i-sync ang iPod sa Finder para maibalik ang musika mo.",
   "erasedNote": "Nabura na ang iPod at nasa format na ng Windows: kapag naka-install na ang RockWheel, i-sync ito sa Finder para maibalik ang musika mo.",
   "nothingChanged": "Walang binago.",
-  "cancelledHead": "Kinansela ang dialog ng password"
+  "cancelledHead": "Kinansela ang dialog ng password",
+  "classic_erase_failed": {
+   "head": "Hindi mabura ang iPod",
+   "text": "Hindi tumalab ang bagong format nito, kaya ibinalik ng RockWheel ang luma: gaya pa rin ng dati ang iPod, kasama ang musika mo. Ikonekta ito ulit at subukan ulit."
+  },
+  "classic_unfinished": {
+   "head": "Hindi natapos ang paglipat ng iPod sa Windows format",
+   "text": "Nabura na ang iPod. Ikonekta itong muli sa disk mode ng Apple at patakbuhin ang RockWheel: ifo-format nito ang iPod nang isa pang beses. Huwag itong i-format sa Windows."
+  },
+  "classic_damaged": {
+   "head": "Hindi maibalik ang disk ng iPod sa dati",
+   "text": "Nabura na ang iPod. I-restore ito sa Finder o iTunes: ifo-format ulit nito ang iPod, at ibabalik ng pag-sync ang musika mo. Kopyahin ang ulat para sa isang issue."
+  },
+  "classic_not_seen": {
+   "head": "Hindi pa nakikita ng computer ang bagong format ng iPod",
+   "text": "Nabura na ang iPod at naka-format para sa Windows. Tanggalin ito, ikonekta itong muli sa disk mode ng Apple at patakbuhin ang RockWheel: doon ito magpapatuloy sa pag-install."
+  },
+  "remove_failed": {
+   "head": "Hindi maalis ang RockWheel",
+   "text": "Walang binago. Sinasabi ng Mga Detalye kung bakit."
+  },
+  "remove_damaged": {
+   "head": "Maaaring sira ang firmware partition ng iPod",
+   "text": "Hindi pareho ang nabasa pabalik sa naisulat, at hindi maibalik ang lumang laman. I-restore ang iPod sa Finder o iTunes: buburahin nito ang iPod, at ibabalik ng pag-sync ang musika mo. Kopyahin ang ulat para sa isang issue."
+  },
+  "remove_nothing": {
+   "head": "Walang bootloader ng RockWheel sa iPod na ito",
+   "text": "Binubuksan na nito ang software ng Apple. Walang binago."
+  }
  },
  "stopped": {
   "head": "Itinigil",
@@ -847,7 +898,8 @@ I18N.add("tl", {
   "menu_minimize": "I-minimize",
   "menu_zoom": "Zoom",
   "menu_help": "Tulong",
-  "menu_send_logs": "Ipadala ang Logs ng iPod…"
+  "menu_send_logs": "Ipadala ang Logs ng iPod…",
+  "prompt_remove": "Gustong alisin ng RockWheel ang bootloader nito sa disk ng iPod mo."
  },
  "eject": {
   "button": "I-eject ang iPod",
@@ -875,5 +927,75 @@ I18N.add("tl", {
    "windows": "Hindi ligtas na matanggal ang iPod: {error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "Kailangan ng RockWheel ang Windows format (FAT32). Binubura ng paglipat dito ang lahat sa iPod; kapag naka-install na ang RockWheel, ibabalik ng pag-sync sa iTunes ang musika mo.",
+  "linux": "Kailangan ng RockWheel ang Windows format (FAT32). Binubura ng paglipat dito ang lahat sa iPod; kapag naka-install na ang RockWheel, ibabalik ng pag-sync sa Finder sa Mac o sa iTunes sa PC ang musika mo."
+ },
+ "misplacedHead": "Wala ang music volume ng iPod na ito kung saan ito kailangan ng iPod classic",
+ "misplacedText": "Nagsisimula lang ang RockWheel mula sa lugar kung saan inilalagay ng Apple ang volume. Ang muling pag-format doon ay bubura sa lahat ng nasa iPod.",
+ "diskModeHead": "Buksan muna ang iPod sa disk mode ng Apple",
+ "diskModeText": "Patayin ang iPod (pindutin nang matagal ang Play). Buksan ito at agad pindutin nang matagal ang gitnang button at ang Play hanggang lumabas ang screen ng disk mode. Pagkatapos, ikonekta ito.",
+ "unfinishedHead": "Hindi natapos ang paglipat ng iPod sa Windows format",
+ "unfinishedText": "Kayang gawin ulit ito ng RockWheel; buburahin nito ang iPod. Huwag itong i-format sa Windows.",
+ "versionAsk": {
+  "head": "Hindi mabasa ng RockWheel kung aling software ng Apple ang nasa iPod na ito",
+  "text": "Sa iPod, buksan ang Mga Setting › Tungkol. Dapat {needs} ang nasa linyang Bersyon.",
+  "yes": "{needs} ang Nakalagay"
+ },
+ "bootloaderReplace": "Pinapalitan ng bootloader ng RockWheel ang sa Rockbox: tahimik itong nagsisimula sa logo ng Apple, at binubuksan ng Hold ang software ng Apple.",
+ "reinstall": {
+  "button": "I-install Muli ang Bootloader…"
+ },
+ "remove": {
+  "button": "Alisin ang RockWheel…",
+  "head": "Alisin ang RockWheel sa iPod na ito?",
+  "text": {
+   "mac": "Bubuksan ulit ng iPod ang software ng Apple. Mananatili ang musika mo. Mananatili rin ang folder ng RockWheel: burahin ito sa Finder kung gusto mo.",
+   "windows": "Bubuksan ulit ng iPod ang software ng Apple. Mananatili ang musika mo. Mananatili rin ang folder ng RockWheel: burahin ito sa File Explorer kung gusto mo.",
+   "linux": "Bubuksan ulit ng iPod ang software ng Apple. Mananatili ang musika mo. Mananatili rin ang folder ng RockWheel: burahin ito sa file manager mo kung gusto mo."
+  },
+  "go": "Alisin",
+  "done": "Naalis na ang RockWheel",
+  "doneText": "Mula ngayon, binubuksan ng iPod ang software ng Apple. Nasa iPod pa rin ang musika mo."
+ },
+ "dfu": {
+  "head": "Ilagay ang iPod sa update mode nito",
+  "why": "Papasok ang bootloader ng RockWheel sa sariling memory ng iPod, katabi ng software ng Apple.",
+  "whyRemove": "Aalisin ang bootloader ng RockWheel sa sariling memory ng iPod, at magsisimula ang software ng Apple gaya ng dati.",
+  "steps": [
+   "Panatilihing nakakonekta ang iPod.",
+   "I-on ang Hold switch, saka i-off.",
+   "Pindutin nang matagal ang Menu at ang gitnang button. Pagkalipas ng mga 6 na segundo, magre-restart ang iPod.",
+   "Patuloy na pindutin nang mga 8 segundo pa, hanggang manatiling itim ang screen. Saka bitawan."
+  ],
+  "waiting": "Hinihintay ang iPod sa update mode…",
+  "release": "Bitawan ang mga button.",
+  "sending": "Ipinapadala ang bootloader ng RockWheel",
+  "sendingRemove": "Inaalis ang bootloader ng RockWheel",
+  "listen": "Makakarinig ka ng maikli at mataas na beep, saka dalawang beep, mababa at mataas, at magre-restart ang iPod.",
+  "restarting": "Nagre-restart ang iPod",
+  "done": "Naka-install na ang bootloader ng RockWheel",
+  "linuxAsk": "Isang beses hihingin ng system ang password mo, para magamit ng RockWheel ang update mode ng iPod hanggang mag-restart ang computer na ito.",
+  "refused": "Hindi tinanggap ng iPod ang bootloader, at magsisimula ito gaya ng dati. Isang mababang tono ba ang narinig mo, o dalawa?",
+  "oneTone": "Isang Tono",
+  "twoTones": "Dalawang Tono",
+  "refusedOne": "Walang binago. Pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart ang iPod, saka subukan ulit.",
+  "refusedTwo": "Walang puwang para dito sa memory ng iPod. Ipadala ang mga log; walang binago.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Naunang kinuha ng Mac mo ang iPod. Ilang sandali pagkapasok ng iPod sa update mode, nilo-load ng macOS ang recovery ng Apple dito, at hindi na ito magamit ng RockWheel. Walang binago. Pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart ang iPod, saka subukan ulit.",
+    "windows": "Naunang kinuha ng PC mo ang iPod. Ilang sandali pagkapasok ng iPod sa update mode, nilo-load ng Windows ang recovery ng Apple dito, at hindi na ito magamit ng RockWheel. Walang binago. Pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart ang iPod, saka subukan ulit."
+   },
+   "not_sent": "Hindi nakarating sa iPod ang bootloader. Walang binago. Pindutin nang matagal ang Menu at ang gitnang button hanggang mag-restart ang iPod, saka subukan ulit.",
+   "damaged": "Maaaring sira ang start-up memory ng iPod. I-restore ito sa Finder o iTunes: buburahin nito ang iPod. Babalik ang musika mo sa pag-sync.",
+   "no_return": "Hindi pa bumabalik ang iPod. Kung RockWheel ang nasa screen nito, naka-install ang bootloader: piliin ang I-sync dito, o itakda ang Mga Setting › Mga Koneksyon › USB sa I-sync.",
+   "no_device": "Hindi lumabas ang iPod sa update mode. Subukan ulit ang mga hakbang.",
+   "driver_missing": "Walang driver ang Windows para sa update mode ng iPod. I-install ang iTunes mula sa website ng Apple, saka subukan ulit.",
+   "permission": "Hindi pinayagan ang RockWheel na gamitin ang update mode ng iPod.",
+   "several_devices": "Higit sa isang device ang nasa update mode. Iwanang nakakonekta ang iPod na ito lang, saka subukan ulit.",
+   "wrong_image": "Ang bootloader ng mga file na ito ay hindi isa sa ipinapadala ng RockWheel na ito. Walang binago."
+  }
+ }
 });

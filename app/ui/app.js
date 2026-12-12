@@ -98,7 +98,7 @@ function setText(id, text) {
 }
 
 function screen(name) {
-  for (const s of ["main", "run", "done", "error", "fda", "erase"]) show(`screen-${s}`, s === name);
+  for (const s of ["main", "run", "done", "error", "fda", "erase", "dfu", "remove"]) show(`screen-${s}`, s === name);
   // the Options column stays: what waits for a run follows it
   renderOptions();
   if (!$("ahead").hidden) renderAhead();
@@ -310,11 +310,12 @@ function goFor(offer) {
   }
 }
 
-// A Mac-formatted iPod, on a Mac: the button that leads to the conversion,
-// when the latest release is known and has RockWheel for this iPod
+// A Mac-formatted iPod, on a Mac, or a classic to format again on any
+// system: the button that leads to the conversion, when the latest release
+// is known and has RockWheel for this iPod
 function eraseOffer() {
   const rel = latest && latest.release;
-  if (platform !== "mac" || !rel || !rel.tag) return null;
+  if ((platform !== "mac" && !(view && view.classic)) || !rel || !rel.tag) return null;
   if (Array.isArray(rel.assets) && rel.assets.length > 0 && !releaseAsset()) return null;
   return [S.go.erase, { tag: rel.tag }, false];
 }
@@ -323,10 +324,22 @@ function eraseOffer() {
 
 const eraseTyped = () => $("erase-word").value.trim() === "ERASE";
 
+// The classic's actions that erase: its Mac format, or a FAT32 that isn't
+// where Apple puts it
+const CLASSIC_ERASES = ["convert_and_install", "reformat"];
+
+// The iPod shown is one the conversion's screen is for
+function erasable(v) {
+  const st = v && v.state;
+  if (!st || !st.ipod) return false;
+  if (v.classic) return CLASSIC_ERASES.includes(v.classic.action);
+  return st.kind === "mac_formatted" && !v.not_supported;
+}
+
 function showErase(afterFda) {
   const st = view && view.state;
   const go = eraseOffer();
-  if (!st || st.kind !== "mac_formatted" || !go || run || busy || bringing || covering || ejecting) return;
+  if (!erasable(view) || !go || run || busy || bringing || covering || ejecting) return;
   erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, tag: go[1].tag, afterFda: !!afterFda };
   $("erase-word").value = "";
   renderErase();
@@ -345,16 +358,16 @@ function renderErase() {
   setText("erase-meta", metaOf(st.ipod));
   setText("erase-head", E.head);
   setText("erase-text", E.text(named || null));
-  const model = view.ipod_model === "photo" ? "photo" : "video";
+  const model = ["photo", "classic"].includes(view.ipod_model) ? view.ipod_model : "video";
   $("erase-steps").replaceChildren(
-    ...[...E.steps, E.stays(model)].map((t) => {
+    ...[...per(E.steps), E.stays(model)].map((t) => {
       const li = document.createElement("li");
       li.textContent = t;
       return li;
     })
   );
   setText("erase-label", E.label);
-  setText("erase-note", E.note);
+  setText("erase-note", per(E.note));
   setText("erase-cancel", E.cancel);
   setText("erase-go", E.button);
   $("erase-go").disabled = !eraseTyped();
@@ -367,7 +380,7 @@ function eraseGo() {
   const word = $("erase-word").value;
   erasing = null;
   $("erase-word").value = "";
-  start({ tag: e.tag, erase: { disk: e.disk, bytes: e.bytes, word }, afterFda: e.afterFda });
+  start({ tag: e.tag, erase: { disk: e.disk, bytes: e.bytes, word }, afterFda: e.afterFda, classic: !!(view && view.classic) });
 }
 
 // The conversion's screen again, after a failure or Full Disk Access: the
@@ -377,7 +390,7 @@ async function eraseAgain(afterFda) {
   lastFailure = null;
   screen("main");
   await refresh(true);
-  if (view && view.state.kind === "mac_formatted") showErase(afterFda);
+  if (erasable(view)) showErase(afterFda);
 }
 
 function eraseCancel() {
@@ -387,13 +400,38 @@ function eraseCancel() {
   if (view) render(view);
 }
 
+// A classic whose run can't simply copy files: what the main screen says
+// instead of the versions ([head, text]), or null
+function classicMessage(v) {
+  const c = v.classic;
+  if (!c || !v.state.ipod) return null;
+  switch (c.action) {
+    case "convert_and_install":
+      return [per(S.macHead), own(S.classicMacText, platform) || per(S.macText)];
+    case "reformat":
+      return c.layout === "unfinished" ? [S.unfinishedHead, S.unfinishedText] : [S.misplacedHead, S.misplacedText];
+    case "needs_disk_mode":
+      return [S.diskModeHead, S.diskModeText];
+    case "refuse":
+      return c.layout === "other" ? [S.errors.convert_refused.head, S.errors.convert_refused.text] : [S.noVolumeHead, per(S.noVolumeText)];
+    default:
+      return null;
+  }
+}
+
 function render(v) {
   view = v;
   const st = v.state;
   let canCheck = false;
   let text = "";
   show("versions", false);
-  switch (st.kind) {
+  const classicSays = classicMessage(v);
+  switch (classicSays ? "classic" : st.kind) {
+    case "classic":
+      deviceCard(st.ipod);
+      message(classicSays[0], classicSays[1]);
+      canCheck = true;
+      break;
     case "no_ipod":
       deviceCard(null);
       // just ejected: what happens next, until an iPod shows again
@@ -431,6 +469,8 @@ function render(v) {
       renderLatest();
       show("versions", true);
       text = offerText(v.offer, st.installed);
+      // over plain Rockbox on a classic: its bootloader is replaced too
+      if (v.classic && v.classic.action === "over_rockbox" && text) text = `${text} ${S.bootloaderReplace}`;
       canCheck = true;
       break;
     }
@@ -447,7 +487,7 @@ function render(v) {
   show("games-note", !!change);
   setText("games-note", change);
 
-  const go = st.kind === "one" ? goFor(v.offer) : st.kind === "mac_formatted" && !v.not_supported ? eraseOffer() : null;
+  const go = erasable(v) ? eraseOffer() : st.kind === "one" && !classicSays ? goFor(v.offer) : null;
   const goBtn = $("go");
   show("go", !!go);
   if (go) {
@@ -455,7 +495,10 @@ function render(v) {
     goBtn.classList.toggle("sec", go[2]);
     goBtn.disabled = busy || bringing || !!covering || ejecting || !!appUpdating;
   }
-  setText("hint", go ? (st.kind === "mac_formatted" ? S.eraseHint : per(S.goNote)) : canCheck ? per(S.passwordNote) : "");
+  // a classic's update and Check iPod ask no password
+  const hint = go ? (erasable(v) ? S.eraseHint : v.classic ? "" : per(S.goNote)) : canCheck && !v.classic ? per(S.passwordNote) : "";
+  setText("hint", hint);
+  renderLinks(v, classicSays);
   // the download's size, only when the button would download that release:
   // a development build, or no button, is offered nothing to download
   const rel = latest && latest.release;
@@ -470,7 +513,7 @@ function render(v) {
   $("send-logs").disabled = !canSendLogs();
   $("from-folder").disabled = busy || bringing || !!covering || ejecting || !!appUpdating || st.kind !== "one";
   // the conversion's screen is for the iPod it showed, as it was
-  if (erasing && !(st.kind === "mac_formatted" && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
+  if (erasing && !(erasable(v) && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
     erasing = null;
     if (!$("screen-erase").hidden) screen("main");
   }
@@ -626,7 +669,7 @@ function showResult(res) {
     }
     row(dl, r.refused, s.refused, true);
     const model =
-      s.model_number == null ? s.model : s.model_number === 0xb0 ? S.modelVideo : s.model_number === 0x60 ? S.modelPhoto : S.modelOther(hex(s.model_number));
+      s.model_number == null ? (s.model === "classic" ? S.modelClassic : s.model) : s.model_number === 0xb0 ? S.modelVideo : s.model_number === 0x60 ? S.modelPhoto : S.modelOther(hex(s.model_number));
     row(dl, r.model, model, s.supported === false);
     row(dl, r.format, s.format === "winpod" ? S.formatWin : s.format === "macpod" ? S.formatMac : s.format);
     row(dl, r.bootloader, bootloaderText(s), s.has_bootloader == null);
@@ -1179,8 +1222,9 @@ function startScreen() {
   setStep("erase", "todo", S.run.erase.now, "");
   stepEl("erase").hidden = !run.erase;
   setStep("prepare", "todo", S.run.prepare.now, "");
-  // a conversion is a first install: its bootloader comes after it
-  stepEl("prepare").hidden = !run.erase;
+  // a conversion is a first install: its bootloader comes after it (a
+  // classic's, through its update mode after the run)
+  stepEl("prepare").hidden = !run.erase || run.classic;
   setStep("copy", "todo", S.run.copy(v), "");
   setStep("check", "todo", S.run.check, "");
   setStep("eject", "todo", per(S.run.eject), "");
@@ -1204,6 +1248,9 @@ async function start(args) {
     fromFolder: !!args.folder,
     // the conversion's: the iPod ERASE was typed for, and the word
     erase: args.erase || null,
+    // Apple's version the person read on the classic (versionAsk)
+    confirmed: args.confirmed || null,
+    classic: !!(args.classic || (view && view.classic)),
     version: null,
   };
   startScreen();
@@ -1215,6 +1262,7 @@ async function start(args) {
       checkOnly: run.checkOnly,
       afterFda: run.afterFda,
       erase: run.erase,
+      confirmed: run.confirmed,
     });
   } catch (e) {
     failScreen({ step: "files", code: "generic", detail: String(e), can_continue: false, report: String(e) });
@@ -1298,19 +1346,23 @@ function endRun() {
   return r;
 }
 
-function doneScreen(e) {
-  endRun();
+// `afterDfu`: the classic's bootloader went in after the run, and the iPod
+// is connected again
+function doneScreen(e, afterDfu) {
+  const r = endRun();
   // the choice is on the iPod now: the switch reads it from there
   games = null;
+  // a classic's install finishes with its bootloader, through its update mode
+  if (e.dfu === "required" && !afterDfu) return dfuScreen({ kind: "install", tag: r && r.tag, folder: r && r.folder, done: e });
   setText("done-head", S.done.head(e.version));
-  const ej = e.ejected;
+  const ej = afterDfu ? null : e.ejected;
   setText(
     "done-sub",
     // not ejected: what holds it, as the Eject iPod button beside Done says
-    ej.kind === "ejected" ? per(S.done.ejected) : ejectWords(ej)
+    !ej ? "" : ej.kind === "ejected" ? per(S.done.ejected) : ejectWords(ej)
   );
   // the run's own eject didn't take: the person's, from here
-  show("done-eject", ej.kind !== "ejected");
+  show("done-eject", !ej || ej.kind !== "ejected");
   setText("done-eject", S.eject.button);
   $("done-eject").disabled = false;
   const extra = [];
@@ -1332,12 +1384,40 @@ function doneScreen(e) {
   } else {
     show("done-next", true);
     show("done-steps", false);
-    setText("done-next", S.done.next(e.version));
+    // Apple's disk mode doesn't show the bootloader: no promise that the
+    // iPod restarts into RockWheel, and how to put the bootloader in
+    setText("done-next", e.bootloader_unseen ? S.done.bootloaderIfApple : S.done.next(e.version));
   }
   if (e.games_missing) extra.push(S.done.gamesMissing);
   if (e.rewritten > 0) extra.push(S.done.rewritten(e.rewritten));
+  if (e.dfu === "offered" && !e.bootloader_unseen) extra.push(S.done.bootloaderOffered);
+  if (e.model === "classic") extra.push(per(S.done.classicNote));
   show("done-extra", extra.length > 0);
   setText("done-extra", extra.join(" "));
+  // the bootloader offered after an update: from the same files
+  doneDfu = (e.dfu === "offered" || e.bootloader_unseen) && r ? { tag: r.tag, folder: r.folder } : null;
+  show("done-dfu", !!doneDfu);
+  setText("done-dfu", S.reinstall.button);
+  setText("done-ok", S.done.button);
+  screen("done");
+}
+
+let doneDfu = null; // the done screen's Reinstall Bootloader…: the run's files
+
+// A done screen of its own: the classic's bootloader reinstalled, or
+// RockWheel removed (`ej`: the removal's eject)
+function doneSimple(head, next, ej) {
+  setText("done-head", head);
+  setText("done-sub", ej ? (ej.kind === "ejected" ? per(S.done.ejected) : ejectWords(ej)) : "");
+  show("done-eject", !ej || ej.kind !== "ejected");
+  setText("done-eject", S.eject.button);
+  $("done-eject").disabled = false;
+  show("done-next", !!next);
+  setText("done-next", next || "");
+  show("done-steps", false);
+  show("done-extra", false);
+  doneDfu = null;
+  show("done-dfu", false);
   setText("done-ok", S.done.button);
   screen("done");
 }
@@ -1345,7 +1425,10 @@ function doneScreen(e) {
 // The error screen; Continue starts the same run again (only the check, when
 // that is what failed)
 // The conversion's own failures: their texts say what the iPod is
-const ERASE_OWN = ["erase_failed", "erase_half", "format_failed", "erase_not_seen", "convert_refused"];
+const ERASE_OWN = [
+  "erase_failed", "erase_half", "format_failed", "erase_not_seen", "convert_refused",
+  "classic_erase_failed", "classic_unfinished", "classic_damaged", "classic_not_seen",
+];
 // The texts (by their code) that say nothing was changed, copied, or that
 // the iPod is as it was: after an erase they would be untrue
 const SAYS_UNCHANGED = [
@@ -1369,14 +1452,25 @@ function erasedText(e, text) {
   return join(text, S.errors.erasedNote);
 }
 
+// The texts of a failure's code; the classic's own screens' where the
+// main screen has them
+function failTexts(code) {
+  if (code === "version_unknown") return S.versionAsk;
+  if (code === "disk_mode") return { head: S.diskModeHead, text: S.diskModeText };
+  return S.errors[code] || S.errors.generic;
+}
+
 function failScreen(e) {
   const r = endRun() || {};
   lastFailure = { e, run: r };
-  const t = S.errors[e.code] || S.errors.generic;
+  const t = failTexts(e.code);
   // Stop, or a password dialog cancelled, after the erase (flow.rs)
   const head = e.code === "stopped" ? S.stopped.head : e.code === "cancelled" ? S.errors.cancelledHead : val(t.head, e);
   setText("err-head", head);
-  setText("err-text", e.erased ? erasedText(e, ["stopped", "cancelled"].includes(e.code) ? "" : val(t.text, e)) : val(t.text, e));
+  let text = val(t.text, e);
+  // a classic's Apple software comes before RockWheel's bootloader
+  if (e.code === "old_firmware" && r.classic) text = `${text} ${S.errors.old_firmware.classicWhy}`;
+  setText("err-text", e.erased ? erasedText(e, ["stopped", "cancelled"].includes(e.code) ? "" : text) : text);
   setText("err-details-label", S.details);
   setText("err-detail", e.detail || "");
   show("err-details", !!e.detail);
@@ -1385,8 +1479,8 @@ function failScreen(e) {
   copy.disabled = !e.report;
   setText("err-back", S.back);
   // erased: Continue installs on the iPod as it is now
-  show("err-continue", !!e.can_continue || (!!e.erased && !ERASE_OWN.includes(e.code)));
-  setText("err-continue", S.continueButton);
+  show("err-continue", !!e.can_continue || (!!e.erased && !ERASE_OWN.includes(e.code)) || e.code === "version_unknown");
+  setText("err-continue", e.code === "version_unknown" ? S.versionAsk.yes(e) : S.continueButton);
   screen("error");
 }
 
@@ -1423,8 +1517,7 @@ function fdaScreen(fromRun) {
   screen("fda");
 }
 
-async function copyReport() {
-  const text = lastFailure && lastFailure.e && lastFailure.e.report;
+async function copyReport(text = lastFailure && lastFailure.e && lastFailure.e.report, b = $("err-copy")) {
   if (!text) return;
   let ok = false;
   try {
@@ -1440,10 +1533,195 @@ async function copyReport() {
     ta.remove();
   }
   if (ok) {
-    const b = $("err-copy");
     b.textContent = S.copied;
     setTimeout(() => (b.textContent = S.copyReport), 1500);
   }
+}
+
+// ------------------------------------------------- the classic's update mode
+
+// The DFU screen's attempt: what it sends, from which files, the run's Done
+// it finishes (null from a link), the attempts so far, and where the last
+// one is ("starting", "asking", "not_ejected", "waiting", "seen",
+// "sending", "sent", "left", "ended")
+let dfu = null; // { kind, tag, folder, done, tries, phase, end, ejected, tones }
+const DFU_TRIES = 3;
+
+function dfuScreen(d) {
+  dfu = { kind: d.kind, tag: d.tag || null, folder: d.folder || null, done: d.done || null, tries: 0, phase: "starting", end: null, ejected: null, tones: null };
+  screen("dfu");
+  dfuStart();
+}
+
+async function dfuStart() {
+  if (!dfu) return;
+  dfu.tries += 1;
+  Object.assign(dfu, { phase: "starting", end: null, ejected: null, tones: null });
+  renderDfu();
+  try {
+    await invoke("start_dfu", { tag: dfu.tag, folder: dfu.folder, uninstall: dfu.kind === "uninstall" });
+  } catch (e) {
+    onDfu({ kind: "ended", outcome: "not_run", retry: true, report: String(e) });
+  }
+}
+
+function onDfu(e) {
+  if (!dfu) return;
+  if (e.kind === "not_ejected") {
+    // nothing was sent: this attempt doesn't count
+    dfu.tries -= 1;
+    Object.assign(dfu, { phase: "not_ejected", ejected: e.ejected });
+  } else if (e.kind === "ended") {
+    if (e.outcome === "installed" || e.outcome === "removed") return dfuDone();
+    if (e.outcome === "cancelled") return dfuClose();
+    Object.assign(dfu, { phase: "ended", end: e });
+  } else {
+    dfu.phase = e.kind;
+  }
+  renderDfu();
+}
+
+// An ended attempt's words: C8's code, its system's text
+function dfuOutcome(end) {
+  const D = S.dfu;
+  if (end.outcome === "refused") return dfu.tones === 2 ? D.refusedTwo : dfu.tones === 1 ? D.refusedOne : D.refused;
+  const t = own(D.outcomes, ["send_failed", "not_run"].includes(end.outcome) ? "not_sent" : end.outcome);
+  return t ? per(t) : D.outcomes.not_sent;
+}
+
+function renderDfu() {
+  if (!dfu) return;
+  const D = S.dfu;
+  const removing = dfu.kind === "uninstall";
+  setText("dfu-head", D.head);
+  setText("dfu-why", removing ? D.whyRemove : D.why);
+  $("dfu-steps").replaceChildren(
+    ...D.steps.map((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      return li;
+    })
+  );
+  const end = dfu.end;
+  const status = {
+    asking: D.linuxAsk,
+    not_ejected: dfu.ejected && ejectWords(dfu.ejected),
+    waiting: D.waiting,
+    seen: D.release,
+    sending: removing ? D.sendingRemove : D.sending,
+    sent: D.listen,
+    left: D.restarting,
+    ended: end && dfuOutcome(end),
+  }[dfu.phase];
+  setText("dfu-status", status || "");
+  $("dfu-status").classList.toggle("warn", dfu.phase === "ended" || dfu.phase === "not_ejected");
+  // refused: one low tone or two tell a failed check from a full memory
+  const asking = !!(end && end.outcome === "refused" && dfu.tones == null);
+  show("dfu-one", asking);
+  show("dfu-two", asking);
+  setText("dfu-one", D.oneTone);
+  setText("dfu-two", D.twoTones);
+  const again = dfu.phase === "not_ejected" || !!(end && (end.retry || (end.outcome === "refused" && dfu.tones === 1)) && dfu.tries < DFU_TRIES);
+  show("dfu-again", again);
+  setText("dfu-again", S.fda.again);
+  show("dfu-copy", !!(end && end.report));
+  setText("dfu-copy", S.copyReport);
+  // until the send, Cancel stops the watch; afterwards the iPod is on its own
+  const watching = ["starting", "asking", "waiting", "seen"].includes(dfu.phase);
+  setText("dfu-cancel", watching ? S.erase.cancel : S.back);
+  $("dfu-cancel").disabled = ["sending", "sent", "left"].includes(dfu.phase);
+  markOverflow();
+}
+
+function dfuDone() {
+  const d = dfu;
+  dfu = null;
+  if (d.kind === "uninstall") doneSimple(S.remove.done, S.remove.doneText, null);
+  else if (d.done) doneScreen(d.done, true);
+  else doneSimple(S.dfu.done, "", null);
+}
+
+async function dfuCancel() {
+  if (!dfu) return;
+  if (["starting", "asking", "waiting", "seen"].includes(dfu.phase)) {
+    try {
+      await invoke("stop_install");
+    } catch {
+      // the attempt ends by itself
+    }
+    return;
+  }
+  dfuClose();
+}
+
+function dfuClose() {
+  dfu = null;
+  backToMain();
+}
+
+// ---------------------------------------------------- Remove RockWheel…
+
+function showRemove() {
+  const st = view && view.state;
+  if (!st || st.kind !== "one" || !rockWheelOn(st) || run || busy || bringing || covering || ejecting) return;
+  setText("remove-head", S.remove.head);
+  setText("remove-text", per(S.remove.text));
+  setText("remove-cancel", S.erase.cancel);
+  setText("remove-go", S.remove.go);
+  $("remove-go").disabled = false;
+  screen("remove");
+}
+
+// The classic's through its update mode, with the latest release's images;
+// the Video's and the photo's by the disk
+async function removeGo() {
+  const rel = latest && latest.release;
+  if (view && view.classic) {
+    if (!rel || !rel.tag) return;
+    return dfuScreen({ kind: "uninstall", tag: rel.tag });
+  }
+  $("remove-go").disabled = true;
+  try {
+    await invoke("start_remove");
+  } catch (e) {
+    onRemove({ outcome: "failed", detail: String(e), report: String(e) });
+  }
+}
+
+// The removal's codes, as the error screen's
+const REMOVE_CODES = { nothing: "remove_nothing", unchanged: "remove_failed", damaged: "remove_damaged", failed: "remove_failed" };
+
+function onRemove(e) {
+  if (e.outcome === "removed") return doneSimple(S.remove.done, S.remove.doneText, e.ejected);
+  if (e.outcome === "cancelled") {
+    note = "cancelledNote";
+    return backToMain();
+  }
+  const code = own(REMOVE_CODES, e.outcome) || e.outcome;
+  failScreen({ step: "remove", code, detail: e.detail, by: e.by, can_continue: false, report: e.report });
+}
+
+// The main screen's links under the button: Remove RockWheel… and, on a
+// classic with RockWheel, Reinstall Bootloader…
+function renderLinks(v, classicSays) {
+  const st = v.state;
+  const free = !busy && !bringing && !covering && !ejecting && !appUpdating;
+  const has = !classicSays && st.kind === "one" && rockWheelOn(st) && !v.not_supported;
+  const rel = latest && latest.release;
+  // the classic's images come with a release
+  const classicReady = !v.classic || !!(rel && rel.tag && releaseAsset());
+  show("remove-open", has && classicReady);
+  setText("remove-open", S.remove.button);
+  $("remove-open").disabled = !free;
+  show("reinstall-open", has && !!v.classic && classicReady);
+  setText("reinstall-open", S.reinstall.button);
+  $("reinstall-open").disabled = !free;
+}
+
+function reinstallGo() {
+  const rel = latest && latest.release;
+  if (!view || !view.classic || !rel || !rel.tag || run || busy) return;
+  dfuScreen({ kind: "install", tag: rel.tag });
 }
 
 function backToMain() {
@@ -2322,6 +2600,8 @@ async function applyLanguage(choice) {
   if (platform !== "linux") invoke("lastfm_texts", { language: tag, texts: raw.agent }).catch(() => {});
   if (view && !run) render(view);
   else if (!view) message(S.searching, "");
+  if (dfu) renderDfu();
+  if (!$("screen-remove").hidden) showRemove();
   renderLatest();
   if (lastResult && !$("result").hidden && lastResult.kind !== "needs_full_disk_access") showResult(lastResult);
   if (foldersAnswer && $("folders-status").dataset.kept && !bringing) foldersStatus(foldersAnswer);
@@ -2343,8 +2623,8 @@ relabel();
 $("check").addEventListener("click", () => check(false));
 $("from-folder").addEventListener("click", fromFolder);
 $("go").addEventListener("click", () => {
-  if (view && view.state.kind === "mac_formatted") return showErase(false);
-  const go = view && view.state.kind === "one" ? goFor(view.offer) : null;
+  if (erasable(view)) return showErase(false);
+  const go = view && view.state.kind === "one" && !classicMessage(view) ? goFor(view.offer) : null;
   if (go && !busy) start(go[1]);
 });
 $("erase-word").addEventListener("input", () => {
@@ -2368,12 +2648,35 @@ $("stop").addEventListener("click", async () => {
   }
 });
 $("done-ok").addEventListener("click", backToMain);
+$("done-dfu").addEventListener("click", () => {
+  const d = doneDfu;
+  if (d) dfuScreen({ kind: "install", tag: d.tag, folder: d.folder });
+});
+$("dfu-again").addEventListener("click", dfuStart);
+$("dfu-cancel").addEventListener("click", dfuCancel);
+$("dfu-copy").addEventListener("click", () => copyReport(dfu && dfu.end && dfu.end.report, $("dfu-copy")));
+$("dfu-one").addEventListener("click", () => {
+  if (dfu) dfu.tones = 1;
+  renderDfu();
+});
+$("dfu-two").addEventListener("click", () => {
+  if (dfu) dfu.tones = 2;
+  renderDfu();
+});
+$("remove-open").addEventListener("click", showRemove);
+$("reinstall-open").addEventListener("click", reinstallGo);
+$("remove-cancel").addEventListener("click", backToMain);
+$("remove-go").addEventListener("click", removeGo);
 $("err-back").addEventListener("click", backToMain);
-$("err-copy").addEventListener("click", copyReport);
+$("err-copy").addEventListener("click", () => copyReport());
 $("err-continue").addEventListener("click", () => {
   const f = lastFailure;
   if (!f || !f.run) return backToMain();
   const r = f.run;
+  // the person read Apple's version on the classic: the same run, told
+  if (f.e && f.e.code === "version_unknown") {
+    return start({ tag: r.tag, folder: r.folder, games: r.games ?? null, finishing: r.finishing, afterFda: r.afterFda, erase: r.erase, confirmed: f.e.needs, classic: true });
+  }
   // a conversion that didn't begin writing starts again from its screen:
   // the iPod's card as it is now, and ERASE typed again
   if (r.erase && !(f.e && f.e.erased)) return eraseAgain(r.afterFda);
@@ -2467,6 +2770,8 @@ listen("lastfm-page", (ev) => {
 });
 
 listen("install", (ev) => onEvent(ev.payload));
+listen("dfu", (ev) => onDfu(ev.payload));
+listen("remove", (ev) => onRemove(ev.payload));
 listen("app-update", (ev) => {
   const p = ev.payload || {};
   if (!appUpdating) return;

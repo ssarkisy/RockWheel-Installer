@@ -36,13 +36,27 @@ I18N.add("ca", {
  "erase": {
   "head": "Voleu esborrar aquest iPod per al RockWheel?",
   "text": "{name, select, none {Passar l’iPod al format de Windows (FAT32) n’esborra tot el contingut: la música, les fotos, els pòdcasts i qualsevol fitxer que hi guardeu.} other {Passar «{name}» al format de Windows (FAT32) n’esborra tot el contingut: la música, les fotos, els pòdcasts i qualsevol fitxer que hi guardeu.}}",
-  "steps": [
-   "Primer sincronitzeu-lo amb el Finder: només així arriben al Mac les reproduccions i valoracions des de l’última sincronització.",
-   "Quan el RockWheel estigui instal·lat, torneu-lo a sincronitzar: la música torna des del Mac. Les fotos i els fitxers que només són a l’iPod, no."
-  ],
-  "stays": "{model, select, photo {El programari d’Apple es queda a l’iPod photo, al costat del RockWheel.} other {El programari d’Apple es queda a l’iPod Video, al costat del RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Primer sincronitzeu-lo amb el Finder: només així arriben al Mac les reproduccions i valoracions des de l’última sincronització.",
+    "Quan el RockWheel estigui instal·lat, torneu-lo a sincronitzar: la música torna des del Mac. Les fotos i els fitxers que només són a l’iPod, no."
+   ],
+   "windows": [
+    "Sincronitzeu-lo primer amb l’iTunes: les reproduccions i valoracions des de l’última sincronització només arriben al PC així.",
+    "Quan el RockWheel estigui instal·lat, torneu-lo a sincronitzar: la música torna des del PC. Les fotos i els fitxers que només són a l’iPod, no."
+   ],
+   "linux": [
+    "Sincronitzeu-lo primer amb el Finder o l’iTunes, a l’ordinador amb què se sincronitza: les reproduccions i valoracions des de l’última sincronització només arriben a aquell ordinador així.",
+    "Quan el RockWheel estigui instal·lat, torneu-lo a sincronitzar allà: la música torna. Les fotos i els fitxers que només són a l’iPod, no."
+   ]
+  },
+  "stays": "{model, select, photo {El programari d’Apple es queda a l’iPod photo, al costat del RockWheel.} classic {El programari d’Apple es queda a l’iPod classic, al costat del RockWheel.} other {El programari d’Apple es queda a l’iPod Video, al costat del RockWheel.}}",
   "label": "Escriviu ERASE per confirmar",
-  "note": "El macOS us demana la contrasenya abans d’esborrar res. Manteniu l’iPod connectat fins que el RockWheel digui que ha acabat.",
+  "note": {
+   "mac": "El macOS us demana la contrasenya abans d’esborrar res. Manteniu l’iPod connectat fins que el RockWheel digui que ha acabat.",
+   "windows": "El Windows us demana permís abans d’esborrar res. Manteniu l’iPod connectat fins que el RockWheel digui que ha acabat.",
+   "linux": "El sistema us demana la contrasenya abans d’esborrar res. Manteniu l’iPod connectat fins que el RockWheel digui que ha acabat."
+  },
   "cancel": "Cancel·la",
   "button": "Esborra i instal·la"
  },
@@ -146,7 +160,8 @@ I18N.add("ca", {
  "methods": {
   "authopen": "l’authopen del macOS",
   "direct": "una lectura directa",
-  "helper": "l’assistent"
+  "helper": "l’assistent",
+  "classic": "els fitxers del mateix iPod"
  },
  "run": {
   "headUpdate": "S’està actualitzant a {version}",
@@ -167,14 +182,14 @@ I18N.add("ca", {
     "linux": "El sistema demana la contrasenya"
    },
    "done": "iPod comprovat",
-   "doneNote": "{model, select, photo {iPod photo, a punt per a l’actualització} other {iPod Video, a punt per a l’actualització}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, a punt per a RockWheel} other {iPod Video, a punt per a RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, a punt per a l’actualització} classic {iPod classic, a punt per a l’actualització} other {iPod Video, a punt per a l’actualització}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, a punt per a RockWheel} classic {iPod classic, a punt per al RockWheel} other {iPod Video, a punt per a RockWheel}}"
   },
   "erase": {
    "now": "S’està esborrant l’iPod i formatant-lo per a Windows",
    "nowNote": "No desconnecteu l’iPod",
    "done": "Esborrat i formatat per a Windows",
-   "checked": "{model, select, photo {iPod photo, formatat per a Mac} other {iPod Video, formatat per a Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatat per a Mac} classic {iPod classic, a punt per formatar} other {iPod Video, formatat per a Mac}}"
   },
   "prepare": {
    "now": "S’està preparant l’iPod per arrencar RockWheel",
@@ -221,10 +236,17 @@ I18N.add("ca", {
    ]
   },
   "convertedStep": "Torneu-lo a connectar. Apareix al Finder com un iPod: sincronitzeu-lo allà i la música torna des del Mac. No trieu Restaura al Finder: esborra l’iPod i treu RockWheel.",
-  "firstNote": "{model, select, photo {Per arrencar el microprogramari original, activeu l’interruptor Hold mentre arrenca.} other {Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.}}",
+  "firstNote": "{model, select, photo {Per arrencar el microprogramari original, activeu l’interruptor Hold mentre arrenca.} classic {Per arrencar el programari d’Apple, activeu l’interruptor Hold mentre arrenca.} other {Per arrencar el microprogramari original, per exemple per al vídeo, activeu l’interruptor Hold mentre arrenca.}}",
   "rewritten": "{n, plural, one {S’ha escrit # fitxer dues vegades: la primera còpia no es llegia igual.} many {S’han escrit # de fitxers dues vegades: la primera còpia no es llegia igual.} other {S’han escrit # fitxers dues vegades: la primera còpia no es llegia igual.}}",
   "gamesMissing": "Aquests fitxers no porten els jocs addicionals, així que els jocs s’han deixat com estaven.",
-  "button": "Fet"
+  "button": "Fet",
+  "classicNote": {
+   "mac": "No trieu Actualitza ni Restaura al Finder: actualitzar treu el carregador d’arrencada del RockWheel, i restaurar esborra l’iPod.",
+   "windows": "No trieu Actualitza ni Restaura a l’iTunes: actualitzar treu el carregador d’arrencada del RockWheel, i restaurar esborra l’iPod.",
+   "linux": "No trieu Actualitza ni Restaura al Finder ni a l’iTunes: actualitzar treu el carregador d’arrencada del RockWheel, i restaurar esborra l’iPod."
+  },
+  "bootloaderOffered": "Pot ser que el carregador d’arrencada d’aquest iPod encara no sigui el del RockWheel: Reinstal·la el carregador d’arrencada… l’hi posa pel mode d’actualització de l’iPod.",
+  "bootloaderIfApple": "Desconnecteu l’iPod. Els seus fitxers estan actualitzats. Si després inicia el programari d’Apple, Reinstal·la el carregador d’arrencada… hi posa el carregador d’arrencada del RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("ca", {
   },
   "convert_refused": {
    "head": "El RockWheel no pot canviar el format d’aquest iPod",
-   "text": "El disc no està organitzat com espera el RockWheel, així que no s’ha esborrat res. Copieu l’informe per a una incidència."
+   "text": "El disc no està organitzat com espera el RockWheel per a un iPod Video, photo o classic, així que no s’ha esborrat res. Copieu l’informe per a una incidència."
   },
   "not_supported": {
    "head": "Aquest iPod no és compatible",
-   "text": "RockWheel funciona a l’iPod Video (5a i 5,5a generació) i a l’iPod photo. No s’ha canviat res."
+   "text": "El RockWheel funciona a l’iPod Video (5a i 5,5a generació), a l’iPod photo i a l’iPod classic. No s’ha canviat res."
   },
   "not_supported_layout": {
    "head": "Aquest iPod no és compatible",
@@ -324,7 +346,8 @@ I18N.add("ca", {
     "mac": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod al Finder i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res.",
     "windows": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod a l’iTunes i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res.",
     "linux": "Té el programari d’Apple {has}, i RockWheel necessita el {needs}. Seleccioneu l’iPod al Finder d’un Mac o a l’iTunes d’un PC i feu clic a Actualitza, no a Restaura: actualitzar conserva la música. Després torneu a obrir RockWheel. No s’ha canviat res."
-   }
+   },
+   "classicWhy": "Actualitzeu-lo abans d’instal·lar el RockWheel: una actualització posterior treu el carregador d’arrencada del RockWheel."
   },
   "unreadable": {
    "head": "No es pot llegir l’iPod",
@@ -441,7 +464,35 @@ I18N.add("ca", {
   "afterErase": "L’iPod està esborrat i ara té el format de Windows; el programari d’Apple encara hi arrenca. Premeu Continua per instal·lar el RockWheel. Quan estigui instal·lat, sincronitzeu l’iPod amb el Finder per recuperar la música.",
   "erasedNote": "L’iPod ja està esborrat i té el format de Windows: quan el RockWheel estigui instal·lat, sincronitzeu-lo amb el Finder per recuperar la música.",
   "nothingChanged": "No s’ha canviat res.",
-  "cancelledHead": "S’ha cancel·lat el diàleg de la contrasenya"
+  "cancelledHead": "S’ha cancel·lat el diàleg de la contrasenya",
+  "classic_erase_failed": {
+   "head": "No s’ha pogut esborrar l’iPod",
+   "text": "El format nou no ha agafat, així que el RockWheel ha tornat a posar l’antic: l’iPod és com era, amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
+  },
+  "classic_unfinished": {
+   "head": "El canvi de l’iPod al format del Windows no va acabar",
+   "text": "L’iPod està esborrat. Torneu-lo a connectar en el mode de disc d’Apple i obriu el RockWheel: formata l’iPod un cop més. No el formateu al Windows."
+  },
+  "classic_damaged": {
+   "head": "No s’ha pogut deixar el disc de l’iPod com era",
+   "text": "L’iPod està esborrat. Restaureu-lo al Finder o a l’iTunes: això el torna a formatar, i una sincronització us retorna la música. Copieu l’informe per a una incidència."
+  },
+  "classic_not_seen": {
+   "head": "L’ordinador no ha vist el format nou de l’iPod",
+   "text": "L’iPod està esborrat i formatat per al Windows. Desconnecteu-lo, torneu-lo a connectar en el mode de disc d’Apple i obriu el RockWheel: instal·la des d’allà."
+  },
+  "remove_failed": {
+   "head": "No s’ha pogut eliminar el RockWheel",
+   "text": "No s’ha canviat res. Els detalls diuen per què."
+  },
+  "remove_damaged": {
+   "head": "Pot ser que la partició del microprogramari de l’iPod estigui malmesa",
+   "text": "El que s’ha escrit no s’ha rellegit igual, i el contingut anterior no s’ha pogut tornar a posar. Restaureu l’iPod al Finder o a l’iTunes: això l’esborra, i una sincronització us retorna la música. Copieu l’informe per a una incidència."
+  },
+  "remove_nothing": {
+   "head": "No hi ha cap carregador d’arrencada del RockWheel en aquest iPod",
+   "text": "Ja arrenca el programari d’Apple. No s’ha canviat res."
+  }
  },
  "stopped": {
   "head": "Aturat",
@@ -847,7 +898,8 @@ I18N.add("ca", {
   "menu_minimize": "Minimitza",
   "menu_zoom": "Zoom",
   "menu_help": "Ajuda",
-  "menu_send_logs": "Envia els registres de l’iPod…"
+  "menu_send_logs": "Envia els registres de l’iPod…",
+  "prompt_remove": "El RockWheel vol treure el seu carregador d’arrencada del disc de l’iPod."
  },
  "eject": {
   "button": "Expulsa l’iPod",
@@ -875,5 +927,75 @@ I18N.add("ca", {
    "windows": "No s’ha pogut treure l’iPod amb seguretat: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "El RockWheel necessita el format del Windows (FAT32). Canviar-hi esborra tot l’iPod; quan el RockWheel estigui instal·lat, una sincronització amb l’iTunes us retorna la música.",
+  "linux": "El RockWheel necessita el format del Windows (FAT32). Canviar-hi esborra tot l’iPod; quan el RockWheel estigui instal·lat, una sincronització amb el Finder en un Mac o amb l’iTunes en un PC us retorna la música."
+ },
+ "misplacedHead": "El volum de música d’aquest iPod no és on el necessita l’iPod classic",
+ "misplacedText": "El RockWheel només arrenca des del lloc on Apple posa el volum. Tornar-lo a formatar allà esborra tot l’iPod.",
+ "diskModeHead": "Primer arrenqueu l’iPod en el mode de disc d’Apple",
+ "diskModeText": "Apagueu l’iPod (mantingueu premut Play). Engegueu-lo i mantingueu premuts de seguida el botó central i Play fins que aparegui la pantalla del mode de disc. Després connecteu-lo.",
+ "unfinishedHead": "El canvi de l’iPod al format del Windows no va acabar",
+ "unfinishedText": "El RockWheel ho pot tornar a fer; esborra l’iPod. No el formateu al Windows.",
+ "versionAsk": {
+  "head": "El RockWheel no ha pogut llegir quin programari d’Apple té aquest iPod",
+  "text": "A l’iPod, obriu Configuració › Informació. La línia Versió ha de dir {needs}.",
+  "yes": "Diu {needs}"
+ },
+ "bootloaderReplace": "El carregador d’arrencada del RockWheel substitueix el del Rockbox: arrenca en silenci amb el logotip d’Apple, i Hold arrenca el programari d’Apple.",
+ "reinstall": {
+  "button": "Reinstal·la el carregador d’arrencada…"
+ },
+ "remove": {
+  "button": "Elimina el RockWheel…",
+  "head": "Voleu eliminar el RockWheel d’aquest iPod?",
+  "text": {
+   "mac": "L’iPod tornarà a arrencar el programari d’Apple. La música es queda. La carpeta del RockWheel també: esborreu-la al Finder si voleu.",
+   "windows": "L’iPod tornarà a arrencar el programari d’Apple. La música es queda. La carpeta del RockWheel també: esborreu-la a l’Explorador de fitxers si voleu.",
+   "linux": "L’iPod tornarà a arrencar el programari d’Apple. La música es queda. La carpeta del RockWheel també: esborreu-la al gestor de fitxers si voleu."
+  },
+  "go": "Elimina",
+  "done": "S’ha eliminat el RockWheel",
+  "doneText": "A partir d’ara l’iPod arrenca el programari d’Apple. La música encara hi és."
+ },
+ "dfu": {
+  "head": "Poseu l’iPod en el seu mode d’actualització",
+  "why": "El carregador d’arrencada del RockWheel va a la memòria pròpia de l’iPod, al costat del programari d’Apple.",
+  "whyRemove": "El carregador d’arrencada del RockWheel surt de la memòria pròpia de l’iPod, i el programari d’Apple arrenca com abans.",
+  "steps": [
+   "Manteniu l’iPod connectat.",
+   "Activeu l’interruptor Hold i desactiveu-lo.",
+   "Mantingueu premuts Menu i el botó central. Al cap d’uns 6 segons l’iPod es reinicia.",
+   "Continueu prement uns 8 segons més, fins que la pantalla quedi negra. Després deixeu anar."
+  ],
+  "waiting": "S’espera l’iPod en mode d’actualització…",
+  "release": "Deixeu anar els botons.",
+  "sending": "S’envia el carregador d’arrencada del RockWheel",
+  "sendingRemove": "Es treu el carregador d’arrencada del RockWheel",
+  "listen": "Sentireu un xiulet agut i curt, després dos xiulets, greu i agut, i l’iPod es reiniciarà.",
+  "restarting": "L’iPod s’està reiniciant",
+  "done": "El carregador d’arrencada del RockWheel està instal·lat",
+  "linuxAsk": "El sistema us demana la contrasenya un cop, perquè el RockWheel pugui fer servir el mode d’actualització de l’iPod fins que aquest ordinador es reiniciï.",
+  "refused": "L’iPod no ha acceptat el carregador d’arrencada i arrenca com abans. Heu sentit un to greu, o dos?",
+  "oneTone": "Un to",
+  "twoTones": "Dos tons",
+  "refusedOne": "No s’ha canviat res. Mantingueu premuts Menu i el botó central fins que l’iPod es reiniciï i torneu-ho a provar.",
+  "refusedTwo": "No hi ha espai per a ell a la memòria de l’iPod. Envieu els registres; no s’ha canviat res.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "El Mac s’ha apoderat primer de l’iPod. Un moment després que un iPod entri en mode d’actualització, el macOS hi carrega la recuperació d’Apple, i el RockWheel ja no el pot fer servir. No s’ha canviat res. Mantingueu premuts Menu i el botó central fins que l’iPod es reiniciï i torneu-ho a provar.",
+    "windows": "El PC s’ha apoderat primer de l’iPod. Un moment després que un iPod entri en mode d’actualització, el Windows hi carrega la recuperació d’Apple, i el RockWheel ja no el pot fer servir. No s’ha canviat res. Mantingueu premuts Menu i el botó central fins que l’iPod es reiniciï i torneu-ho a provar."
+   },
+   "not_sent": "El carregador d’arrencada no ha arribat a l’iPod. No s’ha canviat res. Mantingueu premuts Menu i el botó central fins que l’iPod es reiniciï i torneu-ho a provar.",
+   "damaged": "Pot ser que la memòria d’arrencada de l’iPod estigui malmesa. Restaureu-lo al Finder o a l’iTunes: això l’esborra. La música torna amb una sincronització.",
+   "no_return": "L’iPod no ha tornat. Si la pantalla mostra el RockWheel, el carregador d’arrencada està instal·lat: trieu Sincronitza a l’iPod, o poseu Configuració › Connexions › USB a Sincronitza.",
+   "no_device": "L’iPod no ha aparegut en mode d’actualització. Torneu a fer els passos.",
+   "driver_missing": "El Windows no té controlador per al mode d’actualització de l’iPod. Instal·leu l’iTunes des del web d’Apple i torneu-ho a provar.",
+   "permission": "El RockWheel no ha tingut permís per fer servir el mode d’actualització de l’iPod.",
+   "several_devices": "Hi ha més d’un dispositiu en mode d’actualització. Deixeu connectat només aquest iPod i torneu-ho a provar.",
+   "wrong_image": "El carregador d’arrencada d’aquests fitxers no és cap dels que envia aquest RockWheel. No s’ha canviat res."
+  }
+ }
 });

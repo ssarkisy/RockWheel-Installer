@@ -36,13 +36,27 @@ I18N.add("eo", {
  "erase": {
   "head": "Ĉu forviŝi ĉi tiun iPod por RockWheel?",
   "text": "{name, select, none {Ŝanĝi la iPod al la formato de Windows (FAT32) forviŝas ĉion en ĝi: muzikon, fotojn, podkastojn kaj ĉiujn dosierojn, kiujn vi tenas en ĝi.} other {Ŝanĝi „{name}“ al la formato de Windows (FAT32) forviŝas ĉion en ĝi: muzikon, fotojn, podkastojn kaj ĉiujn dosierojn, kiujn vi tenas en ĝi.}}",
-  "steps": [
-   "Unue sinkronigu ĝin kun Finder: nur tiel ludoj kaj taksoj ekde la lasta sinkronigo atingas vian Mac.",
-   "Kiam RockWheel estos instalita, sinkronigu ĝin denove: via muziko revenas el la Mac. Fotoj kaj dosieroj, kiuj estas nur en la iPod, ne revenas."
-  ],
-  "stays": "{model, select, photo {La programaro de Apple restas en la iPod photo, apud RockWheel.} other {La programaro de Apple restas en la iPod Video, apud RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Unue sinkronigu ĝin kun Finder: nur tiel ludoj kaj taksoj ekde la lasta sinkronigo atingas vian Mac.",
+    "Kiam RockWheel estos instalita, sinkronigu ĝin denove: via muziko revenas el la Mac. Fotoj kaj dosieroj, kiuj estas nur en la iPod, ne revenas."
+   ],
+   "windows": [
+    "Unue sinkronigu ĝin kun iTunes: ludoj kaj taksoj ekde la lasta sinkronigo atingas vian komputilon nur tiel.",
+    "Kiam RockWheel estos instalita, sinkronigu ĝin denove: via muziko revenas el via komputilo. Fotoj kaj dosieroj, kiuj estas nur en la iPod, ne revenas."
+   ],
+   "linux": [
+    "Unue sinkronigu ĝin kun Finder aŭ iTunes, ĉe la komputilo, kun kiu ĝi sinkroniĝas: ludoj kaj taksoj ekde la lasta sinkronigo atingas tiun komputilon nur tiel.",
+    "Kiam RockWheel estos instalita, sinkronigu ĝin tie denove: via muziko revenas. Fotoj kaj dosieroj, kiuj estas nur en la iPod, ne revenas."
+   ]
+  },
+  "stays": "{model, select, photo {La programaro de Apple restas en la iPod photo, apud RockWheel.} classic {La programaro de Apple restas en la iPod classic, apud RockWheel.} other {La programaro de Apple restas en la iPod Video, apud RockWheel.}}",
   "label": "Tajpu ERASE por konfirmi",
-  "note": "macOS petas vian pasvorton antaŭ ol io ajn estas forviŝita. Tenu la iPod konektita, ĝis RockWheel diros, ke ĝi finis.",
+  "note": {
+   "mac": "macOS petas vian pasvorton antaŭ ol io ajn estas forviŝita. Tenu la iPod konektita, ĝis RockWheel diros, ke ĝi finis.",
+   "windows": "Windows petas vian permeson antaŭ ol io ajn estas forviŝita. Tenu la iPod konektita, ĝis RockWheel diros, ke ĝi finis.",
+   "linux": "La sistemo petas vian pasvorton antaŭ ol io ajn estas forviŝita. Tenu la iPod konektita, ĝis RockWheel diros, ke ĝi finis."
+  },
   "cancel": "Nuligi",
   "button": "Forviŝi kaj instali"
  },
@@ -146,7 +160,8 @@ I18N.add("eo", {
  "methods": {
   "authopen": "authopen de macOS",
   "direct": "rekta legado",
-  "helper": "la helpilo"
+  "helper": "la helpilo",
+  "classic": "la propraj dosieroj de la iPod"
  },
  "run": {
   "headUpdate": "Ĝisdatigante al {version}",
@@ -167,14 +182,14 @@ I18N.add("eo", {
     "linux": "La sistemo petas vian pasvorton"
    },
    "done": "iPod kontrolita",
-   "doneNote": "{model, select, photo {iPod photo, preta por la ĝisdatigo} other {iPod Video, preta por la ĝisdatigo}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, preta por RockWheel} other {iPod Video, preta por RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, preta por la ĝisdatigo} classic {iPod classic, preta por la ĝisdatigo} other {iPod Video, preta por la ĝisdatigo}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, preta por RockWheel} classic {iPod classic, preta por RockWheel} other {iPod Video, preta por RockWheel}}"
   },
   "erase": {
    "now": "Forviŝado de la iPod kaj formatado por Windows",
    "nowNote": "Ne malkonektu la iPod",
    "done": "Forviŝita kaj formatita por Windows",
-   "checked": "{model, select, photo {iPod photo, formatita por Mac} other {iPod Video, formatita por Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatita por Mac} classic {iPod classic, preta por formatado} other {iPod Video, formatita por Mac}}"
   },
   "prepare": {
    "now": "Preparante la iPod-on por startigi RockWheel",
@@ -221,10 +236,17 @@ I18N.add("eo", {
    ]
   },
   "convertedStep": "Rekonektu ĝin. Ĝi aperas en Finder kiel iPod: sinkronigu ĝin tie, kaj via muziko revenas el via Mac. Ne elektu Restarigi en Finder: tio viŝas la iPod-on kaj forigas RockWheel.",
-  "firstNote": "{model, select, photo {Por anstataŭe startigi la originalan mikroprogramon, ŝaltu la ŝaltilon Hold dum ĝi startas.} other {Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.}}",
+  "firstNote": "{model, select, photo {Por anstataŭe startigi la originalan mikroprogramon, ŝaltu la ŝaltilon Hold dum ĝi startas.} classic {Por anstataŭe startigi la programaron de Apple, ŝaltu la ŝaltilon Hold dum ĝi startas.} other {Por anstataŭe startigi la originalan mikroprogramon, ekzemple por video, ŝaltu la ŝaltilon Hold dum ĝi startas.}}",
   "rewritten": "{n, plural, one {# dosiero estis skribita dufoje: la unua kopio ne relegiĝis same.} other {# dosieroj estis skribitaj dufoje: la unua kopio ne relegiĝis same.}}",
   "gamesMissing": "Ĉi tiuj dosieroj ne havas la kromajn ludojn, do la ludoj restis kiel ili estis.",
-  "button": "Farite"
+  "button": "Farite",
+  "classicNote": {
+   "mac": "Ne elektu Ĝisdatigi aŭ Restarigi en Finder: ĝisdatigo forigas la ŝargilon de RockWheel, kaj restarigo forviŝas la iPod.",
+   "windows": "Ne elektu Ĝisdatigi aŭ Restarigi en iTunes: ĝisdatigo forigas la ŝargilon de RockWheel, kaj restarigo forviŝas la iPod.",
+   "linux": "Ne elektu Ĝisdatigi aŭ Restarigi en Finder aŭ iTunes: ĝisdatigo forigas la ŝargilon de RockWheel, kaj restarigo forviŝas la iPod."
+  },
+  "bootloaderOffered": "La ŝargilo de ĉi tiu iPod eble ankoraŭ ne estas tiu de RockWheel: Reinstali ŝargilon… metas ĝin per la ĝisdatiga reĝimo de la iPod.",
+  "bootloaderIfApple": "Malkonektu la iPod-on. Ĝiaj dosieroj estas ĝisdatigitaj. Se ĝi poste startigas la programaron de Apple, Reinstali ŝargilon… metas la ŝargilon de RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("eo", {
   },
   "convert_refused": {
    "head": "RockWheel ne povas ŝanĝi la formaton de ĉi tiu iPod",
-   "text": "Ĝia disko ne estas dividita kiel RockWheel atendas, do nenio estis forviŝita. Kopiu la raporton por issue."
+   "text": "Ĝia disko ne estas dividita kiel RockWheel atendas por iPod Video, photo aŭ classic, do nenio estis forviŝita. Kopiu la raporton por issue."
   },
   "not_supported": {
    "head": "Ĉi tiu iPod ne estas subtenata",
-   "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj) kaj ĉe iPod photo. Nenio ŝanĝiĝis."
+   "text": "RockWheel funkcias ĉe iPod Video (5-a kaj 5,5-a generacioj), ĉe iPod photo kaj ĉe iPod classic. Nenio ŝanĝiĝis."
   },
   "not_supported_layout": {
    "head": "Ĉi tiu iPod ne estas subtenata",
@@ -324,7 +346,8 @@ I18N.add("eo", {
     "mac": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en Finder kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis.",
     "windows": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en iTunes kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis.",
     "linux": "Ĝi havas la programaron {has} de Apple, kaj RockWheel bezonas {needs}. Elektu la iPod-on en Finder ĉe Mac aŭ iTunes ĉe komputilo kaj alklaku Ĝisdatigi, ne Restarigi: ĝisdatigo konservas vian muzikon. Poste rulu RockWheel denove. Nenio ŝanĝiĝis."
-   }
+   },
+   "classicWhy": "Ĝisdatigu ĝin antaŭ ol RockWheel venas: posta ĝisdatigo forigas la ŝargilon de RockWheel."
   },
   "unreadable": {
    "head": "La iPod ne legeblas",
@@ -441,7 +464,35 @@ I18N.add("eo", {
   "afterErase": "La iPod estas forviŝita kaj nun havas la formaton de Windows; la programaro de Apple ankoraŭ startas en ĝi. Premu Daŭrigi por instali RockWheel. Kiam ĝi estos instalita, sinkronigu la iPod kun Finder por rehavi vian muzikon.",
   "erasedNote": "La iPod jam estas forviŝita kaj havas la formaton de Windows: kiam RockWheel estos instalita, sinkronigu ĝin kun Finder por rehavi vian muzikon.",
   "nothingChanged": "Nenio ŝanĝiĝis.",
-  "cancelledHead": "La pasvorta dialogo estis nuligita"
+  "cancelledHead": "La pasvorta dialogo estis nuligita",
+  "classic_erase_failed": {
+   "head": "La iPod ne povis esti forviŝita",
+   "text": "Ĝia nova formato ne sukcesis, do RockWheel remetis la malnovan: la iPod estas kiel antaŭe, kun via muziko. Rekonektu ĝin kaj reprovu."
+  },
+  "classic_unfinished": {
+   "head": "La ŝanĝo de la iPod al la formato de Windows ne finiĝis",
+   "text": "La iPod estas forviŝita. Rekonektu ĝin en la diska reĝimo de Apple kaj lanĉu RockWheel: ĝi formatos la iPod ankoraŭ unufoje. Ne formatu ĝin en Windows."
+  },
+  "classic_damaged": {
+   "head": "La disko de la iPod ne povis esti remetita kiel antaŭe",
+   "text": "La iPod estas forviŝita. Restarigu ĝin en Finder aŭ iTunes: tio reformatas ĝin, kaj sinkronigo redonas vian muzikon. Kopiu la raporton por issue."
+  },
+  "classic_not_seen": {
+   "head": "La komputilo ne vidis la novan formaton de la iPod",
+   "text": "La iPod estas forviŝita kaj formatita por Windows. Malkonektu ĝin, rekonektu ĝin en la diska reĝimo de Apple kaj lanĉu RockWheel: ĝi instalas de tie."
+  },
+  "remove_failed": {
+   "head": "RockWheel ne povis esti forigita",
+   "text": "Nenio ŝanĝiĝis. La detaloj diras kial."
+  },
+  "remove_damaged": {
+   "head": "La mikroprograma subdisko de la iPod eble estas difektita",
+   "text": "La skribitaĵo ne relegiĝis same, kaj la malnova enhavo ne povis esti remetita. Restarigu la iPod en Finder aŭ iTunes: tio forviŝas ĝin, kaj sinkronigo redonas vian muzikon. Kopiu la raporton por issue."
+  },
+  "remove_nothing": {
+   "head": "Ne estas ŝargilo de RockWheel en ĉi tiu iPod",
+   "text": "Ĝi jam startigas la programaron de Apple. Nenio ŝanĝiĝis."
+  }
  },
  "stopped": {
   "head": "Haltigita",
@@ -847,7 +898,8 @@ I18N.add("eo", {
   "menu_minimize": "Minimumigi",
   "menu_zoom": "Zomi",
   "menu_help": "Helpo",
-  "menu_send_logs": "Sendi protokolojn de iPod…"
+  "menu_send_logs": "Sendi protokolojn de iPod…",
+  "prompt_remove": "RockWheel volas forigi sian ŝargilon el la disko de via iPod."
  },
  "eject": {
   "button": "Elĵeti iPod",
@@ -875,5 +927,75 @@ I18N.add("eo", {
    "windows": "La iPod ne povis esti sekure forigita: {error}"
   }
  },
- "digitGroup": "1 234 12 345"
+ "digitGroup": "1 234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel bezonas la formaton de Windows (FAT32). La ŝanĝo forviŝas ĉion en la iPod; kiam RockWheel estos instalita, sinkronigo kun iTunes redonos vian muzikon.",
+  "linux": "RockWheel bezonas la formaton de Windows (FAT32). La ŝanĝo forviŝas ĉion en la iPod; kiam RockWheel estos instalita, sinkronigo kun Finder ĉe Mac aŭ kun iTunes ĉe komputilo kun Windows redonos vian muzikon."
+ },
+ "misplacedHead": "La muzika volumo de ĉi tiu iPod ne estas tie, kie la iPod classic bezonas ĝin",
+ "misplacedText": "RockWheel startas nur de la loko, kien Apple metas la volumon. Reformati ĝin tie forviŝas ĉion en la iPod.",
+ "diskModeHead": "Unue startigu la iPod en la diska reĝimo de Apple",
+ "diskModeText": "Malŝaltu la iPod (tenu Play). Ŝaltu ĝin kaj tuj tenu la mezan butonon kaj Play, ĝis aperos la ekrano de la diska reĝimo. Poste konektu ĝin.",
+ "unfinishedHead": "La ŝanĝo de la iPod al la formato de Windows ne finiĝis",
+ "unfinishedText": "RockWheel povas fari ĝin denove; tio forviŝas la iPod. Ne formatu ĝin en Windows.",
+ "versionAsk": {
+  "head": "RockWheel ne povis legi, kiun programaron de Apple havas ĉi tiu iPod",
+  "text": "En la iPod, malfermu Agordoj › Pri iPod. La linio Versio devas diri {needs}.",
+  "yes": "Ĝi diras {needs}"
+ },
+ "bootloaderReplace": "La ŝargilo de RockWheel anstataŭas tiun de Rockbox: ĝi startas silente kun la emblemo de Apple, kaj Hold startigas la programaron de Apple.",
+ "reinstall": {
+  "button": "Reinstali ŝargilon…"
+ },
+ "remove": {
+  "button": "Forigi RockWheel…",
+  "head": "Ĉu forigi RockWheel el ĉi tiu iPod?",
+  "text": {
+   "mac": "La iPod denove startigos la programaron de Apple. Via muziko restas. La dosierujo de RockWheel ankaŭ restas: forigu ĝin en Finder, se vi volas.",
+   "windows": "La iPod denove startigos la programaron de Apple. Via muziko restas. La dosierujo de RockWheel ankaŭ restas: forigu ĝin en Dosieresplorilo, se vi volas.",
+   "linux": "La iPod denove startigos la programaron de Apple. Via muziko restas. La dosierujo de RockWheel ankaŭ restas: forigu ĝin en via dosieradministrilo, se vi volas."
+  },
+  "go": "Forigi",
+  "done": "RockWheel estas forigita",
+  "doneText": "De nun la iPod startigas la programaron de Apple. Via muziko ankoraŭ estas en ĝi."
+ },
+ "dfu": {
+  "head": "Metu la iPod en ĝian ĝisdatigan reĝimon",
+  "why": "La ŝargilo de RockWheel iras en la propran memoron de la iPod, apud la programaro de Apple.",
+  "whyRemove": "La ŝargilo de RockWheel eliras el la propra memoro de la iPod, kaj la programaro de Apple startas kiel antaŭe.",
+  "steps": [
+   "Tenu la iPod konektita.",
+   "Ŝaltu la ŝaltilon Hold, poste malŝaltu ĝin.",
+   "Premu kaj tenu Menu kaj la mezan butonon. Post ĉirkaŭ 6 sekundoj la iPod restartas.",
+   "Daŭre tenu ĉirkaŭ 8 sekundojn plu, ĝis la ekrano restas nigra. Poste ellasu."
+  ],
+  "waiting": "Atendante la iPod en ĝisdatiga reĝimo…",
+  "release": "Ellasu la butonojn.",
+  "sending": "Sendante la ŝargilon de RockWheel",
+  "sendingRemove": "Elprenante la ŝargilon de RockWheel",
+  "listen": "Vi aŭdos mallongan altan bipon, poste du bipojn, malaltan kaj altan, kaj la iPod restartos.",
+  "restarting": "La iPod restartas",
+  "done": "La ŝargilo de RockWheel estas instalita",
+  "linuxAsk": "La sistemo petas vian pasvorton unufoje, por ke RockWheel povu uzi la ĝisdatigan reĝimon de la iPod, ĝis ĉi tiu komputilo restartos.",
+  "refused": "La iPod ne akceptis la ŝargilon, kaj ĝi startas kiel antaŭe. Ĉu vi aŭdis unu malaltan tonon, aŭ du?",
+  "oneTone": "Unu tono",
+  "twoTones": "Du tonoj",
+  "refusedOne": "Nenio ŝanĝiĝis. Tenu Menu kaj la mezan butonon, ĝis la iPod restartos, poste reprovu.",
+  "refusedTwo": "Ne estas loko por ĝi en la memoro de la iPod. Sendu la protokolojn; nenio ŝanĝiĝis.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Via Mac unua transprenis la iPod. Momenton post kiam iPod eniras la ĝisdatigan reĝimon, macOS ŝargas en ĝin la restarigon de Apple, kaj tiam RockWheel ne povas uzi ĝin. Nenio ŝanĝiĝis. Tenu Menu kaj la mezan butonon, ĝis la iPod restartos, poste reprovu.",
+    "windows": "Via komputilo unua transprenis la iPod. Momenton post kiam iPod eniras la ĝisdatigan reĝimon, Windows ŝargas en ĝin la restarigon de Apple, kaj tiam RockWheel ne povas uzi ĝin. Nenio ŝanĝiĝis. Tenu Menu kaj la mezan butonon, ĝis la iPod restartos, poste reprovu."
+   },
+   "not_sent": "La ŝargilo ne atingis la iPod. Nenio ŝanĝiĝis. Tenu Menu kaj la mezan butonon, ĝis la iPod restartos, poste reprovu.",
+   "damaged": "La starta memoro de la iPod eble estas difektita. Restarigu ĝin en Finder aŭ iTunes: tio forviŝas ĝin. Via muziko revenas per sinkronigo.",
+   "no_return": "La iPod ne revenis. Se ĝia ekrano montras RockWheel, la ŝargilo estas instalita: elektu Sinkronigi en ĝi, aŭ agordu Agordoj › Konektoj › USB al Sinkronigi.",
+   "no_device": "La iPod ne aperis en ĝisdatiga reĝimo. Reprovu la paŝojn.",
+   "driver_missing": "Windows ne havas pelilon por la ĝisdatiga reĝimo de la iPod. Instalu iTunes el la retejo de Apple, poste reprovu.",
+   "permission": "RockWheel ne rajtis uzi la ĝisdatigan reĝimon de la iPod.",
+   "several_devices": "Pli ol unu aparato estas en ĝisdatiga reĝimo. Lasu konektita nur ĉi tiun iPod, poste reprovu.",
+   "wrong_image": "La ŝargilo de ĉi tiuj dosieroj ne estas unu, kiun ĉi tiu RockWheel sendas. Nenio ŝanĝiĝis."
+  }
+ }
 });

@@ -9,6 +9,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod covers;
+mod dfu;
 #[cfg(not(target_os = "linux"))]
 mod elevate;
 mod flow;
@@ -19,6 +20,7 @@ mod logs;
 #[cfg(target_os = "macos")]
 mod menu;
 mod prepare;
+mod remove;
 mod texts;
 mod updater;
 
@@ -53,6 +55,7 @@ struct Seen {
     name: Option<String>,
     model: Option<Model>,
     said: Said,
+    classic: Option<flow::classic::ClassicView>,
 }
 
 /// The window's reads of the iPod's volume, one at a time (ipod_state)
@@ -97,6 +100,8 @@ struct StateView {
     not_supported: bool,
     /// A run is going on: the window shows its screen, not the main one
     running: bool,
+    /// An iPod classic: its view, layout and what a run would do
+    classic: Option<flow::classic::ClassicView>,
 }
 
 fn same_disks(a: &[IpodDisk], b: &[IpodDisk]) -> bool {
@@ -206,7 +211,16 @@ async fn ipod_state(
                 // up front only by the USB product ID; the volume's files
                 // choose a message only after the disk check (check_ipod)
                 let said = usb_says(usb);
-                let seen = Seen { disks, state, games, family, name, model, said };
+                let installed = match &state {
+                    IpodState::One { installed, .. } => Some(installed),
+                    _ => None,
+                };
+                let classic = match (&state, disks.first()) {
+                    (IpodState::MoreThanOne { .. }, _) | (_, None) => None,
+                    (_, Some(d)) => flow::classic::view_of(d, installed).map(|(v, _)| v),
+                };
+                let model = if classic.is_some() { Some(Model::Classic) } else { model };
+                let seen = Seen { disks, state, games, family, name, model, said, classic };
                 *reader.state::<Last>().0.lock().unwrap_or_else(|p| p.into_inner()) = Some(seen.clone());
                 seen
             })
@@ -220,6 +234,9 @@ async fn ipod_state(
     // come one after the other, the window's first
     if !HELPER_STARTED.swap(true, Ordering::SeqCst) {
         std::thread::spawn(lastfm::start_if_due);
+    }
+    if seen.classic.is_some() {
+        dfu::saw_classic();
     }
     let latest = latest.as_deref().and_then(Version::parse);
     let not_supported = matches!(seen.said, Said::Other { .. });
@@ -240,6 +257,7 @@ async fn ipod_state(
         name: seen.name,
         not_supported,
         running: busy,
+        classic: seen.classic,
     })
 }
 
@@ -355,6 +373,8 @@ async fn check_ipod(app: AppHandle, after_fda: bool) -> Result<CheckResult, Stri
             Err(e) => return CheckResult::Failed { error: e },
         };
         match found.as_slice() {
+            // the classic's facts and its volume's files: no disk read
+            [one] if one.classic.is_some() => classic_check(one),
             [one] => match check_disk(&base, hwnd, one, after_fda) {
                 // read, and not laid out as an iPod Video's or photo's: by
                 // what the system and the volume say, another iPod or one
@@ -370,6 +390,37 @@ async fn check_ipod(app: AppHandle, after_fda: bool) -> Result<CheckResult, Stri
     })
     .await
     .map_err(|e| e.to_string())
+}
+
+/// Check iPod on a classic: rwclassic's find, which reads the facts the
+/// system gives and the volume's files, never the disk
+fn classic_check(ipod: &IpodDisk) -> CheckResult {
+    let r = rw_core::classic::cli::collect(&["find".to_string()]);
+    if r.code != rw_core::classic::cli::exit::DONE {
+        return CheckResult::Failed { error: r.lines.join("; ") };
+    }
+    let (v, _) = flow::classic::view_of(ipod, None).expect("a classic");
+    // in Apple's disk mode the NOR can't be seen, and the report may be
+    // older than an Update in Finder (C7 amendment 9)
+    let seen = v.view != rw_core::classic::View::Window;
+    let known = match &v.boot {
+        rw_core::classic::Boot::Known { name, .. } if seen => Some(name.clone()),
+        _ => None,
+    };
+    let summary = Summary {
+        disk: ipod.disk.clone(),
+        model: Some("classic".into()),
+        format: Some(if v.layout == rw_core::classic::Layout::Mac { "macpod" } else { "winpod" }.into()),
+        supported: Some(true),
+        has_bootloader: (seen && matches!(v.boot, rw_core::classic::Boot::Known { .. } | rw_core::classic::Boot::Unknown)).then_some(true),
+        bootloader_bytes: known.as_deref().and_then(rw_core::bootloaders::classic_by_name).map(|k| k.size as u64),
+        bootloader_known: known,
+        method: Some("classic".into()),
+        ..Summary::default()
+    };
+    // the mount point is the person's, and the serial never shows
+    let lines: Vec<&str> = r.lines.iter().map(String::as_str).filter(|l| !l.starts_with("mount=")).collect();
+    CheckResult::Done { summary: Box::new(summary), report: lines.join("\n") }
 }
 
 #[cfg(windows)]
@@ -504,10 +555,12 @@ fn start_install(
     check_only: bool,
     after_fda: bool,
     erase: Option<EraseRequest>,
+    confirmed: Option<String>,
 ) -> Result<(), String> {
     let erase = match erase {
         None => None,
-        Some(_) if cfg!(not(target_os = "macos")) => return Err("converting is a Mac's only".into()),
+        // a classic converts on every system (rwclassic's convert)
+        Some(_) if cfg!(not(target_os = "macos")) && flow::classic::candidate().is_none() => return Err("converting is a Mac's only".into()),
         Some(e) if !rw_core::convert::confirmed(&e.word) => return Err("ERASE wasn't typed".into()),
         Some(e) => Some(flow::Erase { disk: e.disk, bytes: e.bytes }),
     };
@@ -522,17 +575,7 @@ fn start_install(
         Some("remove") => Some(GamesChoice::Remove),
         Some(other) => return Err(format!("unknown games choice {other}")),
     };
-    let stop = Arc::new(AtomicBool::new(false));
-    {
-        let mut r = running.0.lock().unwrap();
-        if r.is_some() {
-            return Err("already running".into());
-        }
-        if bringing.0.load(Ordering::SeqCst) {
-            return Err("playlist folders are being brought over".into());
-        }
-        *r = Some(stop.clone());
-    }
+    let stop = take_slot(&running, &bringing)?;
     // the Covers card's reading, if one is under way, ends
     covers::stop_reading(&app);
     let hwnd = window_handle(&app);
@@ -543,7 +586,62 @@ fn start_install(
         // the Last.fm helper doesn't send while the iPod is being written:
         // a send that finds this held tries again a minute later
         let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
-        flow::run(&app, src, games, &stop, check_only, after_fda, erase, hwnd);
+        flow::run(&app, src, games, &stop, check_only, after_fda, erase, confirmed, hwnd);
+    });
+    Ok(())
+}
+
+/// The run's slot, taken: nothing else starts until its guard drops
+fn take_slot(running: &Running, bringing: &BringingFolders) -> Result<Arc<AtomicBool>, String> {
+    let stop = Arc::new(AtomicBool::new(false));
+    let mut r = running.0.lock().unwrap();
+    if r.is_some() {
+        return Err("already running".into());
+    }
+    if bringing.0.load(Ordering::SeqCst) {
+        return Err("playlist folders are being brought over".into());
+    }
+    *r = Some(stop.clone());
+    Ok(stop)
+}
+
+/// The classic's bootloader through its update mode (crate::dfu): one
+/// attempt; Stop (stop_install) cancels it until the send
+#[tauri::command]
+fn start_dfu(
+    app: AppHandle,
+    running: State<'_, Running>,
+    bringing: State<'_, BringingFolders>,
+    tag: Option<String>,
+    folder: Option<String>,
+    uninstall: bool,
+) -> Result<(), String> {
+    let src = match (tag, folder) {
+        (_, Some(f)) => flow::Src::Folder(PathBuf::from(f)),
+        (Some(t), None) => flow::Src::Release(t),
+        (None, None) => return Err("no files for the bootloader".into()),
+    };
+    let kind = if uninstall { rw_core::classic::dfu::Kind::Uninstall } else { rw_core::classic::dfu::Kind::Install };
+    let stop = take_slot(&running, &bringing)?;
+    covers::stop_reading(&app);
+    std::thread::spawn(move || {
+        let _done = Done(app.clone());
+        dfu::run(&app, src, kind, &stop);
+    });
+    Ok(())
+}
+
+/// "Remove RockWheel…" on an iPod Video or photo (crate::remove)
+#[tauri::command]
+fn start_remove(app: AppHandle, running: State<'_, Running>, bringing: State<'_, BringingFolders>) -> Result<(), String> {
+    let cache = cache_dir(&app)?;
+    let _stop = take_slot(&running, &bringing)?;
+    covers::stop_reading(&app);
+    let hwnd = window_handle(&app);
+    std::thread::spawn(move || {
+        let _done = Done(app.clone());
+        let _lastfm = rw_agent::files::data_dir().map(|d| rw_agent::files::hold_runs(&d));
+        remove::run(&app, &cache, hwnd);
     });
     Ok(())
 }
@@ -837,6 +935,8 @@ fn main() {
             latest_release,
             check_ipod,
             start_install,
+            start_dfu,
+            start_remove,
             stop_install,
             pick_folder,
             open_privacy_settings,

@@ -36,13 +36,27 @@ I18N.add("hu", {
  "erase": {
   "head": "Törli ezt az iPodot a RockWheelhez?",
   "text": "{name, select, none {Az iPod Windows formátumra (FAT32) váltása mindent töröl róla: zenét, fotókat, podcastokat és minden fájlt, amit rajta tart.} other {A(z) „{name}” Windows formátumra (FAT32) váltása mindent töröl róla: zenét, fotókat, podcastokat és minden fájlt, amit rajta tart.}}",
-  "steps": [
-   "Először szinkronizálja a Finderrel: csak így kerülnek a Macre a legutóbbi szinkronizálás óta lejátszások és értékelések.",
-   "Ha a RockWheel telepítve van, szinkronizálja újra: a zenéje visszajön a Macről. Azok a fotók és fájlok, amelyek csak az iPodon vannak, nem."
-  ],
-  "stays": "{model, select, photo {Az Apple szoftvere a(z) iPod photo eszközön marad, a RockWheel mellett.} other {Az Apple szoftvere a(z) iPod Video eszközön marad, a RockWheel mellett.}}",
+  "steps": {
+   "mac": [
+    "Először szinkronizálja a Finderrel: csak így kerülnek a Macre a legutóbbi szinkronizálás óta lejátszások és értékelések.",
+    "Ha a RockWheel telepítve van, szinkronizálja újra: a zenéje visszajön a Macről. Azok a fotók és fájlok, amelyek csak az iPodon vannak, nem."
+   ],
+   "windows": [
+    "Először szinkronizálja az iTunesszal: a legutóbbi szinkronizálás óta történt lejátszások és értékelések csak így jutnak el a PC-jére.",
+    "Ha a RockWheel telepítve van, szinkronizálja újra: a zenéje visszajön a PC-jéről. Azok a fotók és fájlok, amelyek csak az iPodon vannak, nem."
+   ],
+   "linux": [
+    "Először szinkronizálja a Finderrel vagy az iTunesszal azon a számítógépen, amellyel szinkronizálni szokta: a legutóbbi szinkronizálás óta történt lejátszások és értékelések csak így jutnak el arra a számítógépre.",
+    "Ha a RockWheel telepítve van, szinkronizálja ott újra: a zenéje visszajön. Azok a fotók és fájlok, amelyek csak az iPodon vannak, nem."
+   ]
+  },
+  "stays": "{model, select, photo {Az Apple szoftvere a(z) iPod photo eszközön marad, a RockWheel mellett.} classic {Az Apple szoftvere az iPod classic eszközön marad, a RockWheel mellett.} other {Az Apple szoftvere a(z) iPod Video eszközön marad, a RockWheel mellett.}}",
   "label": "A megerősítéshez írja be: ERASE",
-  "note": "A macOS a jelszavát kéri, mielőtt bármi törlődne. Hagyja az iPodot csatlakoztatva, amíg a RockWheel nem jelzi, hogy kész.",
+  "note": {
+   "mac": "A macOS a jelszavát kéri, mielőtt bármi törlődne. Hagyja az iPodot csatlakoztatva, amíg a RockWheel nem jelzi, hogy kész.",
+   "windows": "A Windows engedélyt kér, mielőtt bármi törlődne. Hagyja az iPodot csatlakoztatva, amíg a RockWheel nem jelzi, hogy kész.",
+   "linux": "A rendszer a jelszavát kéri, mielőtt bármi törlődne. Hagyja az iPodot csatlakoztatva, amíg a RockWheel nem jelzi, hogy kész."
+  },
   "cancel": "Mégsem",
   "button": "Törlés és telepítés"
  },
@@ -146,7 +160,8 @@ I18N.add("hu", {
  "methods": {
   "authopen": "a macOS authopen eszköze",
   "direct": "közvetlen olvasás",
-  "helper": "a segédprogram"
+  "helper": "a segédprogram",
+  "classic": "az iPod saját fájljai"
  },
  "run": {
   "headUpdate": "Frissítés erre: {version}",
@@ -167,14 +182,14 @@ I18N.add("hu", {
     "linux": "A rendszer a jelszavát kéri"
    },
    "done": "iPod ellenőrizve",
-   "doneNote": "{model, select, photo {iPod photo, készen áll a frissítésre} other {iPod Video, készen áll a frissítésre}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, készen áll a RockWheelre} other {iPod Video, készen áll a RockWheelre}}"
+   "doneNote": "{model, select, photo {iPod photo, készen áll a frissítésre} classic {iPod classic, készen áll a frissítésre} other {iPod Video, készen áll a frissítésre}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, készen áll a RockWheelre} classic {iPod classic, készen áll a RockWheelre} other {iPod Video, készen áll a RockWheelre}}"
   },
   "erase": {
    "now": "Az iPod törlése és formázása Windowshoz",
    "nowNote": "Ne válassza le az iPodot",
    "done": "Törölve és formázva Windowshoz",
-   "checked": "{model, select, photo {iPod photo, Machez formázva} other {iPod Video, Machez formázva}}"
+   "checked": "{model, select, photo {iPod photo, Machez formázva} classic {iPod classic, készen áll a formázásra} other {iPod Video, Machez formázva}}"
   },
   "prepare": {
    "now": "Az iPod előkészítése a RockWheel indítására",
@@ -221,10 +236,17 @@ I18N.add("hu", {
    ]
   },
   "convertedStep": "Csatlakoztassa újra. A Finderben iPodként jelenik meg: szinkronizálja ott, és a zenéje visszajön a Macről. Ne válassza a Finderben a Visszaállítás lehetőséget: az törli az iPodot, és eltávolítja a RockWheelt.",
-  "firstNote": "{model, select, photo {Ha inkább az eredeti firmware-t szeretné indítani, kapcsolja be a Hold kapcsolót indításkor.} other {Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.}}",
+  "firstNote": "{model, select, photo {Ha inkább az eredeti firmware-t szeretné indítani, kapcsolja be a Hold kapcsolót indításkor.} classic {Ha inkább az Apple szoftverét szeretné indítani, kapcsolja be a Hold kapcsolót indításkor.} other {Ha inkább az eredeti firmware-t szeretné indítani, például videóhoz, kapcsolja be a Hold kapcsolót indításkor.}}",
   "rewritten": "{n, plural, one {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.} other {# fájl kétszer íródott: az első másolat nem ugyanúgy olvasódott vissza.}}",
   "gamesMissing": "Ezekben a fájlokban nincsenek extra játékok, ezért a játékok változatlanok maradtak.",
-  "button": "Kész"
+  "button": "Kész",
+  "classicNote": {
+   "mac": "Ne válassza a Finderben a Frissítés vagy a Visszaállítás lehetőséget: a frissítés eltávolítja a RockWheel rendszerbetöltőjét, a visszaállítás pedig törli az iPodot.",
+   "windows": "Ne válassza az iTunesban a Frissítés vagy a Visszaállítás lehetőséget: a frissítés eltávolítja a RockWheel rendszerbetöltőjét, a visszaállítás pedig törli az iPodot.",
+   "linux": "Ne válassza a Finderben vagy az iTunesban a Frissítés vagy a Visszaállítás lehetőséget: a frissítés eltávolítja a RockWheel rendszerbetöltőjét, a visszaállítás pedig törli az iPodot."
+  },
+  "bootloaderOffered": "Lehet, hogy ennek az iPodnak a rendszerbetöltője még nem a RockWheelé: a „Rendszerbetöltő újratelepítése…” az iPod frissítési módján keresztül teszi fel.",
+  "bootloaderIfApple": "Húzza ki az iPodot. A fájljai frissítve vannak. Ha ezután az Apple szoftverét indítja, a „Rendszerbetöltő újratelepítése…” felteszi a RockWheel rendszerbetöltőjét."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("hu", {
   },
   "convert_refused": {
    "head": "A RockWheel nem tudja megváltoztatni ennek az iPodnak a formátumát",
-   "text": "A lemeze nem úgy van felosztva, ahogy a RockWheel várja, ezért semmi sem törlődött. Másolja ki a jelentést egy issue-hoz."
+   "text": "A lemeze nem úgy van felosztva, ahogy a RockWheel egy iPod Video, photo vagy classic esetén várja, ezért semmi sem törlődött. Másolja ki a jelentést egy issue-hoz."
   },
   "not_supported": {
    "head": "Ez az iPod nem támogatott",
-   "text": "A RockWheel az iPod Video (5. és 5,5. generáció) és az iPod photo készüléken fut. Semmi sem változott."
+   "text": "A RockWheel az iPod Video (5. és 5,5. generáció), az iPod photo és az iPod classic készüléken fut. Semmi sem változott."
   },
   "not_supported_layout": {
    "head": "Ez az iPod nem támogatott",
@@ -324,7 +346,8 @@ I18N.add("hu", {
     "mac": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot a Finderben, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott.",
     "windows": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot az iTunesban, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott.",
     "linux": "Az Apple {has} szoftvere van rajta, a RockWheelnek pedig {needs} kell. Jelölje ki az iPodot egy Mac Finderében vagy egy PC iTunesában, és kattintson a Frissítés gombra, ne a Visszaállításra: a frissítés megtartja a zenéit. Ezután indítsa újra a RockWheelt. Semmi sem változott."
-   }
+   },
+   "classicWhy": "Frissítse, mielőtt a RockWheel felkerül: egy későbbi frissítés eltávolítja a RockWheel rendszerbetöltőjét."
   },
   "unreadable": {
    "head": "Az iPod nem olvasható",
@@ -441,7 +464,35 @@ I18N.add("hu", {
   "afterErase": "Az iPod törölve van, és most Windows formátumú; az Apple szoftvere továbbra is elindul rajta. Kattintson a Folytatás gombra a RockWheel telepítéséhez. Ha telepítve van, szinkronizálja az iPodot a Finderrel, hogy visszakapja a zenéit.",
   "erasedNote": "Az iPod már törölve van, és Windows formátumú: ha a RockWheel telepítve van, szinkronizálja a Finderrel, hogy visszakapja a zenéit.",
   "nothingChanged": "Semmi sem változott.",
-  "cancelledHead": "A jelszókérő ablakot megszakították"
+  "cancelledHead": "A jelszókérő ablakot megszakították",
+  "classic_erase_failed": {
+   "head": "Az iPodot nem sikerült törölni",
+   "text": "Az új formátum nem állt be, ezért a RockWheel visszatette a régit: az iPod olyan, amilyen volt, a zenéjével együtt. Csatlakoztassa újra, és próbálja újra."
+  },
+  "classic_unfinished": {
+   "head": "Az iPod átállása Windows-formátumra nem fejeződött be",
+   "text": "Az iPod törölve van. Csatlakoztassa újra az Apple lemezmódjában, és indítsa el a RockWheelt: még egyszer megformázza az iPodot. Ne formázza Windowsban."
+  },
+  "classic_damaged": {
+   "head": "Az iPod lemezét nem sikerült visszaállítani a korábbi állapotába",
+   "text": "Az iPod törölve van. Állítsa vissza a Finderben vagy az iTunesban: ez újraformázza, a szinkronizálás pedig visszahozza a zenéjét. Másolja ki a jelentést egy issue-hoz."
+  },
+  "classic_not_seen": {
+   "head": "A számítógép nem látta az iPod új formátumát",
+   "text": "Az iPod törölve van és Windowsra formázva. Húzza ki, csatlakoztassa újra az Apple lemezmódjában, és indítsa el a RockWheelt: onnan telepít."
+  },
+  "remove_failed": {
+   "head": "A RockWheelt nem sikerült eltávolítani",
+   "text": "Semmi sem változott. A Részletek megmondják, miért."
+  },
+  "remove_damaged": {
+   "head": "Az iPod firmware-partíciója sérült lehet",
+   "text": "A beírt adat nem ugyanúgy olvasódott vissza, és a régi tartalmat nem sikerült visszatenni. Állítsa vissza az iPodot a Finderben vagy az iTunesban: ez törli, a szinkronizálás pedig visszahozza a zenéjét. Másolja ki a jelentést egy issue-hoz."
+  },
+  "remove_nothing": {
+   "head": "Ezen az iPodon nincs RockWheel-rendszerbetöltő",
+   "text": "Már az Apple szoftverét indítja. Semmi sem változott."
+  }
  },
  "stopped": {
   "head": "Leállítva",
@@ -847,7 +898,8 @@ I18N.add("hu", {
   "menu_minimize": "Kis méret",
   "menu_zoom": "Nagyítás",
   "menu_help": "Súgó",
-  "menu_send_logs": "iPod-naplók küldése…"
+  "menu_send_logs": "iPod-naplók küldése…",
+  "prompt_remove": "A RockWheel el szeretné távolítani a rendszerbetöltőjét az iPod lemezéről."
  },
  "eject": {
   "button": "iPod kiadása",
@@ -875,5 +927,75 @@ I18N.add("hu", {
    "windows": "Az iPodot nem sikerült biztonságosan eltávolítani: {error}"
   }
  },
- "digitGroup": "1234 12 345"
+ "digitGroup": "1234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "A RockWheelnek Windows-formátum (FAT32) kell. Az átállás mindent töröl az iPodról; ha a RockWheel telepítve van, az iTunesszal végzett szinkronizálás visszahozza a zenéjét.",
+  "linux": "A RockWheelnek Windows-formátum (FAT32) kell. Az átállás mindent töröl az iPodról; ha a RockWheel telepítve van, a Maces Finderrel vagy a PC-s iTunesszal végzett szinkronizálás visszahozza a zenéjét."
+ },
+ "misplacedHead": "Az iPod zenekötete nem ott van, ahol az iPod classicnak kell",
+ "misplacedText": "A RockWheel csak arról a helyről indul, ahová az Apple a kötetet teszi. Ha ott újraformázza, minden törlődik az iPodról.",
+ "diskModeHead": "Először indítsa az iPodot az Apple lemezmódjában",
+ "diskModeText": "Kapcsolja ki az iPodot (tartsa lenyomva a Play gombot). Kapcsolja be, és azonnal tartsa lenyomva a középső gombot és a Play gombot, amíg meg nem jelenik a lemezmód képernyője. Ezután csatlakoztassa.",
+ "unfinishedHead": "Az iPod átállása Windows-formátumra nem fejeződött be",
+ "unfinishedText": "A RockWheel újra meg tudja csinálni; ez törli az iPodot. Ne formázza Windowsban.",
+ "versionAsk": {
+  "head": "A RockWheel nem tudta kiolvasni, milyen Apple-szoftver van ezen az iPodon",
+  "text": "Az iPodon nyissa meg a Beállítások › Névjegy menüt. A Verzió sorban {needs} kell, hogy álljon.",
+  "yes": "{needs} áll ott"
+ },
+ "bootloaderReplace": "A RockWheel rendszerbetöltője a Rockboxét váltja fel: csendben indul az Apple logójával, a Hold pedig az Apple szoftverét indítja.",
+ "reinstall": {
+  "button": "Rendszerbetöltő újratelepítése…"
+ },
+ "remove": {
+  "button": "RockWheel eltávolítása…",
+  "head": "Eltávolítja a RockWheelt erről az iPodról?",
+  "text": {
+   "mac": "Az iPod ismét az Apple szoftverét fogja indítani. A zenéje megmarad. A RockWheel mappája is megmarad: ha szeretné, törölje a Finderben.",
+   "windows": "Az iPod ismét az Apple szoftverét fogja indítani. A zenéje megmarad. A RockWheel mappája is megmarad: ha szeretné, törölje a Fájlkezelőben.",
+   "linux": "Az iPod ismét az Apple szoftverét fogja indítani. A zenéje megmarad. A RockWheel mappája is megmarad: ha szeretné, törölje a fájlkezelőben."
+  },
+  "go": "Eltávolítás",
+  "done": "A RockWheel eltávolítva",
+  "doneText": "Mostantól az iPod az Apple szoftverét indítja. A zenéje továbbra is rajta van."
+ },
+ "dfu": {
+  "head": "Kapcsolja az iPodot frissítési módba",
+  "why": "A RockWheel rendszerbetöltője az iPod saját memóriájába kerül, az Apple szoftvere mellé.",
+  "whyRemove": "A RockWheel rendszerbetöltője kikerül az iPod saját memóriájából, és az Apple szoftvere a régi módon indul.",
+  "steps": [
+   "Hagyja csatlakoztatva az iPodot.",
+   "Kapcsolja be a Hold kapcsolót, majd ki.",
+   "Nyomja meg és tartsa lenyomva a Menu és a középső gombot. Körülbelül 6 másodperc múlva az iPod újraindul.",
+   "Tartsa még körülbelül 8 másodpercig, amíg a képernyő feketén marad. Ezután engedje el."
+  ],
+  "waiting": "Várakozás az iPodra frissítési módban…",
+  "release": "Engedje el a gombokat.",
+  "sending": "A RockWheel rendszerbetöltőjének küldése",
+  "sendingRemove": "A RockWheel rendszerbetöltőjének eltávolítása",
+  "listen": "Egy rövid magas sípolást hall, majd két sípolást, egy mélyet és egy magasat, és az iPod újraindul.",
+  "restarting": "Az iPod újraindul",
+  "done": "A RockWheel rendszerbetöltője telepítve",
+  "linuxAsk": "A rendszer egyszer kéri a jelszavát, hogy a RockWheel használhassa az iPod frissítési módját, amíg ez a számítógép újra nem indul.",
+  "refused": "Az iPod nem fogadta el a rendszerbetöltőt, és a régi módon indul. Egy mély hangot hallott, vagy kettőt?",
+  "oneTone": "Egy hang",
+  "twoTones": "Két hang",
+  "refusedOne": "Semmi sem változott. Tartsa lenyomva a Menu és a középső gombot, amíg az iPod újra nem indul, majd próbálja újra.",
+  "refusedTwo": "Nincs neki hely az iPod memóriájában. Küldje el a naplókat; semmi sem változott.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "A Mac vette át először az iPodot. Egy pillanattal azután, hogy egy iPod frissítési módba lép, a macOS betölti rá az Apple helyreállítását, és a RockWheel akkor nem tudja használni. Semmi sem változott. Tartsa lenyomva a Menu és a középső gombot, amíg az iPod újra nem indul, majd próbálja újra.",
+    "windows": "A PC vette át először az iPodot. Egy pillanattal azután, hogy egy iPod frissítési módba lép, a Windows betölti rá az Apple helyreállítását, és a RockWheel akkor nem tudja használni. Semmi sem változott. Tartsa lenyomva a Menu és a középső gombot, amíg az iPod újra nem indul, majd próbálja újra."
+   },
+   "not_sent": "A rendszerbetöltő nem jutott el az iPodig. Semmi sem változott. Tartsa lenyomva a Menu és a középső gombot, amíg az iPod újra nem indul, majd próbálja újra.",
+   "damaged": "Az iPod indítómemóriája sérült lehet. Állítsa vissza a Finderben vagy az iTunesban: ez törli. A zenéje szinkronizálással visszajön.",
+   "no_return": "Az iPod nem tért vissza. Ha a képernyőjén a RockWheel látszik, a rendszerbetöltő telepítve van: válassza rajta a Szinkronizálás lehetőséget, vagy állítsa a Beállítások › Kapcsolatok › USB értékét Szinkronizálásra.",
+   "no_device": "Az iPod nem jelent meg frissítési módban. Próbálja újra a lépéseket.",
+   "driver_missing": "A Windowsban nincs illesztőprogram az iPod frissítési módjához. Telepítse az iTunest az Apple webhelyéről, majd próbálja újra.",
+   "permission": "A RockWheel nem kapott engedélyt az iPod frissítési módjának használatára.",
+   "several_devices": "Több eszköz is frissítési módban van. Csak ezt az iPodot hagyja csatlakoztatva, majd próbálja újra.",
+   "wrong_image": "Ezeknek a fájloknak a rendszerbetöltője nem olyan, amelyet ez a RockWheel küld. Semmi sem változott."
+  }
+ }
 });

@@ -36,13 +36,27 @@ I18N.add("tr", {
  "erase": {
   "head": "Bu iPod RockWheel için silinsin mi?",
   "text": "{name, select, none {iPod'u Windows biçimine (FAT32) geçirmek üzerindeki her şeyi siler: müzik, fotoğraflar, podcast'ler ve üzerinde tuttuğunuz tüm dosyalar.} other {“{name}” aygıtını Windows biçimine (FAT32) geçirmek üzerindeki her şeyi siler: müzik, fotoğraflar, podcast'ler ve üzerinde tuttuğunuz tüm dosyalar.}}",
-  "steps": [
-   "Önce Finder ile eşzamanlayın: son eşzamanlamadan beri çalınanlar ve puanlar ancak böyle Mac'inize ulaşır.",
-   "RockWheel yüklendiğinde yeniden eşzamanlayın: müziğiniz Mac'inizden geri gelir. Yalnızca iPod'da olan fotoğraflar ve dosyalar gelmez."
-  ],
-  "stays": "{model, select, photo {Apple'ın yazılımı iPod photo üzerinde, RockWheel'in yanında kalır.} other {Apple'ın yazılımı iPod Video üzerinde, RockWheel'in yanında kalır.}}",
+  "steps": {
+   "mac": [
+    "Önce Finder ile eşzamanlayın: son eşzamanlamadan beri çalınanlar ve puanlar ancak böyle Mac'inize ulaşır.",
+    "RockWheel yüklendiğinde yeniden eşzamanlayın: müziğiniz Mac'inizden geri gelir. Yalnızca iPod'da olan fotoğraflar ve dosyalar gelmez."
+   ],
+   "windows": [
+    "Önce iTunes ile eşzamanlayın: son eşzamanlamadan bu yana çalmalar ve puanlar PC'nize yalnızca bu yolla ulaşır.",
+    "RockWheel yüklendiğinde yeniden eşzamanlayın: müziğiniz PC'nizden geri gelir. Yalnızca iPod'da olan fotoğraflar ve dosyalar gelmez."
+   ],
+   "linux": [
+    "Önce eşzamanlandığı bilgisayarda Finder veya iTunes ile eşzamanlayın: son eşzamanlamadan bu yana çalmalar ve puanlar o bilgisayara yalnızca bu yolla ulaşır.",
+    "RockWheel yüklendiğinde orada yeniden eşzamanlayın: müziğiniz geri gelir. Yalnızca iPod'da olan fotoğraflar ve dosyalar gelmez."
+   ]
+  },
+  "stays": "{model, select, photo {Apple'ın yazılımı iPod photo üzerinde, RockWheel'in yanında kalır.} classic {Apple'ın yazılımı iPod classic üzerinde, RockWheel'in yanında kalır.} other {Apple'ın yazılımı iPod Video üzerinde, RockWheel'in yanında kalır.}}",
   "label": "Onaylamak için ERASE yazın",
-  "note": "macOS, herhangi bir şey silinmeden önce parolanızı sorar. RockWheel bittiğini söyleyene kadar iPod'u bağlı tutun.",
+  "note": {
+   "mac": "macOS, herhangi bir şey silinmeden önce parolanızı sorar. RockWheel bittiğini söyleyene kadar iPod'u bağlı tutun.",
+   "windows": "Windows, herhangi bir şey silinmeden önce izin ister. RockWheel bittiğini söyleyene kadar iPod'u bağlı tutun.",
+   "linux": "Sistem, herhangi bir şey silinmeden önce parolanızı sorar. RockWheel bittiğini söyleyene kadar iPod'u bağlı tutun."
+  },
   "cancel": "Vazgeç",
   "button": "Sil ve Yükle"
  },
@@ -146,7 +160,8 @@ I18N.add("tr", {
  "methods": {
   "authopen": "macOS'un authopen aracı",
   "direct": "doğrudan okuma",
-  "helper": "yardımcı"
+  "helper": "yardımcı",
+  "classic": "iPod'un kendi dosyaları"
  },
  "run": {
   "headUpdate": "{version} sürümüne güncelleniyor",
@@ -167,14 +182,14 @@ I18N.add("tr", {
     "linux": "Sistem parolanızı istiyor"
    },
    "done": "iPod denetlendi",
-   "doneNote": "{model, select, photo {iPod photo, güncellemeye hazır} other {iPod Video, güncellemeye hazır}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel'e hazır} other {iPod Video, RockWheel'e hazır}}"
+   "doneNote": "{model, select, photo {iPod photo, güncellemeye hazır} classic {iPod classic, güncellemeye hazır} other {iPod Video, güncellemeye hazır}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel'e hazır} classic {iPod classic, RockWheel'e hazır} other {iPod Video, RockWheel'e hazır}}"
   },
   "erase": {
    "now": "iPod siliniyor ve Windows için biçimlendiriliyor",
    "nowNote": "iPod'u çıkarmayın",
    "done": "Silindi ve Windows için biçimlendirildi",
-   "checked": "{model, select, photo {iPod photo, Mac için biçimlendirilmiş} other {iPod Video, Mac için biçimlendirilmiş}}"
+   "checked": "{model, select, photo {iPod photo, Mac için biçimlendirilmiş} classic {iPod classic, biçimlendirmeye hazır} other {iPod Video, Mac için biçimlendirilmiş}}"
   },
   "prepare": {
    "now": "iPod RockWheel'i başlatmaya hazırlanıyor",
@@ -221,10 +236,17 @@ I18N.add("tr", {
    ]
   },
   "convertedStep": "Yeniden bağlayın. Finder'da iPod olarak görünür: orada eşzamanlayın, müziğiniz Mac'inizden geri gelir. Finder'da Geri Yükle'yi seçmeyin: iPod'u siler ve RockWheel'i kaldırır.",
-  "firstNote": "{model, select, photo {Bunun yerine orijinal yazılımı başlatmak için açılırken Hold anahtarını açın.} other {Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.}}",
+  "firstNote": "{model, select, photo {Bunun yerine orijinal yazılımı başlatmak için açılırken Hold anahtarını açın.} classic {Bunun yerine Apple'ın yazılımını başlatmak için açılırken Hold anahtarını açın.} other {Bunun yerine orijinal yazılımı başlatmak için, örneğin video için, açılırken Hold anahtarını açın.}}",
   "rewritten": "{n, plural, one {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.} other {# dosya iki kez yazıldı: ilk kopya geri okunduğunda aynı değildi.}}",
   "gamesMissing": "Bu dosyalarda ek oyunlar yok, bu yüzden oyunlar olduğu gibi bırakıldı.",
-  "button": "Bitti"
+  "button": "Bitti",
+  "classicNote": {
+   "mac": "Finder'da Güncelle'yi veya Geri Yükle'yi seçmeyin: güncelleme RockWheel'in önyükleyicisini kaldırır, geri yükleme iPod'u siler.",
+   "windows": "iTunes'da Güncelle'yi veya Geri Yükle'yi seçmeyin: güncelleme RockWheel'in önyükleyicisini kaldırır, geri yükleme iPod'u siler.",
+   "linux": "Finder'da veya iTunes'da Güncelle'yi veya Geri Yükle'yi seçmeyin: güncelleme RockWheel'in önyükleyicisini kaldırır, geri yükleme iPod'u siler."
+  },
+  "bootloaderOffered": "Bu iPod'un önyükleyicisi henüz RockWheel'in kendi önyükleyicisi olmayabilir: “Önyükleyiciyi Yeniden Yükle…” onu iPod'un güncelleme modu üzerinden yükler.",
+  "bootloaderIfApple": "iPod'un kablosunu çıkarın. Dosyaları güncellendi. Ardından Apple'ın yazılımını başlatırsa, “Önyükleyiciyi Yeniden Yükle…” RockWheel'in önyükleyicisini yükler."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("tr", {
   },
   "convert_refused": {
    "head": "RockWheel bu iPod'un biçimini değiştiremiyor",
-   "text": "Diski RockWheel'in beklediği gibi bölümlenmemiş, bu yüzden hiçbir şey silinmedi. Bir issue için raporu kopyalayın."
+   "text": "Diski, RockWheel'in bir iPod Video, photo veya classic için beklediği gibi bölümlenmemiş, bu yüzden hiçbir şey silinmedi. Bir issue için raporu kopyalayın."
   },
   "not_supported": {
    "head": "Bu iPod desteklenmiyor",
-   "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil) ve iPod photo'da çalışır. Hiçbir şey değişmedi."
+   "text": "RockWheel, iPod Video'da (5. ve 5,5. nesil), iPod photo'da ve iPod classic'te çalışır. Hiçbir şey değişmedi."
   },
   "not_supported_layout": {
    "head": "Bu iPod desteklenmiyor",
@@ -324,7 +346,8 @@ I18N.add("tr", {
     "mac": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u Finder'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi.",
     "windows": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u iTunes'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi.",
     "linux": "Üzerinde Apple'ın {has} yazılımı var, RockWheel ise {needs} istiyor. iPod'u bir Mac'te Finder'da veya bir PC'de iTunes'da seçip Geri Yükle'ye değil Güncelle'ye tıklayın: güncelleme müziğinizi korur. Sonra RockWheel'i yeniden çalıştırın. Hiçbir şey değişmedi."
-   }
+   },
+   "classicWhy": "RockWheel'i yüklemeden önce güncelleyin: sonradan yapılan bir güncelleme RockWheel'in önyükleyicisini kaldırır."
   },
   "unreadable": {
    "head": "iPod okunamıyor",
@@ -441,7 +464,35 @@ I18N.add("tr", {
   "afterErase": "iPod silindi ve artık Windows biçiminde; Apple'ın yazılımı üzerinde hâlâ başlıyor. RockWheel'i yüklemek için Devam'ı tıklayın. Yüklendiğinde müziğinizi geri almak için iPod'u Finder ile eşzamanlayın.",
   "erasedNote": "iPod zaten silindi ve Windows biçiminde: RockWheel yüklendiğinde müziğinizi geri almak için Finder ile eşzamanlayın.",
   "nothingChanged": "Hiçbir şey değişmedi.",
-  "cancelledHead": "Parola penceresi iptal edildi"
+  "cancelledHead": "Parola penceresi iptal edildi",
+  "classic_erase_failed": {
+   "head": "iPod silinemedi",
+   "text": "Yeni biçimi tutmadı, bu yüzden RockWheel eskisini geri koydu: iPod müziğinizle birlikte eskisi gibi. Yeniden bağlayıp yeniden deneyin."
+  },
+  "classic_unfinished": {
+   "head": "iPod'un Windows biçimine geçişi tamamlanmadı",
+   "text": "iPod silindi. Apple'ın disk modunda yeniden bağlayın ve RockWheel'i çalıştırın: iPod'u bir kez daha biçimlendirir. Windows'ta biçimlendirmeyin."
+  },
+  "classic_damaged": {
+   "head": "iPod'un diski eski hâline getirilemedi",
+   "text": "iPod silindi. Finder'da veya iTunes'da geri yükleyin: bu onu yeniden biçimlendirir ve eşzamanlama müziğinizi geri getirir. Bir issue için raporu kopyalayın."
+  },
+  "classic_not_seen": {
+   "head": "Bilgisayar iPod'un yeni biçimini görmedi",
+   "text": "iPod silindi ve Windows için biçimlendirildi. Çıkarın, Apple'ın disk modunda yeniden bağlayın ve RockWheel'i çalıştırın: oradan yükler."
+  },
+  "remove_failed": {
+   "head": "RockWheel kaldırılamadı",
+   "text": "Hiçbir şey değişmedi. Ayrıntılar nedenini söyler."
+  },
+  "remove_damaged": {
+   "head": "iPod'un yazılım bölümü hasarlı olabilir",
+   "text": "Yazılan aynı okunmadı ve eski içerik geri konamadı. iPod'u Finder'da veya iTunes'da geri yükleyin: bu onu siler ve eşzamanlama müziğinizi geri getirir. Bir issue için raporu kopyalayın."
+  },
+  "remove_nothing": {
+   "head": "Bu iPod'da RockWheel önyükleyicisi yok",
+   "text": "Zaten Apple'ın yazılımını başlatıyor. Hiçbir şey değişmedi."
+  }
  },
  "stopped": {
   "head": "Durduruldu",
@@ -847,7 +898,8 @@ I18N.add("tr", {
   "menu_minimize": "Küçült",
   "menu_zoom": "Büyüt/Küçült",
   "menu_help": "Yardım",
-  "menu_send_logs": "iPod Günlüklerini Gönder…"
+  "menu_send_logs": "iPod Günlüklerini Gönder…",
+  "prompt_remove": "RockWheel, önyükleyicisini iPod'unuzun diskinden kaldırmak istiyor."
  },
  "eject": {
   "button": "iPod'u çıkar",
@@ -875,5 +927,75 @@ I18N.add("tr", {
    "windows": "iPod güvenli şekilde kaldırılamadı: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel, Windows biçimine (FAT32) ihtiyaç duyar. Bu biçime geçmek iPod'daki her şeyi siler; RockWheel yüklendiğinde iTunes ile eşzamanlama müziğinizi geri getirir.",
+  "linux": "RockWheel, Windows biçimine (FAT32) ihtiyaç duyar. Bu biçime geçmek iPod'daki her şeyi siler; RockWheel yüklendiğinde Mac'te Finder ile veya PC'de iTunes ile eşzamanlama müziğinizi geri getirir."
+ },
+ "misplacedHead": "Bu iPod'un müzik birimi, iPod classic'in ihtiyaç duyduğu yerde değil",
+ "misplacedText": "RockWheel yalnızca Apple'ın birimi koyduğu yerden başlar. Orada yeniden biçimlendirmek iPod'daki her şeyi siler.",
+ "diskModeHead": "Önce iPod'u Apple'ın disk modunda başlatın",
+ "diskModeText": "iPod'u kapatın (Play'i basılı tutun). Açın ve hemen disk modu ekranı görünene kadar orta düğmeyi ve Play'i basılı tutun. Sonra bağlayın.",
+ "unfinishedHead": "iPod'un Windows biçimine geçişi tamamlanmadı",
+ "unfinishedText": "RockWheel bunu yeniden yapabilir; bu iPod'u siler. Windows'ta biçimlendirmeyin.",
+ "versionAsk": {
+  "head": "RockWheel bu iPod'da hangi Apple yazılımı olduğunu okuyamadı",
+  "text": "iPod'da Ayarlar › Hakkında'yı açın. Sürüm satırında {needs} yazmalı.",
+  "yes": "{needs} Yazıyor"
+ },
+ "bootloaderReplace": "RockWheel'in önyükleyicisi Rockbox'ınkinin yerini alır: Apple logosuyla sessizce başlar ve Hold, Apple'ın yazılımını başlatır.",
+ "reinstall": {
+  "button": "Önyükleyiciyi Yeniden Yükle…"
+ },
+ "remove": {
+  "button": "RockWheel'i Kaldır…",
+  "head": "RockWheel bu iPod'dan kaldırılsın mı?",
+  "text": {
+   "mac": "iPod yeniden Apple'ın yazılımını başlatacak. Müziğiniz kalır. RockWheel'in klasörü de kalır: isterseniz Finder'da silin.",
+   "windows": "iPod yeniden Apple'ın yazılımını başlatacak. Müziğiniz kalır. RockWheel'in klasörü de kalır: isterseniz Dosya Gezgini'nde silin.",
+   "linux": "iPod yeniden Apple'ın yazılımını başlatacak. Müziğiniz kalır. RockWheel'in klasörü de kalır: isterseniz dosya yöneticinizde silin."
+  },
+  "go": "Kaldır",
+  "done": "RockWheel kaldırıldı",
+  "doneText": "Artık iPod Apple'ın yazılımını başlatır. Müziğiniz hâlâ üzerinde."
+ },
+ "dfu": {
+  "head": "iPod'u güncelleme moduna alın",
+  "why": "RockWheel'in önyükleyicisi, Apple'ın yazılımının yanına, iPod'un kendi belleğine gider.",
+  "whyRemove": "RockWheel'in önyükleyicisi iPod'un kendi belleğinden çıkar ve Apple'ın yazılımı eskisi gibi başlar.",
+  "steps": [
+   "iPod'u bağlı tutun.",
+   "Hold anahtarını açın, sonra kapatın.",
+   "Menu ve orta düğmeyi basılı tutun. Yaklaşık 6 saniye sonra iPod yeniden başlar.",
+   "Ekran siyah kalana kadar yaklaşık 8 saniye daha basılı tutun. Sonra bırakın."
+  ],
+  "waiting": "Güncelleme modundaki iPod bekleniyor…",
+  "release": "Düğmeleri bırakın.",
+  "sending": "RockWheel'in önyükleyicisi gönderiliyor",
+  "sendingRemove": "RockWheel'in önyükleyicisi kaldırılıyor",
+  "listen": "Kısa, tiz bir bip, ardından biri pes biri tiz iki bip duyacaksınız ve iPod yeniden başlayacak.",
+  "restarting": "iPod yeniden başlıyor",
+  "done": "RockWheel'in önyükleyicisi yüklendi",
+  "linuxAsk": "Sistem parolanızı bir kez sorar; böylece RockWheel bu bilgisayar yeniden başlayana kadar iPod'un güncelleme modunu kullanabilir.",
+  "refused": "iPod önyükleyiciyi kabul etmedi ve eskisi gibi başlıyor. Bir pes ton mu duydunuz, yoksa iki mi?",
+  "oneTone": "Bir Ton",
+  "twoTones": "İki Ton",
+  "refusedOne": "Hiçbir şey değişmedi. iPod yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun, sonra yeniden deneyin.",
+  "refusedTwo": "iPod'un belleğinde ona yer yok. Günlükleri gönderin; hiçbir şey değişmedi.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "iPod'u önce Mac'iniz devraldı. Bir iPod güncelleme moduna girdikten kısa süre sonra macOS ona Apple'ın kurtarma yazılımını yükler ve RockWheel o zaman onu kullanamaz. Hiçbir şey değişmedi. iPod yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun, sonra yeniden deneyin.",
+    "windows": "iPod'u önce PC'niz devraldı. Bir iPod güncelleme moduna girdikten kısa süre sonra Windows ona Apple'ın kurtarma yazılımını yükler ve RockWheel o zaman onu kullanamaz. Hiçbir şey değişmedi. iPod yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun, sonra yeniden deneyin."
+   },
+   "not_sent": "Önyükleyici iPod'a ulaşmadı. Hiçbir şey değişmedi. iPod yeniden başlayana kadar Menu ve orta düğmeyi basılı tutun, sonra yeniden deneyin.",
+   "damaged": "iPod'un başlatma belleği hasarlı olabilir. Finder'da veya iTunes'da geri yükleyin: bu onu siler. Müziğiniz eşzamanlamayla geri gelir.",
+   "no_return": "iPod geri gelmedi. Ekranında RockWheel görünüyorsa önyükleyici yüklenmiştir: üzerinde Eşzamanla'yı seçin veya Ayarlar › Bağlantılar › USB'yi Eşzamanla'ya ayarlayın.",
+   "no_device": "iPod güncelleme modunda görünmedi. Adımları yeniden deneyin.",
+   "driver_missing": "Windows'ta iPod'un güncelleme modu için sürücü yok. Apple'ın web sitesinden iTunes'u yükleyin, sonra yeniden deneyin.",
+   "permission": "RockWheel'in iPod'un güncelleme modunu kullanmasına izin verilmedi.",
+   "several_devices": "Güncelleme modunda birden fazla aygıt var. Yalnızca bu iPod'u bağlı bırakın, sonra yeniden deneyin.",
+   "wrong_image": "Bu dosyaların önyükleyicisi, bu RockWheel'in gönderdiklerinden biri değil. Hiçbir şey değişmedi."
+  }
+ }
 });

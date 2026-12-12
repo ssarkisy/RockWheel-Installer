@@ -36,13 +36,27 @@ I18N.add("ko", {
  "erase": {
   "head": "RockWheel을 위해 이 iPod을 지우시겠습니까?",
   "text": "{name, select, none {iPod을 Windows 포맷(FAT32)으로 바꾸면 음악, 사진, 팟캐스트, 저장해 둔 모든 파일이 지워집니다.} other {‘{name}’을(를) Windows 포맷(FAT32)으로 바꾸면 음악, 사진, 팟캐스트, 저장해 둔 모든 파일이 지워집니다.}}",
-  "steps": [
-   "먼저 Finder와 동기화하세요. 그래야 마지막 동기화 이후의 재생 횟수와 등급이 Mac에 전달됩니다.",
-   "RockWheel이 설치되면 다시 동기화하세요. 음악은 Mac에서 돌아옵니다. iPod에만 있는 사진과 파일은 돌아오지 않습니다."
-  ],
-  "stays": "{model, select, photo {iPod photo에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.} other {iPod Video에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.}}",
+  "steps": {
+   "mac": [
+    "먼저 Finder와 동기화하세요. 그래야 마지막 동기화 이후의 재생 횟수와 등급이 Mac에 전달됩니다.",
+    "RockWheel이 설치되면 다시 동기화하세요. 음악은 Mac에서 돌아옵니다. iPod에만 있는 사진과 파일은 돌아오지 않습니다."
+   ],
+   "windows": [
+    "먼저 iTunes와 동기화하세요. 마지막 동기화 이후의 재생 횟수와 등급은 이렇게 해야만 PC에 전달됩니다.",
+    "RockWheel이 설치되면 다시 동기화하세요. 음악은 PC에서 돌아옵니다. iPod에만 있는 사진과 파일은 돌아오지 않습니다."
+   ],
+   "linux": [
+    "먼저 이 iPod이 동기화하는 컴퓨터에서 Finder나 iTunes와 동기화하세요. 마지막 동기화 이후의 재생 횟수와 등급은 이렇게 해야만 그 컴퓨터에 전달됩니다.",
+    "RockWheel이 설치되면 그 컴퓨터에서 다시 동기화하세요. 음악이 돌아옵니다. iPod에만 있는 사진과 파일은 돌아오지 않습니다."
+   ]
+  },
+  "stays": "{model, select, photo {iPod photo에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.} classic {iPod classic에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.} other {iPod Video에는 Apple 소프트웨어가 RockWheel과 함께 남아 있습니다.}}",
   "label": "확인하려면 ERASE 입력",
-  "note": "무엇이든 지우기 전에 macOS가 암호를 묻습니다. RockWheel이 완료되었다고 알릴 때까지 iPod을 연결해 두세요.",
+  "note": {
+   "mac": "무엇이든 지우기 전에 macOS가 암호를 묻습니다. RockWheel이 완료되었다고 알릴 때까지 iPod을 연결해 두세요.",
+   "windows": "무엇이든 지우기 전에 Windows가 권한을 묻습니다. RockWheel이 완료되었다고 알릴 때까지 iPod을 연결해 두세요.",
+   "linux": "무엇이든 지우기 전에 시스템이 암호를 묻습니다. RockWheel이 완료되었다고 알릴 때까지 iPod을 연결해 두세요."
+  },
   "cancel": "취소",
   "button": "지우고 설치"
  },
@@ -146,7 +160,8 @@ I18N.add("ko", {
  "methods": {
   "authopen": "macOS의 authopen",
   "direct": "직접 읽기",
-  "helper": "도우미"
+  "helper": "도우미",
+  "classic": "iPod 자체 파일"
  },
  "run": {
   "headUpdate": "{version}(으)로 업데이트하는 중",
@@ -167,14 +182,14 @@ I18N.add("ko", {
     "linux": "시스템이 암호를 묻습니다"
    },
    "done": "iPod 확인 완료",
-   "doneNote": "{model, select, photo {iPod photo, 업데이트 준비 완료} other {iPod Video, 업데이트 준비 완료}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel 준비 완료} other {iPod Video, RockWheel 준비 완료}}"
+   "doneNote": "{model, select, photo {iPod photo, 업데이트 준비 완료} classic {iPod classic, 업데이트 준비 완료} other {iPod Video, 업데이트 준비 완료}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel 준비 완료} classic {iPod classic, RockWheel 준비 완료} other {iPod Video, RockWheel 준비 완료}}"
   },
   "erase": {
    "now": "iPod을 지우고 Windows용으로 포맷하는 중",
    "nowNote": "iPod을 분리하지 마세요",
    "done": "지우고 Windows용으로 포맷함",
-   "checked": "{model, select, photo {iPod photo, Mac용으로 포맷됨} other {iPod Video, Mac용으로 포맷됨}}"
+   "checked": "{model, select, photo {iPod photo, Mac용으로 포맷됨} classic {iPod classic, 포맷 준비 완료} other {iPod Video, Mac용으로 포맷됨}}"
   },
   "prepare": {
    "now": "RockWheel을 시작하도록 iPod 준비 중",
@@ -221,10 +236,17 @@ I18N.add("ko", {
    ]
   },
   "convertedStep": "다시 연결하세요. Finder에 iPod으로 나타납니다. 거기서 동기화하면 음악이 Mac에서 돌아옵니다. Finder에서 복원을 선택하지 마세요. iPod이 지워지고 RockWheel이 제거됩니다.",
-  "firstNote": "{model, select, photo {대신 기본 펌웨어를 시작하려면 시작하는 동안 Hold 스위치를 켜세요.} other {대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.}}",
+  "firstNote": "{model, select, photo {대신 기본 펌웨어를 시작하려면 시작하는 동안 Hold 스위치를 켜세요.} classic {대신 Apple 소프트웨어를 시작하려면 시작하는 동안 Hold 스위치를 켜세요.} other {대신 기본 펌웨어를 시작하려면(예: 동영상) 시작하는 동안 Hold 스위치를 켜세요.}}",
   "rewritten": "{n, plural, other {파일 #개를 두 번 썼습니다. 첫 번째 복사본을 다시 읽었을 때 같지 않았습니다.}}",
   "gamesMissing": "이 파일에는 추가 게임이 없어서 게임은 그대로 두었습니다.",
-  "button": "완료"
+  "button": "완료",
+  "classicNote": {
+   "mac": "Finder에서 업데이트나 복원을 선택하지 마세요. 업데이트하면 RockWheel 부트로더가 제거되고, 복원하면 iPod이 지워집니다.",
+   "windows": "iTunes에서 업데이트나 복원을 선택하지 마세요. 업데이트하면 RockWheel 부트로더가 제거되고, 복원하면 iPod이 지워집니다.",
+   "linux": "Finder나 iTunes에서 업데이트나 복원을 선택하지 마세요. 업데이트하면 RockWheel 부트로더가 제거되고, 복원하면 iPod이 지워집니다."
+  },
+  "bootloaderOffered": "이 iPod의 부트로더는 아직 RockWheel 것이 아닐 수 있습니다. ‘부트로더 다시 설치…’가 iPod의 업데이트 모드를 통해 설치합니다.",
+  "bootloaderIfApple": "iPod을 분리하세요. 파일은 업데이트되었습니다. 그다음 iPod이 Apple 소프트웨어를 시작하면 ‘부트로더 다시 설치…’로 RockWheel 부트로더를 설치할 수 있습니다."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("ko", {
   },
   "convert_refused": {
    "head": "RockWheel이 이 iPod의 포맷을 바꿀 수 없습니다",
-   "text": "디스크가 RockWheel이 예상하는 구조가 아니어서 아무것도 지우지 않았습니다. issue용 보고서를 복사하세요."
+   "text": "디스크가 RockWheel이 iPod Video, photo 또는 classic에 대해 예상하는 구조가 아니어서 아무것도 지우지 않았습니다. issue용 보고서를 복사하세요."
   },
   "not_supported": {
    "head": "이 iPod은 지원되지 않습니다",
-   "text": "RockWheel은 iPod Video(5세대, 5.5세대)와 iPod photo에서 실행됩니다. 아무것도 변경되지 않았습니다."
+   "text": "RockWheel은 iPod Video(5세대, 5.5세대), iPod photo, iPod classic에서 실행됩니다. 아무것도 변경되지 않았습니다."
   },
   "not_supported_layout": {
    "head": "이 iPod은 지원되지 않습니다",
@@ -324,7 +346,8 @@ I18N.add("ko", {
     "mac": "이 iPod의 Apple 소프트웨어는 {has}이며 RockWheel에는 {needs}이(가) 필요합니다. Finder에서 iPod을 선택하고 복원이 아닌 업데이트를 클릭하세요. 업데이트하면 음악이 그대로 유지됩니다. 그런 다음 RockWheel을 다시 실행하세요. 아무것도 변경되지 않았습니다.",
     "windows": "이 iPod의 Apple 소프트웨어는 {has}이며 RockWheel에는 {needs}이(가) 필요합니다. iTunes에서 iPod을 선택하고 복원이 아닌 업데이트를 클릭하세요. 업데이트하면 음악이 그대로 유지됩니다. 그런 다음 RockWheel을 다시 실행하세요. 아무것도 변경되지 않았습니다.",
     "linux": "이 iPod의 Apple 소프트웨어는 {has}이며 RockWheel에는 {needs}이(가) 필요합니다. Mac의 Finder나 PC의 iTunes에서 iPod을 선택하고 복원이 아닌 업데이트를 클릭하세요. 업데이트하면 음악이 그대로 유지됩니다. 그런 다음 RockWheel을 다시 실행하세요. 아무것도 변경되지 않았습니다."
-   }
+   },
+   "classicWhy": "RockWheel을 설치하기 전에 업데이트하세요. 나중에 업데이트하면 RockWheel 부트로더가 제거됩니다."
   },
   "unreadable": {
    "head": "iPod을 읽을 수 없습니다",
@@ -441,7 +464,35 @@ I18N.add("ko", {
   "afterErase": "iPod은 지워졌고 이제 Windows 포맷입니다. Apple 소프트웨어는 계속 시작됩니다. 계속을 클릭해 RockWheel을 설치하세요. 설치되면 iPod을 Finder와 동기화해 음악을 되찾으세요.",
   "erasedNote": "iPod은 이미 지워졌고 Windows 포맷입니다. RockWheel이 설치되면 Finder와 동기화해 음악을 되찾으세요.",
   "nothingChanged": "아무것도 변경되지 않았습니다.",
-  "cancelledHead": "암호 대화상자가 취소되었습니다"
+  "cancelledHead": "암호 대화상자가 취소되었습니다",
+  "classic_erase_failed": {
+   "head": "iPod을 지울 수 없었습니다",
+   "text": "새 포맷이 적용되지 않아 RockWheel이 이전 포맷을 되돌렸습니다. iPod은 음악과 함께 그대로입니다. 다시 연결하고 다시 시도하세요."
+  },
+  "classic_unfinished": {
+   "head": "iPod의 Windows 포맷 전환이 끝나지 않았습니다",
+   "text": "iPod이 지워졌습니다. Apple 디스크 모드로 다시 연결하고 RockWheel을 실행하세요. iPod을 한 번 더 포맷합니다. Windows에서 포맷하지 마세요."
+  },
+  "classic_damaged": {
+   "head": "iPod의 디스크를 원래대로 되돌릴 수 없었습니다",
+   "text": "iPod이 지워졌습니다. Finder나 iTunes에서 복원하세요. 다시 포맷되고, 동기화하면 음악이 돌아옵니다. issue용 보고서를 복사하세요."
+  },
+  "classic_not_seen": {
+   "head": "컴퓨터가 iPod의 새 포맷을 인식하지 못했습니다",
+   "text": "iPod이 지워지고 Windows용으로 포맷되었습니다. 분리한 다음 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행하세요. 거기서부터 설치합니다."
+  },
+  "remove_failed": {
+   "head": "RockWheel을 제거할 수 없었습니다",
+   "text": "아무것도 변경되지 않았습니다. 이유는 세부사항에 있습니다."
+  },
+  "remove_damaged": {
+   "head": "iPod의 펌웨어 파티션이 손상되었을 수 있습니다",
+   "text": "쓴 내용이 똑같이 읽히지 않았고, 이전 내용을 되돌릴 수 없었습니다. Finder나 iTunes에서 iPod을 복원하세요. 복원하면 iPod이 지워지고, 동기화하면 음악이 돌아옵니다. issue용 보고서를 복사하세요."
+  },
+  "remove_nothing": {
+   "head": "이 iPod에는 RockWheel 부트로더가 없습니다",
+   "text": "이미 Apple 소프트웨어를 시작합니다. 아무것도 변경되지 않았습니다."
+  }
  },
  "stopped": {
   "head": "중단됨",
@@ -847,7 +898,8 @@ I18N.add("ko", {
   "menu_minimize": "최소화",
   "menu_zoom": "확대/축소",
   "menu_help": "도움말",
-  "menu_send_logs": "iPod 로그 보내기…"
+  "menu_send_logs": "iPod 로그 보내기…",
+  "prompt_remove": "RockWheel이 iPod 디스크에서 자체 부트로더를 제거하려고 합니다."
  },
  "eject": {
   "button": "iPod 추출",
@@ -875,5 +927,75 @@ I18N.add("ko", {
    "windows": "iPod을 안전하게 제거할 수 없습니다: {error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 포맷으로 바꾸면 iPod의 모든 것이 지워집니다. RockWheel이 설치되면 iTunes와 동기화하여 음악을 되돌릴 수 있습니다.",
+  "linux": "RockWheel에는 Windows 포맷(FAT32)이 필요합니다. 이 포맷으로 바꾸면 iPod의 모든 것이 지워집니다. RockWheel이 설치되면 Mac의 Finder나 PC의 iTunes와 동기화하여 음악을 되돌릴 수 있습니다."
+ },
+ "misplacedHead": "이 iPod의 음악 볼륨이 iPod classic에 필요한 위치에 있지 않습니다",
+ "misplacedText": "RockWheel은 Apple이 볼륨을 두는 위치에서만 시작됩니다. 그 위치에서 다시 포맷하면 iPod의 모든 것이 지워집니다.",
+ "diskModeHead": "먼저 iPod을 Apple 디스크 모드로 시작하세요",
+ "diskModeText": "iPod을 끄세요(Play를 길게 누르기). 다시 켜고 디스크 모드 화면이 나타날 때까지 즉시 가운데 버튼과 Play를 길게 누르세요. 그런 다음 연결하세요.",
+ "unfinishedHead": "iPod의 Windows 포맷 전환이 끝나지 않았습니다",
+ "unfinishedText": "RockWheel이 다시 할 수 있으며, 이때 iPod이 지워집니다. Windows에서 포맷하지 마세요.",
+ "versionAsk": {
+  "head": "RockWheel이 이 iPod에 있는 Apple 소프트웨어를 읽을 수 없었습니다",
+  "text": "iPod에서 설정 › 정보를 여세요. 버전 줄에 {needs}이(가) 표시되어야 합니다.",
+  "yes": "{needs}(으)로 표시됨"
+ },
+ "bootloaderReplace": "RockWheel 부트로더는 Rockbox 부트로더를 대신합니다. Apple 로고와 함께 조용히 시작되며, Hold를 켜면 Apple 소프트웨어가 시작됩니다.",
+ "reinstall": {
+  "button": "부트로더 다시 설치…"
+ },
+ "remove": {
+  "button": "RockWheel 제거…",
+  "head": "이 iPod에서 RockWheel을 제거할까요?",
+  "text": {
+   "mac": "iPod이 다시 Apple 소프트웨어를 시작합니다. 음악은 그대로 남습니다. RockWheel 폴더도 남으니, 원하면 Finder에서 삭제하세요.",
+   "windows": "iPod이 다시 Apple 소프트웨어를 시작합니다. 음악은 그대로 남습니다. RockWheel 폴더도 남으니, 원하면 파일 탐색기에서 삭제하세요.",
+   "linux": "iPod이 다시 Apple 소프트웨어를 시작합니다. 음악은 그대로 남습니다. RockWheel 폴더도 남으니, 원하면 파일 관리자에서 삭제하세요."
+  },
+  "go": "제거",
+  "done": "RockWheel이 제거되었습니다",
+  "doneText": "이제부터 iPod은 Apple 소프트웨어를 시작합니다. 음악은 그대로 있습니다."
+ },
+ "dfu": {
+  "head": "iPod을 업데이트 모드로 전환하세요",
+  "why": "RockWheel 부트로더가 Apple 소프트웨어 옆, iPod 자체 메모리에 들어갑니다.",
+  "whyRemove": "RockWheel 부트로더가 iPod 자체 메모리에서 빠지고, Apple 소프트웨어가 예전처럼 시작됩니다.",
+  "steps": [
+   "iPod을 연결해 두세요.",
+   "Hold 스위치를 켰다가 끄세요.",
+   "Menu와 가운데 버튼을 길게 누르세요. 약 6초 후 iPod이 다시 시작됩니다.",
+   "화면이 검게 유지될 때까지 약 8초 더 누르고 있다가 손을 떼세요."
+  ],
+  "waiting": "업데이트 모드의 iPod을 기다리는 중…",
+  "release": "버튼에서 손을 떼세요.",
+  "sending": "RockWheel 부트로더를 보내는 중",
+  "sendingRemove": "RockWheel 부트로더를 빼는 중",
+  "listen": "짧고 높은 비프음이 한 번, 이어서 낮은 음과 높은 음의 비프음이 두 번 들리고 iPod이 다시 시작됩니다.",
+  "restarting": "iPod이 다시 시작하는 중입니다",
+  "done": "RockWheel 부트로더가 설치되었습니다",
+  "linuxAsk": "이 컴퓨터를 다시 시작할 때까지 RockWheel이 iPod의 업데이트 모드를 사용할 수 있도록 시스템이 암호를 한 번 묻습니다.",
+  "refused": "iPod이 부트로더를 받지 않았으며 예전처럼 시작됩니다. 낮은 음이 한 번 들렸나요, 두 번 들렸나요?",
+  "oneTone": "한 번",
+  "twoTones": "두 번",
+  "refusedOne": "아무것도 변경되지 않았습니다. iPod이 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누른 다음 다시 시도하세요.",
+  "refusedTwo": "iPod 메모리에 들어갈 공간이 없습니다. 로그를 보내 주세요. 아무것도 변경되지 않았습니다.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Mac이 먼저 iPod을 가져갔습니다. iPod이 업데이트 모드에 들어가고 잠시 후 macOS가 Apple 복구 소프트웨어를 iPod에 로드하며, 그러면 RockWheel이 iPod을 사용할 수 없습니다. 아무것도 변경되지 않았습니다. iPod이 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누른 다음 다시 시도하세요.",
+    "windows": "PC가 먼저 iPod을 가져갔습니다. iPod이 업데이트 모드에 들어가고 잠시 후 Windows가 Apple 복구 소프트웨어를 iPod에 로드하며, 그러면 RockWheel이 iPod을 사용할 수 없습니다. 아무것도 변경되지 않았습니다. iPod이 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누른 다음 다시 시도하세요."
+   },
+   "not_sent": "부트로더가 iPod에 전달되지 않았습니다. 아무것도 변경되지 않았습니다. iPod이 다시 시작될 때까지 Menu와 가운데 버튼을 길게 누른 다음 다시 시도하세요.",
+   "damaged": "iPod의 시동 메모리가 손상되었을 수 있습니다. Finder나 iTunes에서 복원하세요. 복원하면 iPod이 지워집니다. 음악은 동기화로 돌아옵니다.",
+   "no_return": "iPod이 돌아오지 않았습니다. 화면에 RockWheel이 보이면 부트로더가 설치된 것입니다. iPod에서 동기화를 선택하거나 설정 › 연결 › USB를 동기화로 설정하세요.",
+   "no_device": "iPod이 업데이트 모드로 나타나지 않았습니다. 단계를 다시 따라 해 보세요.",
+   "driver_missing": "Windows에 iPod 업데이트 모드용 드라이버가 없습니다. Apple 웹사이트에서 iTunes를 설치한 다음 다시 시도하세요.",
+   "permission": "RockWheel이 iPod의 업데이트 모드를 사용하도록 허용되지 않았습니다.",
+   "several_devices": "업데이트 모드인 기기가 둘 이상입니다. 이 iPod만 연결해 둔 다음 다시 시도하세요.",
+   "wrong_image": "이 파일의 부트로더는 이 RockWheel이 보내는 것이 아닙니다. 아무것도 변경되지 않았습니다."
+  }
+ }
 });

@@ -24,6 +24,8 @@
 //! before the files are downloaded, or before anything is written if it
 //! couldn't be asked then; Cancel ends the run with nothing changed.
 
+pub(crate) mod classic;
+
 use crate::{cache_dir, dev_volume, find_ipods};
 use rw_core::archive::Archive;
 use rw_core::eject::EjectOutcome;
@@ -54,7 +56,7 @@ pub struct Erase {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
-enum Event {
+pub(crate) enum Event {
     /// The version is known (from the files), and the iPod they are for;
     /// again when the disk check takes the other model's files
     Begin { version: String, from_folder: bool, model: Model },
@@ -76,6 +78,14 @@ enum Event {
         /// The person chose in the Options column, but these files have no
         /// games: they were left as they are, as the scripts leave them
         games_missing: bool,
+        /// The classic's bootloader goes in through its update mode next
+        #[serde(skip_serializing_if = "Option::is_none")]
+        dfu: Option<classic::Dfu>,
+        /// A classic in Apple's disk mode and no DFU required: its NOR can't
+        /// be seen there, so the window never says the bootloader is
+        /// installed or that the iPod restarts into RockWheel (C7 amendment 9)
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        bootloader_unseen: bool,
     },
     /// The password dialog was cancelled: nothing changed
     Cancelled,
@@ -87,7 +97,7 @@ enum Event {
 }
 
 #[derive(Debug, Clone, Serialize)]
-struct Failure {
+pub(crate) struct Failure {
     step: &'static str,
     /// What the window says, by this key in strings.js
     code: String,
@@ -122,6 +132,9 @@ pub(crate) enum Stop {
     /// A bootloader to write, and Apple's firmware older than its last for
     /// this iPod: nothing was written
     OldFirmware { has: String, needs: String },
+    /// The classic's description doesn't tell its Apple software: the person
+    /// looks in Settings › About for `needs` and says so (§3.8)
+    VersionUnknown { needs: String },
 }
 
 pub(crate) fn fail(step: &'static str, code: &str, detail: impl Into<String>) -> Stop {
@@ -201,14 +214,14 @@ fn ask_aside(cx: &mut Ctx, mount: &std::path::Path, agreed: &mut bool) -> Result
     Ok(())
 }
 
-fn home() -> Option<PathBuf> {
+pub(crate) fn home() -> Option<PathBuf> {
     std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from)
 }
 
 /// `games` is the Options column's switch, when the person changed it; else
 /// the iPod's own choice is kept
 #[allow(clippy::too_many_arguments)]
-pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, erase: Option<Erase>, hwnd: isize) {
+pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicBool, check_only: bool, after_fda: bool, erase: Option<Erase>, confirmed: Option<String>, hwnd: isize) {
     let from_folder = matches!(src, Src::Folder(_));
     let mut cx = Ctx {
         app,
@@ -218,7 +231,12 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
         erased: false,
     };
     // flow takes the other model's files once; a second time is a failure
-    let res = flow(&mut cx, src, games, stop, check_only, after_fda, erase.as_ref(), hwnd).map_err(|e| match e {
+    // the classic's run is its own (flow/classic.rs)
+    let res = match classic::candidate() {
+        Some(ipod) => classic::flow(&mut cx, &src, games, stop, check_only, erase.as_ref(), confirmed.as_deref(), hwnd, ipod),
+        None => flow(&mut cx, src, games, stop, check_only, after_fda, erase.as_ref(), hwnd),
+    };
+    let res = res.map_err(|e| match e {
         Stop::WrongModel(m) => fail("ipod", "generic", format!("the disk is an iPod {m:?}'s, again another model than the files")),
         e => after_erase(e, cx.erased),
     });
@@ -230,28 +248,11 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
         Err(Stop::WrongModel(_)) => unreachable!("made a failure above"),
         Err(Stop::OldFirmware { has, needs }) => {
             let detail = format!("Apple's firmware {has} on the iPod; RockWheel needs {needs}");
-            let report = Report {
-                installer: env!("CARGO_PKG_VERSION").into(),
-                system: rw_core::report::system(),
-                step: "ipod".into(),
-                code: "old_firmware".into(),
-                error: detail.clone(),
-                details: cx.details.clone(),
-            }
-            .render(home().as_deref(), &cx.private);
-            cx.emit(Event::Failed(Failure {
-                step: "ipod",
-                code: "old_firmware".into(),
-                detail,
-                can_continue: false,
-                check_only: false,
-                short_mb: None,
-                by: None,
-                erased: cx.erased,
-                has: Some(has),
-                needs: Some(needs),
-                report,
-            }));
+            versions_failed(&cx, "old_firmware", detail, Some(has), needs);
+        }
+        Err(Stop::VersionUnknown { needs }) => {
+            let detail = format!("the iPod's description doesn't say its Apple software; RockWheel needs {needs}");
+            versions_failed(&cx, "version_unknown", detail, None, needs);
         }
         Err(Stop::Failed { step, code, detail, can_continue, check_only, short_mb, by }) => {
             if cx.erased {
@@ -270,6 +271,32 @@ pub fn run(app: &AppHandle, src: Src, games: Option<GamesChoice>, stop: &AtomicB
             cx.emit(Event::Failed(Failure { step, code, detail, can_continue, check_only, short_mb, by, erased: cx.erased, has: None, needs: None, report }));
         }
     }
+}
+
+/// Apple's software too old, or not told: nothing was written
+fn versions_failed(cx: &Ctx, code: &str, detail: String, has: Option<String>, needs: String) {
+    let report = Report {
+        installer: env!("CARGO_PKG_VERSION").into(),
+        system: rw_core::report::system(),
+        step: "ipod".into(),
+        code: code.into(),
+        error: detail.clone(),
+        details: cx.details.clone(),
+    }
+    .render(home().as_deref(), &cx.private);
+    cx.emit(Event::Failed(Failure {
+        step: "ipod",
+        code: code.into(),
+        detail,
+        can_continue: false,
+        check_only: false,
+        short_mb: None,
+        by: None,
+        erased: cx.erased,
+        has,
+        needs: Some(needs),
+        report,
+    }));
 }
 
 /// Stop pressed, or a password dialog cancelled, after the conversion began
@@ -593,20 +620,56 @@ fn flow(
         }
     }
     let ipod = again;
-    cx.private.extend(ipod.mount_point.as_ref().map(|m| m.to_string_lossy().into_owned()));
+    let (outcome, games_action, ejected) = copy_and_eject(
+        cx,
+        &ipod,
+        Copy { fw: &mut fw, games: games.as_mut(), choice, version: &version, tag: files.tag.clone(), aside_agreed, check_only, finish: true },
+        stop,
+    )?;
+    Ok(Event::Done {
+        version,
+        model: files.model,
+        ejected,
+        moved_aside: outcome.moved_aside,
+        rewritten: outcome.rewritten.len(),
+        first_install: first_install || converting,
+        converted: converting,
+        games: games_action,
+        games_missing,
+        dfu: None,
+        bootloader_unseen: false,
+    })
+}
 
-    // 4. The copy
-    let mut vol = open_volume(&ipod).map_err(|e| fail_continue("copy", "ipod_changed", e, false))?;
-    let plan = install::plan(&*vol, &fw, games.as_ref(), choice).map_err(|e| engine_stop("copy", EngineError::Write { path: String::new(), error: e }))?;
+/// What steps 4 to 6 take
+pub(crate) struct Copy<'a> {
+    pub(crate) fw: &'a mut Archive,
+    pub(crate) games: Option<&'a mut Archive>,
+    pub(crate) choice: GamesChoice,
+    pub(crate) version: &'a str,
+    pub(crate) tag: Option<String>,
+    pub(crate) aside_agreed: bool,
+    /// Continue after a failed read of the copy
+    pub(crate) check_only: bool,
+    /// The mark goes: false when the classic's DFU must still follow, so
+    /// that the next connection finishes the install
+    pub(crate) finish: bool,
+}
+
+/// 4. The copy, 5. its check, 6. the eject
+pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &AtomicBool) -> Result<(install::Outcome, GamesAction, EjectOutcome), Stop> {
+    cx.private.extend(ipod.mount_point.as_ref().map(|m| m.to_string_lossy().into_owned()));
+    let mut vol = open_volume(ipod).map_err(|e| fail_continue("copy", "ipod_changed", e, false))?;
+    let plan = install::plan(&*vol, c.fw, c.games.as_deref(), c.choice).map_err(|e| engine_stop("copy", EngineError::Write { path: String::new(), error: e }))?;
     cx.details.push(("Plan".into(), format!("{plan:?}")));
     if plan.rockwheel == Some(rw_core::state::Sign::State) {
         // RockWheel's by its own files alone (rw_core::state::ROCKWHEEL_STATE)
         cx.details.push(("RockWheel".into(), "known by its own files, its marker missing: updated in place".into()));
     }
     // Continue after a failed read only checks, when the mark is this run's
-    let resume_check = check_only && plan.unfinished.as_ref().is_some_and(|m| m.to == version);
+    let resume_check = c.check_only && plan.unfinished.as_ref().is_some_and(|m| m.to == c.version);
     let games_action = plan.games;
-    let mut job = Job { firmware: &mut fw, games: games.as_mut(), plan, to: version.clone(), tag: files.tag.clone(), aside_agreed };
+    let mut job = Job { firmware: c.fw, games: c.games, plan, to: c.version.to_string(), tag: c.tag, aside_agreed: c.aside_agreed };
     let mut outcome = install::Outcome::default();
     let app = cx.app;
     {
@@ -634,7 +697,9 @@ fn flow(
         app.emit("install", Event::Step { step: "check", state: "now", detail: None }).ok();
         outcome.rewritten = install::check(&mut *vol, &mut job, stop, &mut each).map_err(|e| engine_stop("check", e))?;
     }
-    install::finish(&*vol).map_err(|e| engine_stop("check", e))?;
+    if c.finish {
+        install::finish(&*vol).map_err(|e| engine_stop("check", e))?;
+    }
     cx.step("check", "done", None);
 
     // 6. Eject
@@ -646,17 +711,7 @@ fn flow(
         rw_core::eject::eject(&ipod.disk)
     };
     cx.step("eject", "done", None);
-    Ok(Event::Done {
-        version,
-        model: files.model,
-        ejected,
-        moved_aside: outcome.moved_aside,
-        rewritten: outcome.rewritten.len(),
-        first_install: first_install || converting,
-        converted: converting,
-        games: games_action,
-        games_missing,
-    })
+    Ok((outcome, games_action, ejected))
 }
 
 #[cfg(test)]

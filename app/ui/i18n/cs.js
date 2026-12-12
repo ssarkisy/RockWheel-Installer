@@ -36,13 +36,27 @@ I18N.add("cs", {
  "erase": {
   "head": "Smazat tento iPod pro RockWheel?",
   "text": "{name, select, none {Změna formátu iPodu na Windows (FAT32) z něj smaže všechno: hudbu, fotky, podcasty a všechny soubory, které na něm máte.} other {Změna formátu „{name}“ na Windows (FAT32) z něj smaže všechno: hudbu, fotky, podcasty a všechny soubory, které na něm máte.}}",
-  "steps": [
-   "Nejdřív ho synchronizujte s Finderem: jen tak se přehrání a hodnocení od poslední synchronizace dostanou do vašeho Macu.",
-   "Až bude RockWheel nainstalovaný, synchronizujte ho znovu: hudba se vrátí z Macu. Fotky a soubory, které jsou jen na iPodu, ne."
-  ],
-  "stays": "{model, select, photo {Software od Applu zůstává na iPod photo vedle RockWheelu.} other {Software od Applu zůstává na iPod Video vedle RockWheelu.}}",
+  "steps": {
+   "mac": [
+    "Nejdřív ho synchronizujte s Finderem: jen tak se přehrání a hodnocení od poslední synchronizace dostanou do vašeho Macu.",
+    "Až bude RockWheel nainstalovaný, synchronizujte ho znovu: hudba se vrátí z Macu. Fotky a soubory, které jsou jen na iPodu, ne."
+   ],
+   "windows": [
+    "Nejdřív ho synchronizujte s iTunes: přehrání a hodnocení od poslední synchronizace se do vašeho PC dostanou jen takhle.",
+    "Až bude RockWheel nainstalovaný, synchronizujte ho znovu: hudba se vrátí z vašeho PC. Fotky a soubory, které jsou jen na iPodu, ne."
+   ],
+   "linux": [
+    "Nejdřív ho synchronizujte s Finderem nebo iTunes na počítači, se kterým se synchronizuje: přehrání a hodnocení od poslední synchronizace se do toho počítače dostanou jen takhle.",
+    "Až bude RockWheel nainstalovaný, synchronizujte ho tam znovu: hudba se vrátí. Fotky a soubory, které jsou jen na iPodu, ne."
+   ]
+  },
+  "stays": "{model, select, photo {Software od Applu zůstává na iPod photo vedle RockWheelu.} classic {Software od Applu zůstává na iPod classic vedle RockWheelu.} other {Software od Applu zůstává na iPod Video vedle RockWheelu.}}",
   "label": "Pro potvrzení napište ERASE",
-  "note": "macOS se zeptá na heslo dřív, než se cokoli smaže. Nechte iPod připojený, dokud RockWheel neřekne, že je hotovo.",
+  "note": {
+   "mac": "macOS se zeptá na heslo dřív, než se cokoli smaže. Nechte iPod připojený, dokud RockWheel neřekne, že je hotovo.",
+   "windows": "Windows se zeptají na povolení dřív, než se cokoli smaže. Nechte iPod připojený, dokud RockWheel neřekne, že je hotovo.",
+   "linux": "Systém se zeptá na heslo dřív, než se cokoli smaže. Nechte iPod připojený, dokud RockWheel neřekne, že je hotovo."
+  },
   "cancel": "Zrušit",
   "button": "Smazat a nainstalovat"
  },
@@ -146,7 +160,8 @@ I18N.add("cs", {
  "methods": {
   "authopen": "authopen systému macOS",
   "direct": "přímé čtení",
-  "helper": "pomocný program"
+  "helper": "pomocný program",
+  "classic": "vlastní soubory iPodu"
  },
  "run": {
   "headUpdate": "Aktualizace na {version}",
@@ -167,14 +182,14 @@ I18N.add("cs", {
     "linux": "Systém se ptá na vaše heslo"
    },
    "done": "iPod zkontrolován",
-   "doneNote": "{model, select, photo {iPod photo, připravený na aktualizaci} other {iPod Video, připravený na aktualizaci}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, připravený na RockWheel} other {iPod Video, připravený na RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, připravený na aktualizaci} classic {iPod classic, připravený na aktualizaci} other {iPod Video, připravený na aktualizaci}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, připravený na RockWheel} classic {iPod classic, připravený na RockWheel} other {iPod Video, připravený na RockWheel}}"
   },
   "erase": {
    "now": "Mazání iPodu a formátování pro Windows",
    "nowNote": "Neodpojujte iPod",
    "done": "Smazáno a naformátováno pro Windows",
-   "checked": "{model, select, photo {iPod photo, naformátovaný pro Mac} other {iPod Video, naformátovaný pro Mac}}"
+   "checked": "{model, select, photo {iPod photo, naformátovaný pro Mac} classic {iPod classic, připravený k naformátování} other {iPod Video, naformátovaný pro Mac}}"
   },
   "prepare": {
    "now": "Příprava iPodu ke spuštění RockWheel",
@@ -221,10 +236,17 @@ I18N.add("cs", {
    ]
   },
   "convertedStep": "Znovu ho připojte. Ve Finderu se objeví jako iPod: synchronizujte ho tam a hudba se vrátí z vašeho Macu. Ve Finderu nevolte Obnovit: to iPod vymaže a odstraní RockWheel.",
-  "firstNote": "{model, select, photo {Chcete-li místo toho spustit původní firmware, zapněte při startu přepínač Hold.} other {Chcete-li místo toho spustit původní firmware, třeba kvůli videu, zapněte při startu přepínač Hold.}}",
+  "firstNote": "{model, select, photo {Chcete-li místo toho spustit původní firmware, zapněte při startu přepínač Hold.} classic {Chcete-li místo toho spustit software od Applu, zapněte při startu přepínač Hold.} other {Chcete-li místo toho spustit původní firmware, třeba kvůli videu, zapněte při startu přepínač Hold.}}",
   "rewritten": "{n, plural, one {# soubor byl zapsán dvakrát: první kopie se nepřečetla stejně.} few {# soubory byly zapsány dvakrát: první kopie se nepřečetla stejně.} many {# souboru bylo zapsáno dvakrát: první kopie se nepřečetla stejně.} other {# souborů bylo zapsáno dvakrát: první kopie se nepřečetla stejně.}}",
   "gamesMissing": "Tyto soubory nemají hry navíc, takže hry zůstaly, jak byly.",
-  "button": "Hotovo"
+  "button": "Hotovo",
+  "classicNote": {
+   "mac": "Ve Finderu nevolte Aktualizovat ani Obnovit: aktualizace odebere zavaděč RockWheelu a obnovení iPod smaže.",
+   "windows": "V iTunes nevolte Aktualizovat ani Obnovit: aktualizace odebere zavaděč RockWheelu a obnovení iPod smaže.",
+   "linux": "Ve Finderu ani v iTunes nevolte Aktualizovat ani Obnovit: aktualizace odebere zavaděč RockWheelu a obnovení iPod smaže."
+  },
+  "bootloaderOffered": "Zavaděč tohoto iPodu možná ještě není ten od RockWheelu: „Přeinstalovat zavaděč…“ ho nahraje přes režim aktualizace iPodu.",
+  "bootloaderIfApple": "Odpojte iPod. Jeho soubory jsou aktualizované. Pokud pak spustí software od Applu, „Přeinstalovat zavaděč…“ do něj nahraje zavaděč RockWheelu."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("cs", {
   },
   "convert_refused": {
    "head": "RockWheel nemůže změnit formát tohoto iPodu",
-   "text": "Jeho disk není rozdělený tak, jak RockWheel čeká, takže se nic nesmazalo. Zkopírujte zprávu pro issue."
+   "text": "Jeho disk není rozdělený tak, jak RockWheel u iPodu Video, photo nebo classic čeká, takže se nic nesmazalo. Zkopírujte zprávu pro issue."
   },
   "not_supported": {
    "head": "Tento iPod není podporovaný",
-   "text": "RockWheel běží na iPodu Video (5. a 5,5. generace) a na iPodu photo. Nic se nezměnilo."
+   "text": "RockWheel běží na iPodu Video (5. a 5,5. generace), iPodu photo a iPodu classic. Nic se nezměnilo."
   },
   "not_supported_layout": {
    "head": "Tento iPod není podporovaný",
@@ -324,7 +346,8 @@ I18N.add("cs", {
     "mac": "Má software Apple {has} a RockWheel potřebuje {needs}. Vyberte iPod ve Finderu a klikněte na Aktualizovat, ne na Obnovit: aktualizace zachová vaši hudbu. Pak RockWheel spusťte znovu. Nic se nezměnilo.",
     "windows": "Má software Apple {has} a RockWheel potřebuje {needs}. Vyberte iPod v iTunes a klikněte na Aktualizovat, ne na Obnovit: aktualizace zachová vaši hudbu. Pak RockWheel spusťte znovu. Nic se nezměnilo.",
     "linux": "Má software Apple {has} a RockWheel potřebuje {needs}. Vyberte iPod ve Finderu na Macu nebo v iTunes na PC a klikněte na Aktualizovat, ne na Obnovit: aktualizace zachová vaši hudbu. Pak RockWheel spusťte znovu. Nic se nezměnilo."
-   }
+   },
+   "classicWhy": "Aktualizujte ho dřív, než nainstalujete RockWheel: pozdější aktualizace odebere zavaděč RockWheelu."
   },
   "unreadable": {
    "head": "iPod nelze přečíst",
@@ -441,7 +464,35 @@ I18N.add("cs", {
   "afterErase": "iPod je smazaný a má teď formát Windows; software od Applu se na něm dál spouští. Klikněte na Pokračovat a nainstalujte RockWheel. Až bude nainstalovaný, synchronizujte iPod s Finderem, abyste dostali hudbu zpět.",
   "erasedNote": "iPod už je smazaný a má formát Windows: až bude RockWheel nainstalovaný, synchronizujte ho s Finderem, abyste dostali hudbu zpět.",
   "nothingChanged": "Nic se nezměnilo.",
-  "cancelledHead": "Okno s heslem bylo zrušeno"
+  "cancelledHead": "Okno s heslem bylo zrušeno",
+  "classic_erase_failed": {
+   "head": "iPod se nepodařilo smazat",
+   "text": "Nový formát se neujal, takže RockWheel vrátil starý: iPod je jako předtím, i s vaší hudbou. Připojte ho znovu a zkuste to znovu."
+  },
+  "classic_unfinished": {
+   "head": "Přechod iPodu na formát Windows nebyl dokončen",
+   "text": "iPod je smazaný. Připojte ho znovu v diskovém režimu Applu a spusťte RockWheel: naformátuje iPod ještě jednou. Neformátujte ho ve Windows."
+  },
+  "classic_damaged": {
+   "head": "Disk iPodu se nepodařilo vrátit do původního stavu",
+   "text": "iPod je smazaný. Obnovte ho ve Finderu nebo v iTunes: to ho znovu naformátuje a synchronizace vám hudbu vrátí. Zkopírujte zprávu pro issue."
+  },
+  "classic_not_seen": {
+   "head": "Počítač nový formát iPodu neviděl",
+   "text": "iPod je smazaný a naformátovaný pro Windows. Odpojte ho, připojte znovu v diskovém režimu Applu a spusťte RockWheel: odtud ho nainstaluje."
+  },
+  "remove_failed": {
+   "head": "RockWheel se nepodařilo odebrat",
+   "text": "Nic se nezměnilo. Podrobnosti uvádějí proč."
+  },
+  "remove_damaged": {
+   "head": "Firmwarový oddíl iPodu může být poškozený",
+   "text": "Zapsaná data se nepřečetla stejně a původní obsah se nepodařilo vrátit. Obnovte iPod ve Finderu nebo v iTunes: to ho smaže a synchronizace vám hudbu vrátí. Zkopírujte zprávu pro issue."
+  },
+  "remove_nothing": {
+   "head": "Na tomto iPodu není zavaděč RockWheelu",
+   "text": "Už spouští software od Applu. Nic se nezměnilo."
+  }
  },
  "stopped": {
   "head": "Zastaveno",
@@ -847,7 +898,8 @@ I18N.add("cs", {
   "menu_minimize": "Minimalizovat",
   "menu_zoom": "Zvětšit/zmenšit",
   "menu_help": "Nápověda",
-  "menu_send_logs": "Odeslat protokoly iPodu…"
+  "menu_send_logs": "Odeslat protokoly iPodu…",
+  "prompt_remove": "RockWheel chce odebrat svůj zavaděč z disku vašeho iPodu."
  },
  "eject": {
   "button": "Vysunout iPod",
@@ -875,5 +927,75 @@ I18N.add("cs", {
    "windows": "iPod se nepodařilo bezpečně odebrat: {error}"
   }
  },
- "digitGroup": "1 234 12 345"
+ "digitGroup": "1 234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel potřebuje formát Windows (FAT32). Přechod na něj smaže z iPodu vše; až bude RockWheel nainstalovaný, synchronizace s iTunes vám hudbu vrátí.",
+  "linux": "RockWheel potřebuje formát Windows (FAT32). Přechod na něj smaže z iPodu vše; až bude RockWheel nainstalovaný, synchronizace s Finderem na Macu nebo s iTunes na PC vám hudbu vrátí."
+ },
+ "misplacedHead": "Hudební svazek tohoto iPodu není tam, kde ho iPod classic potřebuje",
+ "misplacedText": "RockWheel se spouští jen z místa, kam svazek dává Apple. Jeho nové naformátování tam smaže z iPodu vše.",
+ "diskModeHead": "Nejdřív spusťte iPod v diskovém režimu Applu",
+ "diskModeText": "Vypněte iPod (podržte Play). Zapněte ho a hned podržte prostřední tlačítko a Play, dokud se neobjeví obrazovka diskového režimu. Pak ho připojte.",
+ "unfinishedHead": "Přechod iPodu na formát Windows nebyl dokončen",
+ "unfinishedText": "RockWheel to může udělat znovu; iPod tím smaže. Neformátujte ho ve Windows.",
+ "versionAsk": {
+  "head": "RockWheel nedokázal přečíst, jaký software od Applu tento iPod má",
+  "text": "Na iPodu otevřete Nastavení › Informace. Na řádku Verze musí být {needs}.",
+  "yes": "Je tam {needs}"
+ },
+ "bootloaderReplace": "Zavaděč RockWheelu nahrazuje zavaděč Rockboxu: spouští se potichu s logem Applu a Hold spustí software od Applu.",
+ "reinstall": {
+  "button": "Přeinstalovat zavaděč…"
+ },
+ "remove": {
+  "button": "Odebrat RockWheel…",
+  "head": "Odebrat RockWheel z tohoto iPodu?",
+  "text": {
+   "mac": "iPod bude znovu spouštět software od Applu. Vaše hudba zůstane. Složka RockWheelu zůstane také: pokud chcete, smažte ji ve Finderu.",
+   "windows": "iPod bude znovu spouštět software od Applu. Vaše hudba zůstane. Složka RockWheelu zůstane také: pokud chcete, smažte ji v Průzkumníku souborů.",
+   "linux": "iPod bude znovu spouštět software od Applu. Vaše hudba zůstane. Složka RockWheelu zůstane také: pokud chcete, smažte ji ve správci souborů."
+  },
+  "go": "Odebrat",
+  "done": "RockWheel je odebraný",
+  "doneText": "Od teď iPod spouští software od Applu. Vaše hudba na něm stále je."
+ },
+ "dfu": {
+  "head": "Přepněte iPod do režimu aktualizace",
+  "why": "Zavaděč RockWheelu se zapíše do vlastní paměti iPodu, vedle softwaru od Applu.",
+  "whyRemove": "Zavaděč RockWheelu se odebere z vlastní paměti iPodu a software od Applu se spustí jako dřív.",
+  "steps": [
+   "Nechte iPod připojený.",
+   "Zapněte přepínač Hold a pak ho vypněte.",
+   "Stiskněte a držte Menu a prostřední tlačítko. Asi po 6 sekundách se iPod restartuje.",
+   "Držte ještě asi 8 sekund, dokud obrazovka nezůstane černá. Pak pusťte."
+  ],
+  "waiting": "Čekám na iPod v režimu aktualizace…",
+  "release": "Pusťte tlačítka.",
+  "sending": "Posílám zavaděč RockWheelu",
+  "sendingRemove": "Odebírám zavaděč RockWheelu",
+  "listen": "Uslyšíte krátké vysoké pípnutí, pak dvě pípnutí, nízké a vysoké, a iPod se restartuje.",
+  "restarting": "iPod se restartuje",
+  "done": "Zavaděč RockWheelu je nainstalovaný",
+  "linuxAsk": "Systém se jednou zeptá na vaše heslo, aby RockWheel mohl používat režim aktualizace iPodu, dokud se tento počítač nerestartuje.",
+  "refused": "iPod zavaděč nepřijal a spouští se jako dřív. Slyšeli jste jeden nízký tón, nebo dva?",
+  "oneTone": "Jeden tón",
+  "twoTones": "Dva tóny",
+  "refusedOne": "Nic se nezměnilo. Držte Menu a prostřední tlačítko, dokud se iPod nerestartuje, pak to zkuste znovu.",
+  "refusedTwo": "V paměti iPodu na něj není místo. Pošlete protokoly; nic se nezměnilo.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Váš Mac převzal iPod jako první. Chvíli poté, co iPod přejde do režimu aktualizace, do něj macOS nahraje obnovu od Applu a RockWheel ho pak nemůže používat. Nic se nezměnilo. Držte Menu a prostřední tlačítko, dokud se iPod nerestartuje, pak to zkuste znovu.",
+    "windows": "Váš PC převzal iPod jako první. Chvíli poté, co iPod přejde do režimu aktualizace, do něj Windows nahrají obnovu od Applu a RockWheel ho pak nemůže používat. Nic se nezměnilo. Držte Menu a prostřední tlačítko, dokud se iPod nerestartuje, pak to zkuste znovu."
+   },
+   "not_sent": "Zavaděč se do iPodu nedostal. Nic se nezměnilo. Držte Menu a prostřední tlačítko, dokud se iPod nerestartuje, pak to zkuste znovu.",
+   "damaged": "Spouštěcí paměť iPodu může být poškozená. Obnovte ho ve Finderu nebo v iTunes: to ho smaže. Vaše hudba se vrátí synchronizací.",
+   "no_return": "iPod se nevrátil. Pokud jeho obrazovka ukazuje RockWheel, zavaděč je nainstalovaný: zvolte na něm Synchronizovat, nebo nastavte Nastavení › Připojení › USB na Synchronizovat.",
+   "no_device": "iPod se v režimu aktualizace neobjevil. Zkuste kroky znovu.",
+   "driver_missing": "Windows nemají ovladač pro režim aktualizace iPodu. Nainstalujte iTunes z webu Applu, pak to zkuste znovu.",
+   "permission": "RockWheel nedostal povolení používat režim aktualizace iPodu.",
+   "several_devices": "V režimu aktualizace je víc než jedno zařízení. Nechte připojený jen tento iPod, pak to zkuste znovu.",
+   "wrong_image": "Zavaděč z těchto souborů není ten, který tento RockWheel posílá. Nic se nezměnilo."
+  }
+ }
 });

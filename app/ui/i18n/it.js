@@ -36,13 +36,27 @@ I18N.add("it", {
  "erase": {
   "head": "Inizializzare questo iPod per RockWheel?",
   "text": "{name, select, none {Passare l’iPod al formato Windows (FAT32) cancella tutto ciò che contiene: musica, foto, podcast e tutti i file che vi conservi.} other {Passare «{name}» al formato Windows (FAT32) cancella tutto ciò che contiene: musica, foto, podcast e tutti i file che vi conservi.}}",
-  "steps": [
-   "Prima sincronizzalo con il Finder: solo così ascolti e valutazioni dall’ultima sincronizzazione arrivano sul tuo Mac.",
-   "Quando RockWheel è installato, sincronizzalo di nuovo: la tua musica torna dal Mac. Foto e file che sono solo sull’iPod no."
-  ],
-  "stays": "{model, select, photo {Il software di Apple resta sull’iPod photo, accanto a RockWheel.} other {Il software di Apple resta sull’iPod Video, accanto a RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Prima sincronizzalo con il Finder: solo così ascolti e valutazioni dall’ultima sincronizzazione arrivano sul tuo Mac.",
+    "Quando RockWheel è installato, sincronizzalo di nuovo: la tua musica torna dal Mac. Foto e file che sono solo sull’iPod no."
+   ],
+   "windows": [
+    "Sincronizzalo prima con iTunes: riproduzioni e valutazioni dall’ultima sincronizzazione arrivano al PC solo così.",
+    "Quando RockWheel è installato, sincronizzalo di nuovo: la tua musica torna dal PC. Foto e file che sono solo sull’iPod no."
+   ],
+   "linux": [
+    "Sincronizzalo prima con il Finder o iTunes, sul computer con cui si sincronizza: riproduzioni e valutazioni dall’ultima sincronizzazione arrivano a quel computer solo così.",
+    "Quando RockWheel è installato, sincronizzalo di nuovo lì: la tua musica torna. Foto e file che sono solo sull’iPod no."
+   ]
+  },
+  "stays": "{model, select, photo {Il software di Apple resta sull’iPod photo, accanto a RockWheel.} classic {Il software di Apple resta sull’iPod classic, accanto a RockWheel.} other {Il software di Apple resta sull’iPod Video, accanto a RockWheel.}}",
   "label": "Digita ERASE per confermare",
-  "note": "macOS chiede la password prima che venga cancellato qualsiasi cosa. Tieni collegato l’iPod finché RockWheel non dice che ha finito.",
+  "note": {
+   "mac": "macOS chiede la password prima che venga cancellato qualsiasi cosa. Tieni collegato l’iPod finché RockWheel non dice che ha finito.",
+   "windows": "Windows chiede il permesso prima che venga cancellato qualsiasi cosa. Tieni collegato l’iPod finché RockWheel non dice che ha finito.",
+   "linux": "Il sistema chiede la password prima che venga cancellato qualsiasi cosa. Tieni collegato l’iPod finché RockWheel non dice che ha finito."
+  },
   "cancel": "Annulla",
   "button": "Inizializza e installa"
  },
@@ -146,7 +160,8 @@ I18N.add("it", {
  "methods": {
   "authopen": "authopen di macOS",
   "direct": "una lettura diretta",
-  "helper": "l’assistente"
+  "helper": "l’assistente",
+  "classic": "i file dell’iPod stesso"
  },
  "run": {
   "headUpdate": "Aggiornamento a {version}",
@@ -167,14 +182,14 @@ I18N.add("it", {
     "linux": "Il sistema chiede la tua password"
    },
    "done": "iPod controllato",
-   "doneNote": "{model, select, photo {iPod photo, pronto per l’aggiornamento} other {iPod Video, pronto per l’aggiornamento}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, pronto per RockWheel} other {iPod Video, pronto per RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, pronto per l’aggiornamento} classic {iPod classic, pronto per l’aggiornamento} other {iPod Video, pronto per l’aggiornamento}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, pronto per RockWheel} classic {iPod classic, pronto per RockWheel} other {iPod Video, pronto per RockWheel}}"
   },
   "erase": {
    "now": "Inizializzazione dell’iPod e formattazione per Windows",
    "nowNote": "Non scollegare l’iPod",
    "done": "Inizializzato e formattato per Windows",
-   "checked": "{model, select, photo {iPod photo, formattato per Mac} other {iPod Video, formattato per Mac}}"
+   "checked": "{model, select, photo {iPod photo, formattato per Mac} classic {iPod classic, pronto per la formattazione} other {iPod Video, formattato per Mac}}"
   },
   "prepare": {
    "now": "Preparazione dell’iPod per avviare RockWheel",
@@ -221,10 +236,17 @@ I18N.add("it", {
    ]
   },
   "convertedStep": "Ricollegalo. Compare nel Finder come iPod: sincronizzalo lì e la tua musica torna dal Mac. Non scegliere Ripristina nel Finder: inizializza l’iPod e rimuove RockWheel.",
-  "firstNote": "{model, select, photo {Per avviare invece il firmware originale, attiva l’interruttore Hold durante l’avvio.} other {Per avviare invece il firmware originale, ad esempio per i video, attiva l’interruttore Hold durante l’avvio.}}",
+  "firstNote": "{model, select, photo {Per avviare invece il firmware originale, attiva l’interruttore Hold durante l’avvio.} classic {Per avviare invece il software di Apple, attiva l’interruttore Hold durante l’avvio.} other {Per avviare invece il firmware originale, ad esempio per i video, attiva l’interruttore Hold durante l’avvio.}}",
   "rewritten": "{n, plural, one {# file è stato scritto due volte: la prima copia non si rileggeva uguale.} many {# di file sono stati scritti due volte: la prima copia non si rileggeva uguale.} other {# file sono stati scritti due volte: la prima copia non si rileggeva uguale.}}",
   "gamesMissing": "Questi file non contengono i giochi extra, quindi i giochi sono rimasti come erano.",
-  "button": "Fine"
+  "button": "Fine",
+  "classicNote": {
+   "mac": "Non scegliere Aggiorna o Ripristina nel Finder: Aggiorna rimuove il bootloader di RockWheel, e Ripristina cancella l’iPod.",
+   "windows": "Non scegliere Aggiorna o Ripristina in iTunes: Aggiorna rimuove il bootloader di RockWheel, e Ripristina cancella l’iPod.",
+   "linux": "Non scegliere Aggiorna o Ripristina nel Finder o in iTunes: Aggiorna rimuove il bootloader di RockWheel, e Ripristina cancella l’iPod."
+  },
+  "bootloaderOffered": "Il bootloader di questo iPod potrebbe non essere ancora quello di RockWheel: Reinstalla bootloader… lo installa tramite la modalità di aggiornamento dell’iPod.",
+  "bootloaderIfApple": "Scollega l’iPod. I suoi file sono aggiornati. Se poi avvia il software di Apple, Reinstalla bootloader… installa il bootloader di RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("it", {
   },
   "convert_refused": {
    "head": "RockWheel non può cambiare il formato di questo iPod",
-   "text": "Il suo disco non è organizzato come RockWheel si aspetta, quindi non è stato cancellato nulla. Copia il resoconto per una segnalazione."
+   "text": "Il suo disco non è organizzato come RockWheel si aspetta per un iPod Video, photo o classic, quindi non è stato cancellato nulla. Copia il resoconto per una segnalazione."
   },
   "not_supported": {
    "head": "Questo iPod non è supportato",
-   "text": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione) e sull’iPod photo. Non è stato modificato nulla."
+   "text": "RockWheel funziona sull’iPod Video (5ª e 5,5ª generazione), sull’iPod photo e sull’iPod classic. Non è stato modificato nulla."
   },
   "not_supported_layout": {
    "head": "Questo iPod non è supportato",
@@ -324,7 +346,8 @@ I18N.add("it", {
     "mac": "Ha il software Apple {has}, e RockWheel ha bisogno del {needs}. Seleziona l’iPod nel Finder e fai clic su Aggiorna, non su Ripristina: l’aggiornamento conserva la tua musica. Poi riapri RockWheel. Non è stato modificato nulla.",
     "windows": "Ha il software Apple {has}, e RockWheel ha bisogno del {needs}. Seleziona l’iPod in iTunes e fai clic su Aggiorna, non su Ripristina: l’aggiornamento conserva la tua musica. Poi riapri RockWheel. Non è stato modificato nulla.",
     "linux": "Ha il software Apple {has}, e RockWheel ha bisogno del {needs}. Seleziona l’iPod nel Finder di un Mac o in iTunes su un PC e fai clic su Aggiorna, non su Ripristina: l’aggiornamento conserva la tua musica. Poi riapri RockWheel. Non è stato modificato nulla."
-   }
+   },
+   "classicWhy": "Aggiornalo prima di installare RockWheel: un aggiornamento successivo rimuove il bootloader di RockWheel."
   },
   "unreadable": {
    "head": "L’iPod non è leggibile",
@@ -441,7 +464,35 @@ I18N.add("it", {
   "afterErase": "L’iPod è inizializzato e ora ha il formato Windows; il software di Apple si avvia ancora. Premi Continua per installare RockWheel. Quando è installato, sincronizza l’iPod con il Finder per riavere la tua musica.",
   "erasedNote": "L’iPod è già inizializzato e ha il formato Windows: quando RockWheel è installato, sincronizzalo con il Finder per riavere la tua musica.",
   "nothingChanged": "Non è stato modificato nulla.",
-  "cancelledHead": "La finestra della password è stata annullata"
+  "cancelledHead": "La finestra della password è stata annullata",
+  "classic_erase_failed": {
+   "head": "Non è stato possibile cancellare l’iPod",
+   "text": "Il suo nuovo formato non ha preso, quindi RockWheel ha rimesso quello vecchio: l’iPod è com’era, con la tua musica. Ricollegalo e riprova."
+  },
+  "classic_unfinished": {
+   "head": "Il passaggio dell’iPod al formato Windows non è finito",
+   "text": "L’iPod è cancellato. Ricollegalo nella modalità disco di Apple e apri RockWheel: formatta di nuovo l’iPod. Non formattarlo in Windows."
+  },
+  "classic_damaged": {
+   "head": "Non è stato possibile rimettere il disco dell’iPod com’era",
+   "text": "L’iPod è cancellato. Ripristinalo nel Finder o in iTunes: questo lo formatta di nuovo, e una sincronizzazione riporta la tua musica. Copia il resoconto per una segnalazione."
+  },
+  "classic_not_seen": {
+   "head": "Il computer non ha visto il nuovo formato dell’iPod",
+   "text": "L’iPod è cancellato e formattato per Windows. Scollegalo, ricollegalo nella modalità disco di Apple e apri RockWheel: installa da lì."
+  },
+  "remove_failed": {
+   "head": "Non è stato possibile rimuovere RockWheel",
+   "text": "Non è stato modificato nulla. I dettagli spiegano il perché."
+  },
+  "remove_damaged": {
+   "head": "La partizione del firmware dell’iPod potrebbe essere danneggiata",
+   "text": "Quanto scritto non si è riletto uguale, e il contenuto precedente non è stato rimesso. Ripristina l’iPod nel Finder o in iTunes: questo lo cancella, e una sincronizzazione riporta la tua musica. Copia il resoconto per una segnalazione."
+  },
+  "remove_nothing": {
+   "head": "Su questo iPod non c’è un bootloader di RockWheel",
+   "text": "Avvia già il software di Apple. Non è stato modificato nulla."
+  }
  },
  "stopped": {
   "head": "Interrotto",
@@ -847,7 +898,8 @@ I18N.add("it", {
   "menu_minimize": "Contrai",
   "menu_zoom": "Ingrandisci",
   "menu_help": "Aiuto",
-  "menu_send_logs": "Invia i registri dell’iPod…"
+  "menu_send_logs": "Invia i registri dell’iPod…",
+  "prompt_remove": "RockWheel vuole rimuovere il suo bootloader dal disco del tuo iPod."
  },
  "eject": {
   "button": "Espelli iPod",
@@ -875,5 +927,75 @@ I18N.add("it", {
    "windows": "Impossibile rimuovere l’iPod in sicurezza: {error}"
   }
  },
- "digitGroup": "1234 12.345"
+ "digitGroup": "1234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel ha bisogno del formato Windows (FAT32). Passarci cancella tutto sull’iPod; quando RockWheel è installato, una sincronizzazione con iTunes riporta la tua musica.",
+  "linux": "RockWheel ha bisogno del formato Windows (FAT32). Passarci cancella tutto sull’iPod; quando RockWheel è installato, una sincronizzazione con il Finder su un Mac o con iTunes su un PC riporta la tua musica."
+ },
+ "misplacedHead": "Il volume della musica di questo iPod non è dove serve all’iPod classic",
+ "misplacedText": "RockWheel si avvia solo dal punto in cui Apple mette il volume. Formattarlo di nuovo lì cancella tutto sull’iPod.",
+ "diskModeHead": "Avvia prima l’iPod nella modalità disco di Apple",
+ "diskModeText": "Spegni l’iPod (tieni premuto Play). Riaccendilo e tieni subito premuti il tasto centrale e Play finché non appare la schermata della modalità disco. Poi collegalo.",
+ "unfinishedHead": "Il passaggio dell’iPod al formato Windows non è finito",
+ "unfinishedText": "RockWheel può rifarlo; cancella l’iPod. Non formattarlo in Windows.",
+ "versionAsk": {
+  "head": "RockWheel non è riuscito a leggere quale software Apple ha questo iPod",
+  "text": "Sull’iPod, apri Impostazioni › Info. La riga Versione deve indicare {needs}.",
+  "yes": "Indica {needs}"
+ },
+ "bootloaderReplace": "Il bootloader di RockWheel sostituisce quello di Rockbox: si avvia in silenzio con il logo Apple, e Hold avvia il software di Apple.",
+ "reinstall": {
+  "button": "Reinstalla bootloader…"
+ },
+ "remove": {
+  "button": "Rimuovi RockWheel…",
+  "head": "Rimuovere RockWheel da questo iPod?",
+  "text": {
+   "mac": "L’iPod avvierà di nuovo il software di Apple. La tua musica resta. Anche la cartella di RockWheel resta: eliminala nel Finder se vuoi.",
+   "windows": "L’iPod avvierà di nuovo il software di Apple. La tua musica resta. Anche la cartella di RockWheel resta: eliminala in Esplora file se vuoi.",
+   "linux": "L’iPod avvierà di nuovo il software di Apple. La tua musica resta. Anche la cartella di RockWheel resta: eliminala nel tuo gestore di file se vuoi."
+  },
+  "go": "Rimuovi",
+  "done": "RockWheel è stato rimosso",
+  "doneText": "D’ora in poi l’iPod avvia il software di Apple. La tua musica è ancora lì."
+ },
+ "dfu": {
+  "head": "Metti l’iPod nella sua modalità di aggiornamento",
+  "why": "Il bootloader di RockWheel va nella memoria propria dell’iPod, accanto al software di Apple.",
+  "whyRemove": "Il bootloader di RockWheel esce dalla memoria propria dell’iPod, e il software di Apple si avvia come prima.",
+  "steps": [
+   "Tieni collegato l’iPod.",
+   "Attiva l’interruttore Hold, poi disattivalo.",
+   "Tieni premuti Menu e il tasto centrale. Dopo circa 6 secondi l’iPod si riavvia.",
+   "Continua a tenerli premuti per circa altri 8 secondi, finché lo schermo resta nero. Poi rilascia."
+  ],
+  "waiting": "In attesa dell’iPod in modalità di aggiornamento…",
+  "release": "Rilascia i tasti.",
+  "sending": "Invio del bootloader di RockWheel",
+  "sendingRemove": "Rimozione del bootloader di RockWheel",
+  "listen": "Sentirai un breve bip acuto, poi due bip, grave e acuto, e l’iPod si riavvierà.",
+  "restarting": "L’iPod si sta riavviando",
+  "done": "Il bootloader di RockWheel è installato",
+  "linuxAsk": "Il sistema chiede la password una volta, perché RockWheel possa usare la modalità di aggiornamento dell’iPod fino al riavvio di questo computer.",
+  "refused": "L’iPod non ha accettato il bootloader e si avvia come prima. Hai sentito un tono grave, o due?",
+  "oneTone": "Un tono",
+  "twoTones": "Due toni",
+  "refusedOne": "Non è stato modificato nulla. Tieni premuti Menu e il tasto centrale finché l’iPod non si riavvia, poi riprova.",
+  "refusedTwo": "Nella memoria dell’iPod non c’è spazio per lui. Invia i log; non è stato modificato nulla.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Il tuo Mac ha preso l’iPod per primo. Un attimo dopo che un iPod entra in modalità di aggiornamento, macOS vi carica il ripristino di Apple, e RockWheel non può più usarlo. Non è stato modificato nulla. Tieni premuti Menu e il tasto centrale finché l’iPod non si riavvia, poi riprova.",
+    "windows": "Il tuo PC ha preso l’iPod per primo. Un attimo dopo che un iPod entra in modalità di aggiornamento, Windows vi carica il ripristino di Apple, e RockWheel non può più usarlo. Non è stato modificato nulla. Tieni premuti Menu e il tasto centrale finché l’iPod non si riavvia, poi riprova."
+   },
+   "not_sent": "Il bootloader non ha raggiunto l’iPod. Non è stato modificato nulla. Tieni premuti Menu e il tasto centrale finché l’iPod non si riavvia, poi riprova.",
+   "damaged": "La memoria di avvio dell’iPod potrebbe essere danneggiata. Ripristinalo nel Finder o in iTunes: questo lo cancella. La tua musica torna con una sincronizzazione.",
+   "no_return": "L’iPod non è tornato. Se il suo schermo mostra RockWheel, il bootloader è installato: scegli Sincronizza sull’iPod, oppure imposta Impostazioni › Connessioni › USB su Sincronizza.",
+   "no_device": "L’iPod non è comparso in modalità di aggiornamento. Ripeti i passaggi.",
+   "driver_missing": "Windows non ha un driver per la modalità di aggiornamento dell’iPod. Installa iTunes dal sito di Apple, poi riprova.",
+   "permission": "RockWheel non ha avuto il permesso di usare la modalità di aggiornamento dell’iPod.",
+   "several_devices": "Più di un dispositivo è in modalità di aggiornamento. Lascia collegato solo questo iPod, poi riprova.",
+   "wrong_image": "Il bootloader di questi file non è uno di quelli che questo RockWheel invia. Non è stato modificato nulla."
+  }
+ }
 });

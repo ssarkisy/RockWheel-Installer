@@ -36,13 +36,27 @@ I18N.add("ar", {
  "erase": {
   "head": "هل تريد محو هذا الـiPod من أجل RockWheel؟",
   "text": "{name, select, none {تغيير iPod إلى تنسيق Windows ‏(FAT32) يمحو كل ما عليه: الموسيقى والصور والبودكاست وأي ملفات تحتفظ بها عليه.} other {تغيير «{name}» إلى تنسيق Windows ‏(FAT32) يمحو كل ما عليه: الموسيقى والصور والبودكاست وأي ملفات تحتفظ بها عليه.}}",
-  "steps": [
-   "زامنه مع Finder أولًا: بهذه الطريقة فقط تصل مرات التشغيل والتقييمات منذ آخر مزامنة إلى جهاز Mac.",
-   "بعد تثبيت RockWheel، زامنه مرة أخرى: تعود موسيقاك من جهاز Mac. أما الصور والملفات الموجودة على iPod وحده فلا تعود."
-  ],
-  "stays": "{model, select, photo {يبقى برنامج Apple على iPod photo بجانب RockWheel.} other {يبقى برنامج Apple على iPod Video بجانب RockWheel.}}",
+  "steps": {
+   "mac": [
+    "زامنه مع Finder أولًا: بهذه الطريقة فقط تصل مرات التشغيل والتقييمات منذ آخر مزامنة إلى جهاز Mac.",
+    "بعد تثبيت RockWheel، زامنه مرة أخرى: تعود موسيقاك من جهاز Mac. أما الصور والملفات الموجودة على iPod وحده فلا تعود."
+   ],
+   "windows": [
+    "زامنه أولًا مع iTunes: مرات التشغيل والتقييمات منذ آخر مزامنة لا تصل إلى جهاز PC إلا بهذه الطريقة.",
+    "بعد تثبيت RockWheel، زامنه مرة أخرى: تعود موسيقاك من جهاز PC. أما الصور والملفات الموجودة على iPod وحده فلا تعود."
+   ],
+   "linux": [
+    "زامنه أولًا مع Finder أو iTunes، على الكمبيوتر الذي يتزامن معه: مرات التشغيل والتقييمات منذ آخر مزامنة لا تصل إلى ذلك الكمبيوتر إلا بهذه الطريقة.",
+    "بعد تثبيت RockWheel، زامنه هناك مرة أخرى: تعود موسيقاك. أما الصور والملفات الموجودة على iPod وحده فلا تعود."
+   ]
+  },
+  "stays": "{model, select, photo {يبقى برنامج Apple على iPod photo بجانب RockWheel.} classic {يبقى برنامج Apple على iPod classic بجانب RockWheel.} other {يبقى برنامج Apple على iPod Video بجانب RockWheel.}}",
   "label": "اكتب ERASE للتأكيد",
-  "note": "يطلب macOS كلمة السر قبل محو أي شيء. أبقِ iPod متصلًا حتى يخبرك RockWheel بأنه انتهى.",
+  "note": {
+   "mac": "يطلب macOS كلمة السر قبل محو أي شيء. أبقِ iPod متصلًا حتى يخبرك RockWheel بأنه انتهى.",
+   "windows": "يطلب Windows الإذن قبل محو أي شيء. أبقِ iPod متصلًا حتى يخبرك RockWheel بأنه انتهى.",
+   "linux": "يطلب النظام كلمة السر قبل محو أي شيء. أبقِ iPod متصلًا حتى يخبرك RockWheel بأنه انتهى."
+  },
   "cancel": "إلغاء",
   "button": "محو وتثبيت"
  },
@@ -146,7 +160,8 @@ I18N.add("ar", {
  "methods": {
   "authopen": "authopen في macOS",
   "direct": "القراءة المباشرة",
-  "helper": "البرنامج المساعد"
+  "helper": "البرنامج المساعد",
+  "classic": "ملفات iPod نفسه"
  },
  "run": {
   "headUpdate": "التحديث إلى {version}",
@@ -167,14 +182,14 @@ I18N.add("ar", {
     "linux": "يطلب النظام كلمة السر"
    },
    "done": "فُحص iPod",
-   "doneNote": "{model, select, photo {iPod photo، جاهز للتحديث} other {iPod Video، جاهز للتحديث}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo، جاهز لـ RockWheel} other {iPod Video، جاهز لـ RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo، جاهز للتحديث} classic {iPod classic، جاهز للتحديث} other {iPod Video، جاهز للتحديث}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo، جاهز لـ RockWheel} classic {iPod classic، جاهز لـ RockWheel} other {iPod Video، جاهز لـ RockWheel}}"
   },
   "erase": {
    "now": "جارٍ محو iPod وتهيئته لـWindows",
    "nowNote": "لا تفصل iPod",
    "done": "مُحي وهُيئ لـWindows",
-   "checked": "{model, select, photo {iPod photo، مهيأ لـMac} other {iPod Video، مهيأ لـMac}}"
+   "checked": "{model, select, photo {iPod photo، مهيأ لـMac} classic {iPod classic، جاهز للتهيئة} other {iPod Video، مهيأ لـMac}}"
   },
   "prepare": {
    "now": "تجهيز iPod لتشغيل RockWheel",
@@ -221,10 +236,17 @@ I18N.add("ar", {
    ]
   },
   "convertedStep": "وصّله مجددًا. سيظهر في Finder كجهاز iPod: زامنه هناك فتعود موسيقاك من جهاز Mac. لا تختر «استعادة» في Finder: فهي تمسح iPod وتزيل RockWheel.",
-  "firstNote": "{model, select, photo {لتشغيل البرنامج الثابت الأصلي بدلًا منه، فعّل مفتاح القفل Hold أثناء بدء التشغيل.} other {لتشغيل البرنامج الثابت الأصلي بدلًا منه، لمشاهدة الفيديو مثلًا، فعّل مفتاح القفل Hold أثناء بدء التشغيل.}}",
+  "firstNote": "{model, select, photo {لتشغيل البرنامج الثابت الأصلي بدلًا منه، فعّل مفتاح القفل Hold أثناء بدء التشغيل.} classic {لتشغيل برنامج Apple بدلًا منه، فعّل مفتاح القفل Hold أثناء بدء التشغيل.} other {لتشغيل البرنامج الثابت الأصلي بدلًا منه، لمشاهدة الفيديو مثلًا، فعّل مفتاح القفل Hold أثناء بدء التشغيل.}}",
   "rewritten": "{n, plural, zero {لم يُكتب أي ملف مرتين.} one {كُتب ملف واحد مرتين: لم تُقرأ النسخة الأولى كما هي.} two {كُتب ملفان مرتين: لم تُقرأ النسخة الأولى كما هي.} few {كُتبت # ملفات مرتين: لم تُقرأ النسخة الأولى كما هي.} many {كُتب # ملفًا مرتين: لم تُقرأ النسخة الأولى كما هي.} other {كُتب # ملف مرتين: لم تُقرأ النسخة الأولى كما هي.}}",
   "gamesMissing": "لا تحتوي هذه الملفات على الألعاب الإضافية، لذا بقيت الألعاب كما هي.",
-  "button": "تم"
+  "button": "تم",
+  "classicNote": {
+   "mac": "لا تختر «تحديث» أو «استعادة» في Finder: التحديث يزيل محمّل الإقلاع من RockWheel، والاستعادة تمحو iPod.",
+   "windows": "لا تختر «تحديث» أو «استعادة» في iTunes: التحديث يزيل محمّل الإقلاع من RockWheel، والاستعادة تمحو iPod.",
+   "linux": "لا تختر «تحديث» أو «استعادة» في Finder أو iTunes: التحديث يزيل محمّل الإقلاع من RockWheel، والاستعادة تمحو iPod."
+  },
+  "bootloaderOffered": "قد لا يكون محمّل الإقلاع في هذا iPod هو محمّل RockWheel بعد: «إعادة تثبيت محمّل الإقلاع…» يضعه عبر وضع التحديث في iPod.",
+  "bootloaderIfApple": "افصل iPod. ملفاته محدّثة. إذا شغّل بعد ذلك برنامج Apple، فإن «إعادة تثبيت محمّل الإقلاع…» يضع محمّل الإقلاع من RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("ar", {
   },
   "convert_refused": {
    "head": "لا يستطيع RockWheel تغيير تنسيق هذا الـiPod",
-   "text": "قرصه غير مقسّم كما يتوقع RockWheel، لذلك لم يُمحَ شيء. انسخ التقرير من أجل issue."
+   "text": "قرصه غير مقسّم كما يتوقع RockWheel لجهاز iPod Video أو photo أو classic، لذلك لم يُمحَ شيء. انسخ التقرير من أجل issue."
   },
   "not_supported": {
    "head": "جهاز iPod هذا غير مدعوم",
-   "text": "يعمل RockWheel على iPod Video (الجيل الخامس و5.5) وعلى iPod photo. لم يتغير شيء."
+   "text": "يعمل RockWheel على iPod Video (الجيل الخامس و5.5) وعلى iPod photo وiPod classic. لم يتغير شيء."
   },
   "not_supported_layout": {
    "head": "جهاز iPod هذا غير مدعوم",
@@ -324,7 +346,8 @@ I18N.add("ar", {
     "mac": "عليه برنامج Apple {has}، ويحتاج RockWheel إلى {needs}. حدّد iPod في Finder وانقر «تحديث»، لا «استعادة»: التحديث يحتفظ بموسيقاك. ثم شغّل RockWheel مجددًا. لم يتغير شيء.",
     "windows": "عليه برنامج Apple {has}، ويحتاج RockWheel إلى {needs}. حدّد iPod في iTunes وانقر «تحديث»، لا «استعادة»: التحديث يحتفظ بموسيقاك. ثم شغّل RockWheel مجددًا. لم يتغير شيء.",
     "linux": "عليه برنامج Apple {has}، ويحتاج RockWheel إلى {needs}. حدّد iPod في Finder على Mac أو iTunes على PC وانقر «تحديث»، لا «استعادة»: التحديث يحتفظ بموسيقاك. ثم شغّل RockWheel مجددًا. لم يتغير شيء."
-   }
+   },
+   "classicWhy": "حدّثه قبل تثبيت RockWheel: أي تحديث لاحق يزيل محمّل الإقلاع من RockWheel."
   },
   "unreadable": {
    "head": "تتعذّر قراءة iPod",
@@ -441,7 +464,35 @@ I18N.add("ar", {
   "afterErase": "مُحي iPod وأصبح الآن بتنسيق Windows؛ وما زال برنامج Apple يعمل عليه. انقر «متابعة» لتثبيت RockWheel. بعد تثبيته، زامن iPod مع Finder لاستعادة موسيقاك.",
   "erasedNote": "مُحي iPod بالفعل وصار بتنسيق Windows: بعد تثبيت RockWheel زامنه مع Finder لاستعادة موسيقاك.",
   "nothingChanged": "لم يتغير شيء.",
-  "cancelledHead": "أُلغي مربع كلمة السر"
+  "cancelledHead": "أُلغي مربع كلمة السر",
+  "classic_erase_failed": {
+   "head": "تعذّر محو iPod",
+   "text": "لم ينجح تنسيقه الجديد، فأعاد RockWheel القديم: iPod كما كان، مع موسيقاك. أعد توصيله وحاول مجددًا."
+  },
+  "classic_unfinished": {
+   "head": "لم يكتمل تحويل iPod إلى تنسيق Windows",
+   "text": "مُحي iPod. وصّله مجددًا في وضع القرص من Apple وشغّل RockWheel: سيهيئ iPod مرة أخرى. لا تهيئه في Windows."
+  },
+  "classic_damaged": {
+   "head": "تعذّرت إعادة قرص iPod كما كان",
+   "text": "مُحي iPod. استعده في Finder أو iTunes: هذا يهيئه من جديد، والمزامنة تعيد موسيقاك. انسخ التقرير من أجل issue."
+  },
+  "classic_not_seen": {
+   "head": "لم يرَ الكمبيوتر تنسيق iPod الجديد",
+   "text": "مُحي iPod وهُيئ لـ Windows. افصله، ووصّله مجددًا في وضع القرص من Apple وشغّل RockWheel: سيثبّت من هناك."
+  },
+  "remove_failed": {
+   "head": "تعذّرت إزالة RockWheel",
+   "text": "لم يتغير شيء. التفاصيل تذكر السبب."
+  },
+  "remove_damaged": {
+   "head": "قد يكون قسم البرنامج الثابت في iPod تالفًا",
+   "text": "ما كُتب لم يُقرأ مطابقًا، وتعذّرت إعادة المحتوى القديم. استعد iPod في Finder أو iTunes: هذا يمحوه، والمزامنة تعيد موسيقاك. انسخ التقرير من أجل issue."
+  },
+  "remove_nothing": {
+   "head": "لا يوجد محمّل إقلاع من RockWheel على هذا iPod",
+   "text": "إنه يشغّل برنامج Apple بالفعل. لم يتغير شيء."
+  }
  },
  "stopped": {
   "head": "توقف",
@@ -847,7 +898,8 @@ I18N.add("ar", {
   "menu_minimize": "تصغير",
   "menu_zoom": "تكبير/تصغير",
   "menu_help": "مساعدة",
-  "menu_send_logs": "إرسال سجلات iPod…"
+  "menu_send_logs": "إرسال سجلات iPod…",
+  "prompt_remove": "يريد RockWheel إزالة محمّل الإقلاع الخاص به من قرص iPod."
  },
  "eject": {
   "button": "إخراج iPod",
@@ -875,5 +927,75 @@ I18N.add("ar", {
    "windows": "تعذّرت إزالة iPod بأمان: {error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "يحتاج RockWheel إلى تنسيق Windows ‏(FAT32). التحويل إليه يمحو كل شيء على iPod؛ وبعد تثبيت RockWheel، تعيد المزامنة مع iTunes موسيقاك.",
+  "linux": "يحتاج RockWheel إلى تنسيق Windows ‏(FAT32). التحويل إليه يمحو كل شيء على iPod؛ وبعد تثبيت RockWheel، تعيد المزامنة مع Finder على Mac أو مع iTunes على PC موسيقاك."
+ },
+ "misplacedHead": "وحدة تخزين الموسيقى على هذا iPod ليست حيث يحتاجها iPod classic",
+ "misplacedText": "لا يبدأ RockWheel إلا من المكان الذي تضع فيه Apple وحدة التخزين. إعادة تهيئتها هناك تمحو كل شيء على iPod.",
+ "diskModeHead": "شغّل iPod أولًا في وضع القرص من Apple",
+ "diskModeText": "أطفئ iPod (اضغط مطولًا على Play). شغّله واضغط فورًا مطولًا على الزر الأوسط وPlay حتى تظهر شاشة وضع القرص. ثم وصّله.",
+ "unfinishedHead": "لم يكتمل تحويل iPod إلى تنسيق Windows",
+ "unfinishedText": "يستطيع RockWheel فعل ذلك مرة أخرى؛ وهذا يمحو iPod. لا تهيئه في Windows.",
+ "versionAsk": {
+  "head": "تعذّر على RockWheel قراءة برنامج Apple الموجود على هذا iPod",
+  "text": "على iPod، افتح الإعدادات › حول. يجب أن يظهر في سطر الإصدار {needs}.",
+  "yes": "يظهر {needs}"
+ },
+ "bootloaderReplace": "محمّل الإقلاع من RockWheel يحل محل محمّل Rockbox: يبدأ بهدوء مع شعار Apple، وHold يشغّل برنامج Apple.",
+ "reinstall": {
+  "button": "إعادة تثبيت محمّل الإقلاع…"
+ },
+ "remove": {
+  "button": "إزالة RockWheel…",
+  "head": "إزالة RockWheel من هذا iPod؟",
+  "text": {
+   "mac": "سيشغّل iPod برنامج Apple مجددًا. تبقى موسيقاك. ويبقى مجلد RockWheel أيضًا: احذفه في Finder إن شئت.",
+   "windows": "سيشغّل iPod برنامج Apple مجددًا. تبقى موسيقاك. ويبقى مجلد RockWheel أيضًا: احذفه في مستكشف الملفات إن شئت.",
+   "linux": "سيشغّل iPod برنامج Apple مجددًا. تبقى موسيقاك. ويبقى مجلد RockWheel أيضًا: احذفه في مدير الملفات إن شئت."
+  },
+  "go": "إزالة",
+  "done": "أُزيل RockWheel",
+  "doneText": "من الآن فصاعدًا يشغّل iPod برنامج Apple. موسيقاك ما زالت عليه."
+ },
+ "dfu": {
+  "head": "ضع iPod في وضع التحديث",
+  "why": "يدخل محمّل الإقلاع من RockWheel إلى ذاكرة iPod نفسه، بجانب برنامج Apple.",
+  "whyRemove": "يخرج محمّل الإقلاع من RockWheel من ذاكرة iPod نفسه، ويبدأ برنامج Apple كما كان.",
+  "steps": [
+   "أبقِ iPod متصلًا.",
+   "فعّل مفتاح Hold ثم أوقفه.",
+   "اضغط مطولًا على Menu والزر الأوسط. بعد نحو 6 ثوانٍ يُعيد iPod التشغيل.",
+   "واصل الضغط نحو 8 ثوانٍ أخرى، حتى تبقى الشاشة سوداء. ثم اترك الأزرار."
+  ],
+  "waiting": "بانتظار iPod في وضع التحديث…",
+  "release": "اترك الأزرار.",
+  "sending": "جارٍ إرسال محمّل الإقلاع من RockWheel",
+  "sendingRemove": "جارٍ إخراج محمّل الإقلاع من RockWheel",
+  "listen": "ستسمع صفيرًا قصيرًا عاليًا، ثم صفيرين، منخفضًا وعاليًا، ويُعيد iPod التشغيل.",
+  "restarting": "يُعيد iPod التشغيل",
+  "done": "محمّل الإقلاع من RockWheel مثبّت",
+  "linuxAsk": "يطلب النظام كلمة السر مرة واحدة، لكي يستطيع RockWheel استخدام وضع التحديث في iPod حتى يُعاد تشغيل هذا الكمبيوتر.",
+  "refused": "لم يقبل iPod محمّل الإقلاع، ويبدأ كما كان. هل سمعت نغمة منخفضة واحدة، أم اثنتين؟",
+  "oneTone": "نغمة واحدة",
+  "twoTones": "نغمتان",
+  "refusedOne": "لم يتغير شيء. اضغط مطولًا على Menu والزر الأوسط حتى يُعيد iPod التشغيل، ثم حاول مجددًا.",
+  "refusedTwo": "لا توجد مساحة له في ذاكرة iPod. أرسل السجلات؛ لم يتغير شيء.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "استولى جهاز Mac على iPod أولًا. بعد لحظة من دخول iPod وضع التحديث، يحمّل macOS فيه أداة الاستعادة من Apple، ولا يستطيع RockWheel استخدامه عندها. لم يتغير شيء. اضغط مطولًا على Menu والزر الأوسط حتى يُعيد iPod التشغيل، ثم حاول مجددًا.",
+    "windows": "استولى جهاز PC على iPod أولًا. بعد لحظة من دخول iPod وضع التحديث، يحمّل Windows فيه أداة الاستعادة من Apple، ولا يستطيع RockWheel استخدامه عندها. لم يتغير شيء. اضغط مطولًا على Menu والزر الأوسط حتى يُعيد iPod التشغيل، ثم حاول مجددًا."
+   },
+   "not_sent": "لم يصل محمّل الإقلاع إلى iPod. لم يتغير شيء. اضغط مطولًا على Menu والزر الأوسط حتى يُعيد iPod التشغيل، ثم حاول مجددًا.",
+   "damaged": "قد تكون ذاكرة بدء التشغيل في iPod تالفة. استعده في Finder أو iTunes: هذا يمحوه. تعود موسيقاك بالمزامنة.",
+   "no_return": "لم يعد iPod. إذا كانت شاشته تعرض RockWheel، فمحمّل الإقلاع مثبّت: اختر عليه مزامنة، أو اضبط الإعدادات › التوصيلات › USB على مزامنة.",
+   "no_device": "لم يظهر iPod في وضع التحديث. جرّب الخطوات مرة أخرى.",
+   "driver_missing": "لا يوجد في Windows برنامج تشغيل لوضع التحديث في iPod. ثبّت iTunes من موقع Apple، ثم حاول مجددًا.",
+   "permission": "لم يُسمح لـ RockWheel باستخدام وضع التحديث في iPod.",
+   "several_devices": "يوجد أكثر من جهاز في وضع التحديث. اترك هذا iPod وحده متصلًا، ثم حاول مجددًا.",
+   "wrong_image": "محمّل الإقلاع في هذه الملفات ليس مما يرسله RockWheel هذا. لم يتغير شيء."
+  }
+ }
 });

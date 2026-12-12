@@ -405,7 +405,7 @@ fn setup_languages_follow_the_catalogs() {
 fn rust_defaults_are_the_catalogs_english() {
     let system = catalogs()[SOURCE]["system"].clone();
     let mut seen = 0;
-    for file in ["main.rs", "elevate.rs", "prepare.rs", "flow.rs"] {
+    for file in ["main.rs", "elevate.rs", "prepare.rs", "flow.rs", "flow/classic.rs", "remove.rs"] {
         let src = app_file(&format!("src/{file}"));
         let consts: BTreeMap<String, String> = src
             .lines()

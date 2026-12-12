@@ -36,13 +36,27 @@ I18N.add("nn", {
  "erase": {
   "head": "Vil du sletta denne iPod-en for RockWheel?",
   "text": "{name, select, none {Å byta iPod-en til Windows-formatet (FAT32) slettar alt på han: musikk, bilete, podkastar og alle filer du har på han.} other {Å byta «{name}» til Windows-formatet (FAT32) slettar alt på han: musikk, bilete, podkastar og alle filer du har på han.}}",
-  "steps": [
-   "Synkroniser han med Finder først: Berre slik kjem avspelingar og vurderingar sidan førre synkronisering til Macen din.",
-   "Når RockWheel er installert, synkroniserer du han igjen: Musikken kjem tilbake frå Macen. Bilete og filer som berre ligg på iPod-en, gjer ikkje det."
-  ],
-  "stays": "{model, select, photo {Programvara til Apple vert verande på iPod photo, ved sida av RockWheel.} other {Programvara til Apple vert verande på iPod Video, ved sida av RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Synkroniser han med Finder først: Berre slik kjem avspelingar og vurderingar sidan førre synkronisering til Macen din.",
+    "Når RockWheel er installert, synkroniserer du han igjen: Musikken kjem tilbake frå Macen. Bilete og filer som berre ligg på iPod-en, gjer ikkje det."
+   ],
+   "windows": [
+    "Synkroniser han med iTunes først: avspelingar og vurderingar sidan førre synkronisering når berre PC-en din på denne måten.",
+    "Når RockWheel er installert, synkroniserer du han igjen: musikken din kjem tilbake frå PC-en. Bilete og filer som berre ligg på iPod-en, gjer det ikkje."
+   ],
+   "linux": [
+    "Synkroniser han først med Finder eller iTunes på datamaskina han vert synkronisert med: avspelingar og vurderingar sidan førre synkronisering når berre den datamaskina på denne måten.",
+    "Når RockWheel er installert, synkroniserer du han der igjen: musikken din kjem tilbake. Bilete og filer som berre ligg på iPod-en, gjer det ikkje."
+   ]
+  },
+  "stays": "{model, select, photo {Programvara til Apple vert verande på iPod photo, ved sida av RockWheel.} classic {Programvara til Apple vert verande på iPod classic, ved sida av RockWheel.} other {Programvara til Apple vert verande på iPod Video, ved sida av RockWheel.}}",
   "label": "Skriv ERASE for å stadfesta",
-  "note": "macOS ber om passordet ditt før noko vert sletta. La iPod-en vera tilkopla til RockWheel seier at han er ferdig.",
+  "note": {
+   "mac": "macOS ber om passordet ditt før noko vert sletta. La iPod-en vera tilkopla til RockWheel seier at han er ferdig.",
+   "windows": "Windows ber om løyve før noko vert sletta. La iPod-en vera tilkopla til RockWheel seier at han er ferdig.",
+   "linux": "Systemet ber om passordet ditt før noko vert sletta. La iPod-en vera tilkopla til RockWheel seier at han er ferdig."
+  },
   "cancel": "Avbryt",
   "button": "Slett og installer"
  },
@@ -146,7 +160,8 @@ I18N.add("nn", {
  "methods": {
   "authopen": "authopen i macOS",
   "direct": "direkte lesing",
-  "helper": "hjelparen"
+  "helper": "hjelparen",
+  "classic": "filene til sjølve iPod-en"
  },
  "run": {
   "headUpdate": "Oppdaterer til {version}",
@@ -167,14 +182,14 @@ I18N.add("nn", {
     "linux": "Systemet ber om passordet ditt"
    },
    "done": "iPod sjekka",
-   "doneNote": "{model, select, photo {iPod photo, klar for oppdateringa} other {iPod Video, klar for oppdateringa}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, klar for RockWheel} other {iPod Video, klar for RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, klar for oppdateringa} classic {iPod classic, klar for oppdateringa} other {iPod Video, klar for oppdateringa}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, klar for RockWheel} classic {iPod classic, klar for RockWheel} other {iPod Video, klar for RockWheel}}"
   },
   "erase": {
    "now": "Slettar iPod-en og formaterer han for Windows",
    "nowNote": "Ikkje kopla frå iPod-en",
    "done": "Sletta og formatert for Windows",
-   "checked": "{model, select, photo {iPod photo, formatert for Mac} other {iPod Video, formatert for Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatert for Mac} classic {iPod classic, klar til formatering} other {iPod Video, formatert for Mac}}"
   },
   "prepare": {
    "now": "Gjer iPod-en klar til å starte RockWheel",
@@ -221,10 +236,17 @@ I18N.add("nn", {
    ]
   },
   "convertedStep": "Kople han til att. Han blir vist i Finder som ein iPod: Synkroniser han der, så kjem musikken tilbake frå Macen. Ikkje vel Gjenopprett i Finder: det slettar iPod-en og fjernar RockWheel.",
-  "firstNote": "{model, select, photo {Vil du heller starte den originale fastvara, slår du på Hold-brytaren medan han startar.} other {Vil du heller starte den originale fastvara, til dømes for video, slår du på Hold-brytaren medan han startar.}}",
+  "firstNote": "{model, select, photo {Vil du heller starte den originale fastvara, slår du på Hold-brytaren medan han startar.} classic {Vil du heller starte programvara til Apple, slår du på Hold-brytaren medan han startar.} other {Vil du heller starte den originale fastvara, til dømes for video, slår du på Hold-brytaren medan han startar.}}",
   "rewritten": "{n, plural, one {# fil vart skriven to gonger: den første kopien las ikkje likt tilbake.} other {# filer vart skrivne to gonger: den første kopien las ikkje likt tilbake.}}",
   "gamesMissing": "Desse filene har ikkje ekstraspela, så spela vart latne vere som dei var.",
-  "button": "Ferdig"
+  "button": "Ferdig",
+  "classicNote": {
+   "mac": "Ikkje vel Oppdater eller Gjenopprett i Finder: Oppdater fjernar oppstartslastaren til RockWheel, og Gjenopprett slettar iPod-en.",
+   "windows": "Ikkje vel Oppdater eller Gjenopprett i iTunes: Oppdater fjernar oppstartslastaren til RockWheel, og Gjenopprett slettar iPod-en.",
+   "linux": "Ikkje vel Oppdater eller Gjenopprett i Finder eller iTunes: Oppdater fjernar oppstartslastaren til RockWheel, og Gjenopprett slettar iPod-en."
+  },
+  "bootloaderOffered": "Oppstartslastaren på denne iPod-en er kanskje ikkje RockWheel sin eigen enno: «Installer oppstartslastaren på nytt …» legg han inn via oppdateringsmodusen til iPod-en.",
+  "bootloaderIfApple": "Kople frå iPod-en. Filene på han er oppdaterte. Startar han deretter programvara til Apple, legg «Installer oppstartslastaren på nytt …» inn oppstartslastaren til RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("nn", {
   },
   "convert_refused": {
    "head": "RockWheel kan ikkje byta formatet på denne iPod-en",
-   "text": "Disken er ikkje inndelt slik RockWheel ventar, så ingenting vart sletta. Kopier rapporten til eit issue."
+   "text": "Disken er ikkje inndelt slik RockWheel ventar for ein iPod Video, photo eller classic, så ingenting vart sletta. Kopier rapporten til eit issue."
   },
   "not_supported": {
    "head": "Denne iPod-en er ikkje støtta",
-   "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon) og iPod photo. Ingenting vart endra."
+   "text": "RockWheel køyrer på iPod Video (5. og 5,5. generasjon), iPod photo og iPod classic. Ingenting vart endra."
   },
   "not_supported_layout": {
    "head": "Denne iPod-en er ikkje støtta",
@@ -324,7 +346,8 @@ I18N.add("nn", {
     "mac": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i Finder og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra.",
     "windows": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i iTunes og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra.",
     "linux": "Han har programvara {has} frå Apple, og RockWheel treng {needs}. Vel iPod-en i Finder på ein Mac eller iTunes på ein PC og klikk på Oppdater, ikkje Gjenopprett: Oppdater held på musikken din. Køyr så RockWheel igjen. Ingenting vart endra."
-   }
+   },
+   "classicWhy": "Oppdater han før RockWheel kjem på: ei seinare oppdatering fjernar oppstartslastaren til RockWheel."
   },
   "unreadable": {
    "head": "iPod-en kan ikkje lesast",
@@ -441,7 +464,35 @@ I18N.add("nn", {
   "afterErase": "iPod-en er sletta og har no Windows-formatet; programvara til Apple startar framleis på han. Klikk på Hald fram for å installera RockWheel. Når han er installert, synkroniserer du iPod-en med Finder for å få musikken tilbake.",
   "erasedNote": "iPod-en er alt sletta og har Windows-formatet: Når RockWheel er installert, synkroniserer du han med Finder for å få musikken tilbake.",
   "nothingChanged": "Ingenting vart endra.",
-  "cancelledHead": "Passordvindauget vart avbrote"
+  "cancelledHead": "Passordvindauget vart avbrote",
+  "classic_erase_failed": {
+   "head": "iPod-en kunne ikkje slettast",
+   "text": "Det nye formatet tok ikkje, så RockWheel sette det gamle tilbake: iPod-en er som før, med musikken din. Kople han til att og prøv på nytt."
+  },
+  "classic_unfinished": {
+   "head": "Bytet av iPod-en til Windows-formatet vart ikkje fullført",
+   "text": "iPod-en er sletta. Kople han til att i diskmodusen til Apple og opne RockWheel: han formaterer iPod-en éin gong til. Ikkje formater han i Windows."
+  },
+  "classic_damaged": {
+   "head": "Disken på iPod-en kunne ikkje setjast tilbake slik han var",
+   "text": "iPod-en er sletta. Gjenopprett han i Finder eller iTunes: det formaterer han på nytt, og ei synkronisering hentar musikken din tilbake. Kopier rapporten til eit issue."
+  },
+  "classic_not_seen": {
+   "head": "Datamaskina har ikkje sett det nye formatet på iPod-en",
+   "text": "iPod-en er sletta og formatert for Windows. Kople han frå, kople han til att i diskmodusen til Apple og opne RockWheel: han installerer derifrå."
+  },
+  "remove_failed": {
+   "head": "RockWheel kunne ikkje fjernast",
+   "text": "Ingenting vart endra. Detaljane seier kvifor."
+  },
+  "remove_damaged": {
+   "head": "Fastvarepartisjonen på iPod-en kan vere skadd",
+   "text": "Det som vart skrive, las ikkje likt tilbake, og det gamle innhaldet kunne ikkje setjast tilbake. Gjenopprett iPod-en i Finder eller iTunes: det slettar han, og ei synkronisering hentar musikken din tilbake. Kopier rapporten til eit issue."
+  },
+  "remove_nothing": {
+   "head": "Det er ingen oppstartslastar frå RockWheel på denne iPod-en",
+   "text": "Han startar alt programvara til Apple. Ingenting vart endra."
+  }
  },
  "stopped": {
   "head": "Stoppa",
@@ -847,7 +898,8 @@ I18N.add("nn", {
   "menu_minimize": "Minimer",
   "menu_zoom": "Zoom",
   "menu_help": "Hjelp",
-  "menu_send_logs": "Send iPod-loggar …"
+  "menu_send_logs": "Send iPod-loggar …",
+  "prompt_remove": "RockWheel vil fjerne oppstartslastaren sin frå disken på iPod-en din."
  },
  "eject": {
   "button": "Mat ut iPod",
@@ -875,5 +927,75 @@ I18N.add("nn", {
    "windows": "iPod-en kunne ikkje fjernast trygt: {error}"
   }
  },
- "digitGroup": "1 234 12 345"
+ "digitGroup": "1 234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel treng Windows-formatet (FAT32). Bytet slettar alt på iPod-en; når RockWheel er installert, hentar ei synkronisering med iTunes musikken din tilbake.",
+  "linux": "RockWheel treng Windows-formatet (FAT32). Bytet slettar alt på iPod-en; når RockWheel er installert, hentar ei synkronisering med Finder på ein Mac eller iTunes på ein PC musikken din tilbake."
+ },
+ "misplacedHead": "Musikkvolumet på denne iPod-en ligg ikkje der iPod classic treng det",
+ "misplacedText": "RockWheel startar berre frå staden der Apple legg volumet. Å formatere det på nytt der slettar alt på iPod-en.",
+ "diskModeHead": "Start iPod-en i diskmodusen til Apple først",
+ "diskModeText": "Slå av iPod-en (hald inne Play). Slå han på, og hald straks inne midtknappen og Play til skjermen for diskmodus kjem fram. Kople han så til.",
+ "unfinishedHead": "Bytet av iPod-en til Windows-formatet vart ikkje fullført",
+ "unfinishedText": "RockWheel kan gjere det på nytt; det slettar iPod-en. Ikkje formater han i Windows.",
+ "versionAsk": {
+  "head": "RockWheel kunne ikkje lese kva programvare frå Apple denne iPod-en har",
+  "text": "Opne Innstillingar › Om på iPod-en. Lina Versjon må vise {needs}.",
+  "yes": "Det står {needs}"
+ },
+ "bootloaderReplace": "Oppstartslastaren til RockWheel erstattar den til Rockbox: han startar stilt med logoen til Apple, og Hold startar programvara til Apple.",
+ "reinstall": {
+  "button": "Installer oppstartslastaren på nytt …"
+ },
+ "remove": {
+  "button": "Fjern RockWheel …",
+  "head": "Fjerne RockWheel frå denne iPod-en?",
+  "text": {
+   "mac": "iPod-en startar programvara til Apple igjen. Musikken din vert verande. Mappa til RockWheel vert òg verande: slett ho i Finder om du vil.",
+   "windows": "iPod-en startar programvara til Apple igjen. Musikken din vert verande. Mappa til RockWheel vert òg verande: slett ho i Filutforskar om du vil.",
+   "linux": "iPod-en startar programvara til Apple igjen. Musikken din vert verande. Mappa til RockWheel vert òg verande: slett ho i filhandsamaren din om du vil."
+  },
+  "go": "Fjern",
+  "done": "RockWheel er fjerna",
+  "doneText": "Frå no av startar iPod-en programvara til Apple. Musikken din er der framleis."
+ },
+ "dfu": {
+  "head": "Set iPod-en i oppdateringsmodus",
+  "why": "Oppstartslastaren til RockWheel går inn i det eigne minnet til iPod-en, ved sida av programvara til Apple.",
+  "whyRemove": "Oppstartslastaren til RockWheel vert teken ut av det eigne minnet til iPod-en, og programvara til Apple startar som før.",
+  "steps": [
+   "La iPod-en vere tilkopla.",
+   "Slå Hold-brytaren på og av att.",
+   "Hald inne Menu og midtknappen. Etter om lag 6 sekund startar iPod-en på nytt.",
+   "Hald fram i om lag 8 sekund til, til skjermen held seg svart. Slepp så."
+  ],
+  "waiting": "Ventar på iPod-en i oppdateringsmodus …",
+  "release": "Slepp knappane.",
+  "sending": "Sender oppstartslastaren til RockWheel",
+  "sendingRemove": "Fjernar oppstartslastaren til RockWheel",
+  "listen": "Du høyrer eit kort, høgt pip, så to pip, lågt og høgt, og iPod-en startar på nytt.",
+  "restarting": "iPod-en startar på nytt",
+  "done": "Oppstartslastaren til RockWheel er installert",
+  "linuxAsk": "Systemet ber om passordet ditt éin gong, slik at RockWheel kan bruke oppdateringsmodusen til iPod-en til denne datamaskina startar på nytt.",
+  "refused": "iPod-en tok ikkje imot oppstartslastaren og startar som før. Høyrde du éin låg tone eller to?",
+  "oneTone": "Éin tone",
+  "twoTones": "To tonar",
+  "refusedOne": "Ingenting vart endra. Hald inne Menu og midtknappen til iPod-en startar på nytt, og prøv så igjen.",
+  "refusedTwo": "Det er ikkje plass til han i minnet til iPod-en. Send loggane; ingenting vart endra.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Macen din tok over iPod-en først. Eit augneblink etter at ein iPod går i oppdateringsmodus, lastar macOS gjenopprettinga til Apple inn i han, og då kan ikkje RockWheel bruke han. Ingenting vart endra. Hald inne Menu og midtknappen til iPod-en startar på nytt, og prøv så igjen.",
+    "windows": "PC-en din tok over iPod-en først. Eit augneblink etter at ein iPod går i oppdateringsmodus, lastar Windows gjenopprettinga til Apple inn i han, og då kan ikkje RockWheel bruke han. Ingenting vart endra. Hald inne Menu og midtknappen til iPod-en startar på nytt, og prøv så igjen."
+   },
+   "not_sent": "Oppstartslastaren nådde ikkje fram til iPod-en. Ingenting vart endra. Hald inne Menu og midtknappen til iPod-en startar på nytt, og prøv så igjen.",
+   "damaged": "Oppstartsminnet til iPod-en kan vere skadd. Gjenopprett han i Finder eller iTunes: det slettar han. Musikken din kjem tilbake med ei synkronisering.",
+   "no_return": "iPod-en har ikkje kome tilbake. Viser skjermen RockWheel, er oppstartslastaren installert: vel Synkroniser på han, eller set Innstillingar › Tilkoplingar › USB til Synkroniser.",
+   "no_device": "iPod-en kom ikkje fram i oppdateringsmodus. Prøv stega på nytt.",
+   "driver_missing": "Windows har ingen drivar for oppdateringsmodusen til iPod-en. Installer iTunes frå nettstaden til Apple, og prøv så igjen.",
+   "permission": "RockWheel fekk ikkje bruke oppdateringsmodusen til iPod-en.",
+   "several_devices": "Meir enn éi eining er i oppdateringsmodus. La berre denne iPod-en vere tilkopla, og prøv så igjen.",
+   "wrong_image": "Oppstartslastaren i desse filene er ikkje ein som denne RockWheel sender. Ingenting vart endra."
+  }
+ }
 });

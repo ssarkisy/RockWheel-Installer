@@ -36,13 +36,27 @@ I18N.add("sv", {
  "erase": {
   "head": "Radera den här iPoden för RockWheel?",
   "text": "{name, select, none {Att byta iPoden till Windows-formatet (FAT32) raderar allt på den: musik, bilder, podcaster och alla filer du har på den.} other {Att byta ”{name}” till Windows-formatet (FAT32) raderar allt på den: musik, bilder, podcaster och alla filer du har på den.}}",
-  "steps": [
-   "Synkronisera den med Finder först: bara så når uppspelningar och betyg sedan senaste synkroniseringen din Mac.",
-   "När RockWheel är installerat synkroniserar du den igen: musiken kommer tillbaka från din Mac. Bilder och filer som bara finns på iPoden gör det inte."
-  ],
-  "stays": "{model, select, photo {Apples programvara finns kvar på iPod photo, bredvid RockWheel.} other {Apples programvara finns kvar på iPod Video, bredvid RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Synkronisera den med Finder först: bara så når uppspelningar och betyg sedan senaste synkroniseringen din Mac.",
+    "När RockWheel är installerat synkroniserar du den igen: musiken kommer tillbaka från din Mac. Bilder och filer som bara finns på iPoden gör det inte."
+   ],
+   "windows": [
+    "Synkronisera den först med iTunes: spelningar och betyg sedan senaste synkroniseringen når din pc bara på det sättet.",
+    "När RockWheel är installerat synkroniserar du den igen: din musik kommer tillbaka från din pc. Bilder och filer som bara finns på iPoden gör det inte."
+   ],
+   "linux": [
+    "Synkronisera den först med Finder eller iTunes på datorn den synkroniseras med: spelningar och betyg sedan senaste synkroniseringen når den datorn bara på det sättet.",
+    "När RockWheel är installerat synkroniserar du den där igen: din musik kommer tillbaka. Bilder och filer som bara finns på iPoden gör det inte."
+   ]
+  },
+  "stays": "{model, select, photo {Apples programvara finns kvar på iPod photo, bredvid RockWheel.} classic {Apples programvara finns kvar på iPod classic, bredvid RockWheel.} other {Apples programvara finns kvar på iPod Video, bredvid RockWheel.}}",
   "label": "Skriv ERASE för att bekräfta",
-  "note": "macOS ber om ditt lösenord innan något raderas. Låt iPoden vara ansluten tills RockWheel säger att den är klar.",
+  "note": {
+   "mac": "macOS ber om ditt lösenord innan något raderas. Låt iPoden vara ansluten tills RockWheel säger att den är klar.",
+   "windows": "Windows ber om tillåtelse innan något raderas. Låt iPoden vara ansluten tills RockWheel säger att den är klar.",
+   "linux": "Systemet ber om ditt lösenord innan något raderas. Låt iPoden vara ansluten tills RockWheel säger att den är klar."
+  },
   "cancel": "Avbryt",
   "button": "Radera och installera"
  },
@@ -146,7 +160,8 @@ I18N.add("sv", {
  "methods": {
   "authopen": "macOS authopen",
   "direct": "en direkt läsning",
-  "helper": "hjälpprogrammet"
+  "helper": "hjälpprogrammet",
+  "classic": "iPodens egna filer"
  },
  "run": {
   "headUpdate": "Uppdaterar till {version}",
@@ -167,14 +182,14 @@ I18N.add("sv", {
     "linux": "Systemet frågar efter ditt lösenord"
    },
    "done": "iPod kontrollerad",
-   "doneNote": "{model, select, photo {iPod photo, redo för uppdateringen} other {iPod Video, redo för uppdateringen}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, redo för RockWheel} other {iPod Video, redo för RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, redo för uppdateringen} classic {iPod classic, redo för uppdateringen} other {iPod Video, redo för uppdateringen}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, redo för RockWheel} classic {iPod classic, redo för RockWheel} other {iPod Video, redo för RockWheel}}"
   },
   "erase": {
    "now": "Raderar iPoden och formaterar den för Windows",
    "nowNote": "Koppla inte från iPoden",
    "done": "Raderad och formaterad för Windows",
-   "checked": "{model, select, photo {iPod photo, formaterad för Mac} other {iPod Video, formaterad för Mac}}"
+   "checked": "{model, select, photo {iPod photo, formaterad för Mac} classic {iPod classic, redo att formateras} other {iPod Video, formaterad för Mac}}"
   },
   "prepare": {
    "now": "Förbereder iPoden för att starta RockWheel",
@@ -221,10 +236,17 @@ I18N.add("sv", {
    ]
   },
   "convertedStep": "Anslut den igen. Den visas i Finder som en iPod: synkronisera den där, så kommer din musik tillbaka från din Mac. Välj inte Återställ i Finder: det raderar iPoden och tar bort RockWheel.",
-  "firstNote": "{model, select, photo {Om du i stället vill starta originalprogramvaran slår du på Hold-reglaget medan den startar.} other {Om du i stället vill starta originalprogramvaran, till exempel för video, slår du på Hold-reglaget medan den startar.}}",
+  "firstNote": "{model, select, photo {Om du i stället vill starta originalprogramvaran slår du på Hold-reglaget medan den startar.} classic {Om du i stället vill starta Apples programvara slår du på Hold-reglaget medan den startar.} other {Om du i stället vill starta originalprogramvaran, till exempel för video, slår du på Hold-reglaget medan den startar.}}",
   "rewritten": "{n, plural, one {# fil skrevs två gånger: den första kopian lästes inte tillbaka likadant.} other {# filer skrevs två gånger: den första kopian lästes inte tillbaka likadant.}}",
   "gamesMissing": "De här filerna har inte de extra spelen, så spelen lämnades som de var.",
-  "button": "Klar"
+  "button": "Klar",
+  "classicNote": {
+   "mac": "Välj inte Uppdatera eller Återställ i Finder: Uppdatera tar bort RockWheels startladdare, och Återställ raderar iPoden.",
+   "windows": "Välj inte Uppdatera eller Återställ i iTunes: Uppdatera tar bort RockWheels startladdare, och Återställ raderar iPoden.",
+   "linux": "Välj inte Uppdatera eller Återställ i Finder eller iTunes: Uppdatera tar bort RockWheels startladdare, och Återställ raderar iPoden."
+  },
+  "bootloaderOffered": "Den här iPodens startladdare är kanske ännu inte RockWheels egen: Installera om startladdaren… lägger in den via iPodens uppdateringsläge.",
+  "bootloaderIfApple": "Koppla från iPoden. Dess filer är uppdaterade. Startar den sedan Apples programvara lägger Installera om startladdaren… in RockWheels startladdare."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("sv", {
   },
   "convert_refused": {
    "head": "RockWheel kan inte byta format på den här iPoden",
-   "text": "Dess skiva är inte indelad som RockWheel väntar sig, så ingenting raderades. Kopiera rapporten till ett issue."
+   "text": "Dess skiva är inte indelad som RockWheel väntar sig för en iPod Video, photo eller classic, så ingenting raderades. Kopiera rapporten till ett issue."
   },
   "not_supported": {
    "head": "Den här iPoden stöds inte",
-   "text": "RockWheel körs på iPod Video (5:e och 5,5:e generationen) och iPod photo. Ingenting ändrades."
+   "text": "RockWheel körs på iPod Video (5:e och 5,5:e generationen), iPod photo och iPod classic. Ingenting ändrades."
   },
   "not_supported_layout": {
    "head": "Den här iPoden stöds inte",
@@ -324,7 +346,8 @@ I18N.add("sv", {
     "mac": "Den har Apples programvara {has}, och RockWheel behöver {needs}. Markera iPoden i Finder och klicka på Uppdatera, inte Återställ: uppdateringen behåller din musik. Kör sedan RockWheel igen. Ingenting ändrades.",
     "windows": "Den har Apples programvara {has}, och RockWheel behöver {needs}. Markera iPoden i iTunes och klicka på Uppdatera, inte Återställ: uppdateringen behåller din musik. Kör sedan RockWheel igen. Ingenting ändrades.",
     "linux": "Den har Apples programvara {has}, och RockWheel behöver {needs}. Markera iPoden i Finder på en Mac eller i iTunes på en pc och klicka på Uppdatera, inte Återställ: uppdateringen behåller din musik. Kör sedan RockWheel igen. Ingenting ändrades."
-   }
+   },
+   "classicWhy": "Uppdatera den innan RockWheel installeras: en senare uppdatering tar bort RockWheels startladdare."
   },
   "unreadable": {
    "head": "iPoden går inte att läsa",
@@ -441,7 +464,35 @@ I18N.add("sv", {
   "afterErase": "iPoden är raderad och har nu Windows-formatet; Apples programvara startar fortfarande på den. Klicka på Fortsätt för att installera RockWheel. När det är installerat synkroniserar du iPoden med Finder för att få tillbaka din musik.",
   "erasedNote": "iPoden är redan raderad och har Windows-formatet: när RockWheel är installerat synkroniserar du den med Finder för att få tillbaka din musik.",
   "nothingChanged": "Ingenting ändrades.",
-  "cancelledHead": "Lösenordsrutan avbröts"
+  "cancelledHead": "Lösenordsrutan avbröts",
+  "classic_erase_failed": {
+   "head": "iPoden kunde inte raderas",
+   "text": "Det nya formatet tog inte, så RockWheel lade tillbaka det gamla: iPoden är som förut, med din musik. Anslut den igen och försök igen."
+  },
+  "classic_unfinished": {
+   "head": "iPodens byte till Windows-formatet blev inte klart",
+   "text": "iPoden är raderad. Anslut den igen i Apples skivläge och öppna RockWheel: det formaterar iPoden en gång till. Formatera den inte i Windows."
+  },
+  "classic_damaged": {
+   "head": "iPodens skiva kunde inte återställas som den var",
+   "text": "iPoden är raderad. Återställ den i Finder eller iTunes: det formaterar den igen, och en synkronisering tar tillbaka din musik. Kopiera rapporten till ett issue."
+  },
+  "classic_not_seen": {
+   "head": "Datorn har inte sett iPodens nya format",
+   "text": "iPoden är raderad och formaterad för Windows. Koppla från den, anslut den igen i Apples skivläge och öppna RockWheel: det installerar därifrån."
+  },
+  "remove_failed": {
+   "head": "RockWheel kunde inte tas bort",
+   "text": "Ingenting ändrades. Detaljerna säger varför."
+  },
+  "remove_damaged": {
+   "head": "iPodens firmwarepartition kan vara skadad",
+   "text": "Det skrivna lästes inte tillbaka likadant, och det gamla innehållet kunde inte läggas tillbaka. Återställ iPoden i Finder eller iTunes: det raderar den, och en synkronisering tar tillbaka din musik. Kopiera rapporten till ett issue."
+  },
+  "remove_nothing": {
+   "head": "Det finns ingen startladdare från RockWheel på den här iPoden",
+   "text": "Den startar redan Apples programvara. Ingenting ändrades."
+  }
  },
  "stopped": {
   "head": "Stoppad",
@@ -847,7 +898,8 @@ I18N.add("sv", {
   "menu_minimize": "Minimera",
   "menu_zoom": "Zooma",
   "menu_help": "Hjälp",
-  "menu_send_logs": "Skicka iPod-loggar …"
+  "menu_send_logs": "Skicka iPod-loggar …",
+  "prompt_remove": "RockWheel vill ta bort sin startladdare från din iPods skiva."
  },
  "eject": {
   "button": "Mata ut iPod",
@@ -875,5 +927,75 @@ I18N.add("sv", {
    "windows": "iPoden kunde inte tas bort säkert: {error}"
   }
  },
- "digitGroup": "1 234 12 345"
+ "digitGroup": "1 234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel behöver Windows-formatet (FAT32). Bytet raderar allt på iPoden; när RockWheel är installerat tar en synkronisering med iTunes tillbaka din musik.",
+  "linux": "RockWheel behöver Windows-formatet (FAT32). Bytet raderar allt på iPoden; när RockWheel är installerat tar en synkronisering med Finder på en Mac eller iTunes på en pc tillbaka din musik."
+ },
+ "misplacedHead": "Den här iPodens musikvolym ligger inte där iPod classic behöver den",
+ "misplacedText": "RockWheel startar bara från platsen där Apple lägger volymen. Att formatera den igen där raderar allt på iPoden.",
+ "diskModeHead": "Starta först iPoden i Apples skivläge",
+ "diskModeText": "Stäng av iPoden (håll ned Play). Slå på den och håll genast ned mittknappen och Play tills skärmen för skivläget visas. Anslut den sedan.",
+ "unfinishedHead": "iPodens byte till Windows-formatet blev inte klart",
+ "unfinishedText": "RockWheel kan göra det igen; det raderar iPoden. Formatera den inte i Windows.",
+ "versionAsk": {
+  "head": "RockWheel kunde inte läsa vilken Apple-programvara den här iPoden har",
+  "text": "Öppna Inställningar › Om på iPoden. Raden Version måste visa {needs}.",
+  "yes": "Det står {needs}"
+ },
+ "bootloaderReplace": "RockWheels startladdare ersätter Rockbox: den startar tyst med Apples logotyp, och Hold startar Apples programvara.",
+ "reinstall": {
+  "button": "Installera om startladdaren…"
+ },
+ "remove": {
+  "button": "Ta bort RockWheel…",
+  "head": "Ta bort RockWheel från den här iPoden?",
+  "text": {
+   "mac": "iPoden startar Apples programvara igen. Din musik finns kvar. RockWheels mapp finns också kvar: radera den i Finder om du vill.",
+   "windows": "iPoden startar Apples programvara igen. Din musik finns kvar. RockWheels mapp finns också kvar: radera den i Utforskaren om du vill.",
+   "linux": "iPoden startar Apples programvara igen. Din musik finns kvar. RockWheels mapp finns också kvar: radera den i din filhanterare om du vill."
+  },
+  "go": "Ta bort",
+  "done": "RockWheel är borttaget",
+  "doneText": "Från och med nu startar iPoden Apples programvara. Din musik finns kvar på den."
+ },
+ "dfu": {
+  "head": "Sätt iPoden i dess uppdateringsläge",
+  "why": "RockWheels startladdare hamnar i iPodens eget minne, bredvid Apples programvara.",
+  "whyRemove": "RockWheels startladdare tas ut ur iPodens eget minne, och Apples programvara startar som förut.",
+  "steps": [
+   "Låt iPoden vara ansluten.",
+   "Slå på Hold-reglaget och sedan av igen.",
+   "Håll ned Menu och mittknappen. Efter cirka 6 sekunder startar iPoden om.",
+   "Fortsätt hålla i cirka 8 sekunder till, tills skärmen förblir svart. Släpp sedan."
+  ],
+  "waiting": "Väntar på iPoden i uppdateringsläge …",
+  "release": "Släpp knapparna.",
+  "sending": "Skickar RockWheels startladdare",
+  "sendingRemove": "Tar bort RockWheels startladdare",
+  "listen": "Du hör ett kort, högt pip, sedan två pip, lågt och högt, och iPoden startar om.",
+  "restarting": "iPoden startar om",
+  "done": "RockWheels startladdare är installerad",
+  "linuxAsk": "Systemet ber om ditt lösenord en gång, så att RockWheel kan använda iPodens uppdateringsläge tills den här datorn startar om.",
+  "refused": "iPoden tog inte emot startladdaren och startar som förut. Hörde du en låg ton eller två?",
+  "oneTone": "En ton",
+  "twoTones": "Två toner",
+  "refusedOne": "Ingenting ändrades. Håll ned Menu och mittknappen tills iPoden startar om, och försök sedan igen.",
+  "refusedTwo": "Det finns ingen plats för den i iPodens minne. Skicka loggarna; ingenting ändrades.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Din Mac tog över iPoden först. En stund efter att en iPod går in i uppdateringsläge läser macOS in Apples återställning i den, och då kan RockWheel inte använda den. Ingenting ändrades. Håll ned Menu och mittknappen tills iPoden startar om, och försök sedan igen.",
+    "windows": "Din pc tog över iPoden först. En stund efter att en iPod går in i uppdateringsläge läser Windows in Apples återställning i den, och då kan RockWheel inte använda den. Ingenting ändrades. Håll ned Menu och mittknappen tills iPoden startar om, och försök sedan igen."
+   },
+   "not_sent": "Startladdaren nådde inte iPoden. Ingenting ändrades. Håll ned Menu och mittknappen tills iPoden startar om, och försök sedan igen.",
+   "damaged": "iPodens startminne kan vara skadat. Återställ den i Finder eller iTunes: det raderar den. Din musik kommer tillbaka med en synkronisering.",
+   "no_return": "iPoden har inte kommit tillbaka. Visar skärmen RockWheel är startladdaren installerad: välj Synkronisera på den, eller ställ Inställningar › Anslutningar › USB på Synkronisera.",
+   "no_device": "iPoden visade sig inte i uppdateringsläge. Försök med stegen igen.",
+   "driver_missing": "Windows har ingen drivrutin för iPodens uppdateringsläge. Installera iTunes från Apples webbplats och försök sedan igen.",
+   "permission": "RockWheel fick inte använda iPodens uppdateringsläge.",
+   "several_devices": "Fler än en enhet är i uppdateringsläge. Låt bara den här iPoden vara ansluten och försök sedan igen.",
+   "wrong_image": "De här filernas startladdare är inte en som det här RockWheel skickar. Ingenting ändrades."
+  }
+ }
 });

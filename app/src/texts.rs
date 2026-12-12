@@ -20,6 +20,7 @@ pub const KEYS: &[&str] = &[
     "prompt_admin_read",
     "prompt_admin_convert",
     "prompt_admin_prepare",
+    "prompt_remove",
     "picker_title",
     "aside_title",
     "aside_text",

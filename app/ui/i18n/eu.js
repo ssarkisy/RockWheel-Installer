@@ -36,13 +36,27 @@ I18N.add("eu", {
  "erase": {
   "head": "iPod hau ezabatu nahi duzu RockWheel-entzat?",
   "text": "{name, select, none {iPod-a Windows formatura (FAT32) aldatzeak bertan dagoen guztia ezabatzen du: musika, argazkiak, podcastak eta bertan gordetzen duzun edozein fitxategi.} other {«{name}» Windows formatura (FAT32) aldatzeak bertan dagoen guztia ezabatzen du: musika, argazkiak, podcastak eta bertan gordetzen duzun edozein fitxategi.}}",
-  "steps": [
-   "Sinkronizatu lehenik Finder-ekin: horrela bakarrik iristen dira azken sinkronizaziotik izandako erreprodukzioak eta balorazioak zure Mac-era.",
-   "RockWheel instalatuta dagoenean, sinkronizatu berriro: musika Mac-etik itzuliko da. iPod-ean bakarrik dauden argazkiak eta fitxategiak ez."
-  ],
-  "stays": "{model, select, photo {Apple-ren softwarea iPod photo-ean geratzen da, RockWheel-en ondoan.} other {Apple-ren softwarea iPod Video-ean geratzen da, RockWheel-en ondoan.}}",
+  "steps": {
+   "mac": [
+    "Sinkronizatu lehenik Finder-ekin: horrela bakarrik iristen dira azken sinkronizaziotik izandako erreprodukzioak eta balorazioak zure Mac-era.",
+    "RockWheel instalatuta dagoenean, sinkronizatu berriro: musika Mac-etik itzuliko da. iPod-ean bakarrik dauden argazkiak eta fitxategiak ez."
+   ],
+   "windows": [
+    "Sinkronizatu lehenik iTunes-ekin: azken sinkronizaziotik izandako erreprodukzioak eta balorazioak horrela bakarrik iristen dira zure PC-ra.",
+    "RockWheel instalatuta dagoenean, sinkronizatu berriro: musika PC-tik itzuliko da. iPod-ean bakarrik dauden argazkiak eta fitxategiak ez."
+   ],
+   "linux": [
+    "Sinkronizatu lehenik Finder-ekin edo iTunes-ekin, sinkronizatzen den ordenagailuan: azken sinkronizaziotik izandako erreprodukzioak eta balorazioak horrela bakarrik iristen dira ordenagailu horretara.",
+    "RockWheel instalatuta dagoenean, sinkronizatu berriro han: musika itzuliko da. iPod-ean bakarrik dauden argazkiak eta fitxategiak ez."
+   ]
+  },
+  "stays": "{model, select, photo {Apple-ren softwarea iPod photo-ean geratzen da, RockWheel-en ondoan.} classic {Apple-ren softwarea iPod classic-ean geratzen da, RockWheel-en ondoan.} other {Apple-ren softwarea iPod Video-ean geratzen da, RockWheel-en ondoan.}}",
   "label": "Idatzi ERASE berresteko",
-  "note": "macOS-ek pasahitza eskatzen dizu ezer ezabatu aurretik. Utzi iPod-a konektatuta RockWheel-ek amaitu duela esan arte.",
+  "note": {
+   "mac": "macOS-ek pasahitza eskatzen dizu ezer ezabatu aurretik. Utzi iPod-a konektatuta RockWheel-ek amaitu duela esan arte.",
+   "windows": "Windows-ek baimena eskatzen dizu ezer ezabatu aurretik. Utzi iPod-a konektatuta RockWheel-ek amaitu duela esan arte.",
+   "linux": "Sistemak pasahitza eskatzen dizu ezer ezabatu aurretik. Utzi iPod-a konektatuta RockWheel-ek amaitu duela esan arte."
+  },
   "cancel": "Utzi",
   "button": "Ezabatu eta instalatu"
  },
@@ -146,7 +160,8 @@ I18N.add("eu", {
  "methods": {
   "authopen": "macOS-en authopen",
   "direct": "irakurketa zuzena",
-  "helper": "laguntzailea"
+  "helper": "laguntzailea",
+  "classic": "iPodaren beraren fitxategiak"
  },
  "run": {
   "headUpdate": "{version} bertsiora eguneratzen",
@@ -167,14 +182,14 @@ I18N.add("eu", {
     "linux": "Sistemak pasahitza eskatzen dizu"
    },
    "done": "iPoda egiaztatuta",
-   "doneNote": "{model, select, photo {iPod photo, eguneratzeko prest} other {iPod Video, eguneratzeko prest}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel-erako prest} other {iPod Video, RockWheel-erako prest}}"
+   "doneNote": "{model, select, photo {iPod photo, eguneratzeko prest} classic {iPod classic, eguneratzeko prest} other {iPod Video, eguneratzeko prest}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, RockWheel-erako prest} classic {iPod classic, RockWheel-erako prest} other {iPod Video, RockWheel-erako prest}}"
   },
   "erase": {
    "now": "iPod-a ezabatzen eta Windows-erako formateatzen",
    "nowNote": "Ez deskonektatu iPod-a",
    "done": "Ezabatuta eta Windows-erako formateatuta",
-   "checked": "{model, select, photo {iPod photo, Mac-erako formateatuta} other {iPod Video, Mac-erako formateatuta}}"
+   "checked": "{model, select, photo {iPod photo, Mac-erako formateatuta} classic {iPod classic, formateatzeko prest} other {iPod Video, Mac-erako formateatuta}}"
   },
   "prepare": {
    "now": "iPoda prestatzen RockWheel abiarazteko",
@@ -221,10 +236,17 @@ I18N.add("eu", {
    ]
   },
   "convertedStep": "Konektatu berriro. Finder-en iPod gisa agertzen da: sinkronizatu han, eta zure musika Mac-etik itzuliko da. Ez aukeratu Leheneratu Finder-en: iPoda ezabatzen du eta RockWheel kentzen du.",
-  "firstNote": "{model, select, photo {Jatorrizko firmwarea abiarazteko, aktibatu Hold etengailua abiarazten ari den bitartean.} other {Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.}}",
+  "firstNote": "{model, select, photo {Jatorrizko firmwarea abiarazteko, aktibatu Hold etengailua abiarazten ari den bitartean.} classic {Horren ordez Apple-ren softwarea abiarazteko, aktibatu Hold etengailua abiarazten ari den bitartean.} other {Jatorrizko firmwarea abiarazteko, adibidez bideorako, aktibatu Hold etengailua abiarazten ari den bitartean.}}",
   "rewritten": "{n, plural, one {Fitxategi # bi aldiz idatzi da: lehen kopia ez zen berdin irakurtzen.} other {# fitxategi bi aldiz idatzi dira: lehen kopia ez zen berdin irakurtzen.}}",
   "gamesMissing": "Fitxategi hauek ez dakarte joko gehigarririk; beraz, jokoak zeuden bezala utzi dira.",
-  "button": "Eginda"
+  "button": "Eginda",
+  "classicNote": {
+   "mac": "Ez aukeratu Eguneratu edo Leheneratu Finder-en: eguneratzeak RockWheel-en abio-kargatzailea kentzen du, eta leheneratzeak iPoda ezabatzen du.",
+   "windows": "Ez aukeratu Eguneratu edo Leheneratu iTunes-en: eguneratzeak RockWheel-en abio-kargatzailea kentzen du, eta leheneratzeak iPoda ezabatzen du.",
+   "linux": "Ez aukeratu Eguneratu edo Leheneratu Finder-en edo iTunes-en: eguneratzeak RockWheel-en abio-kargatzailea kentzen du, eta leheneratzeak iPoda ezabatzen du."
+  },
+  "bootloaderOffered": "Baliteke iPod honen abio-kargatzailea oraindik RockWheel-ena ez izatea: Berrinstalatu abio-kargatzailea… aukerak iPodaren eguneratze moduaren bidez jartzen du.",
+  "bootloaderIfApple": "Deskonektatu iPoda. Bere fitxategiak eguneratuta daude. Gero Apple-ren softwarea abiarazten badu, Berrinstalatu abio-kargatzailea… aukerak RockWheel-en abio-kargatzailea jartzen du."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("eu", {
   },
   "convert_refused": {
    "head": "RockWheel-ek ezin du iPod honen formatua aldatu",
-   "text": "Bere diskoa ez dago RockWheel-ek espero bezala banatuta, beraz ez da ezer ezabatu. Kopiatu txostena issue baterako."
+   "text": "Bere diskoa ez dago RockWheel-ek iPod Video, photo edo classic batentzat espero bezala banatuta, beraz ez da ezer ezabatu. Kopiatu txostena issue baterako."
   },
   "not_supported": {
    "head": "iPod hau ez da bateragarria",
-   "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak) eta iPod photo-n dabil. Ez da ezer aldatu."
+   "text": "RockWheel iPod Video-n (5. eta 5,5. belaunaldiak), iPod photo-n eta iPod classic-en dabil. Ez da ezer aldatu."
   },
   "not_supported_layout": {
    "head": "iPod hau ez da bateragarria",
@@ -324,7 +346,8 @@ I18N.add("eu", {
     "mac": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda Finder-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu.",
     "windows": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda iTunes-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu.",
     "linux": "Apple-ren {has} softwarea du, eta RockWheel-ek {needs} behar du. Hautatu iPoda Mac bateko Finder-en edo PC bateko iTunes-en eta egin klik Eguneratu aukeran, ez Leheneratu aukeran: eguneratzeak musika gordetzen du. Gero ireki berriro RockWheel. Ez da ezer aldatu."
-   }
+   },
+   "classicWhy": "Eguneratu RockWheel instalatu aurretik: geroko eguneratze batek RockWheel-en abio-kargatzailea kentzen du."
   },
   "unreadable": {
    "head": "Ezin da iPoda irakurri",
@@ -441,7 +464,35 @@ I18N.add("eu", {
   "afterErase": "iPod-a ezabatuta dago eta orain Windows formatua du; Apple-ren softwarea oraindik abiarazten da bertan. Sakatu Jarraitu RockWheel instalatzeko. Instalatuta dagoenean, sinkronizatu iPod-a Finder-ekin musika berreskuratzeko.",
   "erasedNote": "iPod-a ezabatuta dago jada eta Windows formatua du: RockWheel instalatuta dagoenean, sinkronizatu Finder-ekin musika berreskuratzeko.",
   "nothingChanged": "Ez da ezer aldatu.",
-  "cancelledHead": "Pasahitzaren leihoa bertan behera utzi da"
+  "cancelledHead": "Pasahitzaren leihoa bertan behera utzi da",
+  "classic_erase_failed": {
+   "head": "Ezin izan da iPoda ezabatu",
+   "text": "Formatu berriak ez du funtzionatu, beraz RockWheel-ek zaharra jarri du berriro: iPoda lehen bezala dago, zure musikarekin. Konektatu berriro eta saiatu berriz."
+  },
+  "classic_unfinished": {
+   "head": "iPodaren Windows formaturako aldaketa ez zen amaitu",
+   "text": "iPoda ezabatuta dago. Konektatu berriro Apple-ren disko moduan eta ireki RockWheel: iPoda beste behin formateatuko du. Ez formateatu Windows-en."
+  },
+  "classic_damaged": {
+   "head": "Ezin izan da iPodaren diskoa lehen bezala utzi",
+   "text": "iPoda ezabatuta dago. Leheneratu Finder-en edo iTunes-en: horrek berriro formateatzen du, eta sinkronizazio batek musika itzuliko dizu. Kopiatu txostena issue baterako."
+  },
+  "classic_not_seen": {
+   "head": "Ordenagailuak ez du ikusi iPodaren formatu berria",
+   "text": "iPoda ezabatuta eta Windows-erako formateatuta dago. Deskonektatu, konektatu berriro Apple-ren disko moduan eta ireki RockWheel: hortik instalatuko du."
+  },
+  "remove_failed": {
+   "head": "Ezin izan da RockWheel kendu",
+   "text": "Ez da ezer aldatu. Xehetasunek esaten dute zergatik."
+  },
+  "remove_damaged": {
+   "head": "Baliteke iPodaren firmware-partizioa hondatuta egotea",
+   "text": "Idatzitakoa ez da berdin irakurri, eta aurreko edukia ezin izan da berriro jarri. Leheneratu iPoda Finder-en edo iTunes-en: horrek ezabatu egiten du, eta sinkronizazio batek musika itzuliko dizu. Kopiatu txostena issue baterako."
+  },
+  "remove_nothing": {
+   "head": "Ez dago RockWheel-en abio-kargatzailerik iPod honetan",
+   "text": "Apple-ren softwarea abiarazten du jada. Ez da ezer aldatu."
+  }
  },
  "stopped": {
   "head": "Geldituta",
@@ -847,7 +898,8 @@ I18N.add("eu", {
   "menu_minimize": "Minimizatu",
   "menu_zoom": "Zooma",
   "menu_help": "Laguntza",
-  "menu_send_logs": "Bidali iPodaren erregistroak…"
+  "menu_send_logs": "Bidali iPodaren erregistroak…",
+  "prompt_remove": "RockWheel-ek bere abio-kargatzailea zure iPodaren diskotik kendu nahi du."
  },
  "eject": {
   "button": "Egotzi iPoda",
@@ -875,5 +927,75 @@ I18N.add("eu", {
    "windows": "Ezin izan da iPoda segurtasunez kendu: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel-ek Windows formatua (FAT32) behar du. Aldaketak iPod-eko guztia ezabatzen du; RockWheel instalatuta dagoenean, iTunes-ekin sinkronizatzeak musika itzuliko dizu.",
+  "linux": "RockWheel-ek Windows formatua (FAT32) behar du. Aldaketak iPod-eko guztia ezabatzen du; RockWheel instalatuta dagoenean, Mac batean Finder-ekin edo PC batean iTunes-ekin sinkronizatzeak musika itzuliko dizu."
+ },
+ "misplacedHead": "iPod honen musika-bolumena ez dago iPod classic-ek behar duen lekuan",
+ "misplacedText": "RockWheel Apple-k bolumena jartzen duen lekutik bakarrik abiarazten da. Hor berriro formateatzeak iPod-eko guztia ezabatzen du.",
+ "diskModeHead": "Abiarazi lehenik iPoda Apple-ren disko moduan",
+ "diskModeText": "Itzali iPoda (eutsi Play sakatuta). Piztu eta eutsi berehala erdiko botoia eta Play sakatuta disko moduaren pantaila agertu arte. Gero konektatu.",
+ "unfinishedHead": "iPodaren Windows formaturako aldaketa ez zen amaitu",
+ "unfinishedText": "RockWheel-ek berriro egin dezake; iPoda ezabatzen du. Ez formateatu Windows-en.",
+ "versionAsk": {
+  "head": "RockWheel-ek ezin izan du irakurri iPod honek Apple-ren zer software duen",
+  "text": "iPodean, ireki Aukerak › Honi buruz. Bertsioa lerroak {needs} esan behar du.",
+  "yes": "{needs} dio"
+ },
+ "bootloaderReplace": "RockWheel-en abio-kargatzaileak Rockbox-ena ordezten du: isilik abiarazten da Apple-ren logoarekin, eta Hold-ek Apple-ren softwarea abiarazten du.",
+ "reinstall": {
+  "button": "Berrinstalatu abio-kargatzailea…"
+ },
+ "remove": {
+  "button": "Kendu RockWheel…",
+  "head": "RockWheel iPod honetatik kendu?",
+  "text": {
+   "mac": "iPodak Apple-ren softwarea abiaraziko du berriro. Musika geratzen da. RockWheel-en karpeta ere bai: ezabatu Finder-en nahi baduzu.",
+   "windows": "iPodak Apple-ren softwarea abiaraziko du berriro. Musika geratzen da. RockWheel-en karpeta ere bai: ezabatu Fitxategi-arakatzailean nahi baduzu.",
+   "linux": "iPodak Apple-ren softwarea abiaraziko du berriro. Musika geratzen da. RockWheel-en karpeta ere bai: ezabatu zure fitxategi-kudeatzailean nahi baduzu."
+  },
+  "go": "Kendu",
+  "done": "RockWheel kendu da",
+  "doneText": "Hemendik aurrera iPodak Apple-ren softwarea abiarazten du. Musika bertan dago oraindik."
+ },
+ "dfu": {
+  "head": "Jarri iPoda bere eguneratze moduan",
+  "why": "RockWheel-en abio-kargatzailea iPodaren memoria propiora doa, Apple-ren softwarearen ondoan.",
+  "whyRemove": "RockWheel-en abio-kargatzailea iPodaren memoria propiotik ateratzen da, eta Apple-ren softwarea lehen bezala abiarazten da.",
+  "steps": [
+   "Utzi iPoda konektatuta.",
+   "Aktibatu Hold etengailua, eta desaktibatu.",
+   "Eutsi Menu eta erdiko botoiari sakatuta. 6 segundo inguru igarotakoan iPoda berrabiarazten da.",
+   "Jarraitu sakatzen beste 8 segundo inguru, pantaila beltz geratu arte. Gero askatu."
+  ],
+  "waiting": "iPodaren zain eguneratze moduan…",
+  "release": "Askatu botoiak.",
+  "sending": "RockWheel-en abio-kargatzailea bidaltzen",
+  "sendingRemove": "RockWheel-en abio-kargatzailea kentzen",
+  "listen": "Bip labur eta zorrotz bat entzungo duzu, gero bi bip, baxua eta zorrotza, eta iPoda berrabiaraziko da.",
+  "restarting": "iPoda berrabiarazten ari da",
+  "done": "RockWheel-en abio-kargatzailea instalatuta dago",
+  "linuxAsk": "Sistemak pasahitza eskatuko dizu behin, RockWheel-ek iPodaren eguneratze modua erabil dezan ordenagailu hau berrabiarazi arte.",
+  "refused": "iPodak ez du abio-kargatzailea onartu, eta lehen bezala abiarazten da. Tonu baxu bat entzun duzu, ala bi?",
+  "oneTone": "Tonu bat",
+  "twoTones": "Bi tonu",
+  "refusedOne": "Ez da ezer aldatu. Eutsi Menu eta erdiko botoiari sakatuta iPoda berrabiarazi arte, eta saiatu berriro.",
+  "refusedTwo": "Ez dago lekurik iPodaren memorian. Bidali erregistroak; ez da ezer aldatu.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Zure Mac-ek hartu du iPoda lehenik. iPod bat eguneratze moduan sartu eta une batera, macOS-ek Apple-ren leheneratzea kargatzen dio, eta orduan RockWheel-ek ezin du erabili. Ez da ezer aldatu. Eutsi Menu eta erdiko botoiari sakatuta iPoda berrabiarazi arte, eta saiatu berriro.",
+    "windows": "Zure PC-k hartu du iPoda lehenik. iPod bat eguneratze moduan sartu eta une batera, Windows-ek Apple-ren leheneratzea kargatzen dio, eta orduan RockWheel-ek ezin du erabili. Ez da ezer aldatu. Eutsi Menu eta erdiko botoiari sakatuta iPoda berrabiarazi arte, eta saiatu berriro."
+   },
+   "not_sent": "Abio-kargatzailea ez da iPodera iritsi. Ez da ezer aldatu. Eutsi Menu eta erdiko botoiari sakatuta iPoda berrabiarazi arte, eta saiatu berriro.",
+   "damaged": "Baliteke iPodaren abio-memoria hondatuta egotea. Leheneratu Finder-en edo iTunes-en: horrek ezabatu egiten du. Musika sinkronizazio batekin itzuliko da.",
+   "no_return": "iPoda ez da itzuli. Pantailak RockWheel erakusten badu, abio-kargatzailea instalatuta dago: aukeratu Sinkronizatu bertan, edo jarri Aukerak › Konexioak › USB Sinkronizatu aukeran.",
+   "no_device": "iPoda ez da agertu eguneratze moduan. Egin urratsak berriro.",
+   "driver_missing": "Windows-ek ez du iPodaren eguneratze moduko kontrolatzailerik. Instalatu iTunes Apple-ren webgunetik, eta saiatu berriro.",
+   "permission": "RockWheel-i ez zaio utzi iPodaren eguneratze modua erabiltzen.",
+   "several_devices": "Gailu bat baino gehiago dago eguneratze moduan. Utzi iPod hau bakarrik konektatuta, eta saiatu berriro.",
+   "wrong_image": "Fitxategi hauen abio-kargatzailea ez da RockWheel honek bidaltzen duenetako bat. Ez da ezer aldatu."
+  }
+ }
 });

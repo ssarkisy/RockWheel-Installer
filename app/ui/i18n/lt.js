@@ -36,13 +36,27 @@ I18N.add("lt", {
  "erase": {
   "head": "Ištrinti šį iPod RockWheel?",
   "text": "{name, select, none {Keičiant iPod į Windows formatą (FAT32) ištrinama viskas jame: muzika, nuotraukos, tinklalaidės ir visi failai, kuriuos jame laikote.} other {Keičiant „{name}“ į Windows formatą (FAT32) ištrinama viskas jame: muzika, nuotraukos, tinklalaidės ir visi failai, kuriuos jame laikote.}}",
-  "steps": [
-   "Pirmiausia sinchronizuokite jį su Finder: tik taip klausymai ir įvertinimai nuo paskutinio sinchronizavimo pasieks jūsų Mac.",
-   "Kai RockWheel bus įdiegtas, sinchronizuokite jį vėl: muzika grįš iš jūsų Mac. Nuotraukos ir failai, kurie yra tik iPod, negrįš."
-  ],
-  "stays": "{model, select, photo {Apple programinė įranga lieka iPod photo, šalia RockWheel.} other {Apple programinė įranga lieka iPod Video, šalia RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Pirmiausia sinchronizuokite jį su Finder: tik taip klausymai ir įvertinimai nuo paskutinio sinchronizavimo pasieks jūsų Mac.",
+    "Kai RockWheel bus įdiegtas, sinchronizuokite jį vėl: muzika grįš iš jūsų Mac. Nuotraukos ir failai, kurie yra tik iPod, negrįš."
+   ],
+   "windows": [
+    "Pirmiausia sinchronizuokite jį su iTunes: grojimai ir įvertinimai nuo paskutinio sinchronizavimo pasiekia jūsų PC tik taip.",
+    "Kai RockWheel bus įdiegtas, sinchronizuokite jį vėl: muzika grįš iš jūsų PC. Nuotraukos ir failai, kurie yra tik iPod, negrįš."
+   ],
+   "linux": [
+    "Pirmiausia sinchronizuokite jį su Finder ar iTunes kompiuteryje, su kuriuo jis sinchronizuojamas: grojimai ir įvertinimai nuo paskutinio sinchronizavimo pasiekia tą kompiuterį tik taip.",
+    "Kai RockWheel bus įdiegtas, sinchronizuokite jį ten vėl: muzika grįš. Nuotraukos ir failai, kurie yra tik iPod, negrįš."
+   ]
+  },
+  "stays": "{model, select, photo {Apple programinė įranga lieka iPod photo, šalia RockWheel.} classic {Apple programinė įranga lieka iPod classic, šalia RockWheel.} other {Apple programinė įranga lieka iPod Video, šalia RockWheel.}}",
   "label": "Patvirtinkite įvesdami ERASE",
-  "note": "macOS paprašo slaptažodžio prieš ištrinant ką nors. Laikykite iPod prijungtą, kol RockWheel pasakys, kad baigė.",
+  "note": {
+   "mac": "macOS paprašo slaptažodžio prieš ištrinant ką nors. Laikykite iPod prijungtą, kol RockWheel pasakys, kad baigė.",
+   "windows": "„Windows“ paprašys leidimo prieš ištrinant ką nors. Laikykite iPod prijungtą, kol RockWheel pasakys, kad baigė.",
+   "linux": "Sistema paprašys slaptažodžio prieš ištrinant ką nors. Laikykite iPod prijungtą, kol RockWheel pasakys, kad baigė."
+  },
   "cancel": "Atšaukti",
   "button": "Ištrinti ir įdiegti"
  },
@@ -146,7 +160,8 @@ I18N.add("lt", {
  "methods": {
   "authopen": "„macOS“ authopen",
   "direct": "tiesioginis nuskaitymas",
-  "helper": "pagalbinė programa"
+  "helper": "pagalbinė programa",
+  "classic": "paties iPod failai"
  },
  "run": {
   "headUpdate": "Atnaujinama į {version}",
@@ -167,14 +182,14 @@ I18N.add("lt", {
     "linux": "Sistema prašo jūsų slaptažodžio"
    },
    "done": "iPod patikrintas",
-   "doneNote": "{model, select, photo {iPod photo, paruoštas atnaujinimui} other {iPod Video, paruoštas atnaujinimui}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, paruoštas RockWheel} other {iPod Video, paruoštas RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, paruoštas atnaujinimui} classic {iPod classic, paruoštas atnaujinimui} other {iPod Video, paruoštas atnaujinimui}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, paruoštas RockWheel} classic {iPod classic, paruoštas RockWheel} other {iPod Video, paruoštas RockWheel}}"
   },
   "erase": {
    "now": "Trinamas iPod ir formatuojamas Windows",
    "nowNote": "Neatjunkite iPod",
    "done": "Ištrintas ir suformatuotas Windows",
-   "checked": "{model, select, photo {iPod photo, suformatuotas Mac} other {iPod Video, suformatuotas Mac}}"
+   "checked": "{model, select, photo {iPod photo, suformatuotas Mac} classic {iPod classic, paruoštas formatuoti} other {iPod Video, suformatuotas Mac}}"
   },
   "prepare": {
    "now": "iPod ruošiamas paleisti RockWheel",
@@ -221,10 +236,17 @@ I18N.add("lt", {
    ]
   },
   "convertedStep": "Prijunkite jį vėl. Programoje Finder jis rodomas kaip iPod: sinchronizuokite jį ten, ir muzika grįš iš jūsų Mac. Nesirinkite programoje Finder Atkurti: tai ištrina iPod ir pašalina RockWheel.",
-  "firstNote": "{model, select, photo {Jei vietoj to norite paleisti originalią programinę įrangą, paleidimo metu įjunkite jungiklį Hold.} other {Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.}}",
+  "firstNote": "{model, select, photo {Jei vietoj to norite paleisti originalią programinę įrangą, paleidimo metu įjunkite jungiklį Hold.} classic {Jei vietoj to norite paleisti Apple programinę įrangą, paleidimo metu įjunkite jungiklį Hold.} other {Jei vietoj to norite paleisti originalią programinę įrangą, pavyzdžiui, vaizdo įrašams, paleidimo metu įjunkite jungiklį Hold.}}",
   "rewritten": "{n, plural, one {# failas įrašytas du kartus: pirmoji kopija nenusiskaitė taip pat.} few {# failai įrašyti du kartus: pirmoji kopija nenusiskaitė taip pat.} many {# failo įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.} other {# failų įrašyta du kartus: pirmoji kopija nenusiskaitė taip pat.}}",
   "gamesMissing": "Šiuose failuose nėra papildomų žaidimų, todėl žaidimai liko tokie, kokie buvo.",
-  "button": "Atlikta"
+  "button": "Atlikta",
+  "classicNote": {
+   "mac": "Finder nesirinkite Atnaujinti ar Atkurti: atnaujinimas pašalina RockWheel paleidyklę, o atkūrimas ištrina iPod.",
+   "windows": "iTunes nesirinkite Atnaujinti ar Atkurti: atnaujinimas pašalina RockWheel paleidyklę, o atkūrimas ištrina iPod.",
+   "linux": "Finder ar iTunes nesirinkite Atnaujinti ar Atkurti: atnaujinimas pašalina RockWheel paleidyklę, o atkūrimas ištrina iPod."
+  },
+  "bootloaderOffered": "Šio iPod paleidyklė gali būti dar ne RockWheel: „Įdiegti paleidyklę iš naujo…“ ją įdiegia per iPod atnaujinimo režimą.",
+  "bootloaderIfApple": "Atjunkite iPod. Jo failai atnaujinti. Jei paskui jis paleis Apple programinę įrangą, „Įdiegti paleidyklę iš naujo…“ įdiegs RockWheel paleidyklę."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("lt", {
   },
   "convert_refused": {
    "head": "RockWheel negali pakeisti šio iPod formato",
-   "text": "Jo diskas suskirstytas ne taip, kaip tikisi RockWheel, todėl niekas neištrinta. Nukopijuokite ataskaitą issue pranešimui."
+   "text": "Jo diskas suskirstytas ne taip, kaip RockWheel tikisi iš iPod Video, photo ar classic, todėl niekas neištrinta. Nukopijuokite ataskaitą issue pranešimui."
   },
   "not_supported": {
    "head": "Šis iPod nepalaikomas",
-   "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos) ir iPod photo. Niekas nepakeista."
+   "text": "RockWheel veikia iPod Video (5 ir 5,5 kartos), iPod photo ir iPod classic. Niekas nepakeista."
   },
   "not_supported_layout": {
    "head": "Šis iPod nepalaikomas",
@@ -324,7 +346,8 @@ I18N.add("lt", {
     "mac": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. Finder pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista.",
     "windows": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. iTunes pasirinkite iPod ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista.",
     "linux": "Jame yra Apple programinė įranga {has}, o RockWheel reikia {needs}. Pasirinkite iPod programoje Finder „Mac“ kompiuteryje arba iTunes kompiuteryje ir spustelėkite Atnaujinti, ne Atkurti: atnaujinimas išsaugo jūsų muziką. Tada vėl paleiskite RockWheel. Niekas nepakeista."
-   }
+   },
+   "classicWhy": "Atnaujinkite jį prieš diegdami RockWheel: vėlesnis atnaujinimas pašalina RockWheel paleidyklę."
   },
   "unreadable": {
    "head": "iPod negalima nuskaityti",
@@ -441,7 +464,35 @@ I18N.add("lt", {
   "afterErase": "iPod ištrintas ir dabar turi Windows formatą; Apple programinė įranga jame vis dar paleidžiama. Spustelėkite Tęsti, kad įdiegtumėte RockWheel. Kai jis bus įdiegtas, sinchronizuokite iPod su Finder, kad grąžintumėte muziką.",
   "erasedNote": "iPod jau ištrintas ir turi Windows formatą: kai RockWheel bus įdiegtas, sinchronizuokite jį su Finder, kad grąžintumėte muziką.",
   "nothingChanged": "Niekas nepakeista.",
-  "cancelledHead": "Slaptažodžio langas atšauktas"
+  "cancelledHead": "Slaptažodžio langas atšauktas",
+  "classic_erase_failed": {
+   "head": "iPod nepavyko ištrinti",
+   "text": "Naujas formatas nepavyko, todėl RockWheel grąžino senąjį: iPod toks, koks buvo, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
+  },
+  "classic_unfinished": {
+   "head": "iPod perėjimas į Windows formatą nebaigtas",
+   "text": "iPod ištrintas. Vėl prijunkite jį Apple disko režimu ir paleiskite RockWheel: jis dar kartą suformatuos iPod. Neformatuokite jo sistemoje Windows."
+  },
+  "classic_damaged": {
+   "head": "iPod disko nepavyko grąžinti į ankstesnę būseną",
+   "text": "iPod ištrintas. Atkurkite jį Finder arba iTunes: tai jį suformatuos iš naujo, o sinchronizavimas grąžins jūsų muziką. Nukopijuokite ataskaitą issue pranešimui."
+  },
+  "classic_not_seen": {
+   "head": "Kompiuteris nepamatė naujo iPod formato",
+   "text": "iPod ištrintas ir suformatuotas Windows. Atjunkite jį, vėl prijunkite Apple disko režimu ir paleiskite RockWheel: jis įdiegs iš ten."
+  },
+  "remove_failed": {
+   "head": "RockWheel nepavyko pašalinti",
+   "text": "Niekas nepakeista. Išsami informacija nurodo priežastį."
+  },
+  "remove_damaged": {
+   "head": "iPod programinės aparatinės įrangos skaidinys gali būti sugadintas",
+   "text": "Įrašyti duomenys nenusiskaitė tokie patys, o senojo turinio nepavyko grąžinti. Atkurkite iPod Finder arba iTunes: tai jį ištrins, o sinchronizavimas grąžins jūsų muziką. Nukopijuokite ataskaitą issue pranešimui."
+  },
+  "remove_nothing": {
+   "head": "Šiame iPod nėra RockWheel paleidyklės",
+   "text": "Jis jau paleidžia Apple programinę įrangą. Niekas nepakeista."
+  }
  },
  "stopped": {
   "head": "Sustabdyta",
@@ -847,7 +898,8 @@ I18N.add("lt", {
   "menu_minimize": "Sumažinti",
   "menu_zoom": "Mastelis",
   "menu_help": "Žinynas",
-  "menu_send_logs": "Siųsti iPod žurnalus…"
+  "menu_send_logs": "Siųsti iPod žurnalus…",
+  "prompt_remove": "RockWheel nori pašalinti savo paleidyklę iš jūsų iPod disko."
  },
  "eject": {
   "button": "Išstumti iPod",
@@ -875,5 +927,75 @@ I18N.add("lt", {
    "windows": "iPod nepavyko saugiai pašalinti: {error}"
   }
  },
- "digitGroup": "1 234 12 345"
+ "digitGroup": "1 234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel reikia Windows formato (FAT32). Perėjimas į jį ištrina viską iPod; kai RockWheel bus įdiegtas, sinchronizavimas su iTunes grąžins jūsų muziką.",
+  "linux": "RockWheel reikia Windows formato (FAT32). Perėjimas į jį ištrina viską iPod; kai RockWheel bus įdiegtas, sinchronizavimas su Finder Mac kompiuteryje arba iTunes PC kompiuteryje grąžins jūsų muziką."
+ },
+ "misplacedHead": "Šio iPod muzikos tomas yra ne ten, kur jo reikia iPod classic",
+ "misplacedText": "RockWheel paleidžiamas tik iš tos vietos, kur tomą deda Apple. Suformatavus jį ten iš naujo, iPod ištrinama viskas.",
+ "diskModeHead": "Pirmiausia paleiskite iPod Apple disko režimu",
+ "diskModeText": "Išjunkite iPod (laikykite Play). Įjunkite jį ir iškart laikykite vidurinį mygtuką ir Play, kol pasirodys disko režimo ekranas. Tada prijunkite jį.",
+ "unfinishedHead": "iPod perėjimas į Windows formatą nebaigtas",
+ "unfinishedText": "RockWheel gali tai padaryti dar kartą; tai ištrins iPod. Neformatuokite jo sistemoje Windows.",
+ "versionAsk": {
+  "head": "RockWheel nepavyko nuskaityti, kokia Apple programinė įranga yra šiame iPod",
+  "text": "iPod atidarykite Nuostatos › Apie iPod. Eilutėje Versija turi būti {needs}.",
+  "yes": "Ten parašyta {needs}"
+ },
+ "bootloaderReplace": "RockWheel paleidyklė pakeičia Rockbox paleidyklę: ji paleidžiama tyliai su Apple logotipu, o Hold paleidžia Apple programinę įrangą.",
+ "reinstall": {
+  "button": "Įdiegti paleidyklę iš naujo…"
+ },
+ "remove": {
+  "button": "Pašalinti RockWheel…",
+  "head": "Pašalinti RockWheel iš šio iPod?",
+  "text": {
+   "mac": "iPod vėl paleis Apple programinę įrangą. Jūsų muzika lieka. Lieka ir RockWheel aplankas: jei norite, ištrinkite jį Finder.",
+   "windows": "iPod vėl paleis Apple programinę įrangą. Jūsų muzika lieka. Lieka ir RockWheel aplankas: jei norite, ištrinkite jį failų naršyklėje.",
+   "linux": "iPod vėl paleis Apple programinę įrangą. Jūsų muzika lieka. Lieka ir RockWheel aplankas: jei norite, ištrinkite jį failų tvarkytuvėje."
+  },
+  "go": "Pašalinti",
+  "done": "RockWheel pašalintas",
+  "doneText": "Nuo šiol iPod paleidžia Apple programinę įrangą. Jūsų muzika vis dar jame."
+ },
+ "dfu": {
+  "head": "Perjunkite iPod į atnaujinimo režimą",
+  "why": "RockWheel paleidyklė įrašoma į paties iPod atmintį, šalia Apple programinės įrangos.",
+  "whyRemove": "RockWheel paleidyklė pašalinama iš paties iPod atminties, ir Apple programinė įranga paleidžiama kaip anksčiau.",
+  "steps": [
+   "Laikykite iPod prijungtą.",
+   "Įjunkite jungiklį Hold, tada išjunkite.",
+   "Paspauskite ir laikykite Menu ir vidurinį mygtuką. Po maždaug 6 sekundžių iPod persikraus.",
+   "Laikykite dar maždaug 8 sekundes, kol ekranas liks juodas. Tada atleiskite."
+  ],
+  "waiting": "Laukiama iPod atnaujinimo režimu…",
+  "release": "Atleiskite mygtukus.",
+  "sending": "Siunčiama RockWheel paleidyklė",
+  "sendingRemove": "Šalinama RockWheel paleidyklė",
+  "listen": "Išgirsite trumpą aukštą pyptelėjimą, tada du pyptelėjimus, žemą ir aukštą, ir iPod persikraus.",
+  "restarting": "iPod persikrauna",
+  "done": "RockWheel paleidyklė įdiegta",
+  "linuxAsk": "Sistema vieną kartą paprašys slaptažodžio, kad RockWheel galėtų naudoti iPod atnaujinimo režimą, kol šis kompiuteris bus paleistas iš naujo.",
+  "refused": "iPod nepriėmė paleidyklės ir paleidžiamas kaip anksčiau. Ar girdėjote vieną žemą toną, ar du?",
+  "oneTone": "Vienas tonas",
+  "twoTones": "Du tonai",
+  "refusedOne": "Niekas nepakeista. Laikykite Menu ir vidurinį mygtuką, kol iPod persikraus, tada bandykite dar kartą.",
+  "refusedTwo": "iPod atmintyje jai nėra vietos. Atsiųskite žurnalus; niekas nepakeista.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Jūsų Mac pirmas perėmė iPod. Netrukus po to, kai iPod įjungia atnaujinimo režimą, macOS įkelia į jį Apple atkūrimą, ir tada RockWheel negali jo naudoti. Niekas nepakeista. Laikykite Menu ir vidurinį mygtuką, kol iPod persikraus, tada bandykite dar kartą.",
+    "windows": "Jūsų PC pirmas perėmė iPod. Netrukus po to, kai iPod įjungia atnaujinimo režimą, Windows įkelia į jį Apple atkūrimą, ir tada RockWheel negali jo naudoti. Niekas nepakeista. Laikykite Menu ir vidurinį mygtuką, kol iPod persikraus, tada bandykite dar kartą."
+   },
+   "not_sent": "Paleidyklė nepasiekė iPod. Niekas nepakeista. Laikykite Menu ir vidurinį mygtuką, kol iPod persikraus, tada bandykite dar kartą.",
+   "damaged": "iPod paleidimo atmintis gali būti sugadinta. Atkurkite jį Finder arba iTunes: tai jį ištrins. Jūsų muzika grįš sinchronizuojant.",
+   "no_return": "iPod negrįžo. Jei jo ekrane rodoma RockWheel, paleidyklė įdiegta: pasirinkite jame Sinchronizuoti arba nustatykite Nuostatos › Jungtys › USB į Sinchronizuoti.",
+   "no_device": "iPod nepasirodė atnaujinimo režimu. Pabandykite veiksmus dar kartą.",
+   "driver_missing": "Windows neturi tvarkyklės iPod atnaujinimo režimui. Įdiekite iTunes iš Apple svetainės, tada bandykite dar kartą.",
+   "permission": "RockWheel neleista naudoti iPod atnaujinimo režimo.",
+   "several_devices": "Atnaujinimo režimu yra daugiau nei vienas įrenginys. Palikite prijungtą tik šį iPod, tada bandykite dar kartą.",
+   "wrong_image": "Šių failų paleidyklė nėra ta, kurią siunčia šis RockWheel. Niekas nepakeista."
+  }
+ }
 });

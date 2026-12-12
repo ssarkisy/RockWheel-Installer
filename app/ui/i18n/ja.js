@@ -36,13 +36,27 @@ I18N.add("ja", {
  "erase": {
   "head": "このiPodをRockWheel用に消去しますか？",
   "text": "{name, select, none {iPodをWindowsフォーマット（FAT32）に変更すると、音楽、写真、Podcast、保存しているファイルなど、すべてが消去されます。} other {「{name}」をWindowsフォーマット（FAT32）に変更すると、音楽、写真、Podcast、保存しているファイルなど、すべてが消去されます。}}",
-  "steps": [
-   "先にFinderと同期してください。前回の同期以降の再生回数と評価は、そうしないとMacに届きません。",
-   "RockWheelのインストール後にもう一度同期してください。音楽はMacから戻ります。iPodにしかない写真やファイルは戻りません。"
-  ],
-  "stays": "{model, select, photo {iPod photoにはAppleのソフトウェアがRockWheelと並んで残ります。} other {iPod VideoにはAppleのソフトウェアがRockWheelと並んで残ります。}}",
+  "steps": {
+   "mac": [
+    "先にFinderと同期してください。前回の同期以降の再生回数と評価は、そうしないとMacに届きません。",
+    "RockWheelのインストール後にもう一度同期してください。音楽はMacから戻ります。iPodにしかない写真やファイルは戻りません。"
+   ],
+   "windows": [
+    "まずiTunesと同期してください。前回の同期以降の再生回数と評価は、こうしないとPCに届きません。",
+    "RockWheelのインストール後にもう一度同期してください。音楽はPCから戻ります。iPodにしかない写真やファイルは戻りません。"
+   ],
+   "linux": [
+    "まず、このiPodと同期しているコンピュータのFinderかiTunesで同期してください。前回の同期以降の再生回数と評価は、こうしないとそのコンピュータに届きません。",
+    "RockWheelのインストール後に、そこでもう一度同期してください。音楽が戻ります。iPodにしかない写真やファイルは戻りません。"
+   ]
+  },
+  "stays": "{model, select, photo {iPod photoにはAppleのソフトウェアがRockWheelと並んで残ります。} classic {iPod classicにはAppleのソフトウェアがRockWheelと並んで残ります。} other {iPod VideoにはAppleのソフトウェアがRockWheelと並んで残ります。}}",
   "label": "確認のためERASEと入力",
-  "note": "何かを消去する前にmacOSがパスワードを尋ねます。RockWheelが完了を伝えるまでiPodを接続したままにしてください。",
+  "note": {
+   "mac": "何かを消去する前にmacOSがパスワードを尋ねます。RockWheelが完了を伝えるまでiPodを接続したままにしてください。",
+   "windows": "何かを消去する前にWindowsが許可を求めます。RockWheelが完了を伝えるまでiPodを接続したままにしてください。",
+   "linux": "何かを消去する前にシステムがパスワードを尋ねます。RockWheelが完了を伝えるまでiPodを接続したままにしてください。"
+  },
   "cancel": "キャンセル",
   "button": "消去してインストール"
  },
@@ -146,7 +160,8 @@ I18N.add("ja", {
  "methods": {
   "authopen": "macOSのauthopen",
   "direct": "直接読み取り",
-  "helper": "ヘルパー"
+  "helper": "ヘルパー",
+  "classic": "iPod自身のファイル"
  },
  "run": {
   "headUpdate": "{version}にアップデート中",
@@ -167,14 +182,14 @@ I18N.add("ja", {
     "linux": "システムがパスワードを求めます"
    },
    "done": "iPodを確認しました",
-   "doneNote": "{model, select, photo {iPod photo、アップデートの準備ができています} other {iPod Video、アップデートの準備ができています}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo、RockWheelの準備ができています} other {iPod Video、RockWheelの準備ができています}}"
+   "doneNote": "{model, select, photo {iPod photo、アップデートの準備ができています} classic {iPod classic、アップデートの準備ができています} other {iPod Video、アップデートの準備ができています}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo、RockWheelの準備ができています} classic {iPod classic、RockWheelの準備ができています} other {iPod Video、RockWheelの準備ができています}}"
   },
   "erase": {
    "now": "iPodを消去してWindows用にフォーマットしています",
    "nowNote": "iPodを取り外さないでください",
    "done": "消去してWindows用にフォーマットしました",
-   "checked": "{model, select, photo {iPod photo、Mac用フォーマット} other {iPod Video、Mac用フォーマット}}"
+   "checked": "{model, select, photo {iPod photo、Mac用フォーマット} classic {iPod classic、フォーマットの準備ができています} other {iPod Video、Mac用フォーマット}}"
   },
   "prepare": {
    "now": "RockWheelを起動できるようiPodを準備中",
@@ -221,10 +236,17 @@ I18N.add("ja", {
    ]
   },
   "convertedStep": "もう一度接続してください。FinderにiPodとして表示されます。そこで同期すると、音楽がMacから戻ります。Finderで「復元」を選ばないでください。iPodが消去され、RockWheelも削除されます。",
-  "firstNote": "{model, select, photo {代わりに純正ファームウェアを起動するには、起動中にHoldスイッチをオンにしてください。} other {代わりに純正ファームウェアを起動するには（ビデオを見るときなど）、起動中にHoldスイッチをオンにしてください。}}",
+  "firstNote": "{model, select, photo {代わりに純正ファームウェアを起動するには、起動中にHoldスイッチをオンにしてください。} classic {代わりにAppleのソフトウェアを起動するには、起動中にHoldスイッチをオンにしてください。} other {代わりに純正ファームウェアを起動するには（ビデオを見るときなど）、起動中にHoldスイッチをオンにしてください。}}",
   "rewritten": "{n, plural, other {#個のファイルを2回書き込みました：最初のコピーが同じに読み戻せなかったためです。}}",
   "gamesMissing": "これらのファイルには追加ゲームがないため、ゲームはそのままです。",
-  "button": "完了"
+  "button": "完了",
+  "classicNote": {
+   "mac": "Finderで「アップデート」や「復元」を選ばないでください。アップデートするとRockWheelのブートローダが消え、復元するとiPodが消去されます。",
+   "windows": "iTunesで「アップデート」や「復元」を選ばないでください。アップデートするとRockWheelのブートローダが消え、復元するとiPodが消去されます。",
+   "linux": "FinderやiTunesで「アップデート」や「復元」を選ばないでください。アップデートするとRockWheelのブートローダが消え、復元するとiPodが消去されます。"
+  },
+  "bootloaderOffered": "このiPodのブートローダは、まだRockWheelのものではないかもしれません。「ブートローダを再インストール…」で、iPodのアップデートモードからインストールできます。",
+  "bootloaderIfApple": "iPodを外してください。ファイルはアップデートされています。そのあとAppleのソフトウェアが起動した場合は、「ブートローダを再インストール…」でRockWheelのブートローダをインストールできます。"
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("ja", {
   },
   "convert_refused": {
    "head": "RockWheelはこのiPodのフォーマットを変更できません",
-   "text": "ディスクの構成がRockWheelの想定と異なるため、何も消去していません。issue用にレポートをコピーしてください。"
+   "text": "ディスクの構成が、RockWheelがiPod Video、photo、classicに想定するものと異なるため、何も消去していません。issue用にレポートをコピーしてください。"
   },
   "not_supported": {
    "head": "このiPodはサポートされていません",
-   "text": "RockWheelはiPod Video（第5世代、第5.5世代）とiPod photoで動作します。 何も変更されていません。"
+   "text": "RockWheelはiPod Video（第5世代、第5.5世代）、iPod photo、iPod classicで動作します。何も変更されていません。"
   },
   "not_supported_layout": {
    "head": "このiPodはサポートされていません",
@@ -324,7 +346,8 @@ I18N.add("ja", {
     "mac": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。FinderでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。",
     "windows": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。iTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。",
     "linux": "このiPodのAppleソフトウェアは{has}で、RockWheelには{needs}が必要です。MacのFinderかPCのiTunesでiPodを選び、「復元」ではなく「アップデート」をクリックしてください（アップデートなら音楽はそのままです）。そのあとRockWheelをもう一度実行してください。何も変更されていません。"
-   }
+   },
+   "classicWhy": "RockWheelを入れる前にアップデートしてください。あとでアップデートするとRockWheelのブートローダが消えます。"
   },
   "unreadable": {
    "head": "iPodを読み取れません",
@@ -441,7 +464,35 @@ I18N.add("ja", {
   "afterErase": "iPodは消去され、現在はWindowsフォーマットです。Appleのソフトウェアは引き続き起動します。「続ける」をクリックしてRockWheelをインストールしてください。インストール後にiPodをFinderと同期すると、音楽が戻ります。",
   "erasedNote": "iPodはすでに消去され、Windowsフォーマットになっています。RockWheelのインストール後にFinderと同期すると、音楽が戻ります。",
   "nothingChanged": "何も変更されていません。",
-  "cancelledHead": "パスワードのダイアログがキャンセルされました"
+  "cancelledHead": "パスワードのダイアログがキャンセルされました",
+  "classic_erase_failed": {
+   "head": "iPodを消去できませんでした",
+   "text": "新しいフォーマットが適用されなかったため、RockWheelは元のフォーマットに戻しました。iPodは音楽も含めて元のままです。接続し直して、もう一度試してください。"
+  },
+  "classic_unfinished": {
+   "head": "iPodのWindowsフォーマットへの変更が完了しませんでした",
+   "text": "iPodは消去されています。Appleのディスクモードでもう一度接続し、RockWheelを実行してください。iPodをもう一度フォーマットします。Windowsでフォーマットしないでください。"
+  },
+  "classic_damaged": {
+   "head": "iPodのディスクを元に戻せませんでした",
+   "text": "iPodは消去されています。FinderかiTunesで復元してください。フォーマットし直され、同期で音楽が戻ります。issue用にレポートをコピーしてください。"
+  },
+  "classic_not_seen": {
+   "head": "コンピュータがiPodの新しいフォーマットを認識していません",
+   "text": "iPodは消去され、Windows用にフォーマットされています。取り外し、Appleのディスクモードでもう一度接続してRockWheelを実行してください。そこからインストールします。"
+  },
+  "remove_failed": {
+   "head": "RockWheelを削除できませんでした",
+   "text": "何も変更されていません。理由は詳細にあります。"
+  },
+  "remove_damaged": {
+   "head": "iPodのファームウェアパーティションが壊れている可能性があります",
+   "text": "書き込んだ内容が同じに読み戻せず、元の内容も戻せませんでした。FinderかiTunesでiPodを復元してください（iPodは消去されます）。同期で音楽が戻ります。issue用にレポートをコピーしてください。"
+  },
+  "remove_nothing": {
+   "head": "このiPodにはRockWheelのブートローダがありません",
+   "text": "すでにAppleのソフトウェアを起動します。何も変更されていません。"
+  }
  },
  "stopped": {
   "head": "停止しました",
@@ -847,7 +898,8 @@ I18N.add("ja", {
   "menu_minimize": "しまう",
   "menu_zoom": "拡大/縮小",
   "menu_help": "ヘルプ",
-  "menu_send_logs": "iPodのログを送信…"
+  "menu_send_logs": "iPodのログを送信…",
+  "prompt_remove": "RockWheelがiPodのディスクからブートローダを削除しようとしています。"
  },
  "eject": {
   "button": "iPodを取り出す",
@@ -875,5 +927,75 @@ I18N.add("ja", {
    "windows": "iPodを安全に取り外せませんでした: {error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheelにはWindowsフォーマット（FAT32）が必要です。変更するとiPodのすべてが消去されます。RockWheelのインストール後、iTunesと同期すれば音楽が戻ります。",
+  "linux": "RockWheelにはWindowsフォーマット（FAT32）が必要です。変更するとiPodのすべてが消去されます。RockWheelのインストール後、MacのFinderかPCのiTunesと同期すれば音楽が戻ります。"
+ },
+ "misplacedHead": "このiPodの音楽ボリュームが、iPod classicに必要な位置にありません",
+ "misplacedText": "RockWheelは、Appleがボリュームを置く位置からしか起動しません。そこにフォーマットし直すと、iPodのすべてが消去されます。",
+ "diskModeHead": "まずiPodをAppleのディスクモードで起動してください",
+ "diskModeText": "iPodの電源を切ります（Playを押し続ける）。電源を入れ、すぐに中央ボタンとPlayをディスクモードの画面が出るまで押し続けます。それから接続してください。",
+ "unfinishedHead": "iPodのWindowsフォーマットへの変更が完了しませんでした",
+ "unfinishedText": "RockWheelでもう一度実行できます（iPodは消去されます）。Windowsでフォーマットしないでください。",
+ "versionAsk": {
+  "head": "このiPodのAppleソフトウェアをRockWheelが読み取れませんでした",
+  "text": "iPodで「設定 › 情報」を開いてください。「バージョン」の行が{needs}である必要があります。",
+  "yes": "{needs}と表示されている"
+ },
+ "bootloaderReplace": "RockWheelのブートローダはRockboxのものに置き換わります。Appleのロゴとともに静かに起動し、HoldでAppleのソフトウェアが起動します。",
+ "reinstall": {
+  "button": "ブートローダを再インストール…"
+ },
+ "remove": {
+  "button": "RockWheelを削除…",
+  "head": "このiPodからRockWheelを削除しますか？",
+  "text": {
+   "mac": "iPodは再びAppleのソフトウェアを起動します。音楽は残ります。RockWheelのフォルダも残ります。必要ならFinderで削除してください。",
+   "windows": "iPodは再びAppleのソフトウェアを起動します。音楽は残ります。RockWheelのフォルダも残ります。必要ならエクスプローラーで削除してください。",
+   "linux": "iPodは再びAppleのソフトウェアを起動します。音楽は残ります。RockWheelのフォルダも残ります。必要ならファイルマネージャで削除してください。"
+  },
+  "go": "削除",
+  "done": "RockWheelを削除しました",
+  "doneText": "これからiPodはAppleのソフトウェアを起動します。音楽はそのまま入っています。"
+ },
+ "dfu": {
+  "head": "iPodをアップデートモードにしてください",
+  "why": "RockWheelのブートローダは、Appleのソフトウェアと並んでiPod自身のメモリに入ります。",
+  "whyRemove": "RockWheelのブートローダをiPod自身のメモリから取り除き、Appleのソフトウェアが以前のように起動します。",
+  "steps": [
+   "iPodは接続したままにしてください。",
+   "Holdスイッチをオンにして、オフに戻します。",
+   "Menuと中央ボタンを押し続けます。約6秒でiPodが再起動します。",
+   "画面が黒いままになるまで、さらに約8秒押し続けます。それから離してください。"
+  ],
+  "waiting": "アップデートモードのiPodを待っています…",
+  "release": "ボタンを離してください。",
+  "sending": "RockWheelのブートローダを送信中",
+  "sendingRemove": "RockWheelのブートローダを取り除いています",
+  "listen": "短く高いビープ音のあと、低い音と高い音のビープ音が2回鳴り、iPodが再起動します。",
+  "restarting": "iPodが再起動しています",
+  "done": "RockWheelのブートローダをインストールしました",
+  "linuxAsk": "このコンピュータを再起動するまでRockWheelがiPodのアップデートモードを使えるよう、システムがパスワードを1回尋ねます。",
+  "refused": "iPodはブートローダを受け取らず、以前のように起動します。低い音は1回でしたか、2回でしたか？",
+  "oneTone": "1回",
+  "twoTones": "2回",
+  "refusedOne": "何も変更されていません。iPodが再起動するまでMenuと中央ボタンを押し続けてから、もう一度試してください。",
+  "refusedTwo": "iPodのメモリに入る空きがありません。ログを送ってください。何も変更されていません。",
+  "outcomes": {
+   "taken_over": {
+    "mac": "MacがiPodを先に使いました。iPodがアップデートモードに入ると間もなくmacOSがAppleの復元ソフトウェアを読み込み、RockWheelはそのiPodを使えなくなります。何も変更されていません。iPodが再起動するまでMenuと中央ボタンを押し続けてから、もう一度試してください。",
+    "windows": "PCがiPodを先に使いました。iPodがアップデートモードに入ると間もなくWindowsがAppleの復元ソフトウェアを読み込み、RockWheelはそのiPodを使えなくなります。何も変更されていません。iPodが再起動するまでMenuと中央ボタンを押し続けてから、もう一度試してください。"
+   },
+   "not_sent": "ブートローダがiPodに届きませんでした。何も変更されていません。iPodが再起動するまでMenuと中央ボタンを押し続けてから、もう一度試してください。",
+   "damaged": "iPodの起動用メモリが壊れている可能性があります。FinderかiTunesで復元してください（iPodは消去されます）。音楽は同期で戻ります。",
+   "no_return": "iPodが戻ってきません。画面にRockWheelが表示されていれば、ブートローダはインストールされています。iPodで「同期」を選ぶか、「設定 › 接続 › USB」を「同期」にしてください。",
+   "no_device": "iPodがアップデートモードで見つかりませんでした。手順をもう一度試してください。",
+   "driver_missing": "WindowsにiPodのアップデートモード用のドライバがありません。AppleのWebサイトからiTunesをインストールして、もう一度試してください。",
+   "permission": "RockWheelはiPodのアップデートモードの使用を許可されませんでした。",
+   "several_devices": "アップデートモードのデバイスが複数あります。このiPodだけを接続したままにして、もう一度試してください。",
+   "wrong_image": "これらのファイルのブートローダは、このRockWheelが送るものではありません。何も変更されていません。"
+  }
+ }
 });

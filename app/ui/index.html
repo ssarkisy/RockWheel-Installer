@@ -77,6 +77,8 @@
   <div class="row">
     <button class="link" type="button" id="check"></button>
     <button class="link" type="button" id="send-logs" hidden></button>
+    <button class="link" type="button" id="reinstall-open" hidden></button>
+    <button class="link" type="button" id="remove-open" hidden></button>
   </div>
   <div class="foot"><span id="foot-left"></span><span><span id="foot-right"></span><span id="app-update" hidden><span id="app-update-text"></span><span id="app-update-act"> · <button class="link small" type="button" id="app-update-go"></button></span><details id="app-update-why" class="foot-why" hidden><summary id="app-update-why-label"></summary><span id="app-update-error" class="code"></span></details></span> · <button class="link small" type="button" id="about-open"></button></span></div>
   </div>
@@ -110,6 +112,7 @@
   </div>
   <div class="two bottom">
     <button class="btn sec" type="button" id="done-eject" hidden></button>
+    <button class="btn sec" type="button" id="done-dfu" hidden></button>
     <button class="btn" type="button" id="done-ok"></button>
   </div>
 </main>
@@ -170,6 +173,36 @@
   <div class="two bottom">
     <button class="btn sec" type="button" id="erase-cancel"></button>
     <button class="btn danger" type="button" id="erase-go" disabled></button>
+  </div>
+</main>
+
+<!-- 6b. The classic's update mode: the steps, what the attempt is doing,
+     and how it ended (crate::dfu) -->
+<main class="body" id="screen-dfu" hidden>
+  <div class="scroll">
+  <p class="heads big-head" id="dfu-head"></p>
+  <p class="sub" id="dfu-why"></p>
+  <ol class="next fda-steps" id="dfu-steps"></ol>
+  <p class="keep" id="dfu-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="dfu-copy" hidden></button>
+    <button class="btn sec" type="button" id="dfu-one" hidden></button>
+    <button class="btn sec" type="button" id="dfu-two" hidden></button>
+    <button class="btn sec" type="button" id="dfu-cancel"></button>
+    <button class="btn" type="button" id="dfu-again" hidden></button>
+  </div>
+</main>
+
+<!-- 6c. Remove RockWheel…: what stays, before anything is written -->
+<main class="body" id="screen-remove" hidden>
+  <div class="scroll">
+  <p class="heads big-head" id="remove-head"></p>
+  <p class="sub" id="remove-text"></p>
+  </div>
+  <div class="two bottom">
+    <button class="btn sec" type="button" id="remove-cancel"></button>
+    <button class="btn danger" type="button" id="remove-go"></button>
   </div>
 </main>
 

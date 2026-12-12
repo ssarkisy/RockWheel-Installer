@@ -346,5 +346,11 @@ I18N.args({
  ],
  "report.unplugged": [
   "n"
+ ],
+ "versionAsk.text": [
+  "@"
+ ],
+ "versionAsk.yes": [
+  "@"
  ]
 });

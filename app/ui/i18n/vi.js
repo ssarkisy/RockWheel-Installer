@@ -36,13 +36,27 @@ I18N.add("vi", {
  "erase": {
   "head": "Xóa iPod này để dùng RockWheel?",
   "text": "{name, select, none {Đổi iPod sang định dạng Windows (FAT32) sẽ xóa mọi thứ trên đó: nhạc, ảnh, podcast và mọi tệp bạn lưu trên đó.} other {Đổi “{name}” sang định dạng Windows (FAT32) sẽ xóa mọi thứ trên đó: nhạc, ảnh, podcast và mọi tệp bạn lưu trên đó.}}",
-  "steps": [
-   "Hãy đồng bộ với Finder trước: chỉ như vậy số lần phát và xếp hạng từ lần đồng bộ trước mới đến được máy Mac.",
-   "Khi RockWheel đã được cài, hãy đồng bộ lại: nhạc sẽ trở lại từ máy Mac. Ảnh và tệp chỉ có trên iPod thì không."
-  ],
-  "stays": "{model, select, photo {Phần mềm của Apple vẫn ở trên iPod photo, bên cạnh RockWheel.} other {Phần mềm của Apple vẫn ở trên iPod Video, bên cạnh RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Hãy đồng bộ với Finder trước: chỉ như vậy số lần phát và xếp hạng từ lần đồng bộ trước mới đến được máy Mac.",
+    "Khi RockWheel đã được cài, hãy đồng bộ lại: nhạc sẽ trở lại từ máy Mac. Ảnh và tệp chỉ có trên iPod thì không."
+   ],
+   "windows": [
+    "Trước tiên hãy đồng bộ nó với iTunes: lượt phát và xếp hạng từ lần đồng bộ cuối chỉ đến được PC của bạn theo cách đó.",
+    "Khi RockWheel đã được cài, hãy đồng bộ lại: nhạc sẽ trở lại từ PC của bạn. Ảnh và tệp chỉ có trên iPod thì không."
+   ],
+   "linux": [
+    "Trước tiên hãy đồng bộ nó với Finder hoặc iTunes, trên máy tính mà nó đồng bộ: lượt phát và xếp hạng từ lần đồng bộ cuối chỉ đến được máy tính đó theo cách này.",
+    "Khi RockWheel đã được cài, hãy đồng bộ lại ở đó: nhạc sẽ trở lại. Ảnh và tệp chỉ có trên iPod thì không."
+   ]
+  },
+  "stays": "{model, select, photo {Phần mềm của Apple vẫn ở trên iPod photo, bên cạnh RockWheel.} classic {Phần mềm của Apple vẫn ở trên iPod classic, bên cạnh RockWheel.} other {Phần mềm của Apple vẫn ở trên iPod Video, bên cạnh RockWheel.}}",
   "label": "Gõ ERASE để xác nhận",
-  "note": "macOS hỏi mật khẩu trước khi xóa bất cứ thứ gì. Hãy giữ iPod được kết nối cho đến khi RockWheel báo đã xong.",
+  "note": {
+   "mac": "macOS hỏi mật khẩu trước khi xóa bất cứ thứ gì. Hãy giữ iPod được kết nối cho đến khi RockWheel báo đã xong.",
+   "windows": "Windows hỏi quyền trước khi xóa bất cứ thứ gì. Hãy giữ iPod được kết nối cho đến khi RockWheel báo đã xong.",
+   "linux": "Hệ thống hỏi mật khẩu trước khi xóa bất cứ thứ gì. Hãy giữ iPod được kết nối cho đến khi RockWheel báo đã xong."
+  },
   "cancel": "Hủy",
   "button": "Xóa và cài"
  },
@@ -146,7 +160,8 @@ I18N.add("vi", {
  "methods": {
   "authopen": "authopen của macOS",
   "direct": "đọc trực tiếp",
-  "helper": "chương trình trợ giúp"
+  "helper": "chương trình trợ giúp",
+  "classic": "tệp riêng của iPod"
  },
  "run": {
   "headUpdate": "Đang cập nhật lên {version}",
@@ -167,14 +182,14 @@ I18N.add("vi", {
     "linux": "Hệ thống đang hỏi mật khẩu của bạn"
    },
    "done": "Đã kiểm tra iPod",
-   "doneNote": "{model, select, photo {iPod photo, sẵn sàng để cập nhật} other {iPod Video, sẵn sàng để cập nhật}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, sẵn sàng cho RockWheel} other {iPod Video, sẵn sàng cho RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, sẵn sàng để cập nhật} classic {iPod classic, sẵn sàng để cập nhật} other {iPod Video, sẵn sàng để cập nhật}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, sẵn sàng cho RockWheel} classic {iPod classic, sẵn sàng cho RockWheel} other {iPod Video, sẵn sàng cho RockWheel}}"
   },
   "erase": {
    "now": "Đang xóa iPod và định dạng cho Windows",
    "nowNote": "Đừng rút iPod",
    "done": "Đã xóa và định dạng cho Windows",
-   "checked": "{model, select, photo {iPod photo, định dạng cho Mac} other {iPod Video, định dạng cho Mac}}"
+   "checked": "{model, select, photo {iPod photo, định dạng cho Mac} classic {iPod classic, sẵn sàng để định dạng} other {iPod Video, định dạng cho Mac}}"
   },
   "prepare": {
    "now": "Đang chuẩn bị iPod để khởi động RockWheel",
@@ -221,10 +236,17 @@ I18N.add("vi", {
    ]
   },
   "convertedStep": "Kết nối lại. iPod xuất hiện trong Finder như một iPod: hãy đồng bộ ở đó, và nhạc của bạn sẽ trở lại từ máy Mac. Đừng chọn Khôi phục trong Finder: việc đó xóa iPod và gỡ RockWheel.",
-  "firstNote": "{model, select, photo {Để khởi động firmware gốc thay vào đó, hãy bật công tắc Hold khi máy đang khởi động.} other {Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.}}",
+  "firstNote": "{model, select, photo {Để khởi động firmware gốc thay vào đó, hãy bật công tắc Hold khi máy đang khởi động.} classic {Để khởi động phần mềm của Apple thay vào đó, hãy bật công tắc Hold khi máy đang khởi động.} other {Để khởi động firmware gốc thay vào đó, chẳng hạn để xem video, hãy bật công tắc Hold khi máy đang khởi động.}}",
   "rewritten": "{n, plural, other {# tệp đã được ghi hai lần: bản sao đầu tiên đọc lại không giống.}}",
   "gamesMissing": "Các tệp này không có trò chơi bổ sung, nên các trò chơi được giữ nguyên.",
-  "button": "Xong"
+  "button": "Xong",
+  "classicNote": {
+   "mac": "Đừng chọn Cập nhật hay Khôi phục trong Finder: Cập nhật sẽ gỡ trình khởi động của RockWheel, và Khôi phục sẽ xóa iPod.",
+   "windows": "Đừng chọn Cập nhật hay Khôi phục trong iTunes: Cập nhật sẽ gỡ trình khởi động của RockWheel, và Khôi phục sẽ xóa iPod.",
+   "linux": "Đừng chọn Cập nhật hay Khôi phục trong Finder hoặc iTunes: Cập nhật sẽ gỡ trình khởi động của RockWheel, và Khôi phục sẽ xóa iPod."
+  },
+  "bootloaderOffered": "Trình khởi động của iPod này có thể chưa phải của RockWheel: “Cài lại trình khởi động…” đưa nó vào qua chế độ cập nhật của iPod.",
+  "bootloaderIfApple": "Rút iPod ra. Các tệp của nó đã được cập nhật. Nếu sau đó nó khởi động phần mềm của Apple, “Cài lại trình khởi động…” sẽ đưa trình khởi động của RockWheel vào."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("vi", {
   },
   "convert_refused": {
    "head": "RockWheel không thể đổi định dạng của iPod này",
-   "text": "Ổ đĩa của nó không được chia như RockWheel mong đợi, nên không có gì bị xóa. Hãy sao chép báo cáo để gửi issue."
+   "text": "Ổ đĩa của nó không được chia như RockWheel mong đợi cho iPod Video, photo hoặc classic, nên không có gì bị xóa. Hãy sao chép báo cáo để gửi issue."
   },
   "not_supported": {
    "head": "iPod này không được hỗ trợ",
-   "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5) và iPod photo. Không có gì thay đổi."
+   "text": "RockWheel chạy trên iPod Video (thế hệ 5 và 5.5), iPod photo và iPod classic. Không có gì thay đổi."
   },
   "not_supported_layout": {
    "head": "iPod này không được hỗ trợ",
@@ -324,7 +346,8 @@ I18N.add("vi", {
     "mac": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong Finder rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi.",
     "windows": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong iTunes rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi.",
     "linux": "iPod đang có phần mềm Apple {has}, còn RockWheel cần {needs}. Hãy chọn iPod trong Finder trên máy Mac hoặc iTunes trên PC rồi bấm Cập nhật, không phải Khôi phục: cập nhật giữ lại nhạc của bạn. Sau đó chạy lại RockWheel. Không có gì thay đổi."
-   }
+   },
+   "classicWhy": "Hãy cập nhật nó trước khi cài RockWheel: cập nhật sau đó sẽ gỡ trình khởi động của RockWheel."
   },
   "unreadable": {
    "head": "Không đọc được iPod",
@@ -441,7 +464,35 @@ I18N.add("vi", {
   "afterErase": "iPod đã bị xóa và giờ có định dạng Windows; phần mềm của Apple vẫn khởi động trên đó. Bấm Tiếp tục để cài RockWheel. Khi đã cài xong, hãy đồng bộ iPod với Finder để lấy lại nhạc.",
   "erasedNote": "iPod đã bị xóa và có định dạng Windows: khi RockWheel đã được cài, hãy đồng bộ với Finder để lấy lại nhạc.",
   "nothingChanged": "Không có gì thay đổi.",
-  "cancelledHead": "Hộp thoại mật khẩu đã bị hủy"
+  "cancelledHead": "Hộp thoại mật khẩu đã bị hủy",
+  "classic_erase_failed": {
+   "head": "Không thể xóa iPod",
+   "text": "Định dạng mới không thành công, nên RockWheel đã trả lại định dạng cũ: iPod vẫn như trước, cùng nhạc của bạn. Hãy kết nối lại và thử lại."
+  },
+  "classic_unfinished": {
+   "head": "Việc chuyển iPod sang định dạng Windows chưa hoàn tất",
+   "text": "iPod đã bị xóa. Hãy kết nối lại ở chế độ ổ đĩa của Apple và chạy RockWheel: nó sẽ định dạng iPod thêm một lần. Đừng định dạng nó trong Windows."
+  },
+  "classic_damaged": {
+   "head": "Không thể đưa ổ đĩa của iPod về như cũ",
+   "text": "iPod đã bị xóa. Hãy khôi phục nó trong Finder hoặc iTunes: việc này định dạng lại nó, và đồng bộ sẽ đưa nhạc của bạn trở lại. Hãy sao chép báo cáo để gửi issue."
+  },
+  "classic_not_seen": {
+   "head": "Máy tính chưa thấy định dạng mới của iPod",
+   "text": "iPod đã bị xóa và định dạng cho Windows. Hãy rút nó ra, kết nối lại ở chế độ ổ đĩa của Apple và chạy RockWheel: nó sẽ cài tiếp từ đó."
+  },
+  "remove_failed": {
+   "head": "Không thể gỡ RockWheel",
+   "text": "Không có gì thay đổi. Chi tiết cho biết lý do."
+  },
+  "remove_damaged": {
+   "head": "Phân vùng firmware của iPod có thể bị hỏng",
+   "text": "Dữ liệu đã ghi đọc lại không khớp, và không thể đưa nội dung cũ trở lại. Hãy khôi phục iPod trong Finder hoặc iTunes: việc này xóa nó, và đồng bộ sẽ đưa nhạc của bạn trở lại. Hãy sao chép báo cáo để gửi issue."
+  },
+  "remove_nothing": {
+   "head": "iPod này không có trình khởi động của RockWheel",
+   "text": "Nó đã khởi động phần mềm của Apple. Không có gì thay đổi."
+  }
  },
  "stopped": {
   "head": "Đã dừng",
@@ -847,7 +898,8 @@ I18N.add("vi", {
   "menu_minimize": "Thu nhỏ",
   "menu_zoom": "Phóng to/Thu nhỏ",
   "menu_help": "Trợ giúp",
-  "menu_send_logs": "Gửi nhật ký iPod…"
+  "menu_send_logs": "Gửi nhật ký iPod…",
+  "prompt_remove": "RockWheel muốn gỡ trình khởi động của nó khỏi ổ đĩa iPod của bạn."
  },
  "eject": {
   "button": "Đẩy iPod ra",
@@ -875,5 +927,75 @@ I18N.add("vi", {
    "windows": "Không tháo iPod an toàn được: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel cần định dạng Windows (FAT32). Chuyển sang định dạng này sẽ xóa mọi thứ trên iPod; khi RockWheel đã được cài, đồng bộ với iTunes sẽ đưa nhạc của bạn trở lại.",
+  "linux": "RockWheel cần định dạng Windows (FAT32). Chuyển sang định dạng này sẽ xóa mọi thứ trên iPod; khi RockWheel đã được cài, đồng bộ với Finder trên Mac hoặc iTunes trên PC sẽ đưa nhạc của bạn trở lại."
+ },
+ "misplacedHead": "Ổ nhạc của iPod này không nằm ở chỗ iPod classic cần",
+ "misplacedText": "RockWheel chỉ khởi động từ chỗ Apple đặt ổ đĩa. Định dạng lại ở đó sẽ xóa mọi thứ trên iPod.",
+ "diskModeHead": "Trước tiên hãy khởi động iPod ở chế độ ổ đĩa của Apple",
+ "diskModeText": "Tắt iPod (giữ Play). Bật lên và ngay lập tức giữ nút giữa và Play cho đến khi màn hình chế độ ổ đĩa hiện ra. Sau đó kết nối nó.",
+ "unfinishedHead": "Việc chuyển iPod sang định dạng Windows chưa hoàn tất",
+ "unfinishedText": "RockWheel có thể làm lại; việc này xóa iPod. Đừng định dạng nó trong Windows.",
+ "versionAsk": {
+  "head": "RockWheel không đọc được iPod này có phần mềm Apple nào",
+  "text": "Trên iPod, mở Cài đặt › Giới thiệu. Dòng Phiên bản phải ghi {needs}.",
+  "yes": "Ghi {needs}"
+ },
+ "bootloaderReplace": "Trình khởi động của RockWheel thay cho trình của Rockbox: nó khởi động yên lặng với logo Apple, và Hold khởi động phần mềm của Apple.",
+ "reinstall": {
+  "button": "Cài lại trình khởi động…"
+ },
+ "remove": {
+  "button": "Gỡ RockWheel…",
+  "head": "Gỡ RockWheel khỏi iPod này?",
+  "text": {
+   "mac": "iPod sẽ lại khởi động phần mềm của Apple. Nhạc của bạn vẫn còn. Thư mục của RockWheel cũng còn: hãy xóa nó trong Finder nếu muốn.",
+   "windows": "iPod sẽ lại khởi động phần mềm của Apple. Nhạc của bạn vẫn còn. Thư mục của RockWheel cũng còn: hãy xóa nó trong File Explorer nếu muốn.",
+   "linux": "iPod sẽ lại khởi động phần mềm của Apple. Nhạc của bạn vẫn còn. Thư mục của RockWheel cũng còn: hãy xóa nó trong trình quản lý tệp nếu muốn."
+  },
+  "go": "Gỡ",
+  "done": "Đã gỡ RockWheel",
+  "doneText": "Từ giờ iPod khởi động phần mềm của Apple. Nhạc của bạn vẫn ở trên đó."
+ },
+ "dfu": {
+  "head": "Đưa iPod vào chế độ cập nhật",
+  "why": "Trình khởi động của RockWheel đi vào bộ nhớ riêng của iPod, bên cạnh phần mềm của Apple.",
+  "whyRemove": "Trình khởi động của RockWheel được gỡ khỏi bộ nhớ riêng của iPod, và phần mềm của Apple khởi động như trước.",
+  "steps": [
+   "Giữ iPod được kết nối.",
+   "Gạt công tắc Hold bật, rồi tắt.",
+   "Nhấn và giữ Menu và nút giữa. Sau khoảng 6 giây iPod khởi động lại.",
+   "Tiếp tục giữ thêm khoảng 8 giây, đến khi màn hình vẫn đen. Rồi thả ra."
+  ],
+  "waiting": "Đang chờ iPod ở chế độ cập nhật…",
+  "release": "Thả các nút ra.",
+  "sending": "Đang gửi trình khởi động của RockWheel",
+  "sendingRemove": "Đang gỡ trình khởi động của RockWheel",
+  "listen": "Bạn sẽ nghe một tiếng bíp cao ngắn, rồi hai tiếng bíp, trầm và cao, và iPod khởi động lại.",
+  "restarting": "iPod đang khởi động lại",
+  "done": "Đã cài trình khởi động của RockWheel",
+  "linuxAsk": "Hệ thống hỏi mật khẩu của bạn một lần, để RockWheel có thể dùng chế độ cập nhật của iPod cho đến khi máy tính này khởi động lại.",
+  "refused": "iPod không nhận trình khởi động, và nó khởi động như trước. Bạn nghe một tiếng trầm, hay hai?",
+  "oneTone": "Một tiếng",
+  "twoTones": "Hai tiếng",
+  "refusedOne": "Không có gì thay đổi. Giữ Menu và nút giữa cho đến khi iPod khởi động lại, rồi thử lại.",
+  "refusedTwo": "Bộ nhớ của iPod không còn chỗ cho nó. Hãy gửi nhật ký; không có gì thay đổi.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Máy Mac của bạn đã chiếm iPod trước. Một lúc sau khi iPod vào chế độ cập nhật, macOS nạp phần mềm khôi phục của Apple vào nó, và khi đó RockWheel không dùng được nó. Không có gì thay đổi. Giữ Menu và nút giữa cho đến khi iPod khởi động lại, rồi thử lại.",
+    "windows": "Máy PC của bạn đã chiếm iPod trước. Một lúc sau khi iPod vào chế độ cập nhật, Windows nạp phần mềm khôi phục của Apple vào nó, và khi đó RockWheel không dùng được nó. Không có gì thay đổi. Giữ Menu và nút giữa cho đến khi iPod khởi động lại, rồi thử lại."
+   },
+   "not_sent": "Trình khởi động không đến được iPod. Không có gì thay đổi. Giữ Menu và nút giữa cho đến khi iPod khởi động lại, rồi thử lại.",
+   "damaged": "Bộ nhớ khởi động của iPod có thể bị hỏng. Hãy khôi phục nó trong Finder hoặc iTunes: việc này xóa nó. Nhạc của bạn sẽ trở lại khi đồng bộ.",
+   "no_return": "iPod chưa trở lại. Nếu màn hình của nó hiện RockWheel, trình khởi động đã được cài: hãy chọn Đồng bộ trên đó, hoặc đặt Cài đặt › Kết nối › USB thành Đồng bộ.",
+   "no_device": "iPod không xuất hiện ở chế độ cập nhật. Hãy thử lại các bước.",
+   "driver_missing": "Windows không có trình điều khiển cho chế độ cập nhật của iPod. Hãy cài iTunes từ trang web của Apple, rồi thử lại.",
+   "permission": "RockWheel không được phép dùng chế độ cập nhật của iPod.",
+   "several_devices": "Có nhiều hơn một thiết bị ở chế độ cập nhật. Chỉ để iPod này được kết nối, rồi thử lại.",
+   "wrong_image": "Trình khởi động trong các tệp này không phải loại mà RockWheel này gửi. Không có gì thay đổi."
+  }
+ }
 });

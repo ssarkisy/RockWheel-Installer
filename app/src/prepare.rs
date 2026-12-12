@@ -302,7 +302,7 @@ fn by_helper(cx: &mut Ctx, ipod: &IpodDisk, serial: u32, data: &Path, cache: &Pa
 }
 
 #[cfg(not(target_os = "linux"))]
-fn describe(o: &crate::elevate::Outcome) -> String {
+pub(crate) fn describe(o: &crate::elevate::Outcome) -> String {
     match o {
         crate::elevate::Outcome::Exited(c) => match crate::elevate::exit_words(*c) {
             Some(w) => format!("{w} (exit {c})"),
@@ -939,13 +939,16 @@ mod mac {
 }
 
 #[cfg(target_os = "linux")]
+pub(crate) use linux::open_stop as linux_open_stop;
+
+#[cfg(target_os = "linux")]
 mod linux {
     use super::*;
     use rw_core::bootwrite::{Recovery, WriteError};
     use rw_core::linux_disk::{inspect_with, mount_music, unmount_disk, CheckError, OpenError, Opened, Session};
 
     /// udisks2's or polkit's refusal, as the run tells it
-    pub(super) fn open_stop(step: &'static str) -> impl Fn(OpenError) -> Stop {
+    pub(crate) fn open_stop(step: &'static str) -> impl Fn(OpenError) -> Stop {
         move |e| match e {
             OpenError::Cancelled => Stop::Cancelled,
             OpenError::NotAllowed => fail(step, "not_allowed", "the password wasn't accepted"),

@@ -36,13 +36,27 @@ I18N.add("hr", {
  "erase": {
   "head": "Izbrisati ovaj iPod za RockWheel?",
   "text": "{name, select, none {Promjena formata iPoda u Windows (FAT32) briše sve na njemu: glazbu, fotografije, podcaste i sve datoteke koje na njemu čuvate.} other {Promjena formata „{name}” u Windows (FAT32) briše sve na njemu: glazbu, fotografije, podcaste i sve datoteke koje na njemu čuvate.}}",
-  "steps": [
-   "Najprije ga sinkronizirajte s Finderom: samo tako reprodukcije i ocjene od zadnje sinkronizacije stižu na vaš Mac.",
-   "Kad RockWheel bude instaliran, ponovno ga sinkronizirajte: glazba se vraća s Maca. Fotografije i datoteke koje su samo na iPodu ne vraćaju se."
-  ],
-  "stays": "{model, select, photo {Appleov softver ostaje na iPod photo, uz RockWheel.} other {Appleov softver ostaje na iPod Video, uz RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Najprije ga sinkronizirajte s Finderom: samo tako reprodukcije i ocjene od zadnje sinkronizacije stižu na vaš Mac.",
+    "Kad RockWheel bude instaliran, ponovno ga sinkronizirajte: glazba se vraća s Maca. Fotografije i datoteke koje su samo na iPodu ne vraćaju se."
+   ],
+   "windows": [
+    "Najprije ga sinkronizirajte s iTunesom: reprodukcije i ocjene od zadnje sinkronizacije stižu na vaš PC samo tako.",
+    "Kad RockWheel bude instaliran, ponovno ga sinkronizirajte: glazba se vraća s vašeg PC-ja. Fotografije i datoteke koje su samo na iPodu ne vraćaju se."
+   ],
+   "linux": [
+    "Najprije ga sinkronizirajte s Finderom ili iTunesom na računalu s kojim se sinkronizira: reprodukcije i ocjene od zadnje sinkronizacije stižu na to računalo samo tako.",
+    "Kad RockWheel bude instaliran, ondje ga ponovno sinkronizirajte: glazba se vraća. Fotografije i datoteke koje su samo na iPodu ne vraćaju se."
+   ]
+  },
+  "stays": "{model, select, photo {Appleov softver ostaje na iPod photo, uz RockWheel.} classic {Appleov softver ostaje na iPod classic, uz RockWheel.} other {Appleov softver ostaje na iPod Video, uz RockWheel.}}",
   "label": "Upišite ERASE za potvrdu",
-  "note": "macOS traži lozinku prije nego što se išta izbriše. Držite iPod priključen dok RockWheel ne kaže da je gotovo.",
+  "note": {
+   "mac": "macOS traži lozinku prije nego što se išta izbriše. Držite iPod priključen dok RockWheel ne kaže da je gotovo.",
+   "windows": "Windows traži dopuštenje prije nego što se išta izbriše. Držite iPod priključen dok RockWheel ne kaže da je gotovo.",
+   "linux": "Sustav traži lozinku prije nego što se išta izbriše. Držite iPod priključen dok RockWheel ne kaže da je gotovo."
+  },
   "cancel": "Odustani",
   "button": "Izbriši i instaliraj"
  },
@@ -146,7 +160,8 @@ I18N.add("hr", {
  "methods": {
   "authopen": "authopen sustava macOS",
   "direct": "izravno čitanje",
-  "helper": "pomoćni program"
+  "helper": "pomoćni program",
+  "classic": "vlastite datoteke iPoda"
  },
  "run": {
   "headUpdate": "Ažuriranje na {version}",
@@ -167,14 +182,14 @@ I18N.add("hr", {
     "linux": "Sustav traži vašu lozinku"
    },
    "done": "iPod provjeren",
-   "doneNote": "{model, select, photo {iPod photo, spreman za ažuriranje} other {iPod Video, spreman za ažuriranje}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, spreman za RockWheel} other {iPod Video, spreman za RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, spreman za ažuriranje} classic {iPod classic, spreman za ažuriranje} other {iPod Video, spreman za ažuriranje}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, spreman za RockWheel} classic {iPod classic, spreman za RockWheel} other {iPod Video, spreman za RockWheel}}"
   },
   "erase": {
    "now": "Brisanje iPoda i formatiranje za Windows",
    "nowNote": "Ne isključujte iPod",
    "done": "Izbrisano i formatirano za Windows",
-   "checked": "{model, select, photo {iPod photo, formatiran za Mac} other {iPod Video, formatiran za Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatiran za Mac} classic {iPod classic, spreman za formatiranje} other {iPod Video, formatiran za Mac}}"
   },
   "prepare": {
    "now": "Priprema iPoda za pokretanje RockWheela",
@@ -221,10 +236,17 @@ I18N.add("hr", {
    ]
   },
   "convertedStep": "Ponovno ga spojite. U Finderu se pojavljuje kao iPod: ondje ga sinkronizirajte i glazba vam se vraća s Maca. Ne birajte Vrati u Finderu: to briše iPod i uklanja RockWheel.",
-  "firstNote": "{model, select, photo {Za pokretanje izvornog firmvera uključite prekidač Hold tijekom pokretanja.} other {Za pokretanje izvornog firmvera, primjerice za video, uključite prekidač Hold tijekom pokretanja.}}",
+  "firstNote": "{model, select, photo {Za pokretanje izvornog firmvera uključite prekidač Hold tijekom pokretanja.} classic {Za pokretanje Appleova softvera uključite prekidač Hold tijekom pokretanja.} other {Za pokretanje izvornog firmvera, primjerice za video, uključite prekidač Hold tijekom pokretanja.}}",
   "rewritten": "{n, plural, one {# datoteka zapisana je dvaput: prva kopija nije se pročitala jednako.} few {# datoteke zapisane su dvaput: prva kopija nije se pročitala jednako.} other {# datoteka zapisano je dvaput: prva kopija nije se pročitala jednako.}}",
   "gamesMissing": "Ove datoteke nemaju dodatnih igara pa su igre ostale kakve su bile.",
-  "button": "Gotovo"
+  "button": "Gotovo",
+  "classicNote": {
+   "mac": "U Finderu ne birajte Ažuriraj ni Vrati: ažuriranje uklanja program za pokretanje RockWheela, a vraćanje briše iPod.",
+   "windows": "U iTunesu ne birajte Ažuriraj ni Vrati: ažuriranje uklanja program za pokretanje RockWheela, a vraćanje briše iPod.",
+   "linux": "U Finderu ni iTunesu ne birajte Ažuriraj ni Vrati: ažuriranje uklanja program za pokretanje RockWheela, a vraćanje briše iPod."
+  },
+  "bootloaderOffered": "Program za pokretanje ovog iPoda možda još nije RockWheelov: „Ponovno instaliraj program za pokretanje…” stavlja ga kroz način ažuriranja iPoda.",
+  "bootloaderIfApple": "Odspojite iPod. Njegove datoteke su ažurirane. Ako zatim pokrene Appleov softver, „Ponovno instaliraj program za pokretanje…” stavlja program za pokretanje RockWheela."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("hr", {
   },
   "convert_refused": {
    "head": "RockWheel ne može promijeniti format ovog iPoda",
-   "text": "Njegov disk nije podijeljen kako RockWheel očekuje, pa ništa nije izbrisano. Kopirajte izvješće za issue."
+   "text": "Njegov disk nije podijeljen kako RockWheel očekuje za iPod Video, photo ili classic, pa ništa nije izbrisano. Kopirajte izvješće za issue."
   },
   "not_supported": {
    "head": "Ovaj iPod nije podržan",
-   "text": "RockWheel radi na iPodu Video (5. i 5,5. generacija) i na iPodu photo. Ništa nije promijenjeno."
+   "text": "RockWheel radi na iPodu Video (5. i 5,5. generacija), iPodu photo i iPodu classic. Ništa nije promijenjeno."
   },
   "not_supported_layout": {
    "head": "Ovaj iPod nije podržan",
@@ -324,7 +346,8 @@ I18N.add("hr", {
     "mac": "Ima Appleov softver {has}, a RockWheelu treba {needs}. Odaberite iPod u Finderu i kliknite Ažuriraj, ne Vrati: ažuriranje čuva vašu glazbu. Zatim ponovno pokrenite RockWheel. Ništa nije promijenjeno.",
     "windows": "Ima Appleov softver {has}, a RockWheelu treba {needs}. Odaberite iPod u iTunesu i kliknite Ažuriraj, ne Vrati: ažuriranje čuva vašu glazbu. Zatim ponovno pokrenite RockWheel. Ništa nije promijenjeno.",
     "linux": "Ima Appleov softver {has}, a RockWheelu treba {needs}. Odaberite iPod u Finderu na Macu ili u iTunesu na PC-ju i kliknite Ažuriraj, ne Vrati: ažuriranje čuva vašu glazbu. Zatim ponovno pokrenite RockWheel. Ništa nije promijenjeno."
-   }
+   },
+   "classicWhy": "Ažurirajte ga prije instaliranja RockWheela: kasnije ažuriranje uklanja program za pokretanje RockWheela."
   },
   "unreadable": {
    "head": "iPod se ne može pročitati",
@@ -441,7 +464,35 @@ I18N.add("hr", {
   "afterErase": "iPod je izbrisan i sada ima format Windows; Appleov se softver na njemu i dalje pokreće. Kliknite Nastavi da instalirate RockWheel. Kad bude instaliran, sinkronizirajte iPod s Finderom da vratite glazbu.",
   "erasedNote": "iPod je već izbrisan i ima format Windows: kad RockWheel bude instaliran, sinkronizirajte ga s Finderom da vratite glazbu.",
   "nothingChanged": "Ništa nije promijenjeno.",
-  "cancelledHead": "Prozor za lozinku je otkazan"
+  "cancelledHead": "Prozor za lozinku je otkazan",
+  "classic_erase_failed": {
+   "head": "iPod nije bilo moguće izbrisati",
+   "text": "Novi format nije uspio, pa je RockWheel vratio stari: iPod je kao prije, s vašom glazbom. Ponovno ga priključite i pokušajte ponovno."
+  },
+  "classic_unfinished": {
+   "head": "Prelazak iPoda na Windows format nije dovršen",
+   "text": "iPod je izbrisan. Ponovno ga priključite u Appleovom načinu diska i pokrenite RockWheel: formatirat će iPod još jednom. Ne formatirajte ga u Windowsima."
+  },
+  "classic_damaged": {
+   "head": "Disk iPoda nije bilo moguće vratiti u prijašnje stanje",
+   "text": "iPod je izbrisan. Vratite ga u Finderu ili iTunesu: to ga ponovno formatira, a sinkronizacija vraća vašu glazbu. Kopirajte izvješće za issue."
+  },
+  "classic_not_seen": {
+   "head": "Računalo nije vidjelo novi format iPoda",
+   "text": "iPod je izbrisan i formatiran za Windows. Odspojite ga, ponovno ga priključite u Appleovom načinu diska i pokrenite RockWheel: instalirat će odande."
+  },
+  "remove_failed": {
+   "head": "RockWheel nije bilo moguće ukloniti",
+   "text": "Ništa nije promijenjeno. Detalji navode zašto."
+  },
+  "remove_damaged": {
+   "head": "Particija firmvera iPoda možda je oštećena",
+   "text": "Zapisano se nije pročitalo jednako, a stari sadržaj nije bilo moguće vratiti. Vratite iPod u Finderu ili iTunesu: to ga briše, a sinkronizacija vraća vašu glazbu. Kopirajte izvješće za issue."
+  },
+  "remove_nothing": {
+   "head": "Na ovom iPodu nema programa za pokretanje RockWheela",
+   "text": "Već pokreće Appleov softver. Ništa nije promijenjeno."
+  }
  },
  "stopped": {
   "head": "Zaustavljeno",
@@ -847,7 +898,8 @@ I18N.add("hr", {
   "menu_minimize": "Minimiziraj",
   "menu_zoom": "Zumiraj",
   "menu_help": "Pomoć",
-  "menu_send_logs": "Pošalji zapisnike iPoda…"
+  "menu_send_logs": "Pošalji zapisnike iPoda…",
+  "prompt_remove": "RockWheel želi ukloniti svoj program za pokretanje s diska vašeg iPoda."
  },
  "eject": {
   "button": "Izbaci iPod",
@@ -875,5 +927,75 @@ I18N.add("hr", {
    "windows": "iPod nije bilo moguće sigurno ukloniti: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheelu treba Windows format (FAT32). Prelazak na njega briše sve s iPoda; kad RockWheel bude instaliran, sinkronizacija s iTunesom vraća vašu glazbu.",
+  "linux": "RockWheelu treba Windows format (FAT32). Prelazak na njega briše sve s iPoda; kad RockWheel bude instaliran, sinkronizacija s Finderom na Macu ili s iTunesom na PC-ju vraća vašu glazbu."
+ },
+ "misplacedHead": "Glazbeni volumen ovog iPoda nije ondje gdje ga iPod classic treba",
+ "misplacedText": "RockWheel se pokreće samo s mjesta na koje Apple stavlja volumen. Ponovno formatiranje ondje briše sve s iPoda.",
+ "diskModeHead": "Najprije pokrenite iPod u Appleovom načinu diska",
+ "diskModeText": "Isključite iPod (držite Play). Uključite ga i odmah držite srednju tipku i Play dok se ne pojavi zaslon načina diska. Zatim ga priključite.",
+ "unfinishedHead": "Prelazak iPoda na Windows format nije dovršen",
+ "unfinishedText": "RockWheel to može učiniti ponovno; to briše iPod. Ne formatirajte ga u Windowsima.",
+ "versionAsk": {
+  "head": "RockWheel nije mogao pročitati koji Appleov softver ovaj iPod ima",
+  "text": "Na iPodu otvorite Postavke › Informacije. Redak Verzija mora pokazivati {needs}.",
+  "yes": "Piše {needs}"
+ },
+ "bootloaderReplace": "Program za pokretanje RockWheela zamjenjuje Rockboxov: pokreće se tiho s Appleovim logotipom, a Hold pokreće Appleov softver.",
+ "reinstall": {
+  "button": "Ponovno instaliraj program za pokretanje…"
+ },
+ "remove": {
+  "button": "Ukloni RockWheel…",
+  "head": "Ukloniti RockWheel s ovog iPoda?",
+  "text": {
+   "mac": "iPod će ponovno pokretati Appleov softver. Vaša glazba ostaje. Ostaje i mapa RockWheela: izbrišite je u Finderu ako želite.",
+   "windows": "iPod će ponovno pokretati Appleov softver. Vaša glazba ostaje. Ostaje i mapa RockWheela: izbrišite je u Eksploreru za datoteke ako želite.",
+   "linux": "iPod će ponovno pokretati Appleov softver. Vaša glazba ostaje. Ostaje i mapa RockWheela: izbrišite je u upravitelju datoteka ako želite."
+  },
+  "go": "Ukloni",
+  "done": "RockWheel je uklonjen",
+  "doneText": "Od sada iPod pokreće Appleov softver. Vaša glazba je još na njemu."
+ },
+ "dfu": {
+  "head": "Stavite iPod u način ažuriranja",
+  "why": "Program za pokretanje RockWheela ide u vlastitu memoriju iPoda, uz Appleov softver.",
+  "whyRemove": "Program za pokretanje RockWheela izlazi iz vlastite memorije iPoda, a Appleov softver pokreće se kao prije.",
+  "steps": [
+   "Držite iPod priključen.",
+   "Uključite prekidač Hold, zatim ga isključite.",
+   "Pritisnite i držite Menu i srednju tipku. Nakon otprilike 6 sekundi iPod se ponovno pokreće.",
+   "Držite još otprilike 8 sekundi, dok zaslon ne ostane crn. Zatim pustite."
+  ],
+  "waiting": "Čekam iPod u načinu ažuriranja…",
+  "release": "Pustite tipke.",
+  "sending": "Šaljem program za pokretanje RockWheela",
+  "sendingRemove": "Uklanjam program za pokretanje RockWheela",
+  "listen": "Čut ćete kratak visok zvučni signal, zatim dva signala, nizak i visok, i iPod će se ponovno pokrenuti.",
+  "restarting": "iPod se ponovno pokreće",
+  "done": "Program za pokretanje RockWheela je instaliran",
+  "linuxAsk": "Sustav će jednom tražiti vašu lozinku kako bi RockWheel mogao koristiti način ažuriranja iPoda dok se ovo računalo ponovno ne pokrene.",
+  "refused": "iPod nije prihvatio program za pokretanje i pokreće se kao prije. Jeste li čuli jedan nizak ton ili dva?",
+  "oneTone": "Jedan ton",
+  "twoTones": "Dva tona",
+  "refusedOne": "Ništa nije promijenjeno. Držite Menu i srednju tipku dok se iPod ponovno ne pokrene, zatim pokušajte ponovno.",
+  "refusedTwo": "U memoriji iPoda nema mjesta za njega. Pošaljite zapise; ništa nije promijenjeno.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Vaš Mac je prvi preuzeo iPod. Trenutak nakon što iPod uđe u način ažuriranja, macOS u njega učita Appleov oporavak i RockWheel ga tada ne može koristiti. Ništa nije promijenjeno. Držite Menu i srednju tipku dok se iPod ponovno ne pokrene, zatim pokušajte ponovno.",
+    "windows": "Vaš PC je prvi preuzeo iPod. Trenutak nakon što iPod uđe u način ažuriranja, Windows u njega učita Appleov oporavak i RockWheel ga tada ne može koristiti. Ništa nije promijenjeno. Držite Menu i srednju tipku dok se iPod ponovno ne pokrene, zatim pokušajte ponovno."
+   },
+   "not_sent": "Program za pokretanje nije stigao do iPoda. Ništa nije promijenjeno. Držite Menu i srednju tipku dok se iPod ponovno ne pokrene, zatim pokušajte ponovno.",
+   "damaged": "Memorija za pokretanje iPoda možda je oštećena. Vratite ga u Finderu ili iTunesu: to ga briše. Vaša glazba vraća se sinkronizacijom.",
+   "no_return": "iPod se nije vratio. Ako njegov zaslon pokazuje RockWheel, program za pokretanje je instaliran: odaberite na njemu Sinkroniziraj ili postavite Postavke › Veze › USB na Sinkroniziraj.",
+   "no_device": "iPod se nije pojavio u načinu ažuriranja. Pokušajte korake ponovno.",
+   "driver_missing": "Windows nema upravljački program za način ažuriranja iPoda. Instalirajte iTunes s Appleove web-stranice, zatim pokušajte ponovno.",
+   "permission": "RockWheelu nije dopušteno koristiti način ažuriranja iPoda.",
+   "several_devices": "U načinu ažuriranja je više od jednog uređaja. Ostavite priključen samo ovaj iPod, zatim pokušajte ponovno.",
+   "wrong_image": "Program za pokretanje iz ovih datoteka nije onaj koji ovaj RockWheel šalje. Ništa nije promijenjeno."
+  }
+ }
 });

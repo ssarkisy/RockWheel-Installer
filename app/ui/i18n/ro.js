@@ -36,13 +36,27 @@ I18N.add("ro", {
  "erase": {
   "head": "Ștergi acest iPod pentru RockWheel?",
   "text": "{name, select, none {Trecerea iPodului la formatul Windows (FAT32) șterge tot de pe el: muzica, pozele, podcasturile și orice fișiere ții pe el.} other {Trecerea „{name}” la formatul Windows (FAT32) șterge tot de pe el: muzica, pozele, podcasturile și orice fișiere ții pe el.}}",
-  "steps": [
-   "Sincronizează-l întâi cu Finder: doar așa redările și evaluările de la ultima sincronizare ajung pe Mac.",
-   "După ce RockWheel este instalat, sincronizează-l din nou: muzica revine de pe Mac. Pozele și fișierele care sunt doar pe iPod nu revin."
-  ],
-  "stays": "{model, select, photo {Software-ul Apple rămâne pe iPod photo, alături de RockWheel.} other {Software-ul Apple rămâne pe iPod Video, alături de RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Sincronizează-l întâi cu Finder: doar așa redările și evaluările de la ultima sincronizare ajung pe Mac.",
+    "După ce RockWheel este instalat, sincronizează-l din nou: muzica revine de pe Mac. Pozele și fișierele care sunt doar pe iPod nu revin."
+   ],
+   "windows": [
+    "Sincronizează-l întâi cu iTunes: redările și notele de la ultima sincronizare ajung pe PC doar așa.",
+    "După ce RockWheel este instalat, sincronizează-l din nou: muzica revine de pe PC. Pozele și fișierele care sunt doar pe iPod nu revin."
+   ],
+   "linux": [
+    "Sincronizează-l întâi cu Finder sau iTunes, pe computerul cu care se sincronizează: redările și notele de la ultima sincronizare ajung pe acel computer doar așa.",
+    "După ce RockWheel este instalat, sincronizează-l din nou acolo: muzica revine. Pozele și fișierele care sunt doar pe iPod nu revin."
+   ]
+  },
+  "stays": "{model, select, photo {Software-ul Apple rămâne pe iPod photo, alături de RockWheel.} classic {Software-ul Apple rămâne pe iPod classic, alături de RockWheel.} other {Software-ul Apple rămâne pe iPod Video, alături de RockWheel.}}",
   "label": "Tastează ERASE pentru confirmare",
-  "note": "macOS îți cere parola înainte să se șteargă ceva. Ține iPodul conectat până când RockWheel spune că a terminat.",
+  "note": {
+   "mac": "macOS îți cere parola înainte să se șteargă ceva. Ține iPodul conectat până când RockWheel spune că a terminat.",
+   "windows": "Windows îți cere permisiunea înainte să se șteargă ceva. Ține iPodul conectat până când RockWheel spune că a terminat.",
+   "linux": "Sistemul îți cere parola înainte să se șteargă ceva. Ține iPodul conectat până când RockWheel spune că a terminat."
+  },
   "cancel": "Anulează",
   "button": "Șterge și instalează"
  },
@@ -146,7 +160,8 @@ I18N.add("ro", {
  "methods": {
   "authopen": "authopen din macOS",
   "direct": "o citire directă",
-  "helper": "asistentul"
+  "helper": "asistentul",
+  "classic": "fișierele iPodului însuși"
  },
  "run": {
   "headUpdate": "Se actualizează la {version}",
@@ -167,14 +182,14 @@ I18N.add("ro", {
     "linux": "Sistemul îți cere parola"
    },
    "done": "iPod verificat",
-   "doneNote": "{model, select, photo {iPod photo, gata pentru actualizare} other {iPod Video, gata pentru actualizare}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, gata pentru RockWheel} other {iPod Video, gata pentru RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, gata pentru actualizare} classic {iPod classic, gata pentru actualizare} other {iPod Video, gata pentru actualizare}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, gata pentru RockWheel} classic {iPod classic, gata pentru RockWheel} other {iPod Video, gata pentru RockWheel}}"
   },
   "erase": {
    "now": "Se șterge iPodul și se formatează pentru Windows",
    "nowNote": "Nu deconecta iPodul",
    "done": "Șters și formatat pentru Windows",
-   "checked": "{model, select, photo {iPod photo, formatat pentru Mac} other {iPod Video, formatat pentru Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatat pentru Mac} classic {iPod classic, gata de formatare} other {iPod Video, formatat pentru Mac}}"
   },
   "prepare": {
    "now": "Se pregătește iPodul să pornească RockWheel",
@@ -221,10 +236,17 @@ I18N.add("ro", {
    ]
   },
   "convertedStep": "Conectează-l din nou. Apare în Finder ca un iPod: sincronizează-l acolo, iar muzica revine de pe Mac. Nu alege Restaurează în Finder: șterge iPodul și elimină RockWheel.",
-  "firstNote": "{model, select, photo {Pentru a porni în schimb firmware-ul original, activează comutatorul Hold în timpul pornirii.} other {Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.}}",
+  "firstNote": "{model, select, photo {Pentru a porni în schimb firmware-ul original, activează comutatorul Hold în timpul pornirii.} classic {Pentru a porni în schimb software-ul Apple, activează comutatorul Hold în timpul pornirii.} other {Pentru a porni în schimb firmware-ul original, de exemplu pentru video, activează comutatorul Hold în timpul pornirii.}}",
   "rewritten": "{n, plural, one {# fișier a fost scris de două ori: prima copie nu s-a recitit la fel.} few {# fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.} other {# de fișiere au fost scrise de două ori: prima copie nu s-a recitit la fel.}}",
   "gamesMissing": "Aceste fișiere nu au jocurile suplimentare, așa că jocurile au rămas cum erau.",
-  "button": "Gata"
+  "button": "Gata",
+  "classicNote": {
+   "mac": "Nu alege Actualizează sau Restaurează în Finder: actualizarea elimină bootloaderul RockWheel, iar restaurarea șterge iPodul.",
+   "windows": "Nu alege Actualizează sau Restaurează în iTunes: actualizarea elimină bootloaderul RockWheel, iar restaurarea șterge iPodul.",
+   "linux": "Nu alege Actualizează sau Restaurează în Finder sau iTunes: actualizarea elimină bootloaderul RockWheel, iar restaurarea șterge iPodul."
+  },
+  "bootloaderOffered": "Bootloaderul acestui iPod poate să nu fie încă al RockWheel: Reinstalează bootloaderul… îl pune prin modul de actualizare al iPodului.",
+  "bootloaderIfApple": "Deconectează iPodul. Fișierele lui sunt actualizate. Dacă apoi pornește software-ul Apple, Reinstalează bootloaderul… pune bootloaderul RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("ro", {
   },
   "convert_refused": {
    "head": "RockWheel nu poate schimba formatul acestui iPod",
-   "text": "Discul lui nu este împărțit cum se așteaptă RockWheel, așa că nu s-a șters nimic. Copiază raportul pentru un issue."
+   "text": "Discul lui nu este împărțit cum se așteaptă RockWheel pentru un iPod Video, photo sau classic, așa că nu s-a șters nimic. Copiază raportul pentru un issue."
   },
   "not_supported": {
    "head": "Acest iPod nu este acceptat",
-   "text": "RockWheel funcționează pe iPod Video (generația a 5-a și a 5,5-a) și pe iPod photo. Nu s-a schimbat nimic."
+   "text": "RockWheel funcționează pe iPod Video (generația a 5-a și a 5,5-a), pe iPod photo și pe iPod classic. Nu s-a schimbat nimic."
   },
   "not_supported_layout": {
    "head": "Acest iPod nu este acceptat",
@@ -324,7 +346,8 @@ I18N.add("ro", {
     "mac": "Are software-ul Apple {has}, iar RockWheel are nevoie de {needs}. Selectează iPodul în Finder și fă clic pe Actualizează, nu pe Restaurează: actualizarea îți păstrează muzica. Apoi pornește din nou RockWheel. Nu s-a schimbat nimic.",
     "windows": "Are software-ul Apple {has}, iar RockWheel are nevoie de {needs}. Selectează iPodul în iTunes și fă clic pe Actualizează, nu pe Restaurează: actualizarea îți păstrează muzica. Apoi pornește din nou RockWheel. Nu s-a schimbat nimic.",
     "linux": "Are software-ul Apple {has}, iar RockWheel are nevoie de {needs}. Selectează iPodul în Finder pe un Mac sau în iTunes pe un PC și fă clic pe Actualizează, nu pe Restaurează: actualizarea îți păstrează muzica. Apoi pornește din nou RockWheel. Nu s-a schimbat nimic."
-   }
+   },
+   "classicWhy": "Actualizează-l înainte de instalarea RockWheel: o actualizare ulterioară elimină bootloaderul RockWheel."
   },
   "unreadable": {
    "head": "iPodul nu poate fi citit",
@@ -441,7 +464,35 @@ I18N.add("ro", {
   "afterErase": "iPodul este șters și are acum formatul Windows; software-ul Apple încă pornește pe el. Apasă Continuă pentru a instala RockWheel. După ce este instalat, sincronizează iPodul cu Finder ca să-ți recuperezi muzica.",
   "erasedNote": "iPodul este deja șters și are formatul Windows: după ce RockWheel este instalat, sincronizează-l cu Finder ca să-ți recuperezi muzica.",
   "nothingChanged": "Nu s-a schimbat nimic.",
-  "cancelledHead": "Fereastra parolei a fost anulată"
+  "cancelledHead": "Fereastra parolei a fost anulată",
+  "classic_erase_failed": {
+   "head": "iPodul nu a putut fi șters",
+   "text": "Noul format nu a prins, așa că RockWheel l-a pus la loc pe cel vechi: iPodul este ca înainte, cu muzica ta. Reconectează-l și încearcă din nou."
+  },
+  "classic_unfinished": {
+   "head": "Trecerea iPodului la formatul Windows nu s-a terminat",
+   "text": "iPodul este șters. Conectează-l din nou în modul disc al Apple și deschide RockWheel: formatează iPodul încă o dată. Nu-l formata în Windows."
+  },
+  "classic_damaged": {
+   "head": "Discul iPodului nu a putut fi readus cum era",
+   "text": "iPodul este șters. Restaurează-l în Finder sau iTunes: asta îl formatează din nou, iar o sincronizare îți aduce muzica înapoi. Copiază raportul pentru un issue."
+  },
+  "classic_not_seen": {
+   "head": "Computerul nu a văzut noul format al iPodului",
+   "text": "iPodul este șters și formatat pentru Windows. Deconectează-l, conectează-l din nou în modul disc al Apple și deschide RockWheel: instalează de acolo."
+  },
+  "remove_failed": {
+   "head": "RockWheel nu a putut fi eliminat",
+   "text": "Nu s-a schimbat nimic. Detaliile spun de ce."
+  },
+  "remove_damaged": {
+   "head": "Partiția de firmware a iPodului poate fi deteriorată",
+   "text": "Ce s-a scris nu s-a recitit la fel, iar conținutul vechi nu a putut fi pus la loc. Restaurează iPodul în Finder sau iTunes: asta îl șterge, iar o sincronizare îți aduce muzica înapoi. Copiază raportul pentru un issue."
+  },
+  "remove_nothing": {
+   "head": "Pe acest iPod nu există un bootloader RockWheel",
+   "text": "Pornește deja software-ul Apple. Nu s-a schimbat nimic."
+  }
  },
  "stopped": {
   "head": "Oprit",
@@ -847,7 +898,8 @@ I18N.add("ro", {
   "menu_minimize": "Minimizează",
   "menu_zoom": "Zoom",
   "menu_help": "Ajutor",
-  "menu_send_logs": "Trimite jurnalele iPodului…"
+  "menu_send_logs": "Trimite jurnalele iPodului…",
+  "prompt_remove": "RockWheel vrea să-și elimine bootloaderul de pe discul iPodului tău."
  },
  "eject": {
   "button": "Scoate iPodul",
@@ -875,5 +927,75 @@ I18N.add("ro", {
    "windows": "iPodul nu a putut fi eliminat în siguranță: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel are nevoie de formatul Windows (FAT32). Schimbarea șterge tot de pe iPod; după ce RockWheel este instalat, o sincronizare cu iTunes îți aduce muzica înapoi.",
+  "linux": "RockWheel are nevoie de formatul Windows (FAT32). Schimbarea șterge tot de pe iPod; după ce RockWheel este instalat, o sincronizare cu Finder pe un Mac sau cu iTunes pe un PC îți aduce muzica înapoi."
+ },
+ "misplacedHead": "Volumul de muzică al acestui iPod nu este acolo unde are nevoie iPod classic",
+ "misplacedText": "RockWheel pornește doar din locul în care Apple pune volumul. Formatarea lui din nou acolo șterge tot de pe iPod.",
+ "diskModeHead": "Pornește întâi iPodul în modul disc al Apple",
+ "diskModeText": "Oprește iPodul (ține apăsat Play). Pornește-l și ține imediat apăsate butonul din mijloc și Play până apare ecranul modului disc. Apoi conectează-l.",
+ "unfinishedHead": "Trecerea iPodului la formatul Windows nu s-a terminat",
+ "unfinishedText": "RockWheel o poate face din nou; asta șterge iPodul. Nu-l formata în Windows.",
+ "versionAsk": {
+  "head": "RockWheel nu a putut citi ce software Apple are acest iPod",
+  "text": "Pe iPod, deschide Setări › Despre. Rândul Versiune trebuie să arate {needs}.",
+  "yes": "Arată {needs}"
+ },
+ "bootloaderReplace": "Bootloaderul RockWheel îl înlocuiește pe cel al Rockbox: pornește în liniște cu sigla Apple, iar Hold pornește software-ul Apple.",
+ "reinstall": {
+  "button": "Reinstalează bootloaderul…"
+ },
+ "remove": {
+  "button": "Elimină RockWheel…",
+  "head": "Elimini RockWheel de pe acest iPod?",
+  "text": {
+   "mac": "iPodul va porni din nou software-ul Apple. Muzica rămâne. Dosarul RockWheel rămâne și el: șterge-l în Finder dacă vrei.",
+   "windows": "iPodul va porni din nou software-ul Apple. Muzica rămâne. Dosarul RockWheel rămâne și el: șterge-l în Explorer dacă vrei.",
+   "linux": "iPodul va porni din nou software-ul Apple. Muzica rămâne. Dosarul RockWheel rămâne și el: șterge-l în managerul de fișiere dacă vrei."
+  },
+  "go": "Elimină",
+  "done": "RockWheel a fost eliminat",
+  "doneText": "De acum iPodul pornește software-ul Apple. Muzica ta e încă pe el."
+ },
+ "dfu": {
+  "head": "Pune iPodul în modul său de actualizare",
+  "why": "Bootloaderul RockWheel intră în memoria proprie a iPodului, alături de software-ul Apple.",
+  "whyRemove": "Bootloaderul RockWheel iese din memoria proprie a iPodului, iar software-ul Apple pornește ca înainte.",
+  "steps": [
+   "Ține iPodul conectat.",
+   "Pune comutatorul Hold pe activ, apoi înapoi.",
+   "Ține apăsate Menu și butonul din mijloc. După aproximativ 6 secunde iPodul repornește.",
+   "Ține apăsat încă aproximativ 8 secunde, până ecranul rămâne negru. Apoi eliberează."
+  ],
+  "waiting": "Se așteaptă iPodul în modul de actualizare…",
+  "release": "Eliberează butoanele.",
+  "sending": "Se trimite bootloaderul RockWheel",
+  "sendingRemove": "Se scoate bootloaderul RockWheel",
+  "listen": "Vei auzi un bip scurt și înalt, apoi două bipuri, jos și înalt, și iPodul repornește.",
+  "restarting": "iPodul repornește",
+  "done": "Bootloaderul RockWheel este instalat",
+  "linuxAsk": "Sistemul îți cere parola o dată, ca RockWheel să poată folosi modul de actualizare al iPodului până la repornirea acestui computer.",
+  "refused": "iPodul nu a acceptat bootloaderul și pornește ca înainte. Ai auzit un ton jos, sau două?",
+  "oneTone": "Un ton",
+  "twoTones": "Două tonuri",
+  "refusedOne": "Nu s-a schimbat nimic. Ține apăsate Menu și butonul din mijloc până repornește iPodul, apoi încearcă din nou.",
+  "refusedTwo": "Nu e loc pentru el în memoria iPodului. Trimite jurnalele; nu s-a schimbat nimic.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Mac-ul tău a preluat iPodul primul. La o clipă după ce un iPod intră în modul de actualizare, macOS încarcă în el recuperarea Apple, iar RockWheel nu-l mai poate folosi. Nu s-a schimbat nimic. Ține apăsate Menu și butonul din mijloc până repornește iPodul, apoi încearcă din nou.",
+    "windows": "PC-ul tău a preluat iPodul primul. La o clipă după ce un iPod intră în modul de actualizare, Windows încarcă în el recuperarea Apple, iar RockWheel nu-l mai poate folosi. Nu s-a schimbat nimic. Ține apăsate Menu și butonul din mijloc până repornește iPodul, apoi încearcă din nou."
+   },
+   "not_sent": "Bootloaderul nu a ajuns la iPod. Nu s-a schimbat nimic. Ține apăsate Menu și butonul din mijloc până repornește iPodul, apoi încearcă din nou.",
+   "damaged": "Memoria de pornire a iPodului poate fi deteriorată. Restaurează-l în Finder sau iTunes: asta îl șterge. Muzica revine cu o sincronizare.",
+   "no_return": "iPodul nu a revenit. Dacă ecranul lui arată RockWheel, bootloaderul este instalat: alege Sincronizare pe el sau setează Setări › Conexiuni › USB la Sincronizare.",
+   "no_device": "iPodul nu a apărut în modul de actualizare. Încearcă pașii din nou.",
+   "driver_missing": "Windows nu are driver pentru modul de actualizare al iPodului. Instalează iTunes de pe site-ul Apple, apoi încearcă din nou.",
+   "permission": "RockWheel nu a avut voie să folosească modul de actualizare al iPodului.",
+   "several_devices": "Mai multe dispozitive sunt în modul de actualizare. Lasă conectat doar acest iPod, apoi încearcă din nou.",
+   "wrong_image": "Bootloaderul acestor fișiere nu este unul pe care îl trimite acest RockWheel. Nu s-a schimbat nimic."
+  }
+ }
 });

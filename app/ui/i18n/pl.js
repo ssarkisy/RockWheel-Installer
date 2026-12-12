@@ -36,13 +36,27 @@ I18N.add("pl", {
  "erase": {
   "head": "Wymazać tego iPoda dla RockWheel?",
   "text": "{name, select, none {Zmiana formatu iPoda na Windows (FAT32) wymazuje z niego wszystko: muzykę, zdjęcia, podcasty i wszelkie pliki, które na nim trzymasz.} other {Zmiana formatu „{name}” na Windows (FAT32) wymazuje z niego wszystko: muzykę, zdjęcia, podcasty i wszelkie pliki, które na nim trzymasz.}}",
-  "steps": [
-   "Najpierw zsynchronizuj go z Finderem: tylko tak odtworzenia i oceny od ostatniej synchronizacji trafią na Twojego Maca.",
-   "Gdy RockWheel będzie zainstalowany, zsynchronizuj go ponownie: muzyka wróci z Maca. Zdjęcia i pliki, które są tylko na iPodzie, nie wrócą."
-  ],
-  "stays": "{model, select, photo {Oprogramowanie Apple zostaje na iPod photo obok RockWheel.} other {Oprogramowanie Apple zostaje na iPod Video obok RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Najpierw zsynchronizuj go z Finderem: tylko tak odtworzenia i oceny od ostatniej synchronizacji trafią na Twojego Maca.",
+    "Gdy RockWheel będzie zainstalowany, zsynchronizuj go ponownie: muzyka wróci z Maca. Zdjęcia i pliki, które są tylko na iPodzie, nie wrócą."
+   ],
+   "windows": [
+    "Najpierw zsynchronizuj go z iTunes: odtworzenia i oceny od ostatniej synchronizacji trafią na Twój PC tylko w ten sposób.",
+    "Gdy RockWheel będzie zainstalowany, zsynchronizuj go ponownie: muzyka wróci z Twojego PC. Zdjęcia i pliki, które są tylko na iPodzie, nie wrócą."
+   ],
+   "linux": [
+    "Najpierw zsynchronizuj go z Finderem lub iTunes na komputerze, z którym się synchronizuje: odtworzenia i oceny od ostatniej synchronizacji trafią na ten komputer tylko w ten sposób.",
+    "Gdy RockWheel będzie zainstalowany, zsynchronizuj go tam ponownie: muzyka wróci. Zdjęcia i pliki, które są tylko na iPodzie, nie wrócą."
+   ]
+  },
+  "stays": "{model, select, photo {Oprogramowanie Apple zostaje na iPod photo obok RockWheel.} classic {Oprogramowanie Apple zostaje na iPod classic obok RockWheel.} other {Oprogramowanie Apple zostaje na iPod Video obok RockWheel.}}",
   "label": "Wpisz ERASE, aby potwierdzić",
-  "note": "macOS prosi o hasło, zanim cokolwiek zostanie wymazane. Nie odłączaj iPoda, dopóki RockWheel nie powie, że skończył.",
+  "note": {
+   "mac": "macOS prosi o hasło, zanim cokolwiek zostanie wymazane. Nie odłączaj iPoda, dopóki RockWheel nie powie, że skończył.",
+   "windows": "Windows poprosi o pozwolenie, zanim cokolwiek zostanie wymazane. Nie odłączaj iPoda, dopóki RockWheel nie powie, że skończył.",
+   "linux": "System poprosi o hasło, zanim cokolwiek zostanie wymazane. Nie odłączaj iPoda, dopóki RockWheel nie powie, że skończył."
+  },
   "cancel": "Anuluj",
   "button": "Wymaż i zainstaluj"
  },
@@ -146,7 +160,8 @@ I18N.add("pl", {
  "methods": {
   "authopen": "authopen systemu macOS",
   "direct": "odczyt bezpośredni",
-  "helper": "program pomocniczy"
+  "helper": "program pomocniczy",
+  "classic": "własne pliki iPoda"
  },
  "run": {
   "headUpdate": "Uaktualnianie do {version}",
@@ -167,14 +182,14 @@ I18N.add("pl", {
     "linux": "System prosi o hasło"
    },
    "done": "iPod sprawdzony",
-   "doneNote": "{model, select, photo {iPod photo, gotowy do aktualizacji} other {iPod Video, gotowy do aktualizacji}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, gotowy na RockWheel} other {iPod Video, gotowy na RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, gotowy do aktualizacji} classic {iPod classic, gotowy do aktualizacji} other {iPod Video, gotowy do aktualizacji}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, gotowy na RockWheel} classic {iPod classic, gotowy na RockWheel} other {iPod Video, gotowy na RockWheel}}"
   },
   "erase": {
    "now": "Wymazywanie iPoda i formatowanie go dla Windows",
    "nowNote": "Nie odłączaj iPoda",
    "done": "Wymazany i sformatowany dla Windows",
-   "checked": "{model, select, photo {iPod photo, sformatowany dla Maca} other {iPod Video, sformatowany dla Maca}}"
+   "checked": "{model, select, photo {iPod photo, sformatowany dla Maca} classic {iPod classic, gotowy do sformatowania} other {iPod Video, sformatowany dla Maca}}"
   },
   "prepare": {
    "now": "Przygotowywanie iPoda do uruchamiania RockWheel",
@@ -221,10 +236,17 @@ I18N.add("pl", {
    ]
   },
   "convertedStep": "Podłącz go ponownie. Pojawi się w Finderze jako iPod: zsynchronizuj go tam, a muzyka wróci z Maca. Nie wybieraj w Finderze opcji Odtwórz: wymazuje ona iPoda i usuwa RockWheel.",
-  "firstNote": "{model, select, photo {Aby zamiast tego uruchomić oryginalne oprogramowanie, włącz przełącznik Hold podczas uruchamiania.} other {Aby zamiast tego uruchomić oryginalne oprogramowanie, na przykład do wideo, włącz przełącznik Hold podczas uruchamiania.}}",
+  "firstNote": "{model, select, photo {Aby zamiast tego uruchomić oryginalne oprogramowanie, włącz przełącznik Hold podczas uruchamiania.} classic {Aby zamiast tego uruchomić oprogramowanie Apple, włącz przełącznik Hold podczas uruchamiania.} other {Aby zamiast tego uruchomić oryginalne oprogramowanie, na przykład do wideo, włącz przełącznik Hold podczas uruchamiania.}}",
   "rewritten": "{n, plural, one {# plik został zapisany dwa razy: pierwsza kopia nie odczytała się tak samo.} few {# pliki zostały zapisane dwa razy: pierwsza kopia nie odczytała się tak samo.} many {# plików zostało zapisanych dwa razy: pierwsza kopia nie odczytała się tak samo.} other {# pliku zostało zapisane dwa razy: pierwsza kopia nie odczytała się tak samo.}}",
   "gamesMissing": "Te pliki nie zawierają dodatkowych gier, więc gry pozostały bez zmian.",
-  "button": "Gotowe"
+  "button": "Gotowe",
+  "classicNote": {
+   "mac": "Nie wybieraj w Finderze Uaktualnij ani Odtwórz: uaktualnienie usuwa program rozruchowy RockWheel, a odtworzenie wymazuje iPoda.",
+   "windows": "Nie wybieraj w iTunes Uaktualnij ani Odtwórz: uaktualnienie usuwa program rozruchowy RockWheel, a odtworzenie wymazuje iPoda.",
+   "linux": "Nie wybieraj w Finderze ani w iTunes Uaktualnij ani Odtwórz: uaktualnienie usuwa program rozruchowy RockWheel, a odtworzenie wymazuje iPoda."
+  },
+  "bootloaderOffered": "Program rozruchowy tego iPoda może jeszcze nie być programem RockWheel: „Zainstaluj ponownie program rozruchowy…” wgrywa go przez tryb aktualizacji iPoda.",
+  "bootloaderIfApple": "Odłącz iPoda. Jego pliki są zaktualizowane. Jeśli potem uruchomi oprogramowanie Apple, „Zainstaluj ponownie program rozruchowy…” wgra program rozruchowy RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("pl", {
   },
   "convert_refused": {
    "head": "RockWheel nie może zmienić formatu tego iPoda",
-   "text": "Jego dysk nie jest podzielony tak, jak oczekuje RockWheel, więc nic nie zostało wymazane. Skopiuj raport do zgłoszenia."
+   "text": "Jego dysk nie jest podzielony tak, jak RockWheel oczekuje dla iPoda Video, photo lub classic, więc nic nie zostało wymazane. Skopiuj raport do zgłoszenia."
   },
   "not_supported": {
    "head": "Ten iPod nie jest obsługiwany",
-   "text": "RockWheel działa na iPodzie Video (5. i 5,5. generacji) i na iPodzie photo. Nic nie zostało zmienione."
+   "text": "RockWheel działa na iPodzie Video (5. i 5,5. generacji), iPodzie photo i iPodzie classic. Nic nie zostało zmienione."
   },
   "not_supported_layout": {
    "head": "Ten iPod nie jest obsługiwany",
@@ -324,7 +346,8 @@ I18N.add("pl", {
     "mac": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w Finderze i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione.",
     "windows": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w iTunes i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione.",
     "linux": "Ma oprogramowanie Apple {has}, a RockWheel potrzebuje {needs}. Zaznacz iPoda w Finderze na Macu lub w iTunes na PC i kliknij Uaktualnij, nie Odtwórz: uaktualnienie zachowuje muzykę. Potem uruchom RockWheel ponownie. Nic nie zostało zmienione."
-   }
+   },
+   "classicWhy": "Uaktualnij go przed instalacją RockWheel: późniejsze uaktualnienie usuwa program rozruchowy RockWheel."
   },
   "unreadable": {
    "head": "Nie można odczytać iPoda",
@@ -441,7 +464,35 @@ I18N.add("pl", {
   "afterErase": "iPod jest wymazany i ma teraz format Windows; oprogramowanie Apple nadal się na nim uruchamia. Kliknij Dalej, aby zainstalować RockWheel. Gdy będzie zainstalowany, zsynchronizuj iPoda z Finderem, aby odzyskać muzykę.",
   "erasedNote": "iPod jest już wymazany i ma format Windows: gdy RockWheel będzie zainstalowany, zsynchronizuj go z Finderem, aby odzyskać muzykę.",
   "nothingChanged": "Nic nie zostało zmienione.",
-  "cancelledHead": "Okno hasła zostało anulowane"
+  "cancelledHead": "Okno hasła zostało anulowane",
+  "classic_erase_failed": {
+   "head": "Nie udało się wymazać iPoda",
+   "text": "Nowy format się nie przyjął, więc RockWheel przywrócił stary: iPod jest taki jak był, z Twoją muzyką. Podłącz go ponownie i spróbuj jeszcze raz."
+  },
+  "classic_unfinished": {
+   "head": "Zmiana iPoda na format Windows nie została dokończona",
+   "text": "iPod jest wymazany. Podłącz go ponownie w trybie dysku Apple i uruchom RockWheel: sformatuje iPoda jeszcze raz. Nie formatuj go w Windows."
+  },
+  "classic_damaged": {
+   "head": "Nie udało się przywrócić dysku iPoda do poprzedniego stanu",
+   "text": "iPod jest wymazany. Odtwórz go w Finderze lub iTunes: to go ponownie sformatuje, a synchronizacja przywróci Twoją muzykę. Skopiuj raport do zgłoszenia."
+  },
+  "classic_not_seen": {
+   "head": "Komputer nie widzi nowego formatu iPoda",
+   "text": "iPod jest wymazany i sformatowany dla Windows. Odłącz go, podłącz ponownie w trybie dysku Apple i uruchom RockWheel: zainstaluje stamtąd."
+  },
+  "remove_failed": {
+   "head": "Nie udało się usunąć RockWheel",
+   "text": "Nic nie zostało zmienione. Szczegóły podają przyczynę."
+  },
+  "remove_damaged": {
+   "head": "Partycja oprogramowania iPoda może być uszkodzona",
+   "text": "Zapisane dane nie odczytały się tak samo, a poprzedniej zawartości nie udało się przywrócić. Odtwórz iPoda w Finderze lub iTunes: to go wymaże, a synchronizacja przywróci Twoją muzykę. Skopiuj raport do zgłoszenia."
+  },
+  "remove_nothing": {
+   "head": "Na tym iPodzie nie ma programu rozruchowego RockWheel",
+   "text": "Już uruchamia oprogramowanie Apple. Nic nie zostało zmienione."
+  }
  },
  "stopped": {
   "head": "Zatrzymano",
@@ -847,7 +898,8 @@ I18N.add("pl", {
   "menu_minimize": "Zminimalizuj",
   "menu_zoom": "Powiększ",
   "menu_help": "Pomoc",
-  "menu_send_logs": "Wyślij logi iPoda…"
+  "menu_send_logs": "Wyślij logi iPoda…",
+  "prompt_remove": "RockWheel chce usunąć swój program rozruchowy z dysku Twojego iPoda."
  },
  "eject": {
   "button": "Wysuń iPoda",
@@ -875,5 +927,75 @@ I18N.add("pl", {
    "windows": "Nie udało się bezpiecznie usunąć iPoda: {error}"
   }
  },
- "digitGroup": "1234 12 345"
+ "digitGroup": "1234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel potrzebuje formatu Windows (FAT32). Zmiana na niego wymazuje wszystko z iPoda; gdy RockWheel będzie zainstalowany, synchronizacja z iTunes przywróci Twoją muzykę.",
+  "linux": "RockWheel potrzebuje formatu Windows (FAT32). Zmiana na niego wymazuje wszystko z iPoda; gdy RockWheel będzie zainstalowany, synchronizacja z Finderem na Macu lub z iTunes na PC przywróci Twoją muzykę."
+ },
+ "misplacedHead": "Wolumin z muzyką na tym iPodzie nie jest tam, gdzie potrzebuje go iPod classic",
+ "misplacedText": "RockWheel uruchamia się tylko z miejsca, w którym Apple umieszcza wolumin. Ponowne sformatowanie go tam wymazuje wszystko z iPoda.",
+ "diskModeHead": "Najpierw uruchom iPoda w trybie dysku Apple",
+ "diskModeText": "Wyłącz iPoda (przytrzymaj Play). Włącz go i od razu przytrzymaj środkowy przycisk i Play, aż pojawi się ekran trybu dysku. Potem go podłącz.",
+ "unfinishedHead": "Zmiana iPoda na format Windows nie została dokończona",
+ "unfinishedText": "RockWheel może zrobić to ponownie; to wymaże iPoda. Nie formatuj go w Windows.",
+ "versionAsk": {
+  "head": "RockWheel nie mógł odczytać, jakie oprogramowanie Apple ma ten iPod",
+  "text": "Na iPodzie otwórz Ustawienia › Informacje. Wiersz Wersja musi pokazywać {needs}.",
+  "yes": "Pokazuje {needs}"
+ },
+ "bootloaderReplace": "Program rozruchowy RockWheel zastępuje program Rockboksa: uruchamia się cicho z logo Apple, a Hold uruchamia oprogramowanie Apple.",
+ "reinstall": {
+  "button": "Zainstaluj ponownie program rozruchowy…"
+ },
+ "remove": {
+  "button": "Usuń RockWheel…",
+  "head": "Usunąć RockWheel z tego iPoda?",
+  "text": {
+   "mac": "iPod znów będzie uruchamiał oprogramowanie Apple. Twoja muzyka zostaje. Folder RockWheel też zostaje: usuń go w Finderze, jeśli chcesz.",
+   "windows": "iPod znów będzie uruchamiał oprogramowanie Apple. Twoja muzyka zostaje. Folder RockWheel też zostaje: usuń go w Eksploratorze plików, jeśli chcesz.",
+   "linux": "iPod znów będzie uruchamiał oprogramowanie Apple. Twoja muzyka zostaje. Folder RockWheel też zostaje: usuń go w menedżerze plików, jeśli chcesz."
+  },
+  "go": "Usuń",
+  "done": "RockWheel został usunięty",
+  "doneText": "Od teraz iPod uruchamia oprogramowanie Apple. Twoja muzyka nadal na nim jest."
+ },
+ "dfu": {
+  "head": "Przełącz iPoda w tryb aktualizacji",
+  "why": "Program rozruchowy RockWheel trafia do własnej pamięci iPoda, obok oprogramowania Apple.",
+  "whyRemove": "Program rozruchowy RockWheel znika z własnej pamięci iPoda, a oprogramowanie Apple uruchamia się jak dawniej.",
+  "steps": [
+   "Nie odłączaj iPoda.",
+   "Włącz przełącznik Hold, a potem go wyłącz.",
+   "Naciśnij i przytrzymaj Menu i środkowy przycisk. Po około 6 sekundach iPod uruchomi się ponownie.",
+   "Trzymaj jeszcze około 8 sekund, aż ekran pozostanie czarny. Potem puść."
+  ],
+  "waiting": "Czekam na iPoda w trybie aktualizacji…",
+  "release": "Puść przyciski.",
+  "sending": "Wysyłam program rozruchowy RockWheel",
+  "sendingRemove": "Usuwam program rozruchowy RockWheel",
+  "listen": "Usłyszysz krótki wysoki sygnał, potem dwa sygnały, niski i wysoki, i iPod uruchomi się ponownie.",
+  "restarting": "iPod uruchamia się ponownie",
+  "done": "Program rozruchowy RockWheel jest zainstalowany",
+  "linuxAsk": "System raz poprosi o hasło, aby RockWheel mógł używać trybu aktualizacji iPoda, dopóki ten komputer nie zostanie uruchomiony ponownie.",
+  "refused": "iPod nie przyjął programu rozruchowego i uruchamia się jak dawniej. Czy usłyszałeś jeden niski ton, czy dwa?",
+  "oneTone": "Jeden ton",
+  "twoTones": "Dwa tony",
+  "refusedOne": "Nic nie zostało zmienione. Przytrzymaj Menu i środkowy przycisk, aż iPod uruchomi się ponownie, potem spróbuj jeszcze raz.",
+  "refusedTwo": "W pamięci iPoda nie ma na niego miejsca. Wyślij logi; nic nie zostało zmienione.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Twój Mac pierwszy przejął iPoda. Chwilę po tym, jak iPod wchodzi w tryb aktualizacji, macOS wczytuje do niego odzyskiwanie Apple i wtedy RockWheel nie może go używać. Nic nie zostało zmienione. Przytrzymaj Menu i środkowy przycisk, aż iPod uruchomi się ponownie, potem spróbuj jeszcze raz.",
+    "windows": "Twój PC pierwszy przejął iPoda. Chwilę po tym, jak iPod wchodzi w tryb aktualizacji, Windows wczytuje do niego odzyskiwanie Apple i wtedy RockWheel nie może go używać. Nic nie zostało zmienione. Przytrzymaj Menu i środkowy przycisk, aż iPod uruchomi się ponownie, potem spróbuj jeszcze raz."
+   },
+   "not_sent": "Program rozruchowy nie dotarł do iPoda. Nic nie zostało zmienione. Przytrzymaj Menu i środkowy przycisk, aż iPod uruchomi się ponownie, potem spróbuj jeszcze raz.",
+   "damaged": "Pamięć startowa iPoda może być uszkodzona. Odtwórz go w Finderze lub iTunes: to go wymaże. Twoja muzyka wróci z synchronizacją.",
+   "no_return": "iPod nie wrócił. Jeśli jego ekran pokazuje RockWheel, program rozruchowy jest zainstalowany: wybierz na nim Synchronizuj albo ustaw Ustawienia › Połączenia › USB na Synchronizuj.",
+   "no_device": "iPod nie pojawił się w trybie aktualizacji. Spróbuj kroków jeszcze raz.",
+   "driver_missing": "Windows nie ma sterownika dla trybu aktualizacji iPoda. Zainstaluj iTunes ze strony Apple, potem spróbuj jeszcze raz.",
+   "permission": "RockWheel nie otrzymał zgody na użycie trybu aktualizacji iPoda.",
+   "several_devices": "Więcej niż jedno urządzenie jest w trybie aktualizacji. Zostaw podłączonego tylko tego iPoda, potem spróbuj jeszcze raz.",
+   "wrong_image": "Program rozruchowy z tych plików nie jest tym, który wysyła ten RockWheel. Nic nie zostało zmienione."
+  }
+ }
 });

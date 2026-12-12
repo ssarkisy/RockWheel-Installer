@@ -36,13 +36,27 @@ I18N.add("nl-BE", {
  "erase": {
   "head": "Deze iPod wissen voor RockWheel?",
   "text": "{name, select, none {De iPod omzetten naar de Windows-indeling (FAT32) wist alles erop: muziek, foto’s, podcasts en alle bestanden die u erop bewaart.} other {‘{name}’ omzetten naar de Windows-indeling (FAT32) wist alles erop: muziek, foto’s, podcasts en alle bestanden die u erop bewaart.}}",
-  "steps": [
-   "Synchroniseer hem eerst met de Finder: alleen zo komen afspeelaantallen en beoordelingen sinds de laatste synchronisatie op uw Mac.",
-   "Zodra RockWheel geïnstalleerd is, synchroniseert u hem opnieuw: uw muziek komt terug van uw Mac. Foto’s en bestanden die alleen op de iPod staan niet."
-  ],
-  "stays": "{model, select, photo {De software van Apple blijft op de iPod photo, naast RockWheel.} other {De software van Apple blijft op de iPod Video, naast RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Synchroniseer hem eerst met de Finder: alleen zo komen afspeelaantallen en beoordelingen sinds de laatste synchronisatie op uw Mac.",
+    "Zodra RockWheel geïnstalleerd is, synchroniseert u hem opnieuw: uw muziek komt terug van uw Mac. Foto’s en bestanden die alleen op de iPod staan niet."
+   ],
+   "windows": [
+    "Synchroniseer hem eerst met iTunes: weergaven en beoordelingen sinds de laatste synchronisatie komen alleen zo op uw pc.",
+    "Zodra RockWheel geïnstalleerd is, synchroniseert u hem opnieuw: uw muziek komt terug van uw pc. Foto’s en bestanden die alleen op de iPod staan niet."
+   ],
+   "linux": [
+    "Synchroniseer hem eerst met de Finder of iTunes, op de computer waarmee hij synchroniseert: weergaven en beoordelingen sinds de laatste synchronisatie komen alleen zo op die computer.",
+    "Zodra RockWheel geïnstalleerd is, synchroniseert u hem daar opnieuw: uw muziek komt terug. Foto’s en bestanden die alleen op de iPod staan niet."
+   ]
+  },
+  "stays": "{model, select, photo {De software van Apple blijft op de iPod photo, naast RockWheel.} classic {De software van Apple blijft op de iPod classic, naast RockWheel.} other {De software van Apple blijft op de iPod Video, naast RockWheel.}}",
   "label": "Typ ERASE om te bevestigen",
-  "note": "macOS vraagt om uw wachtwoord voordat er iets gewist wordt. Houd de iPod aangesloten tot RockWheel zegt dat het klaar is.",
+  "note": {
+   "mac": "macOS vraagt om uw wachtwoord voordat er iets gewist wordt. Houd de iPod aangesloten tot RockWheel zegt dat het klaar is.",
+   "windows": "Windows vraagt om uw toestemming voordat er iets gewist wordt. Houd de iPod aangesloten tot RockWheel zegt dat het klaar is.",
+   "linux": "Het systeem vraagt om uw wachtwoord voordat er iets gewist wordt. Houd de iPod aangesloten tot RockWheel zegt dat het klaar is."
+  },
   "cancel": "Annuleer",
   "button": "Wis en installeer"
  },
@@ -146,7 +160,8 @@ I18N.add("nl-BE", {
  "methods": {
   "authopen": "authopen van macOS",
   "direct": "direct lezen",
-  "helper": "de hulp-app"
+  "helper": "de hulp-app",
+  "classic": "de eigen bestanden van de iPod"
  },
  "run": {
   "headUpdate": "Bijwerken naar {version}",
@@ -167,14 +182,14 @@ I18N.add("nl-BE", {
     "linux": "Het systeem vraagt om uw wachtwoord"
    },
    "done": "iPod gecontroleerd",
-   "doneNote": "{model, select, photo {iPod photo, klaar voor de update} other {iPod Video, klaar voor de update}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, klaar voor RockWheel} other {iPod Video, klaar voor RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, klaar voor de update} classic {iPod classic, klaar voor de update} other {iPod Video, klaar voor de update}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, klaar voor RockWheel} classic {iPod classic, klaar voor RockWheel} other {iPod Video, klaar voor RockWheel}}"
   },
   "erase": {
    "now": "De iPod wordt gewist en voor Windows ingedeeld",
    "nowNote": "Koppel de iPod niet los",
    "done": "Gewist en voor Windows ingedeeld",
-   "checked": "{model, select, photo {iPod photo, ingedeeld voor Mac} other {iPod Video, ingedeeld voor Mac}}"
+   "checked": "{model, select, photo {iPod photo, ingedeeld voor Mac} classic {iPod classic, klaar om te formatteren} other {iPod Video, ingedeeld voor Mac}}"
   },
   "prepare": {
    "now": "De iPod voorbereiden om RockWheel te starten",
@@ -221,10 +236,17 @@ I18N.add("nl-BE", {
    ]
   },
   "convertedStep": "Sluit hem opnieuw aan. Hij verschijnt in de Finder als iPod: synchroniseer hem daar, dan komt uw muziek terug van uw Mac. Kies niet Zet terug in de Finder: dat wist de iPod en verwijdert RockWheel.",
-  "firstNote": "{model, select, photo {Wilt u in plaats daarvan de originele firmware starten, zet dan de Hold-schakelaar aan tijdens het opstarten.} other {Wilt u in plaats daarvan de originele firmware starten, bijvoorbeeld voor video, zet dan de Hold-schakelaar aan tijdens het opstarten.}}",
+  "firstNote": "{model, select, photo {Wilt u in plaats daarvan de originele firmware starten, zet dan de Hold-schakelaar aan tijdens het opstarten.} classic {Wilt u in plaats daarvan de software van Apple starten, zet dan de Hold-schakelaar aan tijdens het opstarten.} other {Wilt u in plaats daarvan de originele firmware starten, bijvoorbeeld voor video, zet dan de Hold-schakelaar aan tijdens het opstarten.}}",
   "rewritten": "{n, plural, one {# bestand is twee keer geschreven: de eerste kopie las niet hetzelfde terug.} other {# bestanden zijn twee keer geschreven: de eerste kopie las niet hetzelfde terug.}}",
   "gamesMissing": "Deze bestanden hebben geen extra spellen, dus de spellen zijn gelaten zoals ze waren.",
-  "button": "Gereed"
+  "button": "Gereed",
+  "classicNote": {
+   "mac": "Kies in de Finder niet Werk bij of Herstel: bijwerken verwijdert de bootloader van RockWheel, en herstellen wist de iPod.",
+   "windows": "Kies in iTunes niet Werk bij of Herstel: bijwerken verwijdert de bootloader van RockWheel, en herstellen wist de iPod.",
+   "linux": "Kies in de Finder of iTunes niet Werk bij of Herstel: bijwerken verwijdert de bootloader van RockWheel, en herstellen wist de iPod."
+  },
+  "bootloaderOffered": "De bootloader van deze iPod is misschien nog niet die van RockWheel: Installeer bootloader opnieuw… zet hem erin via de updatemodus van de iPod.",
+  "bootloaderIfApple": "Koppel de iPod los. Zijn bestanden zijn bijgewerkt. Start hij daarna de software van Apple, dan zet Installeer bootloader opnieuw… de bootloader van RockWheel erop."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("nl-BE", {
   },
   "convert_refused": {
    "head": "RockWheel kan de indeling van deze iPod niet wijzigen",
-   "text": "Zijn schijf is niet ingedeeld zoals RockWheel verwacht, dus is er niets gewist. Kopieer het rapport voor een issue."
+   "text": "Zijn schijf is niet ingedeeld zoals RockWheel verwacht voor een iPod Video, photo of classic, dus is er niets gewist. Kopieer het rapport voor een issue."
   },
   "not_supported": {
    "head": "Deze iPod wordt niet ondersteund",
-   "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie) en de iPod photo. Er is niets gewijzigd."
+   "text": "RockWheel werkt op de iPod Video (5e en 5,5e generatie), de iPod photo en de iPod classic. Er is niets gewijzigd."
   },
   "not_supported_layout": {
    "head": "Deze iPod wordt niet ondersteund",
@@ -324,7 +346,8 @@ I18N.add("nl-BE", {
     "mac": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in de Finder en klik op Werk bij, niet op Herstel: bijwerken houdt uw muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd.",
     "windows": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in iTunes en klik op Werk bij, niet op Herstel: bijwerken houdt uw muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd.",
     "linux": "Hij heeft de software {has} van Apple, en RockWheel heeft {needs} nodig. Selecteer de iPod in de Finder op een Mac of in iTunes op een pc en klik op Werk bij, niet op Herstel: bijwerken houdt uw muziek. Start daarna RockWheel opnieuw. Er is niets gewijzigd."
-   }
+   },
+   "classicWhy": "Werk hem bij voordat RockWheel erop komt: een latere update verwijdert de bootloader van RockWheel."
   },
   "unreadable": {
    "head": "De iPod is niet te lezen",
@@ -441,7 +464,35 @@ I18N.add("nl-BE", {
   "afterErase": "De iPod is gewist en heeft nu de Windows-indeling; de software van Apple start er nog steeds op. Klik op ‘Ga door’ om RockWheel te installeren. Zodra het geïnstalleerd is, synchroniseert u de iPod met de Finder om uw muziek terug te krijgen.",
   "erasedNote": "De iPod is al gewist en heeft de Windows-indeling: zodra RockWheel geïnstalleerd is, synchroniseert u hem met de Finder om uw muziek terug te krijgen.",
   "nothingChanged": "Er is niets gewijzigd.",
-  "cancelledHead": "Het wachtwoordvenster is geannuleerd"
+  "cancelledHead": "Het wachtwoordvenster is geannuleerd",
+  "classic_erase_failed": {
+   "head": "De iPod kon niet gewist worden",
+   "text": "Zijn nieuwe indeling is niet gelukt, dus heeft RockWheel de oude teruggezet: de iPod is zoals hij was, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
+  },
+  "classic_unfinished": {
+   "head": "De overstap van de iPod naar de Windows-indeling is niet afgerond",
+   "text": "De iPod is gewist. Sluit hem opnieuw aan in de schijfmodus van Apple en open RockWheel: het formatteert de iPod nog een keer. Formatteer hem niet in Windows."
+  },
+  "classic_damaged": {
+   "head": "De schijf van de iPod kon niet teruggezet worden zoals hij was",
+   "text": "De iPod is gewist. Herstel hem in de Finder of iTunes: dat formatteert hem opnieuw, en een synchronisatie brengt uw muziek terug. Kopieer het rapport voor een issue."
+  },
+  "classic_not_seen": {
+   "head": "De computer heeft de nieuwe indeling van de iPod niet gezien",
+   "text": "De iPod is gewist en ingedeeld voor Windows. Koppel hem los, sluit hem opnieuw aan in de schijfmodus van Apple en open RockWheel: het installeert vanaf daar."
+  },
+  "remove_failed": {
+   "head": "RockWheel kon niet verwijderd worden",
+   "text": "Er is niets gewijzigd. De details zeggen waarom."
+  },
+  "remove_damaged": {
+   "head": "De firmwarepartitie van de iPod is misschien beschadigd",
+   "text": "Wat geschreven is, las niet hetzelfde terug, en de oude inhoud kon niet teruggezet worden. Herstel de iPod in de Finder of iTunes: dat wist hem, en een synchronisatie brengt uw muziek terug. Kopieer het rapport voor een issue."
+  },
+  "remove_nothing": {
+   "head": "Er staat geen bootloader van RockWheel op deze iPod",
+   "text": "Hij start de software van Apple al. Er is niets gewijzigd."
+  }
  },
  "stopped": {
   "head": "Gestopt",
@@ -847,7 +898,8 @@ I18N.add("nl-BE", {
   "menu_minimize": "Minimaliseer",
   "menu_zoom": "Zoom",
   "menu_help": "Help",
-  "menu_send_logs": "Logboeken van iPod versturen…"
+  "menu_send_logs": "Logboeken van iPod versturen…",
+  "prompt_remove": "RockWheel wil zijn bootloader van de schijf van uw iPod verwijderen."
  },
  "eject": {
   "button": "iPod verwijderen",
@@ -875,5 +927,75 @@ I18N.add("nl-BE", {
    "windows": "De iPod kon niet veilig worden verwijderd: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel heeft de Windows-indeling (FAT32) nodig. Overstappen wist alles op de iPod; zodra RockWheel geïnstalleerd is, brengt een synchronisatie met iTunes uw muziek terug.",
+  "linux": "RockWheel heeft de Windows-indeling (FAT32) nodig. Overstappen wist alles op de iPod; zodra RockWheel geïnstalleerd is, brengt een synchronisatie met de Finder op een Mac of iTunes op een pc uw muziek terug."
+ },
+ "misplacedHead": "Het muziekvolume van deze iPod staat niet waar de iPod classic het nodig heeft",
+ "misplacedText": "RockWheel start alleen vanaf de plek waar Apple het volume zet. Het daar opnieuw formatteren wist alles op de iPod.",
+ "diskModeHead": "Start de iPod eerst in de schijfmodus van Apple",
+ "diskModeText": "Zet de iPod uit (houd Play ingedrukt). Zet hem aan en houd meteen de middelste knop en Play ingedrukt tot het scherm van de schijfmodus verschijnt. Sluit hem dan aan.",
+ "unfinishedHead": "De overstap van de iPod naar de Windows-indeling is niet afgerond",
+ "unfinishedText": "RockWheel kan het opnieuw doen; dat wist de iPod. Formatteer hem niet in Windows.",
+ "versionAsk": {
+  "head": "RockWheel kon niet lezen welke software van Apple deze iPod heeft",
+  "text": "Open op de iPod Instellingen › Info. De regel Versie moet {needs} zijn.",
+  "yes": "Er staat {needs}"
+ },
+ "bootloaderReplace": "De bootloader van RockWheel vervangt die van Rockbox: hij start stil met het logo van Apple, en Hold start de software van Apple.",
+ "reinstall": {
+  "button": "Installeer bootloader opnieuw…"
+ },
+ "remove": {
+  "button": "Verwijder RockWheel…",
+  "head": "RockWheel van deze iPod verwijderen?",
+  "text": {
+   "mac": "De iPod start weer de software van Apple. Uw muziek blijft. De map van RockWheel blijft ook: verwijder hem in de Finder als u wilt.",
+   "windows": "De iPod start weer de software van Apple. Uw muziek blijft. De map van RockWheel blijft ook: verwijder hem in Verkenner als u wilt.",
+   "linux": "De iPod start weer de software van Apple. Uw muziek blijft. De map van RockWheel blijft ook: verwijder hem in uw bestandsbeheerder als u wilt."
+  },
+  "go": "Verwijder",
+  "done": "RockWheel is verwijderd",
+  "doneText": "Vanaf nu start de iPod de software van Apple. Uw muziek staat er nog op."
+ },
+ "dfu": {
+  "head": "Zet de iPod in zijn updatemodus",
+  "why": "De bootloader van RockWheel gaat in het eigen geheugen van de iPod, naast de software van Apple.",
+  "whyRemove": "De bootloader van RockWheel gaat uit het eigen geheugen van de iPod, en de software van Apple start zoals voorheen.",
+  "steps": [
+   "Houd de iPod aangesloten.",
+   "Zet de Hold-schakelaar aan en weer uit.",
+   "Houd Menu en de middelste knop ingedrukt. Na ongeveer 6 seconden start de iPod opnieuw op.",
+   "Blijf nog ongeveer 8 seconden drukken, tot het scherm zwart blijft. Laat dan los."
+  ],
+  "waiting": "Wachten op de iPod in updatemodus…",
+  "release": "Laat de knoppen los.",
+  "sending": "De bootloader van RockWheel wordt verstuurd",
+  "sendingRemove": "De bootloader van RockWheel wordt verwijderd",
+  "listen": "U hoort een korte hoge piep, dan twee piepjes, laag en hoog, en de iPod start opnieuw op.",
+  "restarting": "De iPod start opnieuw op",
+  "done": "De bootloader van RockWheel is geïnstalleerd",
+  "linuxAsk": "Het systeem vraagt één keer om uw wachtwoord, zodat RockWheel de updatemodus van de iPod kan gebruiken tot deze computer opnieuw opstart.",
+  "refused": "De iPod heeft de bootloader niet aangenomen en start zoals voorheen. Hoorde u één lage toon, of twee?",
+  "oneTone": "Eén toon",
+  "twoTones": "Twee tonen",
+  "refusedOne": "Er is niets gewijzigd. Houd Menu en de middelste knop ingedrukt tot de iPod opnieuw opstart, en probeer het dan opnieuw.",
+  "refusedTwo": "Er is geen ruimte voor in het geheugen van de iPod. Stuur de logboeken; er is niets gewijzigd.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Uw Mac heeft de iPod als eerste overgenomen. Even nadat een iPod in de updatemodus gaat, laadt macOS er het herstel van Apple in, en dan kan RockWheel hem niet gebruiken. Er is niets gewijzigd. Houd Menu en de middelste knop ingedrukt tot de iPod opnieuw opstart, en probeer het dan opnieuw.",
+    "windows": "Uw pc heeft de iPod als eerste overgenomen. Even nadat een iPod in de updatemodus gaat, laadt Windows er het herstel van Apple in, en dan kan RockWheel hem niet gebruiken. Er is niets gewijzigd. Houd Menu en de middelste knop ingedrukt tot de iPod opnieuw opstart, en probeer het dan opnieuw."
+   },
+   "not_sent": "De bootloader heeft de iPod niet bereikt. Er is niets gewijzigd. Houd Menu en de middelste knop ingedrukt tot de iPod opnieuw opstart, en probeer het dan opnieuw.",
+   "damaged": "Het opstartgeheugen van de iPod is misschien beschadigd. Herstel hem in de Finder of iTunes: dat wist hem. Uw muziek komt terug met een synchronisatie.",
+   "no_return": "De iPod is niet teruggekomen. Toont zijn scherm RockWheel, dan is de bootloader geïnstalleerd: kies daarop Synchroniseer, of zet Instellingen › Verbindingen › USB op Synchroniseer.",
+   "no_device": "De iPod is niet in updatemodus verschenen. Probeer de stappen opnieuw.",
+   "driver_missing": "Windows heeft geen stuurprogramma voor de updatemodus van de iPod. Installeer iTunes van de website van Apple en probeer het dan opnieuw.",
+   "permission": "RockWheel mocht de updatemodus van de iPod niet gebruiken.",
+   "several_devices": "Meer dan één apparaat staat in updatemodus. Laat alleen deze iPod aangesloten en probeer het dan opnieuw.",
+   "wrong_image": "De bootloader van deze bestanden is er geen die deze RockWheel verstuurt. Er is niets gewijzigd."
+  }
+ }
 });

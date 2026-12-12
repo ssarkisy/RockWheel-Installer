@@ -113,7 +113,8 @@ fn applescript_string(s: &str) -> String {
 fn prompt(args: &[&str]) -> String {
     match args.first() {
         Some(&"add-bootloader") => crate::texts::text("prompt_admin_prepare", "RockWheel wants to prepare your iPod’s disk to start RockWheel."),
-        Some(&"convert") => crate::texts::text("prompt_admin_convert", "RockWheel wants to erase your iPod’s disk and format it for Windows."),
+        Some(&"convert" | &"classic-convert") => crate::texts::text("prompt_admin_convert", "RockWheel wants to erase your iPod’s disk and format it for Windows."),
+        Some(&"remove-bootloader") => crate::texts::text("prompt_remove", "RockWheel wants to remove its bootloader from your iPod’s disk."),
         _ => crate::texts::text("prompt_admin_read", "RockWheel wants to read your iPod’s disk directly."),
     }
 }

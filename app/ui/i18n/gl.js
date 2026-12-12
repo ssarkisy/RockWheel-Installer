@@ -36,13 +36,27 @@ I18N.add("gl", {
  "erase": {
   "head": "Borrar este iPod para RockWheel?",
   "text": "{name, select, none {Pasar o iPod ao formato de Windows (FAT32) borra todo o que contén: a música, as fotos, os podcasts e calquera ficheiro que gardes nel.} other {Pasar «{name}» ao formato de Windows (FAT32) borra todo o que contén: a música, as fotos, os podcasts e calquera ficheiro que gardes nel.}}",
-  "steps": [
-   "Sincronízao primeiro co Finder: só así chegan ao teu Mac as reproducións e valoracións desde a última sincronización.",
-   "Cando RockWheel estea instalado, volve sincronizalo: a túa música volve desde o Mac. As fotos e os ficheiros que só están no iPod, non."
-  ],
-  "stays": "{model, select, photo {O software de Apple queda no iPod photo, xunto a RockWheel.} other {O software de Apple queda no iPod Video, xunto a RockWheel.}}",
+  "steps": {
+   "mac": [
+    "Sincronízao primeiro co Finder: só así chegan ao teu Mac as reproducións e valoracións desde a última sincronización.",
+    "Cando RockWheel estea instalado, volve sincronizalo: a túa música volve desde o Mac. As fotos e os ficheiros que só están no iPod, non."
+   ],
+   "windows": [
+    "Sincronízao primeiro con iTunes: as reproducións e valoracións desde a última sincronización só chegan ao teu PC así.",
+    "Cando RockWheel estea instalado, volve sincronizalo: a túa música volve desde o PC. As fotos e os ficheiros que só están no iPod, non."
+   ],
+   "linux": [
+    "Sincronízao primeiro co Finder ou con iTunes, no ordenador co que se sincroniza: as reproducións e valoracións desde a última sincronización só chegan a ese ordenador así.",
+    "Cando RockWheel estea instalado, volve sincronizalo alí: a túa música volve. As fotos e os ficheiros que só están no iPod, non."
+   ]
+  },
+  "stays": "{model, select, photo {O software de Apple queda no iPod photo, xunto a RockWheel.} classic {O software de Apple queda no iPod classic, xunto a RockWheel.} other {O software de Apple queda no iPod Video, xunto a RockWheel.}}",
   "label": "Escribe ERASE para confirmar",
-  "note": "macOS pídeche o contrasinal antes de borrar nada. Mantén o iPod conectado ata que RockWheel diga que rematou.",
+  "note": {
+   "mac": "macOS pídeche o contrasinal antes de borrar nada. Mantén o iPod conectado ata que RockWheel diga que rematou.",
+   "windows": "Windows pídeche permiso antes de borrar nada. Mantén o iPod conectado ata que RockWheel diga que rematou.",
+   "linux": "O sistema pídeche o contrasinal antes de borrar nada. Mantén o iPod conectado ata que RockWheel diga que rematou."
+  },
   "cancel": "Cancelar",
   "button": "Borrar e instalar"
  },
@@ -146,7 +160,8 @@ I18N.add("gl", {
  "methods": {
   "authopen": "authopen de macOS",
   "direct": "unha lectura directa",
-  "helper": "o asistente"
+  "helper": "o asistente",
+  "classic": "os propios ficheiros do iPod"
  },
  "run": {
   "headUpdate": "Actualizando a {version}",
@@ -167,14 +182,14 @@ I18N.add("gl", {
     "linux": "O sistema pídeche o contrasinal"
    },
    "done": "iPod comprobado",
-   "doneNote": "{model, select, photo {iPod photo, listo para a actualización} other {iPod Video, listo para a actualización}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, listo para RockWheel} other {iPod Video, listo para RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, listo para a actualización} classic {iPod classic, listo para a actualización} other {iPod Video, listo para a actualización}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, listo para RockWheel} classic {iPod classic, listo para RockWheel} other {iPod Video, listo para RockWheel}}"
   },
   "erase": {
    "now": "Borrando o iPod e formatándoo para Windows",
    "nowNote": "Non desconectes o iPod",
    "done": "Borrado e formatado para Windows",
-   "checked": "{model, select, photo {iPod photo, formatado para Mac} other {iPod Video, formatado para Mac}}"
+   "checked": "{model, select, photo {iPod photo, formatado para Mac} classic {iPod classic, listo para formatar} other {iPod Video, formatado para Mac}}"
   },
   "prepare": {
    "now": "Preparando o iPod para arrincar RockWheel",
@@ -221,10 +236,17 @@ I18N.add("gl", {
    ]
   },
   "convertedStep": "Volve conectalo. Aparece no Finder como un iPod: sincronízao aí e a túa música volve desde o Mac. Non escollas Restaurar no Finder: borra o iPod e quita RockWheel.",
-  "firstNote": "{model, select, photo {Para arrincar o firmware orixinal, activa o interruptor Hold mentres arrinca.} other {Para arrincar o firmware orixinal, por exemplo para vídeo, activa o interruptor Hold mentres arrinca.}}",
+  "firstNote": "{model, select, photo {Para arrincar o firmware orixinal, activa o interruptor Hold mentres arrinca.} classic {Para arrincar o software de Apple, activa o interruptor Hold mentres arrinca.} other {Para arrincar o firmware orixinal, por exemplo para vídeo, activa o interruptor Hold mentres arrinca.}}",
   "rewritten": "{n, plural, one {Escribiuse # ficheiro dúas veces: a primeira copia non se lía igual.} other {Escribíronse # ficheiros dúas veces: a primeira copia non se lía igual.}}",
   "gamesMissing": "Estes ficheiros non traen os xogos extra, así que os xogos quedaron como estaban.",
-  "button": "Feito"
+  "button": "Feito",
+  "classicNote": {
+   "mac": "Non escollas Actualizar nin Restaurar no Finder: Actualizar quita o cargador de arranque de RockWheel, e Restaurar borra o iPod.",
+   "windows": "Non escollas Actualizar nin Restaurar en iTunes: Actualizar quita o cargador de arranque de RockWheel, e Restaurar borra o iPod.",
+   "linux": "Non escollas Actualizar nin Restaurar no Finder nin en iTunes: Actualizar quita o cargador de arranque de RockWheel, e Restaurar borra o iPod."
+  },
+  "bootloaderOffered": "Pode que o cargador de arranque deste iPod aínda non sexa o de RockWheel: Reinstalar o cargador de arranque… pono mediante o modo de actualización do iPod.",
+  "bootloaderIfApple": "Desconecta o iPod. Os seus ficheiros están actualizados. Se despois inicia o software de Apple, Reinstalar o cargador de arranque… pon o cargador de arranque de RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("gl", {
   },
   "convert_refused": {
    "head": "RockWheel non pode cambiar o formato deste iPod",
-   "text": "O seu disco non está organizado como espera RockWheel, así que non se borrou nada. Copia o informe para unha incidencia."
+   "text": "O seu disco non está organizado como espera RockWheel para un iPod Video, photo ou classic, así que non se borrou nada. Copia o informe para unha incidencia."
   },
   "not_supported": {
    "head": "Este iPod non é compatible",
-   "text": "RockWheel funciona no iPod Video (5.ª e 5,5.ª xeración) e no iPod photo. Non se cambiou nada."
+   "text": "RockWheel funciona no iPod Video (5.ª e 5,5.ª xeración), no iPod photo e no iPod classic. Non se cambiou nada."
   },
   "not_supported_layout": {
    "head": "Este iPod non é compatible",
@@ -324,7 +346,8 @@ I18N.add("gl", {
     "mac": "Ten o software {has} de Apple, e RockWheel necesita o {needs}. Selecciona o iPod no Finder e fai clic en Actualizar, non en Restaurar: actualizar conserva a túa música. Despois volve abrir RockWheel. Non se cambiou nada.",
     "windows": "Ten o software {has} de Apple, e RockWheel necesita o {needs}. Selecciona o iPod en iTunes e fai clic en Actualizar, non en Restaurar: actualizar conserva a túa música. Despois volve abrir RockWheel. Non se cambiou nada.",
     "linux": "Ten o software {has} de Apple, e RockWheel necesita o {needs}. Selecciona o iPod no Finder dun Mac ou no iTunes dun PC e fai clic en Actualizar, non en Restaurar: actualizar conserva a túa música. Despois volve abrir RockWheel. Non se cambiou nada."
-   }
+   },
+   "classicWhy": "Actualízao antes de instalar RockWheel: unha actualización posterior quita o cargador de arranque de RockWheel."
   },
   "unreadable": {
    "head": "Non se pode ler o iPod",
@@ -441,7 +464,35 @@ I18N.add("gl", {
   "afterErase": "O iPod está borrado e agora ten o formato de Windows; o software de Apple segue arrincando nel. Preme Continuar para instalar RockWheel. Cando estea instalado, sincroniza o iPod co Finder para recuperar a túa música.",
   "erasedNote": "O iPod xa está borrado e ten o formato de Windows: cando RockWheel estea instalado, sincronízao co Finder para recuperar a túa música.",
   "nothingChanged": "Non se cambiou nada.",
-  "cancelledHead": "Cancelouse o diálogo do contrasinal"
+  "cancelledHead": "Cancelouse o diálogo do contrasinal",
+  "classic_erase_failed": {
+   "head": "Non se puido borrar o iPod",
+   "text": "O seu novo formato non colleu, así que RockWheel volveu poñer o anterior: o iPod está como estaba, coa túa música. Volve conectalo e téntao de novo."
+  },
+  "classic_unfinished": {
+   "head": "O cambio do iPod ao formato de Windows non rematou",
+   "text": "O iPod está borrado. Volve conectalo no modo disco de Apple e abre RockWheel: formatará o iPod outra vez. Non o formates en Windows."
+  },
+  "classic_damaged": {
+   "head": "Non se puido deixar o disco do iPod como estaba",
+   "text": "O iPod está borrado. Restáurao no Finder ou en iTunes: iso vólveo formatar, e unha sincronización devólveche a música. Copia o informe para unha incidencia."
+  },
+  "classic_not_seen": {
+   "head": "O ordenador non viu o novo formato do iPod",
+   "text": "O iPod está borrado e formatado para Windows. Desconéctao, volve conectalo no modo disco de Apple e abre RockWheel: instala desde aí."
+  },
+  "remove_failed": {
+   "head": "Non se puido eliminar RockWheel",
+   "text": "Non se cambiou nada. Os detalles din por que."
+  },
+  "remove_damaged": {
+   "head": "Pode que a partición do firmware do iPod estea danada",
+   "text": "O escrito non se puido reler igual, e o contido anterior non se puido repoñer. Restaura o iPod no Finder ou en iTunes: iso bórrao, e unha sincronización devólveche a música. Copia o informe para unha incidencia."
+  },
+  "remove_nothing": {
+   "head": "Non hai ningún cargador de arranque de RockWheel neste iPod",
+   "text": "Xa arrinca o software de Apple. Non se cambiou nada."
+  }
  },
  "stopped": {
   "head": "Detido",
@@ -847,7 +898,8 @@ I18N.add("gl", {
   "menu_minimize": "Minimizar",
   "menu_zoom": "Zoom",
   "menu_help": "Axuda",
-  "menu_send_logs": "Enviar os rexistros do iPod…"
+  "menu_send_logs": "Enviar os rexistros do iPod…",
+  "prompt_remove": "RockWheel quere quitar o seu cargador de arranque do disco do teu iPod."
  },
  "eject": {
   "button": "Expulsar iPod",
@@ -875,5 +927,75 @@ I18N.add("gl", {
    "windows": "Non se puido quitar o iPod de forma segura: {error}"
   }
  },
- "digitGroup": "1.234 12.345"
+ "digitGroup": "1.234 12.345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel necesita o formato de Windows (FAT32). Cambiar a el borra todo no iPod; cando RockWheel estea instalado, unha sincronización con iTunes devólveche a música.",
+  "linux": "RockWheel necesita o formato de Windows (FAT32). Cambiar a el borra todo no iPod; cando RockWheel estea instalado, unha sincronización co Finder nun Mac ou con iTunes nun PC devólveche a música."
+ },
+ "misplacedHead": "O volume de música deste iPod non está onde o precisa o iPod classic",
+ "misplacedText": "RockWheel só arrinca desde o lugar onde Apple pon o volume. Formatalo de novo alí borra todo no iPod.",
+ "diskModeHead": "Arrinca primeiro o iPod no modo disco de Apple",
+ "diskModeText": "Apaga o iPod (mantén premido Play). Acéndeo e mantén premidos axiña o botón central e Play ata que apareza a pantalla do modo disco. Despois conéctao.",
+ "unfinishedHead": "O cambio do iPod ao formato de Windows non rematou",
+ "unfinishedText": "RockWheel pode facelo de novo; borra o iPod. Non o formates en Windows.",
+ "versionAsk": {
+  "head": "RockWheel non puido ler que software de Apple ten este iPod",
+  "text": "No iPod, abre Axustes › Información. A liña Versión debe dicir {needs}.",
+  "yes": "Di {needs}"
+ },
+ "bootloaderReplace": "O cargador de arranque de RockWheel substitúe o de Rockbox: arrinca en silencio co logotipo de Apple, e Hold arrinca o software de Apple.",
+ "reinstall": {
+  "button": "Reinstalar o cargador de arranque…"
+ },
+ "remove": {
+  "button": "Eliminar RockWheel…",
+  "head": "Eliminar RockWheel deste iPod?",
+  "text": {
+   "mac": "O iPod volverá arrincar o software de Apple. A túa música queda. O cartafol de RockWheel tamén: bórrao no Finder se queres.",
+   "windows": "O iPod volverá arrincar o software de Apple. A túa música queda. O cartafol de RockWheel tamén: bórrao no Explorador de ficheiros se queres.",
+   "linux": "O iPod volverá arrincar o software de Apple. A túa música queda. O cartafol de RockWheel tamén: bórrao no teu xestor de ficheiros se queres."
+  },
+  "go": "Eliminar",
+  "done": "RockWheel eliminouse",
+  "doneText": "Desde agora o iPod arrinca o software de Apple. A túa música segue nel."
+ },
+ "dfu": {
+  "head": "Pon o iPod no seu modo de actualización",
+  "why": "O cargador de arranque de RockWheel vai á memoria propia do iPod, xunto ao software de Apple.",
+  "whyRemove": "O cargador de arranque de RockWheel sae da memoria propia do iPod, e o software de Apple arrinca coma antes.",
+  "steps": [
+   "Mantén o iPod conectado.",
+   "Activa o interruptor Hold e desactívao.",
+   "Mantén premidos Menu e o botón central. Despois duns 6 segundos o iPod reiníciase.",
+   "Segue premendo uns 8 segundos máis, ata que a pantalla quede negra. Despois solta."
+  ],
+  "waiting": "Agardando polo iPod en modo de actualización…",
+  "release": "Solta os botóns.",
+  "sending": "Enviando o cargador de arranque de RockWheel",
+  "sendingRemove": "Quitando o cargador de arranque de RockWheel",
+  "listen": "Oirás un pitido agudo e curto, logo dous pitidos, grave e agudo, e o iPod reiniciarase.",
+  "restarting": "O iPod estase reiniciando",
+  "done": "O cargador de arranque de RockWheel está instalado",
+  "linuxAsk": "O sistema pídeche o contrasinal unha vez, para que RockWheel poida usar o modo de actualización do iPod ata que este ordenador se reinicie.",
+  "refused": "O iPod non aceptou o cargador de arranque e arrinca coma antes. Oíches un ton grave, ou dous?",
+  "oneTone": "Un ton",
+  "twoTones": "Dous tons",
+  "refusedOne": "Non se cambiou nada. Mantén premidos Menu e o botón central ata que o iPod se reinicie e téntao de novo.",
+  "refusedTwo": "Non hai espazo para el na memoria do iPod. Envía os rexistros; non se cambiou nada.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "O teu Mac fíxose co iPod primeiro. Un momento despois de que un iPod entre en modo de actualización, macOS cárgalle a recuperación de Apple, e RockWheel xa non o pode usar. Non se cambiou nada. Mantén premidos Menu e o botón central ata que o iPod se reinicie e téntao de novo.",
+    "windows": "O teu PC fíxose co iPod primeiro. Un momento despois de que un iPod entre en modo de actualización, Windows cárgalle a recuperación de Apple, e RockWheel xa non o pode usar. Non se cambiou nada. Mantén premidos Menu e o botón central ata que o iPod se reinicie e téntao de novo."
+   },
+   "not_sent": "O cargador de arranque non chegou ao iPod. Non se cambiou nada. Mantén premidos Menu e o botón central ata que o iPod se reinicie e téntao de novo.",
+   "damaged": "Pode que a memoria de arranque do iPod estea danada. Restáurao no Finder ou en iTunes: iso bórrao. A túa música volve cunha sincronización.",
+   "no_return": "O iPod non volveu. Se a súa pantalla mostra RockWheel, o cargador de arranque está instalado: escolle Sincronizar nel, ou pon Axustes › Conexións › USB en Sincronizar.",
+   "no_device": "O iPod non apareceu en modo de actualización. Fai os pasos de novo.",
+   "driver_missing": "Windows non ten controlador para o modo de actualización do iPod. Instala iTunes desde a web de Apple e téntao de novo.",
+   "permission": "RockWheel non tivo permiso para usar o modo de actualización do iPod.",
+   "several_devices": "Hai máis dun dispositivo en modo de actualización. Deixa conectado só este iPod e téntao de novo.",
+   "wrong_image": "O cargador de arranque destes ficheiros non é un dos que envía este RockWheel. Non se cambiou nada."
+  }
+ }
 });

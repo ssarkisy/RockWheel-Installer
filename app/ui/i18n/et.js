@@ -36,13 +36,27 @@ I18N.add("et", {
  "erase": {
   "head": "Kas kustutada see iPod RockWheeli jaoks?",
   "text": "{name, select, none {iPodi vahetamine Windowsi vormingusse (FAT32) kustutab sellelt kõik: muusika, fotod, taskuhäälingud ja kõik failid, mida sa sellel hoiad.} other {Seadme „{name}” vahetamine Windowsi vormingusse (FAT32) kustutab sellelt kõik: muusika, fotod, taskuhäälingud ja kõik failid, mida sa sellel hoiad.}}",
-  "steps": [
-   "Sünkrooni see kõigepealt Finderiga: ainult nii jõuavad viimasest sünkroonimisest saadik tehtud kuulamised ja hinnangud sinu Maci.",
-   "Kui RockWheel on paigaldatud, sünkrooni see uuesti: muusika tuleb Macist tagasi. Fotod ja failid, mis on ainult iPodis, ei tule."
-  ],
-  "stays": "{model, select, photo {Apple'i tarkvara jääb iPod photo-sse RockWheeli kõrvale.} other {Apple'i tarkvara jääb iPod Video-sse RockWheeli kõrvale.}}",
+  "steps": {
+   "mac": [
+    "Sünkrooni see kõigepealt Finderiga: ainult nii jõuavad viimasest sünkroonimisest saadik tehtud kuulamised ja hinnangud sinu Maci.",
+    "Kui RockWheel on paigaldatud, sünkrooni see uuesti: muusika tuleb Macist tagasi. Fotod ja failid, mis on ainult iPodis, ei tule."
+   ],
+   "windows": [
+    "Sünkrooni see esmalt iTunesiga: viimasest sünkroonimisest saadik esitused ja hinnangud jõuavad PC-sse ainult nii.",
+    "Kui RockWheel on paigaldatud, sünkrooni see uuesti: muusika tuleb PC-st tagasi. Fotod ja failid, mis on ainult iPodis, ei tule."
+   ],
+   "linux": [
+    "Sünkrooni see esmalt Finderi või iTunesiga arvutis, millega see sünkroonib: viimasest sünkroonimisest saadik esitused ja hinnangud jõuavad sinna arvutisse ainult nii.",
+    "Kui RockWheel on paigaldatud, sünkrooni see seal uuesti: muusika tuleb tagasi. Fotod ja failid, mis on ainult iPodis, ei tule."
+   ]
+  },
+  "stays": "{model, select, photo {Apple'i tarkvara jääb iPod photo-sse RockWheeli kõrvale.} classic {Apple'i tarkvara jääb iPod classicusse RockWheeli kõrvale.} other {Apple'i tarkvara jääb iPod Video-sse RockWheeli kõrvale.}}",
   "label": "Kinnitamiseks sisesta ERASE",
-  "note": "macOS küsib parooli enne, kui midagi kustutatakse. Hoia iPod ühendatud, kuni RockWheel ütleb, et on valmis.",
+  "note": {
+   "mac": "macOS küsib parooli enne, kui midagi kustutatakse. Hoia iPod ühendatud, kuni RockWheel ütleb, et on valmis.",
+   "windows": "Windows küsib luba enne, kui midagi kustutatakse. Hoia iPod ühendatud, kuni RockWheel ütleb, et on valmis.",
+   "linux": "Süsteem küsib parooli enne, kui midagi kustutatakse. Hoia iPod ühendatud, kuni RockWheel ütleb, et on valmis."
+  },
   "cancel": "Tühista",
   "button": "Kustuta ja paigalda"
  },
@@ -146,7 +160,8 @@ I18N.add("et", {
  "methods": {
   "authopen": "macOS-i authopen",
   "direct": "otselugemine",
-  "helper": "abiprogramm"
+  "helper": "abiprogramm",
+  "classic": "iPodi enda failid"
  },
  "run": {
   "headUpdate": "Uuendan versioonile {version}",
@@ -167,14 +182,14 @@ I18N.add("et", {
     "linux": "Süsteem küsib sinu parooli"
    },
    "done": "iPod kontrollitud",
-   "doneNote": "{model, select, photo {iPod photo, valmis uuenduseks} other {iPod Video, valmis uuenduseks}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeli jaoks} other {iPod Video, valmis RockWheeli jaoks}}"
+   "doneNote": "{model, select, photo {iPod photo, valmis uuenduseks} classic {iPod classic, valmis uuenduseks} other {iPod Video, valmis uuenduseks}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, valmis RockWheeli jaoks} classic {iPod classic, valmis RockWheeli jaoks} other {iPod Video, valmis RockWheeli jaoks}}"
   },
   "erase": {
    "now": "iPodi kustutamine ja Windowsi jaoks vormindamine",
    "nowNote": "Ära ühenda iPodi lahti",
    "done": "Kustutatud ja Windowsi jaoks vormindatud",
-   "checked": "{model, select, photo {iPod photo, vormindatud Maci jaoks} other {iPod Video, vormindatud Maci jaoks}}"
+   "checked": "{model, select, photo {iPod photo, vormindatud Maci jaoks} classic {iPod classic, valmis vormindamiseks} other {iPod Video, vormindatud Maci jaoks}}"
   },
   "prepare": {
    "now": "Valmistan iPodi RockWheeli käivitamiseks ette",
@@ -221,10 +236,17 @@ I18N.add("et", {
    ]
   },
   "convertedStep": "Ühenda see uuesti. See ilmub Finderisse iPodina: sünkrooni see seal ja su muusika tuleb Macist tagasi. Ära vali Finderis Taasta: see kustutab iPodi ja eemaldab RockWheeli.",
-  "firstNote": "{model, select, photo {Originaalpüsivara käivitamiseks lülita käivitamise ajal sisse Hold-lüliti.} other {Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.}}",
+  "firstNote": "{model, select, photo {Originaalpüsivara käivitamiseks lülita käivitamise ajal sisse Hold-lüliti.} classic {Apple'i tarkvara käivitamiseks lülita käivitamise ajal sisse Hold-lüliti.} other {Originaalpüsivara käivitamiseks, näiteks video jaoks, lülita käivitamise ajal sisse Hold-lüliti.}}",
   "rewritten": "{n, plural, one {# fail kirjutati kaks korda: esimene koopia ei lugenud samamoodi.} other {# faili kirjutati kaks korda: esimene koopia ei lugenud samamoodi.}}",
   "gamesMissing": "Nendes failides pole lisamänge, seega jäeti mängud nii, nagu need olid.",
-  "button": "Valmis"
+  "button": "Valmis",
+  "classicNote": {
+   "mac": "Ära vali Finderis Uuenda ega Taasta: uuendamine eemaldab RockWheeli alglaaduri ja taastamine kustutab iPodi.",
+   "windows": "Ära vali iTunesis Uuenda ega Taasta: uuendamine eemaldab RockWheeli alglaaduri ja taastamine kustutab iPodi.",
+   "linux": "Ära vali Finderis ega iTunesis Uuenda ega Taasta: uuendamine eemaldab RockWheeli alglaaduri ja taastamine kustutab iPodi."
+  },
+  "bootloaderOffered": "Selle iPodi alglaadur ei pruugi veel olla RockWheeli oma: „Paigalda alglaadur uuesti…” paneb selle sinna iPodi uuendusrežiimi kaudu.",
+  "bootloaderIfApple": "Ühenda iPod lahti. Selle failid on uuendatud. Kui see käivitab seejärel Apple'i tarkvara, paneb „Paigalda alglaadur uuesti…” RockWheeli alglaaduri sinna."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("et", {
   },
   "convert_refused": {
    "head": "RockWheel ei saa selle iPodi vormingut vahetada",
-   "text": "Selle ketas pole jaotatud nii, nagu RockWheel ootab, seega midagi ei kustutatud. Kopeeri aruanne issue jaoks."
+   "text": "Selle ketas pole jaotatud nii, nagu RockWheel iPod Videolt, photolt või classicult ootab, seega midagi ei kustutatud. Kopeeri aruanne issue jaoks."
   },
   "not_supported": {
    "head": "Seda iPodi ei toetata",
-   "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond) ja iPod photol. Midagi ei muudetud."
+   "text": "RockWheel töötab iPod Videol (5. ja 5,5. põlvkond), iPod photol ja iPod classicul. Midagi ei muudetud."
   },
   "not_supported_layout": {
    "head": "Seda iPodi ei toetata",
@@ -324,7 +346,8 @@ I18N.add("et", {
     "mac": "Selles on Apple'i tarkvara {has}, RockWheel vajab {needs}. Vali iPod Finderis ja klõpsa Uuenda, mitte Taasta: uuendamine jätab muusika alles. Siis käivita RockWheel uuesti. Midagi ei muudetud.",
     "windows": "Selles on Apple'i tarkvara {has}, RockWheel vajab {needs}. Vali iPod iTunesis ja klõpsa Uuenda, mitte Taasta: uuendamine jätab muusika alles. Siis käivita RockWheel uuesti. Midagi ei muudetud.",
     "linux": "Selles on Apple'i tarkvara {has}, RockWheel vajab {needs}. Vali iPod Macis Finderis või arvutis iTunesis ja klõpsa Uuenda, mitte Taasta: uuendamine jätab muusika alles. Siis käivita RockWheel uuesti. Midagi ei muudetud."
-   }
+   },
+   "classicWhy": "Uuenda seda enne RockWheeli paigaldamist: hilisem uuendamine eemaldab RockWheeli alglaaduri."
   },
   "unreadable": {
    "head": "iPodi ei saa lugeda",
@@ -441,7 +464,35 @@ I18N.add("et", {
   "afterErase": "iPod on kustutatud ja nüüd Windowsi vormingus; Apple'i tarkvara käivitub sellel endiselt. RockWheeli paigaldamiseks klõpsa Jätka. Kui see on paigaldatud, sünkrooni iPod Finderiga, et muusika tagasi saada.",
   "erasedNote": "iPod on juba kustutatud ja Windowsi vormingus: kui RockWheel on paigaldatud, sünkrooni see Finderiga, et muusika tagasi saada.",
   "nothingChanged": "Midagi ei muudetud.",
-  "cancelledHead": "Paroolidialoog tühistati"
+  "cancelledHead": "Paroolidialoog tühistati",
+  "classic_erase_failed": {
+   "head": "iPodi ei saanud kustutada",
+   "text": "Uus vorming ei õnnestunud, seega pani RockWheel vana tagasi: iPod on nagu enne, koos muusikaga. Ühenda see uuesti ja proovi uuesti."
+  },
+  "classic_unfinished": {
+   "head": "iPodi üleminek Windowsi vormingule ei lõppenud",
+   "text": "iPod on kustutatud. Ühenda see uuesti Apple'i kettarežiimis ja käivita RockWheel: see vormindab iPodi veel kord. Ära vorminda seda Windowsis."
+  },
+  "classic_damaged": {
+   "head": "iPodi ketast ei saanud endiseks tagasi panna",
+   "text": "iPod on kustutatud. Taasta see Finderis või iTunesis: see vormindab selle uuesti ja sünkroonimine toob muusika tagasi. Kopeeri aruanne issue jaoks."
+  },
+  "classic_not_seen": {
+   "head": "Arvuti pole iPodi uut vormingut näinud",
+   "text": "iPod on kustutatud ja Windowsi jaoks vormindatud. Ühenda see lahti, ühenda uuesti Apple'i kettarežiimis ja käivita RockWheel: see paigaldab sealt."
+  },
+  "remove_failed": {
+   "head": "RockWheeli ei saanud eemaldada",
+   "text": "Midagi ei muudetud. Üksikasjad ütlevad, miks."
+  },
+  "remove_damaged": {
+   "head": "iPodi püsivara partitsioon võib olla kahjustatud",
+   "text": "Kirjutatu ei lugenud tagasi samana ja vana sisu ei saanud tagasi panna. Taasta iPod Finderis või iTunesis: see kustutab selle ja sünkroonimine toob muusika tagasi. Kopeeri aruanne issue jaoks."
+  },
+  "remove_nothing": {
+   "head": "Selles iPodis pole RockWheeli alglaadurit",
+   "text": "See käivitab juba Apple'i tarkvara. Midagi ei muudetud."
+  }
  },
  "stopped": {
   "head": "Peatatud",
@@ -847,7 +898,8 @@ I18N.add("et", {
   "menu_minimize": "Minimeeri",
   "menu_zoom": "Suumi",
   "menu_help": "Abi",
-  "menu_send_logs": "Saada iPodi logid…"
+  "menu_send_logs": "Saada iPodi logid…",
+  "prompt_remove": "RockWheel soovib eemaldada oma alglaaduri sinu iPodi kettalt."
  },
  "eject": {
   "button": "Väljasta iPod",
@@ -875,5 +927,75 @@ I18N.add("et", {
    "windows": "iPodi ei saanud turvaliselt eemaldada: {error}"
   }
  },
- "digitGroup": "1234 12 345"
+ "digitGroup": "1234 12 345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel vajab Windowsi vormingut (FAT32). Sellele üleminek kustutab iPodist kõik; kui RockWheel on paigaldatud, toob sünkroonimine iTunesiga muusika tagasi.",
+  "linux": "RockWheel vajab Windowsi vormingut (FAT32). Sellele üleminek kustutab iPodist kõik; kui RockWheel on paigaldatud, toob sünkroonimine Finderiga Macis või iTunesiga PC-s muusika tagasi."
+ },
+ "misplacedHead": "Selle iPodi muusikaköide pole seal, kus iPod classic seda vajab",
+ "misplacedText": "RockWheel käivitub ainult kohast, kuhu Apple köite paneb. Selle uuesti vormindamine sinna kustutab iPodist kõik.",
+ "diskModeHead": "Käivita iPod esmalt Apple'i kettarežiimis",
+ "diskModeText": "Lülita iPod välja (hoia all Play). Lülita see sisse ja hoia kohe all keskmist nuppu ja Play, kuni ilmub kettarežiimi ekraan. Siis ühenda see.",
+ "unfinishedHead": "iPodi üleminek Windowsi vormingule ei lõppenud",
+ "unfinishedText": "RockWheel saab seda uuesti teha; see kustutab iPodi. Ära vorminda seda Windowsis.",
+ "versionAsk": {
+  "head": "RockWheel ei saanud lugeda, milline Apple'i tarkvara selles iPodis on",
+  "text": "Ava iPodis Seaded › Teave. Rida Versioon peab ütlema {needs}.",
+  "yes": "Seal on {needs}"
+ },
+ "bootloaderReplace": "RockWheeli alglaadur asendab Rockboxi oma: see käivitub vaikselt Apple'i logoga ja Hold käivitab Apple'i tarkvara.",
+ "reinstall": {
+  "button": "Paigalda alglaadur uuesti…"
+ },
+ "remove": {
+  "button": "Eemalda RockWheel…",
+  "head": "Kas eemaldada RockWheel sellest iPodist?",
+  "text": {
+   "mac": "iPod käivitab jälle Apple'i tarkvara. Muusika jääb alles. Ka RockWheeli kaust jääb: kustuta see Finderis, kui soovid.",
+   "windows": "iPod käivitab jälle Apple'i tarkvara. Muusika jääb alles. Ka RockWheeli kaust jääb: kustuta see Failihalduris, kui soovid.",
+   "linux": "iPod käivitab jälle Apple'i tarkvara. Muusika jääb alles. Ka RockWheeli kaust jääb: kustuta see failihalduris, kui soovid."
+  },
+  "go": "Eemalda",
+  "done": "RockWheel on eemaldatud",
+  "doneText": "Nüüdsest käivitab iPod Apple'i tarkvara. Muusika on endiselt selles."
+ },
+ "dfu": {
+  "head": "Pane iPod uuendusrežiimi",
+  "why": "RockWheeli alglaadur läheb iPodi enda mällu Apple'i tarkvara kõrvale.",
+  "whyRemove": "RockWheeli alglaadur eemaldatakse iPodi enda mälust ja Apple'i tarkvara käivitub nagu varem.",
+  "steps": [
+   "Hoia iPod ühendatud.",
+   "Lükka Hold-lüliti sisse ja siis välja.",
+   "Vajuta ja hoia all Menu ja keskmist nuppu. Umbes 6 sekundi pärast iPod taaskäivitub.",
+   "Hoia veel umbes 8 sekundit, kuni ekraan jääb mustaks. Siis lase lahti."
+  ],
+  "waiting": "Ootan iPodi uuendusrežiimis…",
+  "release": "Lase nupud lahti.",
+  "sending": "Saadan RockWheeli alglaadurit",
+  "sendingRemove": "Eemaldan RockWheeli alglaadurit",
+  "listen": "Kuuled lühikest kõrget piiksu, siis kaht piiksu, madalat ja kõrget, ja iPod taaskäivitub.",
+  "restarting": "iPod taaskäivitub",
+  "done": "RockWheeli alglaadur on paigaldatud",
+  "linuxAsk": "Süsteem küsib ühe korra sinu parooli, et RockWheel saaks kasutada iPodi uuendusrežiimi, kuni see arvuti taaskäivitub.",
+  "refused": "iPod ei võtnud alglaadurit vastu ja käivitub nagu varem. Kas kuulsid üht madalat tooni või kaht?",
+  "oneTone": "Üks toon",
+  "twoTones": "Kaks tooni",
+  "refusedOne": "Midagi ei muudetud. Hoia all Menu ja keskmist nuppu, kuni iPod taaskäivitub, ja proovi siis uuesti.",
+  "refusedTwo": "iPodi mälus pole selle jaoks ruumi. Saada logid; midagi ei muudetud.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "Sinu Mac võttis iPodi esimesena üle. Hetk pärast seda, kui iPod läheb uuendusrežiimi, laadib macOS sinna Apple'i taastetarkvara ja siis ei saa RockWheel seda kasutada. Midagi ei muudetud. Hoia all Menu ja keskmist nuppu, kuni iPod taaskäivitub, ja proovi siis uuesti.",
+    "windows": "Sinu PC võttis iPodi esimesena üle. Hetk pärast seda, kui iPod läheb uuendusrežiimi, laadib Windows sinna Apple'i taastetarkvara ja siis ei saa RockWheel seda kasutada. Midagi ei muudetud. Hoia all Menu ja keskmist nuppu, kuni iPod taaskäivitub, ja proovi siis uuesti."
+   },
+   "not_sent": "Alglaadur ei jõudnud iPodini. Midagi ei muudetud. Hoia all Menu ja keskmist nuppu, kuni iPod taaskäivitub, ja proovi siis uuesti.",
+   "damaged": "iPodi käivitusmälu võib olla kahjustatud. Taasta see Finderis või iTunesis: see kustutab selle. Muusika tuleb sünkroonimisega tagasi.",
+   "no_return": "iPod pole tagasi tulnud. Kui selle ekraanil on RockWheel, on alglaadur paigaldatud: vali selles Sünkrooni või sea Seaded › Ühendused › USB väärtusele Sünkrooni.",
+   "no_device": "iPod ei ilmunud uuendusrežiimi. Proovi samme uuesti.",
+   "driver_missing": "Windowsil pole iPodi uuendusrežiimi draiverit. Paigalda iTunes Apple'i veebisaidilt ja proovi siis uuesti.",
+   "permission": "RockWheelil ei lubatud iPodi uuendusrežiimi kasutada.",
+   "several_devices": "Uuendusrežiimis on rohkem kui üks seade. Jäta ühendatuks ainult see iPod ja proovi siis uuesti.",
+   "wrong_image": "Nende failide alglaadur pole see, mida see RockWheel saadab. Midagi ei muudetud."
+  }
+ }
 });

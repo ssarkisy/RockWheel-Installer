@@ -36,13 +36,27 @@ I18N.add("he", {
  "erase": {
   "head": "למחוק את ה-iPod הזה בשביל RockWheel?",
   "text": "{name, select, none {העברת ה-iPod לפורמט Windows ‏(FAT32) מוחקת את כל מה שעליו: מוזיקה, תמונות, פודקאסטים וכל קובץ ששמור עליו.} other {העברת „{name}” לפורמט Windows ‏(FAT32) מוחקת את כל מה שעליו: מוזיקה, תמונות, פודקאסטים וכל קובץ ששמור עליו.}}",
-  "steps": [
-   "יש לסנכרן אותו קודם עם Finder: רק כך ההשמעות והדירוגים מאז הסנכרון האחרון יגיעו ל-Mac.",
-   "אחרי ש-RockWheel יותקן, יש לסנכרן אותו שוב: המוזיקה חוזרת מה-Mac. תמונות וקבצים שנמצאים רק ב-iPod לא חוזרים."
-  ],
-  "stays": "{model, select, photo {התוכנה של Apple נשארת ב-iPod photo, לצד RockWheel.} other {התוכנה של Apple נשארת ב-iPod Video, לצד RockWheel.}}",
+  "steps": {
+   "mac": [
+    "יש לסנכרן אותו קודם עם Finder: רק כך ההשמעות והדירוגים מאז הסנכרון האחרון יגיעו ל-Mac.",
+    "אחרי ש-RockWheel יותקן, יש לסנכרן אותו שוב: המוזיקה חוזרת מה-Mac. תמונות וקבצים שנמצאים רק ב-iPod לא חוזרים."
+   ],
+   "windows": [
+    "יש לסנכרן אותו קודם עם iTunes: השמעות ודירוגים מאז הסנכרון האחרון מגיעים ל-PC רק כך.",
+    "אחרי ש-RockWheel יותקן, יש לסנכרן אותו שוב: המוזיקה חוזרת מה-PC. תמונות וקבצים שנמצאים רק ב-iPod לא חוזרים."
+   ],
+   "linux": [
+    "יש לסנכרן אותו קודם עם Finder או iTunes, במחשב שאיתו הוא מסתנכרן: השמעות ודירוגים מאז הסנכרון האחרון מגיעים למחשב הזה רק כך.",
+    "אחרי ש-RockWheel יותקן, יש לסנכרן אותו שם שוב: המוזיקה חוזרת. תמונות וקבצים שנמצאים רק ב-iPod לא חוזרים."
+   ]
+  },
+  "stays": "{model, select, photo {התוכנה של Apple נשארת ב-iPod photo, לצד RockWheel.} classic {התוכנה של Apple נשארת ב-iPod classic, לצד RockWheel.} other {התוכנה של Apple נשארת ב-iPod Video, לצד RockWheel.}}",
   "label": "יש להקליד ERASE לאישור",
-  "note": "macOS מבקש את הסיסמה לפני שמשהו נמחק. יש להשאיר את ה-iPod מחובר עד ש-RockWheel יודיע שסיים.",
+  "note": {
+   "mac": "macOS מבקש את הסיסמה לפני שמשהו נמחק. יש להשאיר את ה-iPod מחובר עד ש-RockWheel יודיע שסיים.",
+   "windows": "Windows מבקש אישור לפני שמשהו נמחק. יש להשאיר את ה-iPod מחובר עד ש-RockWheel יודיע שסיים.",
+   "linux": "המערכת מבקשת את הסיסמה לפני שמשהו נמחק. יש להשאיר את ה-iPod מחובר עד ש-RockWheel יודיע שסיים."
+  },
   "cancel": "ביטול",
   "button": "מחיקה והתקנה"
  },
@@ -146,7 +160,8 @@ I18N.add("he", {
  "methods": {
   "authopen": "authopen של macOS",
   "direct": "קריאה ישירה",
-  "helper": "תוכנית העזר"
+  "helper": "תוכנית העזר",
+  "classic": "הקבצים של ה-iPod עצמו"
  },
  "run": {
   "headUpdate": "מעדכן ל-{version}",
@@ -167,14 +182,14 @@ I18N.add("he", {
     "linux": "המערכת מבקשת את הסיסמה"
    },
    "done": "ה-iPod נבדק",
-   "doneNote": "{model, select, photo {iPod photo, מוכן לעדכון} other {iPod Video, מוכן לעדכון}}",
-   "doneNoteFirst": "{model, select, photo {iPod photo, מוכן ל-RockWheel} other {iPod Video, מוכן ל-RockWheel}}"
+   "doneNote": "{model, select, photo {iPod photo, מוכן לעדכון} classic {iPod classic, מוכן לעדכון} other {iPod Video, מוכן לעדכון}}",
+   "doneNoteFirst": "{model, select, photo {iPod photo, מוכן ל-RockWheel} classic {iPod classic, מוכן ל-RockWheel} other {iPod Video, מוכן ל-RockWheel}}"
   },
   "erase": {
    "now": "מחיקת ה-iPod ופרמוט ל-Windows",
    "nowNote": "אין לנתק את ה-iPod",
    "done": "נמחק ופורמט ל-Windows",
-   "checked": "{model, select, photo {iPod photo, מפורמט ל-Mac} other {iPod Video, מפורמט ל-Mac}}"
+   "checked": "{model, select, photo {iPod photo, מפורמט ל-Mac} classic {iPod classic, מוכן לפרמוט} other {iPod Video, מפורמט ל-Mac}}"
   },
   "prepare": {
    "now": "מכין את ה-iPod להפעלת RockWheel",
@@ -221,10 +236,17 @@ I18N.add("he", {
    ]
   },
   "convertedStep": "יש לחבר אותו שוב. הוא יופיע ב-Finder כ-iPod: יש לסנכרן אותו שם, והמוזיקה חוזרת מה-Mac. אין לבחור „שחזור” ב-Finder: זה מוחק את ה-iPod ומסיר את RockWheel.",
-  "firstNote": "{model, select, photo {כדי להפעיל במקום זאת את הקושחה המקורית, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.} other {כדי להפעיל במקום זאת את הקושחה המקורית, למשל לווידאו, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.}}",
+  "firstNote": "{model, select, photo {כדי להפעיל במקום זאת את הקושחה המקורית, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.} classic {כדי להפעיל במקום זאת את התוכנה של Apple, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.} other {כדי להפעיל במקום זאת את הקושחה המקורית, למשל לווידאו, יש להעביר את מתג ה-Hold למצב פעיל בזמן ההפעלה.}}",
   "rewritten": "{n, plural, one {קובץ אחד נכתב פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.} two {שני קבצים נכתבו פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.} other {# קבצים נכתבו פעמיים: ההעתק הראשון לא נקרא בחזרה זהה.}}",
   "gamesMissing": "בקבצים האלה אין את המשחקים הנוספים, ולכן המשחקים נשארו כפי שהיו.",
-  "button": "סיום"
+  "button": "סיום",
+  "classicNote": {
+   "mac": "אין לבחור „עדכון” או „שחזור” ב-Finder: העדכון מסיר את מנהל האתחול של RockWheel, והשחזור מוחק את ה-iPod.",
+   "windows": "אין לבחור „עדכון” או „שחזור” ב-iTunes: העדכון מסיר את מנהל האתחול של RockWheel, והשחזור מוחק את ה-iPod.",
+   "linux": "אין לבחור „עדכון” או „שחזור” ב-Finder או ב-iTunes: העדכון מסיר את מנהל האתחול של RockWheel, והשחזור מוחק את ה-iPod."
+  },
+  "bootloaderOffered": "ייתכן שמנהל האתחול של ה-iPod הזה עדיין אינו של RockWheel: „התקנה מחדש של מנהל האתחול…” מכניס אותו דרך מצב העדכון של ה-iPod.",
+  "bootloaderIfApple": "יש לנתק את ה-iPod. הקבצים שלו עודכנו. אם אחר כך הוא מפעיל את התוכנה של Apple, „התקנה מחדש של מנהל האתחול…” מכניס את מנהל האתחול של RockWheel."
  },
  "errors": {
   "no_room": {
@@ -304,11 +326,11 @@ I18N.add("he", {
   },
   "convert_refused": {
    "head": "RockWheel לא יכול לשנות את הפורמט של ה-iPod הזה",
-   "text": "הדיסק שלו לא מחולק כפי ש-RockWheel מצפה, ולכן שום דבר לא נמחק. יש להעתיק את הדוח בשביל issue."
+   "text": "הדיסק שלו לא מחולק כפי ש-RockWheel מצפה ל-iPod Video, ‏photo או classic, ולכן שום דבר לא נמחק. יש להעתיק את הדוח בשביל issue."
   },
   "not_supported": {
    "head": "ה-iPod הזה אינו נתמך",
-   "text": "RockWheel פועל על iPod Video (דור 5 ו-5.5) ועל iPod photo. דבר לא השתנה."
+   "text": "RockWheel פועל על iPod Video (דור 5 ו-5.5), על iPod photo ועל iPod classic. דבר לא השתנה."
   },
   "not_supported_layout": {
    "head": "ה-iPod הזה אינו נתמך",
@@ -324,7 +346,8 @@ I18N.add("he", {
     "mac": "יש בו את תוכנת Apple {has}, ו-RockWheel צריך את {needs}. יש לבחור את ה-iPod ב-Finder וללחוץ „עדכון”, לא „שחזור”: העדכון שומר את המוזיקה. אחר כך יש להפעיל את RockWheel שוב. דבר לא השתנה.",
     "windows": "יש בו את תוכנת Apple {has}, ו-RockWheel צריך את {needs}. יש לבחור את ה-iPod ב-iTunes וללחוץ „עדכון”, לא „שחזור”: העדכון שומר את המוזיקה. אחר כך יש להפעיל את RockWheel שוב. דבר לא השתנה.",
     "linux": "יש בו את תוכנת Apple {has}, ו-RockWheel צריך את {needs}. יש לבחור את ה-iPod ב-Finder ב-Mac או ב-iTunes ב-PC וללחוץ „עדכון”, לא „שחזור”: העדכון שומר את המוזיקה. אחר כך יש להפעיל את RockWheel שוב. דבר לא השתנה."
-   }
+   },
+   "classicWhy": "יש לעדכן אותו לפני ש-RockWheel מותקן: עדכון מאוחר יותר מסיר את מנהל האתחול של RockWheel."
   },
   "unreadable": {
    "head": "לא ניתן לקרוא את ה-iPod",
@@ -441,7 +464,35 @@ I18N.add("he", {
   "afterErase": "ה-iPod נמחק ועכשיו הוא בפורמט Windows; התוכנה של Apple עדיין עולה עליו. יש ללחוץ „המשך” כדי להתקין את RockWheel. אחרי שיותקן, יש לסנכרן את ה-iPod עם Finder כדי להחזיר את המוזיקה.",
   "erasedNote": "ה-iPod כבר נמחק ויש לו פורמט Windows: אחרי ש-RockWheel יותקן, יש לסנכרן אותו עם Finder כדי להחזיר את המוזיקה.",
   "nothingChanged": "דבר לא השתנה.",
-  "cancelledHead": "חלון הסיסמה בוטל"
+  "cancelledHead": "חלון הסיסמה בוטל",
+  "classic_erase_failed": {
+   "head": "לא ניתן היה למחוק את ה-iPod",
+   "text": "הפורמט החדש לא נקלט, ולכן RockWheel החזיר את הישן: ה-iPod כפי שהיה, עם המוזיקה. יש לחבר אותו מחדש ולנסות שוב."
+  },
+  "classic_unfinished": {
+   "head": "המעבר של ה-iPod לפורמט של Windows לא הסתיים",
+   "text": "ה-iPod נמחק. יש לחבר אותו שוב במצב הדיסק של Apple ולהפעיל את RockWheel: הוא יפרמט את ה-iPod פעם נוספת. אין לפרמט אותו ב-Windows."
+  },
+  "classic_damaged": {
+   "head": "לא ניתן היה להחזיר את הדיסק של ה-iPod למצבו הקודם",
+   "text": "ה-iPod נמחק. יש לשחזר אותו ב-Finder או ב-iTunes: זה מפרמט אותו מחדש, וסנכרון מחזיר את המוזיקה. יש להעתיק את הדוח בשביל issue."
+  },
+  "classic_not_seen": {
+   "head": "המחשב לא ראה את הפורמט החדש של ה-iPod",
+   "text": "ה-iPod נמחק ופורמט ל-Windows. יש לנתק אותו, לחבר אותו שוב במצב הדיסק של Apple ולהפעיל את RockWheel: ההתקנה תמשיך משם."
+  },
+  "remove_failed": {
+   "head": "לא ניתן היה להסיר את RockWheel",
+   "text": "דבר לא השתנה. הסיבה מופיעה בפרטים."
+  },
+  "remove_damaged": {
+   "head": "מחיצת הקושחה של ה-iPod עלולה להיות פגומה",
+   "text": "מה שנכתב לא נקרא בחזרה זהה, ולא ניתן היה להחזיר את התוכן הקודם. יש לשחזר את ה-iPod ב-Finder או ב-iTunes: זה מוחק אותו, וסנכרון מחזיר את המוזיקה. יש להעתיק את הדוח בשביל issue."
+  },
+  "remove_nothing": {
+   "head": "אין מנהל אתחול של RockWheel ב-iPod הזה",
+   "text": "הוא כבר מפעיל את התוכנה של Apple. דבר לא השתנה."
+  }
  },
  "stopped": {
   "head": "נעצר",
@@ -847,7 +898,8 @@ I18N.add("he", {
   "menu_minimize": "מזער",
   "menu_zoom": "הגדל/הקטן",
   "menu_help": "עזרה",
-  "menu_send_logs": "שליחת יומני ה-iPod…"
+  "menu_send_logs": "שליחת יומני ה-iPod…",
+  "prompt_remove": "RockWheel רוצה להסיר את מנהל האתחול שלו מהדיסק של ה-iPod."
  },
  "eject": {
   "button": "הוצאת ה-iPod",
@@ -875,5 +927,75 @@ I18N.add("he", {
    "windows": "לא ניתן היה להסיר את ה-iPod בבטחה: {error}"
   }
  },
- "digitGroup": "1,234 12,345"
+ "digitGroup": "1,234 12,345",
+ "modelClassic": "iPod classic",
+ "classicMacText": {
+  "windows": "RockWheel צריך את הפורמט של Windows ‏(FAT32). המעבר אליו מוחק הכול ב-iPod; אחרי ש-RockWheel יותקן, סנכרון עם iTunes מחזיר את המוזיקה.",
+  "linux": "RockWheel צריך את הפורמט של Windows ‏(FAT32). המעבר אליו מוחק הכול ב-iPod; אחרי ש-RockWheel יותקן, סנכרון עם Finder ב-Mac או עם iTunes ב-PC מחזיר את המוזיקה."
+ },
+ "misplacedHead": "אמצעי האחסון של המוזיקה ב-iPod הזה לא נמצא במקום שבו iPod classic צריך אותו",
+ "misplacedText": "RockWheel מופעל רק מהמקום שבו Apple שמה את אמצעי האחסון. פרמוט מחדש שם מוחק הכול ב-iPod.",
+ "diskModeHead": "יש להפעיל קודם את ה-iPod במצב הדיסק של Apple",
+ "diskModeText": "יש לכבות את ה-iPod (להחזיק את Play). יש להדליק אותו ומיד להחזיק את הכפתור המרכזי ואת Play עד שמסך מצב הדיסק מופיע. אחר כך יש לחבר אותו.",
+ "unfinishedHead": "המעבר של ה-iPod לפורמט של Windows לא הסתיים",
+ "unfinishedText": "RockWheel יכול לעשות זאת שוב; זה מוחק את ה-iPod. אין לפרמט אותו ב-Windows.",
+ "versionAsk": {
+  "head": "RockWheel לא הצליח לקרוא איזו תוכנה של Apple יש ב-iPod הזה",
+  "text": "ב-iPod, יש לפתוח הגדרות › אודות. בשורה גרסה צריך להופיע {needs}.",
+  "yes": "מופיע {needs}"
+ },
+ "bootloaderReplace": "מנהל האתחול של RockWheel מחליף את זה של Rockbox: הוא מופעל בשקט עם הלוגו של Apple, ו-Hold מפעיל את התוכנה של Apple.",
+ "reinstall": {
+  "button": "התקנה מחדש של מנהל האתחול…"
+ },
+ "remove": {
+  "button": "הסרת RockWheel…",
+  "head": "להסיר את RockWheel מה-iPod הזה?",
+  "text": {
+   "mac": "ה-iPod יפעיל שוב את התוכנה של Apple. המוזיקה נשארת. גם התיקייה של RockWheel נשארת: אפשר למחוק אותה ב-Finder.",
+   "windows": "ה-iPod יפעיל שוב את התוכנה של Apple. המוזיקה נשארת. גם התיקייה של RockWheel נשארת: אפשר למחוק אותה בסייר הקבצים.",
+   "linux": "ה-iPod יפעיל שוב את התוכנה של Apple. המוזיקה נשארת. גם התיקייה של RockWheel נשארת: אפשר למחוק אותה במנהל הקבצים."
+  },
+  "go": "הסרה",
+  "done": "RockWheel הוסר",
+  "doneText": "מעכשיו ה-iPod מפעיל את התוכנה של Apple. המוזיקה עדיין עליו."
+ },
+ "dfu": {
+  "head": "יש להעביר את ה-iPod למצב עדכון",
+  "why": "מנהל האתחול של RockWheel נכנס לזיכרון של ה-iPod עצמו, לצד התוכנה של Apple.",
+  "whyRemove": "מנהל האתחול של RockWheel יוצא מהזיכרון של ה-iPod עצמו, והתוכנה של Apple מופעלת כמו קודם.",
+  "steps": [
+   "יש להשאיר את ה-iPod מחובר.",
+   "יש להעביר את מתג ה-Hold למצב פעיל ואז לכבות אותו.",
+   "יש ללחוץ ולהחזיק את Menu ואת הכפתור המרכזי. אחרי כ-6 שניות ה-iPod מופעל מחדש.",
+   "יש להמשיך להחזיק עוד כ-8 שניות, עד שהמסך נשאר שחור. אז לשחרר."
+  ],
+  "waiting": "ממתין ל-iPod במצב עדכון…",
+  "release": "יש לשחרר את הכפתורים.",
+  "sending": "שולח את מנהל האתחול של RockWheel",
+  "sendingRemove": "מסיר את מנהל האתחול של RockWheel",
+  "listen": "יישמע צפצוף קצר וגבוה, אחריו שני צפצופים, נמוך וגבוה, וה-iPod יופעל מחדש.",
+  "restarting": "ה-iPod מופעל מחדש",
+  "done": "מנהל האתחול של RockWheel מותקן",
+  "linuxAsk": "המערכת תבקש את הסיסמה פעם אחת, כדי ש-RockWheel יוכל להשתמש במצב העדכון של ה-iPod עד שהמחשב הזה יופעל מחדש.",
+  "refused": "ה-iPod לא קיבל את מנהל האתחול, והוא מופעל כמו קודם. נשמע צליל נמוך אחד, או שניים?",
+  "oneTone": "צליל אחד",
+  "twoTones": "שני צלילים",
+  "refusedOne": "דבר לא השתנה. יש להחזיק את Menu ואת הכפתור המרכזי עד שה-iPod יופעל מחדש, ואז לנסות שוב.",
+  "refusedTwo": "אין לו מקום בזיכרון של ה-iPod. יש לשלוח את היומנים; דבר לא השתנה.",
+  "outcomes": {
+   "taken_over": {
+    "mac": "ה-Mac השתלט על ה-iPod ראשון. רגע אחרי ש-iPod נכנס למצב עדכון, macOS טוען לתוכו את השחזור של Apple, ואז RockWheel לא יכול להשתמש בו. דבר לא השתנה. יש להחזיק את Menu ואת הכפתור המרכזי עד שה-iPod יופעל מחדש, ואז לנסות שוב.",
+    "windows": "ה-PC השתלט על ה-iPod ראשון. רגע אחרי ש-iPod נכנס למצב עדכון, Windows טוען לתוכו את השחזור של Apple, ואז RockWheel לא יכול להשתמש בו. דבר לא השתנה. יש להחזיק את Menu ואת הכפתור המרכזי עד שה-iPod יופעל מחדש, ואז לנסות שוב."
+   },
+   "not_sent": "מנהל האתחול לא הגיע ל-iPod. דבר לא השתנה. יש להחזיק את Menu ואת הכפתור המרכזי עד שה-iPod יופעל מחדש, ואז לנסות שוב.",
+   "damaged": "זיכרון האתחול של ה-iPod עלול להיות פגום. יש לשחזר אותו ב-Finder או ב-iTunes: זה מוחק אותו. המוזיקה חוזרת עם סנכרון.",
+   "no_return": "ה-iPod לא חזר. אם המסך שלו מציג RockWheel, מנהל האתחול מותקן: יש לבחור בו סנכרון, או להגדיר הגדרות › חיבורים › USB לסנכרון.",
+   "no_device": "ה-iPod לא הופיע במצב עדכון. יש לנסות את השלבים שוב.",
+   "driver_missing": "ב-Windows אין מנהל התקן למצב העדכון של ה-iPod. יש להתקין את iTunes מהאתר של Apple, ואז לנסות שוב.",
+   "permission": "ל-RockWheel לא הותר להשתמש במצב העדכון של ה-iPod.",
+   "several_devices": "יותר ממכשיר אחד נמצא במצב עדכון. יש להשאיר מחובר רק את ה-iPod הזה, ואז לנסות שוב.",
+   "wrong_image": "מנהל האתחול של הקבצים האלה אינו אחד מאלה ש-RockWheel הזה שולח. דבר לא השתנה."
+  }
+ }
 });
