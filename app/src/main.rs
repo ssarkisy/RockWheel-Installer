@@ -139,6 +139,7 @@ pub(crate) fn find_ipods() -> Result<Vec<IpodDisk>, String> {
             volume_serial: None,
             disk_bytes: Some(30_000_000_000),
             usb_product: None,
+            classic: None,
         }]),
         None => rw_core::discover::find_ipods(),
     }

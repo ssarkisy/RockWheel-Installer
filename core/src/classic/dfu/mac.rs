@@ -78,7 +78,7 @@ extern "C" {
     fn IOIteratorNext(iter: IoObject) -> IoObject;
     fn IOObjectRelease(o: IoObject) -> IoReturn;
     fn IORegistryEntryCreateCFProperty(entry: IoObject, key: CFTypeRef, alloc: CFTypeRef, options: u32) -> CFTypeRef;
-    fn IOCreatePlugInInterfaceForService(service: IoObject, plugin: CFTypeRef, iface: CFTypeRef, out: *mut *mut *const PlugInVtbl, score: *mut i32) -> IoReturn;
+    fn IOCreatePlugInInterfaceForService(service: IoObject, plugin: CFTypeRef, iface: CFTypeRef, out: *mut c_void, score: *mut i32) -> IoReturn;
 }
 
 #[link(name = "CoreFoundation", kind = "framework")]
@@ -195,7 +195,7 @@ fn open_entry(o: IoObject) -> Result<Box<dyn Control>, OpenError> {
     let mut plugin: *mut *const PlugInVtbl = null_mut();
     let mut score = 0i32;
     // SAFETY: a live registry entry; the UUIDs are CoreFoundation's constants
-    let kr = unsafe { IOCreatePlugInInterfaceForService(o, uuid(USER_CLIENT), uuid(PLUGIN), &mut plugin, &mut score) };
+    let kr = unsafe { IOCreatePlugInInterfaceForService(o, uuid(USER_CLIENT), uuid(PLUGIN), (&mut plugin as *mut *mut *const PlugInVtbl).cast(), &mut score) };
     if kr != 0 || plugin.is_null() {
         return Err(OpenError::Other(format!("IOCreatePlugInInterfaceForService: {kr:#x}")));
     }

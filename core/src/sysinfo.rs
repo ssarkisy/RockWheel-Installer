@@ -49,7 +49,7 @@ const CLASSIC_SERIAL_ENDINGS: &[&str] = &["Y5N", "YMV", "YMU", "YMX", "2C5", "2C
 /// dictionary's own `FamilyID` and `SerialNumber` are taken (the last of
 /// each, as a dictionary keeps a repeated key's last value).
 pub fn family_from(bytes: &[u8]) -> Option<Family> {
-    let (family, serial) = top_level(bytes)?;
+    let Top { family, serial, .. } = top_level(bytes)?;
     match family {
         Some(5) => return Some(Family::Photo),
         Some(6) => return Some(Family::Video),
@@ -68,21 +68,42 @@ enum Open {
     Dict { want_key: bool },
 }
 
-/// The root dictionary's `FamilyID` (if an unsigned integer) and
-/// `SerialNumber` (if a string), read event by event with the nesting
+/// What the root dictionary says, each key's last value of its own type
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Top {
+    pub family: Option<u64>,
+    pub serial: Option<String>,
+    pub updater_family: Option<u64>,
+    /// `VisibleBuildID`: a string on the classic ("2.0.1"), an integer on
+    /// older iPods
+    pub visible_build: Option<Build>,
+    pub firewire_guid: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Build {
+    Text(String),
+    Number(u64),
+}
+
+/// The root dictionary's keys above, read event by event with the nesting
 /// counted; None for anything that isn't one plist with a dictionary at its
 /// root, nested at most MAX_DEPTH deep
-fn top_level(bytes: &[u8]) -> Option<(Option<u64>, Option<String>)> {
+pub fn top_level(bytes: &[u8]) -> Option<Top> {
     use plist::stream::{Event, XmlReader};
+    #[derive(Clone, Copy)]
     enum Key {
         Family,
         Serial,
+        Updater,
+        Build,
+        Guid,
         Other,
     }
     let mut stack: Vec<Open> = Vec::with_capacity(MAX_DEPTH);
     let mut rooted = false;
     let mut key = Key::Other;
-    let (mut family, mut serial) = (None, None);
+    let mut top = Top::default();
     for event in XmlReader::new(bytes) {
         let event = event.ok()?;
         if let Event::EndCollection = event {
@@ -108,6 +129,9 @@ fn top_level(bytes: &[u8]) -> Option<(Option<u64>, Option<String>)> {
                     key = match k.as_ref() {
                         "FamilyID" => Key::Family,
                         "SerialNumber" => Key::Serial,
+                        "UpdaterFamilyID" => Key::Updater,
+                        "VisibleBuildID" => Key::Build,
+                        "FireWireGUID" => Key::Guid,
                         _ => Key::Other,
                     };
                 }
@@ -116,9 +140,14 @@ fn top_level(bytes: &[u8]) -> Option<(Option<u64>, Option<String>)> {
             Some(Open::Dict { want_key }) => {
                 *want_key = true;
                 if depth == 1 {
+                    let int = || if let Event::Integer(i) = &event { i.as_unsigned() } else { None };
+                    let text = || if let Event::String(s) = &event { Some(s.to_string()) } else { None };
                     match key {
-                        Key::Family => family = if let Event::Integer(i) = &event { i.as_unsigned() } else { None },
-                        Key::Serial => serial = if let Event::String(s) = &event { Some(s.to_string()) } else { None },
+                        Key::Family => top.family = int(),
+                        Key::Serial => top.serial = text(),
+                        Key::Updater => top.updater_family = int(),
+                        Key::Build => top.visible_build = text().map(Build::Text).or_else(|| int().map(Build::Number)),
+                        Key::Guid => top.firewire_guid = text(),
                         Key::Other => {}
                     }
                 }
@@ -134,7 +163,7 @@ fn top_level(bytes: &[u8]) -> Option<(Option<u64>, Option<String>)> {
             return None;
         }
     }
-    (rooted && stack.is_empty()).then_some((family, serial))
+    (rooted && stack.is_empty()).then_some(top)
 }
 
 /// The file at `path` if it is a plain file of at most `max` bytes, opened
@@ -173,7 +202,7 @@ pub fn read_family(root: &Path) -> Option<Family> {
 /// own `SerialNumber`), when it has a plain one: letters and digits, at
 /// most 32. The Last.fm helper names the iPod's archive folder by it.
 pub fn serial_from(bytes: &[u8]) -> Option<String> {
-    let serial = top_level(bytes)?.1?;
+    let serial = top_level(bytes)?.serial?;
     let plain = !serial.is_empty() && serial.len() <= 32 && serial.bytes().all(|b| b.is_ascii_alphanumeric());
     plain.then_some(serial)
 }

@@ -164,6 +164,7 @@ fn fake_volume(folder: &Path) -> IpodState {
         disk_bytes: None,
         free_bytes: discover::free_bytes(folder),
         usb_product: None,
+        classic: None,
     };
     decide(vec![ipod], read_installed)
 }

@@ -13,6 +13,7 @@
 //! never by a partition number (partition 2 there is Apple's firmware).
 
 pub mod convert;
+pub mod describe;
 pub mod dfu;
 pub mod layout;
 #[cfg(all(test, target_os = "macos"))]
@@ -42,6 +43,9 @@ pub const PLAIN_INQUIRY: (&str, &str) = ("Rockbox", "RockWheel Drive");
 pub enum Scheme {
     Apm,
     Mbr,
+    /// The system reads no table there: Windows' RAW, which an Apple
+    /// partition map is to it. G4 reads block 0 before anything is changed.
+    Unread,
     Other,
 }
 
@@ -205,6 +209,14 @@ pub fn classify(f: &Facts) -> Classified {
                 matches!(p.apm_type.as_deref(), Some("Apple_HFS" | "Apple_HFSX" | "Apple_partition_map" | "Apple_Free"))
             });
             if f.block == BLOCK && map && hfs == 1 && others {
+                window(Layout::Mac, None)
+            } else {
+                none(Layout::Other)
+            }
+        }
+        Scheme::Unread => {
+            let apple = (f.vid, f.pid) == (crate::model::APPLE_USB_VENDOR, CLASSIC_PID);
+            if f.block == BLOCK && apple && f.parts.is_empty() {
                 window(Layout::Mac, None)
             } else {
                 none(Layout::Other)

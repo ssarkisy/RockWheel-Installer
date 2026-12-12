@@ -121,6 +121,9 @@ pub struct IpodDisk {
     /// The USB product ID of the device the disk is on, when the system
     /// said and the vendor is Apple's (rw_core::model::said)
     pub usb_product: Option<u16>,
+    /// A classic candidate's disk, as the system lists it (C1's inputs)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub classic: Option<crate::classic::Facts>,
 }
 
 /// What the music volume holds
@@ -375,6 +378,7 @@ mod tests {
             disk_bytes: Some(30_000_000_000),
             free_bytes: Some(11_400_000_000),
             usb_product: None,
+            classic: None,
         }
     }
 

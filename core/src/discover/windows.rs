@@ -14,7 +14,10 @@
 //! partition table on it (`winparse::windows_format`). If Windows refuses that
 //! question, the disk is "no volume", and the helper's `inspect` tells which.
 
-use super::winparse::{parse_device_descriptor, parse_device_number, parse_geometry_ex, parse_layout_style, windows_format};
+use super::winparse::{
+    parse_device_descriptor, parse_device_number, parse_geometry_ex, parse_layout, parse_partition_number, usb_ids, windows_format,
+    LayoutEntry, BUS_TYPE_USB, PARTITION_STYLE_MBR, PARTITION_STYLE_RAW,
+};
 use crate::state::{DiskFormat, IpodDisk};
 use std::ffi::OsStr;
 use std::os::windows::ffi::OsStrExt;
@@ -93,6 +96,9 @@ struct Found {
     size: Option<u64>,
     /// PartitionStyle, when Windows answers
     layout: Option<u32>,
+    sector: Option<u32>,
+    entries: Vec<LayoutEntry>,
+    inquiry: (String, String),
 }
 
 fn ipod_disks() -> Vec<Found> {
@@ -104,20 +110,23 @@ fn ipod_disks() -> Vec<Found> {
         let mut buf = vec![0u8; 1024];
         let Some(len) = dev.ioctl(IOCTL_STORAGE_QUERY_PROPERTY, &query, &mut buf) else { continue };
         let Some(desc) = parse_device_descriptor(&buf[..len]) else { continue };
-        if !desc.is_ipod() {
+        let plain = (desc.vendor.trim(), desc.product.trim()) == crate::classic::PLAIN_INQUIRY;
+        if !desc.is_ipod() && !(plain && desc.bus_type == BUS_TYPE_USB) {
             continue;
         }
         let mut geo = [0u8; 256];
-        let size = dev
-            .ioctl(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], &mut geo)
-            .and_then(|l| parse_geometry_ex(&geo[..l]))
-            .map(|(_, size)| size);
+        let geometry = dev.ioctl(IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], &mut geo).and_then(|l| parse_geometry_ex(&geo[..l]));
         // 128 entries of 144 bytes after the 48-byte header: more than any iPod has
         let mut lay = vec![0u8; 48 + 128 * 144];
-        let layout = dev
-            .ioctl(IOCTL_DISK_GET_DRIVE_LAYOUT_EX, &[], &mut lay)
-            .and_then(|l| parse_layout_style(&lay[..l]));
-        found.push(Found { number: n, size, layout });
+        let parsed = dev.ioctl(IOCTL_DISK_GET_DRIVE_LAYOUT_EX, &[], &mut lay).and_then(|l| parse_layout(&lay[..l]));
+        found.push(Found {
+            number: n,
+            size: geometry.map(|(_, size)| size),
+            layout: parsed.as_ref().map(|(style, _)| *style),
+            sector: geometry.map(|(sector, _)| sector),
+            entries: parsed.map(|(_, e)| e).unwrap_or_default(),
+            inquiry: (desc.vendor.trim().to_string(), desc.product.trim().to_string()),
+        });
     }
     found
 }
@@ -125,6 +134,7 @@ fn ipod_disks() -> Vec<Found> {
 struct Volume {
     root: String,
     disk: u32,
+    partition: Option<u32>,
     fs: String,
     label: String,
     serial: Option<u32>,
@@ -148,12 +158,9 @@ fn volumes() -> Vec<Volume> {
         }
         let Some(dev) = Device::open(&format!(r"\\.\{letter}:")) else { continue };
         let mut num = [0u8; 12];
-        let Some(disk) = dev
-            .ioctl(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], &mut num)
-            .and_then(|l| parse_device_number(&num[..l]))
-        else {
-            continue;
-        };
+        let Some(got) = dev.ioctl(IOCTL_STORAGE_GET_DEVICE_NUMBER, &[], &mut num) else { continue };
+        let Some(disk) = parse_device_number(&num[..got]) else { continue };
+        let partition = parse_partition_number(&num[..got]);
         let mut label = [0u16; 261];
         let mut fs = [0u16; 261];
         let mut serial = 0u32;
@@ -175,9 +182,75 @@ fn volumes() -> Vec<Volume> {
             String::from_utf16_lossy(&b[..end])
         };
         let (label, fs) = if ok != 0 { (text(&label), text(&fs)) } else { (String::new(), String::new()) };
-        out.push(Volume { root, disk, fs, label, serial: (ok != 0).then_some(serial) });
+        out.push(Volume { root, disk, partition, fs, label, serial: (ok != 0).then_some(serial) });
     }
     out
+}
+
+/// The USB device `PhysicalDrive<number>` is on, of any vendor: the first
+/// of the disk's two nearest parents whose device ID is a USB device's
+fn usb_device(number: u32) -> Option<(u16, u16, Option<String>)> {
+    use windows_sys::Win32::Devices::DeviceAndDriverInstallation::{CM_Get_Device_IDW, CM_Get_Parent, CR_SUCCESS};
+    let mut node = crate::eject::windows::disk_devinst(number)?;
+    for _ in 0..2 {
+        let mut parent = 0u32;
+        // SAFETY: an output u32
+        if unsafe { CM_Get_Parent(&mut parent, node, 0) } != CR_SUCCESS {
+            return None;
+        }
+        // MAX_DEVICE_ID_LEN is 200, with its NUL
+        let mut id = [0u16; 201];
+        // SAFETY: a buffer of the length given
+        if unsafe { CM_Get_Device_IDW(parent, id.as_mut_ptr(), 200, 0) } == CR_SUCCESS {
+            let end = id.iter().position(|&c| c == 0).unwrap_or(id.len());
+            if let Some(ids) = usb_ids(&String::from_utf16_lossy(&id[..end])) {
+                return Some(ids);
+            }
+        }
+        node = parent;
+    }
+    None
+}
+
+/// C1's inputs for a classic candidate: the layout's entries, each FAT32
+/// volume Windows mounted on one of them, the USB IDs and serial
+fn classic_facts(d: &Found, vols: &[&Volume]) -> Option<crate::classic::Facts> {
+    use crate::classic::{Facts, Part, Scheme};
+    let (vid, pid, serial) = usb_device(d.number)?;
+    if !crate::classic::is_candidate(vid, pid, Some((d.inquiry.0.as_str(), d.inquiry.1.as_str()))) {
+        return None;
+    }
+    let scheme = match d.layout {
+        Some(PARTITION_STYLE_MBR) => Scheme::Mbr,
+        Some(PARTITION_STYLE_RAW) => Scheme::Unread,
+        _ => Scheme::Other,
+    };
+    let parts = d
+        .entries
+        .iter()
+        .map(|e| {
+            let vol = vols.iter().find(|v| v.partition == Some(e.number) && v.fs.eq_ignore_ascii_case("FAT32"));
+            Part {
+                offset: e.offset,
+                bytes: e.len,
+                mbr_type: e.mbr_type,
+                apm_type: None,
+                fs: vol.is_some(),
+                mount: vol.map(|v| PathBuf::from(&v.root)),
+                id: vol.map(|v| v.root.clone()),
+            }
+        })
+        .collect();
+    Some(Facts {
+        block: d.sector.unwrap_or(0),
+        bytes: d.size.unwrap_or(0),
+        scheme,
+        parts,
+        vid,
+        pid,
+        serial,
+        inquiry: Some(d.inquiry.clone()),
+    })
 }
 
 pub fn free_bytes(mount: &Path) -> Option<u64> {
@@ -215,6 +288,7 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 partition: None,
                 disk_bytes: d.size,
                 usb_product: crate::eject::windows::usb_product(d.number),
+                classic: classic_facts(&d, &mine),
             }
         })
         .collect())

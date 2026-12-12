@@ -692,7 +692,7 @@ impl Write for Tracked<'_> {
 }
 
 /// A small file, written the same way
-fn write_bytes(vol: &dyn Volume, path: &str, bytes: &[u8]) -> io::Result<()> {
+pub(crate) fn write_bytes(vol: &dyn Volume, path: &str, bytes: &[u8]) -> io::Result<()> {
     let tmp = format!("{path}{TEMP_SUFFIX}");
     let mut w = vol.create(&tmp)?;
     w.write_all(bytes)?;

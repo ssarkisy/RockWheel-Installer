@@ -95,6 +95,64 @@ pub fn parse_layout_style(b: &[u8]) -> Option<u32> {
     u32_at(b, 0)
 }
 
+/// One entry of a DRIVE_LAYOUT_INFORMATION_EX: PARTITION_INFORMATION_EX
+/// of 144 bytes from offset 48, StartingOffset @8, PartitionLength @16,
+/// PartitionNumber @24, and for MBR the PartitionType @32. MBR's empty
+/// slots (type 0) are left out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LayoutEntry {
+    pub offset: u64,
+    pub len: u64,
+    pub number: u32,
+    pub mbr_type: Option<u8>,
+}
+
+pub fn parse_layout(b: &[u8]) -> Option<(u32, Vec<LayoutEntry>)> {
+    let style = u32_at(b, 0)?;
+    let count = u32_at(b, 4)? as usize;
+    let mut v = Vec::new();
+    for i in 0..count.min(128) {
+        let e = b.get(48 + i * 144..48 + (i + 1) * 144)?;
+        let u64_at = |at: usize| u64::from_le_bytes(e[at..at + 8].try_into().unwrap());
+        let entry_style = u32::from_le_bytes(e[0..4].try_into().unwrap());
+        let mbr_type = (entry_style == PARTITION_STYLE_MBR).then_some(e[32]);
+        if mbr_type == Some(0) {
+            continue;
+        }
+        v.push(LayoutEntry { offset: u64_at(8), len: u64_at(16), number: u32::from_le_bytes(e[24..28].try_into().unwrap()), mbr_type });
+    }
+    Some((style, v))
+}
+
+/// A USB device's IDs of any vendor and its serial number, from its
+/// device ID (`USB\VID_05AC&PID_1261\000A2700…`); none for an interface
+/// of a composite device (`…&MI_00\…`), whose parent is the device. A
+/// serial Windows made up (with `&`) is none.
+pub fn usb_ids(device_id: &str) -> Option<(u16, u16, Option<String>)> {
+    let up = device_id.to_ascii_uppercase();
+    let mut it = up.strip_prefix("USB\\")?.split('\\');
+    let ids = it.next()?;
+    let mut vid = None;
+    let mut pid = None;
+    for part in ids.split('&') {
+        if let Some(v) = part.strip_prefix("VID_") {
+            vid = Some(v);
+        } else if let Some(p) = part.strip_prefix("PID_") {
+            pid = Some(p);
+        } else if part.starts_with("MI_") {
+            return None;
+        }
+    }
+    let hex4 = |s: &str| (s.len() == 4).then(|| u16::from_str_radix(s, 16).ok()).flatten();
+    let serial = it.next().filter(|s| !s.is_empty() && !s.contains('&')).map(str::to_string);
+    Some((vid.and_then(hex4)?, pid.and_then(hex4)?, serial))
+}
+
+/// The partition a volume is on: STORAGE_DEVICE_NUMBER's PartitionNumber @8
+pub fn parse_partition_number(b: &[u8]) -> Option<u32> {
+    u32_at(b, 8)
+}
+
 /// How an iPod disk is formatted, from what Windows shows without
 /// administrator rights: the file systems of its volumes, and its partition
 /// style when it has none.
@@ -207,6 +265,35 @@ mod tests {
         assert_eq!(usb_product(r"USB\VID_05AC&PID_12\X"), None);
         assert_eq!(usb_product(r"USB\VID_05AC\X"), None);
         assert_eq!(usb_product(""), None);
+    }
+
+    #[test]
+    fn layout_entries_and_usb_ids() {
+        let mut b = vec![0u8; 48 + 4 * 144];
+        b[4..8].copy_from_slice(&4u32.to_le_bytes());
+        let mut put = |i: usize, off: u64, len: u64, n: u32, ty: u8| {
+            let e = &mut b[48 + i * 144..48 + (i + 1) * 144];
+            e[8..16].copy_from_slice(&off.to_le_bytes());
+            e[16..24].copy_from_slice(&len.to_le_bytes());
+            e[24..28].copy_from_slice(&n.to_le_bytes());
+            e[32] = ty;
+        };
+        // Apple's physical MBR on a 6.5G: the firmware area, then the FAT32
+        put(0, 49_278 * 4096, 30_632_321 * 4096, 1, 0x0c);
+        put(1, 63 * 4096, 49_152 * 4096, 2, 0x3f);
+        let (style, v) = parse_layout(&b).unwrap();
+        assert_eq!(style, PARTITION_STYLE_MBR);
+        assert_eq!(v.len(), 2, "empty slots left out");
+        assert_eq!(v[1], LayoutEntry { offset: 258_048, len: 49_152 * 4096, number: 2, mbr_type: Some(0x3f) });
+        assert_eq!(parse_layout(&b[..100]), None);
+        assert_eq!(usb_ids(r"USB\VID_05AC&PID_1261\000A27001C2D3E4F"), Some((0x05ac, 0x1261, Some("000A27001C2D3E4F".into()))));
+        assert_eq!(usb_ids(r"USB\VID_0781&PID_5567\4C530001"), Some((0x0781, 0x5567, Some("4C530001".into()))));
+        assert_eq!(usb_ids(r"USB\VID_05AC&PID_1261\5&1A2B&0&3"), Some((0x05ac, 0x1261, None)));
+        assert_eq!(usb_ids(r"USB\VID_05AC&PID_1261&MI_00\6&2F1C&0&0000"), None);
+        assert_eq!(usb_ids(r"USBSTOR\DISK&VEN_APPLE"), None);
+        let mut n = vec![0u8; 12];
+        n[8..12].copy_from_slice(&2u32.to_le_bytes());
+        assert_eq!(parse_partition_number(&n), Some(2));
     }
 
     #[test]

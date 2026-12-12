@@ -117,6 +117,87 @@ pub fn candidate(disk: &ListedDisk, free: impl Fn(&str) -> Option<u64>) -> IpodD
         volume_serial: None,
         disk_bytes: disk.size,
         usb_product: None,
+        classic: None,
+    }
+}
+
+/// What `diskutil info -plist` says of a whole disk or a partition
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Info {
+    pub block: Option<u32>,
+    pub size: Option<u64>,
+    /// A partition's byte offset on its disk
+    pub offset: Option<u64>,
+    pub content: String,
+    pub fs_type: Option<String>,
+    pub mount: Option<String>,
+}
+
+pub fn parse_info(bytes: &[u8]) -> Option<Info> {
+    let v = Value::from_reader(std::io::Cursor::new(bytes)).ok()?;
+    let d = v.as_dictionary()?;
+    Some(Info {
+        block: number(d, "DeviceBlockSize").and_then(|n| u32::try_from(n).ok()),
+        size: number(d, "TotalSize").or_else(|| number(d, "Size")),
+        offset: number(d, "PartitionMapPartitionOffset"),
+        content: string(d, "Content").unwrap_or_default(),
+        fs_type: string(d, "FilesystemType").filter(|t| !t.is_empty()),
+        mount: string(d, "MountPoint").filter(|m| !m.is_empty()),
+    })
+}
+
+/// A partition's MBR type from diskutil's Content: the FAT32 names, or a
+/// type macOS shows as a number (`0x3F`); any other name is none, which is
+/// never FAT
+pub fn mbr_type(content: &str) -> Option<u8> {
+    match content {
+        "DOS_FAT_32" => Some(0x0b),
+        "Windows_FAT_32" => Some(0x0c),
+        c => c.strip_prefix("0x").or_else(|| c.strip_prefix("0X")).and_then(|h| u8::from_str_radix(h, 16).ok()),
+    }
+}
+
+/// The USB device a disk is on, as the I/O Registry has it
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Usb {
+    pub vid: u16,
+    pub pid: u16,
+    pub serial: Option<String>,
+    pub inquiry: Option<(String, String)>,
+}
+
+/// C1's inputs for a classic candidate: the whole disk's info and each
+/// partition's
+pub fn classic_facts(disk: &ListedDisk, whole: &Info, parts: &[(String, Info)], usb: &Usb) -> crate::classic::Facts {
+    use crate::classic::{Part, Scheme};
+    let scheme = match disk.content.as_str() {
+        "FDisk_partition_scheme" => Scheme::Mbr,
+        "Apple_partition_scheme" => Scheme::Apm,
+        _ => Scheme::Other,
+    };
+    let parts = parts
+        .iter()
+        .filter_map(|(id, i)| {
+            Some(Part {
+                offset: i.offset?,
+                bytes: i.size?,
+                mbr_type: (scheme == Scheme::Mbr).then(|| mbr_type(&i.content)).flatten(),
+                apm_type: (scheme == Scheme::Apm).then(|| i.content.clone()),
+                fs: i.fs_type.as_deref() == Some("msdos"),
+                mount: i.mount.as_ref().map(PathBuf::from),
+                id: Some(id.clone()),
+            })
+        })
+        .collect();
+    crate::classic::Facts {
+        block: whole.block.unwrap_or(0),
+        bytes: whole.size.or(disk.size).unwrap_or(0),
+        scheme,
+        parts,
+        vid: usb.vid,
+        pid: usb.pid,
+        serial: usb.serial.clone(),
+        inquiry: usb.inquiry.clone(),
     }
 }
 
@@ -139,11 +220,25 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
     for disk in listed.iter().filter(|d| is_whole_disk_id(&d.id)) {
         // a disk that vanished between the two calls is simply not there
         let Ok(info) = diskutil(&["info", "-plist", &disk.id]) else { continue };
-        if media_name(&info).is_some_and(|n| looks_like_ipod(&n)) {
-            let mut c = candidate(disk, |m| super::free_bytes(std::path::Path::new(m)));
-            c.usb_product = iokit::usb_product(&disk.id);
-            found.push(c);
+        let usb = iokit::usb(&disk.id);
+        let classic = usb.as_ref().filter(|u| {
+            crate::classic::is_candidate(u.vid, u.pid, u.inquiry.as_ref().map(|(v, p)| (v.as_str(), p.as_str())))
+        });
+        if classic.is_none() && !media_name(&info).is_some_and(|n| looks_like_ipod(&n)) {
+            continue;
         }
+        let mut c = candidate(disk, |m| super::free_bytes(std::path::Path::new(m)));
+        c.usb_product = usb.as_ref().filter(|u| u.vid == crate::model::APPLE_USB_VENDOR).map(|u| u.pid);
+        if let Some(u) = classic {
+            let whole = parse_info(&info).unwrap_or_default();
+            let parts: Vec<(String, Info)> = disk
+                .partitions
+                .iter()
+                .filter_map(|p| Some((p.id.clone(), parse_info(&diskutil(&["info", "-plist", &p.id]).ok()?)?)))
+                .collect();
+            c.classic = Some(classic_facts(disk, &whole, &parts, u));
+        }
+        found.push(c);
     }
     Ok(found)
 }
@@ -202,6 +297,102 @@ pub mod iokit {
         // SAFETY: the copy IORegistryEntrySearchCFProperty returned
         unsafe { CFRelease(v) };
         ok.then_some(out)
+    }
+
+    #[link(name = "CoreFoundation", kind = "framework")]
+    extern "C" {
+        fn CFStringGetTypeID() -> usize;
+        fn CFDictionaryGetTypeID() -> usize;
+        fn CFStringGetCString(s: CFTypeRef, buf: *mut c_char, len: isize, encoding: u32) -> u8;
+        fn CFDictionaryGetValue(d: CFTypeRef, key: CFTypeRef) -> CFTypeRef;
+    }
+
+    fn cf_string(v: CFTypeRef) -> Option<String> {
+        let mut buf = [0 as c_char; 256];
+        // SAFETY: v is a live CF object; the text is copied only from a CFString
+        let ok = unsafe { CFGetTypeID(v) == CFStringGetTypeID() && CFStringGetCString(v, buf.as_mut_ptr(), buf.len() as isize, UTF8) != 0 };
+        // SAFETY: CFStringGetCString NUL-terminated the buffer
+        ok.then(|| unsafe { std::ffi::CStr::from_ptr(buf.as_ptr()) }.to_string_lossy().into_owned())
+    }
+
+    /// A property of `entry` or of its nearest parent with one, owned
+    fn search(entry: IoObject, key: &std::ffi::CStr) -> Option<CFTypeRef> {
+        // SAFETY: a NUL-terminated C string; the default allocator
+        let k = unsafe { CFStringCreateWithCString(null(), key.as_ptr(), UTF8) };
+        if k.is_null() {
+            return None;
+        }
+        // SAFETY: a live registry entry, the service plane's name and a CFString key
+        let v = unsafe { IORegistryEntrySearchCFProperty(entry, c"IOService".as_ptr(), k, null(), UP) };
+        // SAFETY: the key this function created
+        unsafe { CFRelease(k) };
+        (!v.is_null()).then_some(v)
+    }
+
+    fn text(entry: IoObject, key: &std::ffi::CStr) -> Option<String> {
+        let v = search(entry, key)?;
+        let s = cf_string(v);
+        // SAFETY: the copy search returned
+        unsafe { CFRelease(v) };
+        s
+    }
+
+    /// SCSI INQUIRY's vendor and product, from the peripheral nub's
+    /// "Device Characteristics"
+    fn inquiry(entry: IoObject) -> Option<(String, String)> {
+        let d = search(entry, c"Device Characteristics")?;
+        let get = |k: &std::ffi::CStr| {
+            // SAFETY: a NUL-terminated key; the value belongs to the dictionary
+            let key = unsafe { CFStringCreateWithCString(null(), k.as_ptr(), UTF8) };
+            if key.is_null() {
+                return None;
+            }
+            // SAFETY: d is checked to be a dictionary before this is called
+            let v = unsafe { CFDictionaryGetValue(d, key) };
+            // SAFETY: the key made above
+            unsafe { CFRelease(key) };
+            (!v.is_null()).then(|| cf_string(v)).flatten()
+        };
+        // SAFETY: d is the copy search returned
+        let r = if unsafe { CFGetTypeID(d) == CFDictionaryGetTypeID() } {
+            get(c"Vendor Name").zip(get(c"Product Name"))
+        } else {
+            None
+        };
+        // SAFETY: the copy search returned
+        unsafe { CFRelease(d) };
+        r
+    }
+
+    /// The USB device a whole disk (`disk4`) is on: its IDs of any vendor,
+    /// its serial number and the disk's INQUIRY names. Nothing is opened.
+    pub fn usb(disk: &str) -> Option<super::Usb> {
+        if !super::is_whole_disk_id(disk) {
+            return None;
+        }
+        let name = CString::new(disk).ok()?;
+        // SAFETY: a NUL-terminated BSD name; the default main port (0)
+        let matching = unsafe { IOBSDNameMatching(0, 0, name.as_ptr()) };
+        if matching.is_null() {
+            return None;
+        }
+        // SAFETY: the dictionary IOBSDNameMatching made, which this consumes
+        let media = unsafe { IOServiceGetMatchingService(0, matching) };
+        if media == 0 {
+            return None;
+        }
+        let ids = number(media, c"idVendor").zip(number(media, c"idProduct"));
+        let usb = ids.and_then(|(v, p)| {
+            Some(super::Usb {
+                vid: u16::try_from(v).ok()?,
+                pid: u16::try_from(p).ok()?,
+                serial: text(media, c"USB Serial Number").or_else(|| text(media, c"kUSBSerialNumberString")),
+                inquiry: inquiry(media),
+            })
+        });
+        // SAFETY: the service IOServiceGetMatchingService returned
+        unsafe { IOObjectRelease(media) };
+        usb
     }
 
     /// `disk` is diskutil's whole-disk name (`disk4`)
@@ -319,6 +510,76 @@ mod tests {
 </array>
 <key>Size</key><integer>30005821440</integer>
 </dict>"#;
+
+    fn info(block: Option<u32>, size: u64, offset: Option<u64>, content: &str, fs: Option<&str>, mount: Option<&str>) -> Vec<u8> {
+        let mut d = plist::Dictionary::new();
+        if let Some(b) = block {
+            d.insert("DeviceBlockSize".into(), Value::Integer((b as u64).into()));
+        }
+        d.insert("TotalSize".into(), Value::Integer(size.into()));
+        if let Some(o) = offset {
+            d.insert("PartitionMapPartitionOffset".into(), Value::Integer(o.into()));
+        }
+        d.insert("Content".into(), Value::String(content.into()));
+        if let Some(f) = fs {
+            d.insert("FilesystemType".into(), Value::String(f.into()));
+        }
+        if let Some(m) = mount {
+            d.insert("MountPoint".into(), Value::String(m.into()));
+        }
+        let mut out = Vec::new();
+        Value::Dictionary(d).to_writer_xml(&mut out).unwrap();
+        out
+    }
+
+    /// The owner's 6.5G in each view, as diskutil gives its numbers (the
+    /// layouts from PC/backup's blocks; the keys as `diskutil info -plist`
+    /// names them), and the plain drive
+    #[test]
+    fn a_classic_s_views() {
+        use crate::classic::{classify, Layout, View};
+        let t: u64 = 30_632_385;
+        let classic = Usb { vid: 0x05ac, pid: 0x1261, serial: Some("000A27001C2D3E4F".into()), inquiry: Some(("Apple".into(), "iPod".into())) };
+        let disk = |content: &str, parts: &[&str]| ListedDisk {
+            id: "disk4".into(),
+            content: content.into(),
+            size: Some(t * 4096),
+            partitions: parts.iter().map(|p| ListedPart { id: p.to_string(), content: String::new(), mount_point: None, volume_name: None, size: None }).collect(),
+        };
+        let whole = parse_info(&info(Some(4096), t * 4096, None, "FDisk_partition_scheme", None, None)).unwrap();
+        // Apple's disk mode, Mac-formatted
+        let apm = [
+            ("disk4s1".to_string(), parse_info(&info(None, 62 * 4096, Some(4096), "Apple_partition_map", None, None)).unwrap()),
+            ("disk4s2".to_string(), parse_info(&info(None, 30_632_312 * 4096, Some(64 * 4096), "Apple_HFS", Some("hfs"), Some("/Volumes/iPod"))).unwrap()),
+        ];
+        let f = classic_facts(&disk("Apple_partition_scheme", &["disk4s1", "disk4s2"]), &whole, &apm, &classic);
+        assert_eq!(classify(&f).layout, Layout::Mac);
+        // Apple's disk mode, after the conversion
+        let fat = [("disk4s1".to_string(), parse_info(&info(None, (t - 64) * 4096, Some(258_048), "DOS_FAT_32", Some("msdos"), Some("/Volumes/IPOD"))).unwrap())];
+        let f = classic_facts(&disk("FDisk_partition_scheme", &["disk4s1"]), &whole, &fat, &classic);
+        let c = classify(&f);
+        assert_eq!((c.view, c.layout), (View::Window, Layout::AppleFat));
+        assert_eq!(c.mount().map(|m| m.to_str().unwrap()), Some("/Volumes/IPOD"));
+        // the conversion cut short: no file system there
+        let cut = [("disk4s1".to_string(), parse_info(&info(None, (t - 64) * 4096, Some(258_048), "DOS_FAT_32", None, None)).unwrap())];
+        assert_eq!(classify(&classic_facts(&disk("FDisk_partition_scheme", &["disk4s1"]), &whole, &cut, &classic)).layout, Layout::Unfinished);
+        // RockWheel's USB mode: Apple's physical MBR, 0x3F shown as a number
+        let w = 49_215u64;
+        let whole_p = parse_info(&info(Some(4096), (w + t) * 4096, None, "FDisk_partition_scheme", None, None)).unwrap();
+        let phys = [
+            ("disk4s1".to_string(), parse_info(&info(None, (t - 64) * 4096, Some((w + 63) * 4096), "Windows_FAT_32", Some("msdos"), Some("/Volumes/IPOD"))).unwrap()),
+            ("disk4s2".to_string(), parse_info(&info(None, 49_152 * 4096, Some(258_048), "0x3F", None, None)).unwrap()),
+        ];
+        let c = classify(&classic_facts(&disk("FDisk_partition_scheme", &["disk4s1", "disk4s2"]), &whole_p, &phys, &classic));
+        assert_eq!((c.view, c.layout, c.window_offset, c.window_offset_check), (View::Physical, Layout::Physical, Some(w), Some(w)));
+        // another name for Apple's firmware area: still not FAT
+        let mut named = phys.clone();
+        named[1].1.content = "Apple_Firmware".into();
+        assert_eq!(classify(&classic_facts(&disk("FDisk_partition_scheme", &["disk4s1", "disk4s2"]), &whole_p, &named, &classic)).layout, Layout::Physical);
+        assert_eq!(mbr_type("DOS_FAT_32"), Some(0x0b));
+        assert_eq!(mbr_type("0x3F"), Some(0x3f));
+        assert_eq!(mbr_type("Linux"), None);
+    }
 
     #[test]
     fn parses_list() {
