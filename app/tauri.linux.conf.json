@@ -5,7 +5,7 @@
   },
   "bundle": {
     "targets": ["appimage"],
-    "shortDescription": "Installs and updates RockWheel on an iPod Video or iPod photo",
+    "shortDescription": "Installs and updates RockWheel on an iPod Video, photo or classic",
     "linux": {
       "appimage": {
         "bundleMediaFramework": false
