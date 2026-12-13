@@ -47,7 +47,7 @@ pub enum Src {
 }
 
 /// The Mac-formatted iPod the person typed ERASE for: its disk and size as
-/// the window showed them, and a classic's ClassicView::id
+/// the window showed them, and its id (ClassicView::id, the state's ipod_id)
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Erase {
     pub disk: String,
@@ -358,8 +358,8 @@ fn files_for(cx: &mut Ctx, src: &Src, model: Model, cache: &std::path::Path, sto
 }
 
 /// The run's iPod at its start: for a conversion, the one Mac-formatted
-/// iPod the person typed ERASE for (its disk and size), or that iPod already
-/// FAT32 (a first install then); otherwise [`one_ipod`]
+/// iPod the person typed ERASE for (its disk, size and id), or that iPod
+/// already FAT32 (a first install then); otherwise [`one_ipod`]
 fn the_ipod(erase: Option<&Erase>) -> Result<IpodDisk, Stop> {
     let Some(e) = erase else { return one_ipod() };
     let found = find_ipods().map_err(|e| fail("ipod", "no_ipod", e))?;
@@ -368,6 +368,9 @@ fn the_ipod(erase: Option<&Erase>) -> Result<IpodDisk, Stop> {
         [one] if one.format == DiskFormat::MacHfs || (one.format == DiskFormat::Fat32 && one.mount_point.is_some()) => {
             if one.disk != e.disk || one.disk_bytes != e.bytes {
                 return Err(fail("ipod", "ipod_changed", format!("ERASE was typed for {} ({:?} bytes), and {} ({:?} bytes) is connected", e.disk, e.bytes, one.disk, one.disk_bytes)));
+            }
+            if e.id.as_deref() != Some(crate::dfu::record::Id::of_any(one).token().as_str()) {
+                return Err(fail("ipod", "ipod_changed", "ERASE was typed for another iPod on the same disk"));
             }
             Ok(one.clone())
         }

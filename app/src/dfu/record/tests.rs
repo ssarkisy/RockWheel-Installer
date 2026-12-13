@@ -277,3 +277,23 @@ fn the_p_view_and_other_ipods_through_the_window() {
     win.poll(B);
     assert_eq!(win.attempt(None, Some("2.0.1"), None), Err(Gated::VersionUnknown { needs: describe::gate(None).needs().into() }));
 }
+
+#[test]
+fn a_video_s_id_for_its_erase() {
+    // no classic facts: on a Mac the I/O Registry's USB serial, looked up
+    // only for a whole disk's name; a name that isn't one is its own id
+    let video = IpodDisk {
+        disk: "image0".into(),
+        format: rw_core::state::DiskFormat::MacHfs,
+        volume_name: None,
+        mount_point: None,
+        partition: None,
+        volume_serial: None,
+        disk_bytes: Some(80_000_000_000),
+        free_bytes: None,
+        usb_product: Some(0x1209),
+        classic: None,
+    };
+    assert_eq!(Id::of_any(&video), Id::Disk("image0".into()));
+    assert_eq!(Id::of_any(&video).token(), Id::of_any(&video).token());
+}

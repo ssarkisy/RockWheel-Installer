@@ -340,16 +340,17 @@ function showErase(afterFda) {
   const st = view && view.state;
   const go = eraseOffer();
   if (!erasable(view) || !go || run || busy || bringing || covering || ejecting) return;
-  // a classic's id: the ERASE holds for this iPod only, whatever its disk
-  erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, id: classicId(view), tag: go[1].tag, afterFda: !!afterFda };
+  // its id: the ERASE holds for this iPod only, whatever its disk
+  erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, id: eraseId(view), tag: go[1].tag, afterFda: !!afterFda };
   $("erase-word").value = "";
   renderErase();
   screen("erase");
   $("erase-word").focus();
 }
 
-function classicId(v) {
-  return (v && v.classic && v.classic.id) || null;
+// the iPod's id for the ERASE: a classic's, or a Mac-formatted Video's
+function eraseId(v) {
+  return (v && ((v.classic && v.classic.id) || v.ipod_id)) || null;
 }
 
 function renderErase() {
@@ -543,7 +544,7 @@ function render(v) {
   $("send-logs").disabled = !canSendLogs();
   $("from-folder").disabled = busy || bringing || !!covering || ejecting || !!appUpdating || st.kind !== "one";
   // the conversion's screen is for the iPod it showed, as it was
-  if (erasing && !(erasable(v) && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes && classicId(v) === erasing.id)) {
+  if (erasing && !(erasable(v) && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes && eraseId(v) === erasing.id)) {
     erasing = null;
     if (!$("screen-erase").hidden) screen("main");
   }

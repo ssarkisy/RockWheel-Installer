@@ -102,6 +102,10 @@ struct StateView {
     running: bool,
     /// An iPod classic: its view, layout and what a run would do
     classic: Option<flow::classic::ClassicView>,
+    /// A Mac-formatted iPod's name for the window (record::Id::token): the
+    /// ERASE typed for it holds for it only
+    #[serde(skip_serializing_if = "Option::is_none")]
+    ipod_id: Option<String>,
 }
 
 fn same_disks(a: &[IpodDisk], b: &[IpodDisk]) -> bool {
@@ -245,6 +249,10 @@ async fn ipod_state(
         IpodState::One { installed, .. } => Some(offer_for(installed, latest.as_ref())),
         _ => None,
     };
+    let ipod_id = match &seen.state {
+        IpodState::MacFormatted { ipod } => Some(dfu::record::Id::of_any(ipod).token()),
+        _ => None,
+    };
     Ok(StateView {
         platform: platform_name(),
         state: seen.state,
@@ -258,6 +266,7 @@ async fn ipod_state(
         not_supported,
         running: busy,
         classic: seen.classic,
+        ipod_id,
     })
 }
 

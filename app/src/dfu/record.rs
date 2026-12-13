@@ -33,6 +33,20 @@ impl Id {
         }
     }
 
+    /// Any iPod's: a classic's as of() has it; another's by its USB serial
+    /// where this system lists it without opening anything (the Mac's I/O
+    /// Registry), else its disk's name
+    pub(crate) fn of_any(ipod: &IpodDisk) -> Id {
+        if ipod.classic.is_some() {
+            return Id::of(ipod);
+        }
+        #[cfg(target_os = "macos")]
+        if let Some(s) = rw_core::discover::mac::iokit::usb(&ipod.disk).and_then(|u| u.serial) {
+            return Id::Serial(s.to_ascii_uppercase());
+        }
+        Id::Disk(ipod.disk.clone())
+    }
+
     pub(crate) fn serial(&self) -> Option<&str> {
         match self {
             Id::Serial(s) => Some(s),
