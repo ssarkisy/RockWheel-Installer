@@ -185,8 +185,9 @@ pub fn needs_write(existing: Option<&[u8]>, usb_serial: &str) -> bool {
     existing.is_none_or(|b| writable(b, usb_serial).is_err())
 }
 
-/// Whether the volume lacks this iPod's own whole description, so that
-/// the firmware serves its 6.5G template (§6.4)
+/// Whether the volume lacks this iPod's own whole description. The firmware
+/// serves the file only when it is whole (`</plist>` at its end) and this
+/// iPod's, else its 6.5G template (§6.4, B's delta 3).
 pub fn needed(vol: &dyn Volume, usb_serial: &str) -> io::Result<bool> {
     let existing = match vol.stat(SYSINFO_EXTENDED)? {
         Some(m) if !m.is_dir && m.len <= crate::sysinfo::MAX_BYTES => {
