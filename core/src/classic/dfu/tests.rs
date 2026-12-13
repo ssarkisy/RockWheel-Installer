@@ -5,7 +5,7 @@ use super::mock::*;
 use super::*;
 use std::sync::atomic::AtomicBool;
 
-const SHORT: Timers = Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50 };
+const SHORT: Timers = Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50, driver_ms: 8_000, settle_ms: 3_000, gone_ms: 500 };
 
 /// The requests ipoddfu.c makes for `data`, in its framing, with the
 /// mock's answers: GETSTATE, then per block DNLOAD and GETSTATUS (twice
@@ -162,16 +162,141 @@ fn every_outcome() {
     let (e, ..) = run(w(), tl, Quirk::None, Kind::Install, None);
     assert_eq!(e.outcome, Outcome::NoReturn);
     assert!(e.seconds >= 90);
-    // no device in 180 s; several
+    // no device in 180 s; several, for settle_ms
     let (e, _, sent) = run(w(), vec![(2_000, Bus::default())], Quirk::None, Kind::Install, None);
     assert_eq!((e.outcome, sent), (Outcome::NoDevice, 0));
     let two = Bus { dfu: 2, ..Bus::default() };
     let (e, _, sent) = run(w(), vec![(2_000, Bus::default()), (8_000, two)], Quirk::None, Kind::Install, None);
     assert_eq!((e.outcome, sent), (Outcome::SeveralDevices, 0));
-    // Windows without Apple's driver
-    let bare = Bus { dfu_without_driver: true, ..Bus::default() };
-    let (e, _, sent) = run(w(), vec![(2_000, Bus::default()), (8_000, bare)], Quirk::None, Kind::Install, None);
+    assert!(e.log.last().unwrap().ms >= 8_000 + SHORT.settle_ms - 100);
+    // Windows without Apple's driver, for driver_ms
+    let (e, seen, sent) = run(w(), vec![(2_000, Bus::default()), (8_000, bare())], Quirk::None, Kind::Install, None);
     assert_eq!((e.outcome, sent), (Outcome::DriverMissing, 0));
+    let at = e.log.iter().find(|m| m.what.contains("without a driver")).unwrap().ms;
+    assert!((8_000 + SHORT.driver_ms..8_000 + SHORT.driver_ms + 100).contains(&at), "{at}");
+    assert!(seen.contains(&Progress::Seen) && !seen.contains(&Progress::Sending));
+}
+
+fn ms(e: &Ended, what: &str) -> u64 {
+    e.log.iter().find(|m| m.what.contains(what)).unwrap_or_else(|| panic!("{what}: {:?}", e.log)).ms
+}
+
+/// Windows lists a 1223 before its driver's interface: the send begins the
+/// moment the interface is there, and driver_missing waits for driver_ms or
+/// the wait's end
+#[test]
+fn the_driver_after_the_device() {
+    for late in [300, 2_000, 7_900] {
+        let tl = vec![(2_000, Bus::default()), (8_000, bare()), (8_000 + late, dfu()), (19_000, Bus::default()), (23_000, p())];
+        let (e, seen, sent) = run(w(), tl, Quirk::None, Kind::Install, None);
+        assert_eq!((e.outcome, sent), (Outcome::Installed, 20_004), "{late}");
+        assert_eq!(seen, vec![Progress::Waiting, Progress::DiskLeft, Progress::Seen, Progress::Sending, Progress::Sent, Progress::Left]);
+        let began = ms(&e, "send begins");
+        assert!((8_000 + late..8_000 + late + 100).contains(&began), "{late}: {began}");
+        assert!(ms(&e, "arrived") < 8_100, "let go is said when the 1223 comes");
+    }
+    // the 1223 comes without its driver near the wait's end: decided at the end
+    let tl = vec![(2_000, Bus::default()), (178_000, bare())];
+    let (e, _, sent) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!((e.outcome, sent), (Outcome::DriverMissing, 0));
+    // the interface listed, the open still refused for lack of it
+    let mut clock = TestClock::default();
+    let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
+    usb.open_errors.extend([OpenError::DriverMissing, OpenError::DriverMissing]);
+    let data = with_trailer(&image(20_000, 4));
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+    assert_eq!((e.outcome, usb.opened), (Outcome::Installed, 3));
+}
+
+/// A state of the bus that can pass decides nothing until it has lasted
+#[test]
+fn passing_states_decide_nothing() {
+    // two 1223s for a moment, as a re-enumeration lists them
+    let two = Bus { dfu: 2, ..Bus::default() };
+    let tl = vec![(2_000, Bus::default()), (8_000, two), (8_400, dfu()), (19_000, Bus::default()), (23_000, p())];
+    let (e, _, sent) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, 20_004));
+    // the bus unread for a moment while waiting; for settle_ms it ends the wait
+    let data = with_trailer(&image(20_000, 4));
+    let go = |unread: Vec<(u64, u64)>, timeline: Vec<(u64, Bus)>, errors: Vec<OpenError>| {
+        let mut clock = TestClock::default();
+        let mut usb = Script::new(&clock, w(), timeline, Device::new(Quirk::None));
+        usb.unread = unread;
+        usb.open_errors.extend(errors);
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let sent = usb.device.borrow().received.len();
+        (e, sent, usb.opened)
+    };
+    let (e, sent, _) = go(vec![(5_000, 7_000)], steps(p()), vec![]);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, 20_004));
+    let (e, sent, _) = go(vec![(5_000, 60_000)], steps(p()), vec![]);
+    assert_eq!((e.outcome, sent), (Outcome::SendFailed, 0));
+    assert!(ms(&e, "waiting") == 0 && e.detail.as_deref().unwrap().contains("USB devices"));
+    // an open refused while udev applies its access rule: tried again
+    let perm = || OpenError::Permission("/dev/bus/usb/001/009: EACCES".into());
+    let (e, sent, opened) = go(vec![], steps(p()), vec![perm(), perm(), perm()]);
+    assert_eq!((e.outcome, sent, opened), (Outcome::Installed, 20_004, 4));
+    assert!(ms(&e, "send begins") < 8_000 + 1_000);
+    // refused for settle_ms: permission, with nothing sent
+    let (e, sent, _) = go(vec![], steps(p()), std::iter::repeat_with(perm).take(1_000).collect());
+    assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
+    // the 1223 gone while the open is refused: decided then
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_200, Bus::default())];
+    let (e, sent, _) = go(vec![], tl, std::iter::repeat_with(perm).take(1_000).collect());
+    assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
+    assert!(ms(&e, "couldn't be opened") < 8_400);
+}
+
+/// After the send: the sample before stands while the bus can't be read,
+/// so a failed listing is never the 1223 gone (and back: "damaged")
+#[test]
+fn after_the_send_an_unread_bus_is_no_answer() {
+    let data = with_trailer(&image(20_000, 4));
+    let mut clock = TestClock::default();
+    // the 1223 still there until 19 s, the bus unread from 9 s to 12 s
+    let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
+    usb.unread = vec![(9_000, 12_000)];
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+    assert_eq!(e.outcome, Outcome::Installed);
+    assert!(ms(&e, "1223 left") >= 19_000);
+    // gone for less than gone_ms, then there again: it never left
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (12_000, Bus::default()), (12_200, dfu()), (19_000, Bus::default()), (23_000, p())];
+    let (e, ..) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!(e.outcome, Outcome::Installed);
+    // a failed send, Apple's recovery a moment later: taken over
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (9_500, Bus { recovery: Some(0x1245), ..Bus::default() })];
+    let (e, ..) = run(w(), tl, Quirk::Error(1), Kind::Install, None);
+    assert_eq!(e.outcome, Outcome::TakenOver);
+    // the disk back in an unusual view first (its table not read yet): no
+    // decision until it reads
+    let unusual = disk(View::Unusual, None);
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, unusual.clone()), (25_000, w())];
+    assert_eq!(run(p(), tl, Quirk::None, Kind::Uninstall, None).0.outcome, Outcome::Removed);
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, unusual.clone()), (25_000, p())];
+    assert_eq!(run(w(), tl, Quirk::None, Kind::Install, None).0.outcome, Outcome::Installed);
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, unusual)];
+    let (e, ..) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!((e.outcome, e.returned), (Outcome::NoReturn, None));
+}
+
+/// The disk is asked about (a process on the Mac) only until it has left,
+/// and again once the 1223 has left: never around the 1223's arrival
+#[test]
+fn no_disk_ask_around_the_send() {
+    let data = with_trailer(&image(20_000, 4));
+    for left in [false, true] {
+        let mut clock = TestClock::default();
+        let start = if left { Bus::default() } else { w() };
+        let mut usb = Script::new(&clock, start, steps(p()), Device::new(Quirk::None));
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, left, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        assert_eq!(e.outcome, Outcome::Installed, "left {left}");
+        let gone = ms(&e, "the disk left");
+        let back = ms(&e, "1223 left");
+        assert!(usb.disk_asks.iter().all(|&t| t <= gone || t >= back), "left {left}: {:?}", usb.disk_asks);
+        if left {
+            assert_eq!(gone, 0);
+        }
+    }
 }
 
 #[test]
@@ -190,11 +315,23 @@ fn open_failures_and_cancel() {
         (OpenError::Other("busy".into()), Outcome::SendFailed),
     ] {
         let mut clock = TestClock::default();
-        let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
-        usb.open_error = Some(err);
+        let mut usb = Script::new(&clock, w(), vec![(2_000, Bus::default()), (8_000, dfu())], Device::new(Quirk::None));
+        usb.open_errors = std::iter::repeat_n(err, 1_000).collect();
         let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         assert_eq!(e.outcome, want);
+        assert!(usb.device.borrow().received.is_empty());
     }
+    // cancelled while an open is refused: nothing sent
+    let mut clock = TestClock::default();
+    let mut usb = Script::new(&clock, w(), vec![(2_000, Bus::default()), (8_000, dfu())], Device::new(Quirk::None));
+    usb.open_errors = std::iter::repeat_n(OpenError::Other("busy".into()), 1_000).collect();
+    let stop = AtomicBool::new(false);
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &stop, &mut |p| {
+        if p == Progress::Sending {
+            stop.store(true, std::sync::atomic::Ordering::SeqCst);
+        }
+    });
+    assert_eq!(e.outcome, Outcome::Cancelled);
     // cancelled while waiting: nothing opened
     let mut clock = TestClock::default();
     let mut usb = Script::new(&clock, w(), vec![], Device::new(Quirk::None));

@@ -485,12 +485,14 @@ pub fn user_can_write(dir: &Path) -> bool {
     }
 }
 
-/// The classic's disk now, for a DFU session: its view and its FAT32's mount
-pub fn now() -> Option<(View, Option<PathBuf>)> {
-    let disks = crate::discover::find_ipods().ok()?;
-    let f = disks.into_iter().find_map(|d| d.classic)?;
-    let c = classify(&f);
-    Some((c.view, c.mount().cloned()))
+/// The classic's disk now, for a DFU session: its view and its FAT32's
+/// mount; an error when the disks couldn't be listed, which is no answer
+pub fn now() -> Result<Option<(View, Option<PathBuf>)>, String> {
+    let disks = crate::discover::find_ipods()?;
+    Ok(disks.into_iter().find_map(|d| d.classic).map(|f| {
+        let c = classify(&f);
+        (c.view, c.mount().cloned())
+    }))
 }
 
 /// The candidates among a list of disks: exactly one is needed

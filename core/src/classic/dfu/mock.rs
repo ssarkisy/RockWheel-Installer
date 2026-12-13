@@ -156,19 +156,37 @@ impl Clock for TestClock {
     }
 }
 
-/// The bus over time: each entry holds from its time on
+/// The bus over time: each entry holds from its time on. Like the system,
+/// open() fails while the bus shows no 1223 its driver can reach, and the
+/// classic's disk is the last answer unless the session asks for it.
 pub(crate) struct Script {
     pub timeline: VecDeque<(u64, Bus)>,
     pub now: Bus,
     pub device: Rc<RefCell<Device>>,
-    pub open_error: Option<OpenError>,
+    /// Refusals the next opens meet first, one each
+    pub open_errors: VecDeque<OpenError>,
+    /// Times from..to when the bus can't be read
+    pub unread: Vec<(u64, u64)>,
     pub time: Rc<Cell<u64>>,
     pub opened: usize,
+    /// When the session asked for the disk
+    pub disk_asks: Vec<u64>,
+    disk: Option<(View, Option<PathBuf>)>,
 }
 
 impl Script {
     pub fn new(clock: &TestClock, start: Bus, timeline: Vec<(u64, Bus)>, device: Device) -> Script {
-        Script { timeline: timeline.into(), now: start, device: Rc::new(RefCell::new(device)), open_error: None, time: clock.ms.clone(), opened: 0 }
+        Script {
+            timeline: timeline.into(),
+            now: start,
+            device: Rc::new(RefCell::new(device)),
+            open_errors: VecDeque::new(),
+            unread: Vec::new(),
+            time: clock.ms.clone(),
+            opened: 0,
+            disk_asks: Vec::new(),
+            disk: None,
+        }
     }
 
     fn advance(&mut self) {
@@ -180,16 +198,31 @@ impl Script {
 }
 
 impl Usb for Script {
-    fn bus(&mut self) -> io::Result<Bus> {
+    fn bus(&mut self, disk: bool) -> io::Result<Bus> {
         self.advance();
-        Ok(self.now.clone())
+        let t = self.time.get();
+        if self.unread.iter().any(|&(from, to)| (from..to).contains(&t)) {
+            return Err(io::Error::other("the bus didn't list"));
+        }
+        if disk {
+            self.disk_asks.push(t);
+            self.disk = self.now.classic.clone();
+        }
+        Ok(Bus { classic: self.disk.clone(), ..self.now.clone() })
     }
     fn open(&mut self) -> Result<Box<dyn Control>, OpenError> {
         self.opened += 1;
-        if let Some(e) = self.open_error.take() {
+        self.advance();
+        if let Some(e) = self.open_errors.pop_front() {
             return Err(e);
         }
-        Ok(Box::new(Shared(self.device.clone())))
+        if self.now.dfu > 0 && self.now.dfu_without_driver {
+            return Err(OpenError::DriverMissing);
+        }
+        match self.now.dfu {
+            1 => Ok(Box::new(Shared(self.device.clone()))),
+            n => Err(OpenError::Other(format!("{n} DFU devices"))),
+        }
     }
 }
 
@@ -207,6 +240,11 @@ impl Control for Shared {
 
 pub(crate) fn dfu() -> Bus {
     Bus { dfu: 1, ..Bus::default() }
+}
+
+/// A 1223 Windows lists before Apple's driver has given it its interface
+pub(crate) fn bare() -> Bus {
+    Bus { dfu: 1, dfu_without_driver: true, ..Bus::default() }
 }
 
 pub(crate) fn disk(view: View, mount: Option<&str>) -> Bus {

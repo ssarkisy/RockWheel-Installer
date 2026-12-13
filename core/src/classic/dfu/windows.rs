@@ -35,13 +35,14 @@ fn path_product(path: &str) -> Option<u16> {
     usb_product(&p.replace('#', "\\"))
 }
 
-/// The product IDs of Apple's present USB devices, from their instance IDs
-fn apple_products() -> Vec<u16> {
+/// The product IDs of Apple's present USB devices, from their instance IDs;
+/// a list the system wouldn't give is an error, never no devices
+fn apple_products() -> io::Result<Vec<u16>> {
     let usb = wide("USB");
     // SAFETY: no class GUID: every present device the USB enumerator has
     let set: HDEVINFO = unsafe { SetupDiGetClassDevsW(null(), usb.as_ptr(), null_mut(), DIGCF_PRESENT | DIGCF_ALLCLASSES) };
     if set == -1 {
-        return Vec::new();
+        return Err(last("SetupDiGetClassDevs"));
     }
     let mut v = Vec::new();
     for i in 0..512 {
@@ -65,15 +66,15 @@ fn apple_products() -> Vec<u16> {
     }
     // SAFETY: the set SetupDiGetClassDevsW gave
     unsafe { SetupDiDestroyDeviceInfoList(set) };
-    v
+    Ok(v)
 }
 
 /// The paths of Apple's DFU driver's interfaces for 05ac:1223
-fn dfu_paths() -> Vec<String> {
+fn dfu_paths() -> io::Result<Vec<String>> {
     // SAFETY: the interface class GUID; no enumerator or window
     let set: HDEVINFO = unsafe { SetupDiGetClassDevsW(&GUID_AAPLDFU, null(), null_mut(), DIGCF_PRESENT | DIGCF_DEVICEINTERFACE) };
     if set == -1 {
-        return Vec::new();
+        return Err(last("SetupDiGetClassDevs"));
     }
     let mut v = Vec::new();
     for i in 0..16 {
@@ -112,15 +113,17 @@ fn dfu_paths() -> Vec<String> {
     }
     // SAFETY: the set SetupDiGetClassDevsW gave
     unsafe { SetupDiDestroyDeviceInfoList(set) };
-    v
+    Ok(v)
 }
 
-/// (1223s, a 1223 without Apple's driver, Apple's recovery)
+/// (1223s, a 1223 without Apple's driver interface yet, Apple's recovery).
+/// The device is listed before its driver has started: the session lets
+/// that pass for Timers::driver_ms.
 pub fn scan() -> io::Result<(usize, bool, Option<u16>)> {
-    let products = apple_products();
+    let products = apple_products()?;
     let dfu = products.iter().filter(|&&p| p == DFU_PID).count();
     let recovery = products.iter().copied().find(|p| RECOVERY_PIDS.contains(p));
-    let without_driver = dfu > 0 && dfu_paths().is_empty();
+    let without_driver = dfu > 0 && dfu_paths()?.is_empty();
     Ok((dfu, without_driver, recovery))
 }
 
@@ -149,10 +152,10 @@ pub struct Device {
 
 /// The one 1223 with Apple's driver, opened
 pub fn open() -> Result<Box<dyn Control>, OpenError> {
-    let paths = dfu_paths();
+    let paths = dfu_paths().map_err(|e| OpenError::Other(e.to_string()))?;
     let path = match paths.as_slice() {
         [p] => p,
-        [] if apple_products().contains(&DFU_PID) => return Err(OpenError::DriverMissing),
+        [] if apple_products().is_ok_and(|p| p.contains(&DFU_PID)) => return Err(OpenError::DriverMissing),
         p => return Err(OpenError::Other(format!("{} DFU devices", p.len()))),
     };
     let fh = create(path)?;
