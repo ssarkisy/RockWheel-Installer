@@ -364,6 +364,9 @@ pub(crate) enum CheckResult {
     /// more_than_one; not_supported, not_supported_layout and restore_ipod
     /// for a disk not laid out as an iPod Video's or photo's)
     Refused { code: &'static str },
+    /// A classic whose volume this user can't read: what the main screen
+    /// says of it, by whether a run's mount as this user helps (remount)
+    Unreadable { remount: bool },
 }
 
 /// "Check iPod": reads the one iPod discovery finds now. The window doesn't
@@ -404,11 +407,14 @@ async fn check_ipod(app: AppHandle, after_fda: bool) -> Result<CheckResult, Stri
 /// Check iPod on a classic: rwclassic's find, which reads the facts the
 /// system gives and the volume's files, never the disk
 fn classic_check(ipod: &IpodDisk) -> CheckResult {
+    let (v, _) = flow::classic::view_of(ipod, None).expect("a classic");
+    if let Some(said) = classic_unreadable(&v) {
+        return said;
+    }
     let r = rw_core::classic::cli::collect(&["find".to_string()]);
     if r.code != rw_core::classic::cli::exit::DONE {
         return CheckResult::Failed { error: r.lines.join("; ") };
     }
-    let (v, _) = flow::classic::view_of(ipod, None).expect("a classic");
     // in Apple's disk mode the NOR can't be seen, and the report may be
     // older than an Update in Finder (C7 amendment 9)
     let seen = v.view != rw_core::classic::View::Window;
@@ -430,6 +436,13 @@ fn classic_check(ipod: &IpodDisk) -> CheckResult {
     // the mount point is the person's, and the serial never shows
     let lines: Vec<&str> = r.lines.iter().map(String::as_str).filter(|l| !l.starts_with("mount=")).collect();
     CheckResult::Done { summary: Box::new(summary), report: lines.join("\n") }
+}
+
+/// A classic this user can't read is told so, as the main screen tells it,
+/// before find: rwclassic lists RockWheel's plain drive only where B's
+/// scripts would, which such a drive isn't
+fn classic_unreadable(v: &flow::classic::ClassicView) -> Option<CheckResult> {
+    (v.action == rw_core::classic::Action::Unreadable).then_some(CheckResult::Unreadable { remount: v.remount })
 }
 
 #[cfg(windows)]
@@ -1025,5 +1038,56 @@ mod tests {
         // with no release served, still nothing
         assert!(matches!(offer_for(&dev(), None), Offer::DevelopmentBuild { .. }));
         assert_eq!(cache_dir_name(), Some("test-release-source"));
+    }
+
+    /// Check iPod on RockWheel's plain drive whose rockbox-info.txt this
+    /// user can't open: what the main screen says, before any find (which
+    /// would list no candidate)
+    #[test]
+    fn check_ipod_tells_an_unreadable_classic_as_the_main_screen_does() {
+        use rw_core::classic::{Facts, Part, Scheme, BLOCK, OFF63, PLAIN_PID, PLAIN_VID};
+        let dir = std::env::temp_dir().join(format!("rw-app-unreadable-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join(".rockbox")).unwrap();
+        let file = dir.join(rw_core::state::ROCKBOX_INFO);
+        std::fs::write(&file, "Target: ipod6g\n").unwrap();
+        let b = BLOCK as u64;
+        let (w, t) = (49_215, 30_632_385);
+        let part = |offset, bytes, ty, mount: Option<&std::path::Path>| Part { offset, bytes, mbr_type: Some(ty), apm_type: None, fs: mount.is_some(), mount: mount.map(|m| m.to_path_buf()), id: None };
+        let facts = Facts {
+            block: BLOCK,
+            bytes: (w + t) * b,
+            scheme: Scheme::Mbr,
+            parts: vec![part(OFF63, (w - 63) * b, 0x3f, None), part((w + 63) * b, (t - 64) * b, 0x0c, Some(&dir))],
+            vid: PLAIN_VID,
+            pid: PLAIN_PID,
+            serial: None,
+            inquiry: Some(("Rockbox".into(), "RockWheel Drive".into())),
+        };
+        let ipod = IpodDisk {
+            disk: "image0".into(),
+            format: rw_core::state::DiskFormat::Fat32,
+            volume_name: None,
+            mount_point: Some(dir.clone()),
+            partition: None,
+            volume_serial: None,
+            disk_bytes: Some(facts.bytes),
+            free_bytes: None,
+            usb_product: None,
+            classic: Some(facts),
+        };
+        let said = |i: &IpodDisk| classic_unreadable(&flow::classic::view_of(i, None).expect("a classic").0);
+        // readable: find's report, as before
+        assert!(said(&ipod).is_none());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+            // root opens it anyway
+            if std::fs::File::open(&file).is_err() {
+                assert!(matches!(said(&ipod), Some(CheckResult::Unreadable { remount: false })));
+            }
+            std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

@@ -360,8 +360,10 @@ pub(crate) fn check_and_prepare(
             CheckResult::Cancelled => return Err(Stop::Cancelled),
             CheckResult::NeedsFullDiskAccess { detail } => return Err(Stop::NeedsFda(detail)),
             CheckResult::Failed { error } => return Err(fail_continue("ipod", "check_failed", error, false)),
-            // check_disk itself never refuses; check_ipod does, before it
+            // check_disk itself never refuses, nor tells a classic
+            // unreadable; check_ipod does, before it
             CheckResult::Refused { code } => return Err(fail_continue("ipod", code, code, false)),
+            CheckResult::Unreadable { .. } => return Err(fail_continue("ipod", "unreadable", "this user can't read the iPod's volume", false)),
         };
         cx.details.push(("Disk check".into(), format!("{summary:?}")));
         if let Some(images) = &summary.images {

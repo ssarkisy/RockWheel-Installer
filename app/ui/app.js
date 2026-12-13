@@ -689,6 +689,11 @@ function showResult(res) {
     // Linux: polkit couldn't ask, refused the password, or udisks2 isn't there
     if (["not_supported", "not_supported_layout", "restore_ipod", "no_password", "not_allowed", "no_udisks"].includes(res.code)) row(dl, "", per(t.text));
     show("result-details", false);
+  } else if (res.kind === "unreadable") {
+    // a classic's volume this user can't read: as the main screen says it
+    row(dl, "", S.errors.unreadable.head, true);
+    row(dl, "", per(res.remount ? S.classicRemountText : S.cantReadText));
+    show("result-details", false);
   } else if (res.kind === "needs_full_disk_access") {
     fdaScreen(null);
     return;
