@@ -171,7 +171,7 @@ pub(crate) struct Script {
     pub opened: usize,
     /// When the session asked for the disk
     pub disk_asks: Vec<u64>,
-    disk: Option<(View, Option<PathBuf>)>,
+    disk: Option<Disk>,
 }
 
 impl Script {
@@ -247,6 +247,12 @@ pub(crate) fn bare() -> Bus {
     Bus { dfu: 1, dfu_without_driver: true, ..Bus::default() }
 }
 
+/// The classic's disk under Apple's IDs, with no serial
 pub(crate) fn disk(view: View, mount: Option<&str>) -> Bus {
-    Bus { classic: Some((view, mount.map(PathBuf::from))), ..Bus::default() }
+    Bus { classic_usb: true, classic: Some(Disk { view, mount: mount.map(PathBuf::from), serial: None }), ..Bus::default() }
+}
+
+/// The classic's disk with its serial
+pub(crate) fn disk_of(serial: &str, view: View) -> Bus {
+    Bus { classic_usb: true, classic: Some(Disk { view, mount: None, serial: Some(serial.into()) }), ..Bus::default() }
 }

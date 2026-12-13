@@ -1007,6 +1007,7 @@ I18N.add("nn", {
    "driver_missing": "Windows har ingen drivar for oppdateringsmodusen til iPod-en. Installer iTunes frå nettstaden til Apple, og prøv så igjen.",
    "permission": "RockWheel fekk ikkje bruke oppdateringsmodusen til iPod-en.",
    "several_devices": "Meir enn éi eining er i oppdateringsmodus. La berre denne iPod-en vere tilkopla, og prøv så igjen.",
+   "other_ipod": "Ein annan iPod var tilkopla, så ingenting vart sendt. La berre denne iPod-en vere tilkopla, og prøv så igjen.",
    "wrong_image": "Oppstartslastaren i desse filene er ikkje ein som denne RockWheel sender. Ingenting vart endra."
   }
  }

@@ -4,7 +4,7 @@
 //! loads Apple's recovery about 14 s after DFU appears; it is never held
 //! back, so the session sends at once.
 
-use super::{Control, OpenError, Setup, APPLE_VID, DFU_PID, RECOVERY_PIDS};
+use super::{Bus, Control, OpenError, Setup, APPLE_VID, DFU_PID};
 use std::ffi::{c_char, c_void, CStr};
 use std::io;
 use std::ptr::{null, null_mut};
@@ -165,14 +165,12 @@ fn release_all(v: &[(u16, u16, IoObject)]) {
     }
 }
 
-/// (1223s, Apple's recovery)
-pub fn scan() -> io::Result<(usize, Option<u16>)> {
+/// The 1223s, Apple's recovery and a classic's USB on the bus
+pub fn scan() -> io::Result<Bus> {
     let d = devices()?;
-    let apple = d.iter().filter(|(v, ..)| *v == APPLE_VID);
-    let dfu = apple.clone().filter(|(_, p, _)| *p == DFU_PID).count();
-    let recovery = apple.map(|(_, p, _)| *p).find(|p| RECOVERY_PIDS.contains(p));
+    let apple: Vec<u16> = d.iter().filter(|(v, ..)| *v == APPLE_VID).map(|(_, p, _)| *p).collect();
     release_all(&d);
-    Ok((dfu, recovery))
+    Ok(Bus::of_apple(&apple, false))
 }
 
 pub struct Device {

@@ -1007,6 +1007,7 @@ I18N.add("pl", {
    "driver_missing": "Windows nie ma sterownika dla trybu aktualizacji iPoda. Zainstaluj iTunes ze strony Apple, potem spróbuj jeszcze raz.",
    "permission": "RockWheel nie otrzymał zgody na użycie trybu aktualizacji iPoda.",
    "several_devices": "Więcej niż jedno urządzenie jest w trybie aktualizacji. Zostaw podłączonego tylko tego iPoda, potem spróbuj jeszcze raz.",
+   "other_ipod": "Był podłączony inny iPod, więc nic nie zostało wysłane. Zostaw podłączonego tylko tego iPoda, potem spróbuj jeszcze raz.",
    "wrong_image": "Program rozruchowy z tych plików nie jest tym, który wysyła ten RockWheel. Nic nie zostało zmienione."
   }
  }

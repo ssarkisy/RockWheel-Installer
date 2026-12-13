@@ -236,7 +236,7 @@ async fn ipod_state(
         std::thread::spawn(lastfm::start_if_due);
     }
     if let (Some(v), Some(d)) = (&seen.classic, seen.disks.first()) {
-        dfu::saw_classic(v.view, d.classic.as_ref().and_then(|f| f.serial.as_deref()));
+        dfu::record::saw(v.view, d);
     }
     let latest = latest.as_deref().and_then(Version::parse);
     let not_supported = matches!(seen.said, Said::Other { .. });
@@ -536,6 +536,9 @@ struct EraseRequest {
     disk: String,
     bytes: Option<u64>,
     word: String,
+    /// A classic's ClassicView::id
+    #[serde(default)]
+    id: Option<String>,
 }
 
 /// `check_only` is Continue after a failed read of the copy; `after_fda` is
@@ -562,7 +565,7 @@ fn start_install(
         // a classic converts on every system (rwclassic's convert)
         Some(_) if cfg!(not(target_os = "macos")) && flow::classic::candidate().is_none() => return Err("converting is a Mac's only".into()),
         Some(e) if !rw_core::convert::confirmed(&e.word) => return Err("ERASE wasn't typed".into()),
-        Some(e) => Some(flow::Erase { disk: e.disk, bytes: e.bytes }),
+        Some(e) => Some(flow::Erase { disk: e.disk, bytes: e.bytes, id: e.id }),
     };
     let src = match (tag, folder) {
         (_, Some(f)) => flow::Src::Folder(PathBuf::from(f)),

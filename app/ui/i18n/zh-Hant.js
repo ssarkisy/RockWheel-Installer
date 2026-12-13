@@ -1007,6 +1007,7 @@ I18N.add("zh-Hant", {
    "driver_missing": "Windows 沒有 iPod 更新模式的驅動程式。請從 Apple 網站安裝 iTunes，然後再試一次。",
    "permission": "RockWheel 未獲准使用 iPod 的更新模式。",
    "several_devices": "有不只一台裝置處於更新模式。只讓這台 iPod 保持連接，然後再試一次。",
+   "other_ipod": "當時連接著另一台 iPod，所以什麼都沒有傳送。只讓這台 iPod 保持連接，然後再試一次。",
    "wrong_image": "這些檔案中的開機載入程式不是這個 RockWheel 傳送的那種。未更改任何內容。"
   }
  }

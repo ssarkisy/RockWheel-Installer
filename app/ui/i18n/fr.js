@@ -1007,6 +1007,7 @@ I18N.add("fr", {
    "driver_missing": "Windows n’a pas de pilote pour le mode de mise à jour de l’iPod. Installez iTunes depuis le site d’Apple, puis réessayez.",
    "permission": "RockWheel n’a pas été autorisé à utiliser le mode de mise à jour de l’iPod.",
    "several_devices": "Plus d’un appareil est en mode de mise à jour. Ne laissez connecté que cet iPod, puis réessayez.",
+   "other_ipod": "Un autre iPod était connecté, donc rien n’a été envoyé. Ne laissez connecté que cet iPod, puis réessayez.",
    "wrong_image": "Le chargeur d’amorçage de ces fichiers n’est pas un de ceux qu’envoie ce RockWheel. Rien n’a été modifié."
   }
  }

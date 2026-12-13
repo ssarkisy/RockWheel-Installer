@@ -1007,6 +1007,7 @@ I18N.add("ro", {
    "driver_missing": "Windows nu are driver pentru modul de actualizare al iPodului. Instalează iTunes de pe site-ul Apple, apoi încearcă din nou.",
    "permission": "RockWheel nu a avut voie să folosească modul de actualizare al iPodului.",
    "several_devices": "Mai multe dispozitive sunt în modul de actualizare. Lasă conectat doar acest iPod, apoi încearcă din nou.",
+   "other_ipod": "Era conectat alt iPod, așa că nu s-a trimis nimic. Lasă conectat doar acest iPod, apoi încearcă din nou.",
    "wrong_image": "Bootloaderul acestor fișiere nu este unul pe care îl trimite acest RockWheel. Nu s-a schimbat nimic."
   }
  }

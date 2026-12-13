@@ -1007,6 +1007,7 @@ I18N.add("tl", {
    "driver_missing": "Walang driver ang Windows para sa update mode ng iPod. I-install ang iTunes mula sa website ng Apple, saka subukan ulit.",
    "permission": "Hindi pinayagan ang RockWheel na gamitin ang update mode ng iPod.",
    "several_devices": "Higit sa isang device ang nasa update mode. Iwanang nakakonekta ang iPod na ito lang, saka subukan ulit.",
+   "other_ipod": "May ibang iPod na nakakonekta, kaya walang naipadala. Iwanang nakakonekta ang iPod na ito lang, saka subukan ulit.",
    "wrong_image": "Ang bootloader ng mga file na ito ay hindi isa sa ipinapadala ng RockWheel na ito. Walang binago."
   }
  }

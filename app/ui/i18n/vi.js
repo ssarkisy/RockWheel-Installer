@@ -1007,6 +1007,7 @@ I18N.add("vi", {
    "driver_missing": "Windows không có trình điều khiển cho chế độ cập nhật của iPod. Hãy cài iTunes từ trang web của Apple, rồi thử lại.",
    "permission": "RockWheel không được phép dùng chế độ cập nhật của iPod.",
    "several_devices": "Có nhiều hơn một thiết bị ở chế độ cập nhật. Chỉ để iPod này được kết nối, rồi thử lại.",
+   "other_ipod": "Đang có một iPod khác được kết nối, nên chưa có gì được gửi. Chỉ để iPod này được kết nối, rồi thử lại.",
    "wrong_image": "Trình khởi động trong các tệp này không phải loại mà RockWheel này gửi. Không có gì thay đổi."
   }
  }

@@ -1007,6 +1007,7 @@ I18N.add("pt-PT", {
    "driver_missing": "O Windows não tem controlador para o modo de atualização do iPod. Instale o iTunes a partir do site da Apple e tente novamente.",
    "permission": "O RockWheel não teve autorização para usar o modo de atualização do iPod.",
    "several_devices": "Há mais do que um dispositivo no modo de atualização. Deixe ligado apenas este iPod e tente novamente.",
+   "other_ipod": "Estava ligado outro iPod, por isso nada foi enviado. Deixe ligado apenas este iPod e tente novamente.",
    "wrong_image": "O carregador de arranque destes ficheiros não é um dos que este RockWheel envia. Nada foi alterado."
   }
  }

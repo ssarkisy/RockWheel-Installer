@@ -209,6 +209,9 @@ pub enum Outcome {
     Permission,
     WrongImage,
     SeveralDevices,
+    /// Another classic's disk came before the send: nothing was sent, and
+    /// that iPod passes the gate first (only with Target::serial)
+    OtherIpod,
     /// The person cancelled before the send (not a C8 code: nothing to say)
     Cancelled,
 }
@@ -229,6 +232,7 @@ impl Outcome {
             Outcome::Permission => "permission",
             Outcome::WrongImage => "wrong_image",
             Outcome::SeveralDevices => "several_devices",
+            Outcome::OtherIpod => "other_ipod",
             Outcome::Cancelled => "cancelled",
         }
     }
@@ -239,7 +243,7 @@ impl Outcome {
 
     /// Another attempt in the same run makes sense: the steps again
     pub fn retry(self) -> bool {
-        matches!(self, Outcome::TakenOver | Outcome::SendFailed | Outcome::NotRun | Outcome::NoDevice)
+        matches!(self, Outcome::TakenOver | Outcome::SendFailed | Outcome::NotRun | Outcome::NoDevice | Outcome::OtherIpod)
     }
 }
 
@@ -258,6 +262,16 @@ pub fn check_image(image: &[u8], sha256: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The classic's disk, as an ask finds it
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Disk {
+    pub view: View,
+    /// Its FAT32's mount, when mounted
+    pub mount: Option<PathBuf>,
+    /// Its USB serial, Apple's FireWire GUID; never logged
+    pub serial: Option<String>,
+}
+
 /// What is on the bus now, as far as the session cares
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Bus {
@@ -267,8 +281,23 @@ pub struct Bus {
     pub dfu_without_driver: bool,
     /// Apple's recovery
     pub recovery: Option<u16>,
-    /// The classic's disk, by its view, and its FAT32's mount when mounted
-    pub classic: Option<(View, Option<PathBuf>)>,
+    /// 05ac:1261 there: a classic's disk, seen by the scan without asking
+    pub classic_usb: bool,
+    /// The classic's disk, as the last ask found it
+    pub classic: Option<Disk>,
+}
+
+impl Bus {
+    /// The bus as a scan of Apple's product IDs finds it, no disk asked
+    pub fn of_apple(products: &[u16], dfu_without_driver: bool) -> Bus {
+        Bus {
+            dfu: products.iter().filter(|&&p| p == DFU_PID).count(),
+            dfu_without_driver,
+            recovery: products.iter().copied().find(|p| RECOVERY_PIDS.contains(p)),
+            classic_usb: products.contains(&super::CLASSIC_PID),
+            classic: None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -288,9 +317,9 @@ pub trait Usb {
     fn open(&mut self) -> Result<Box<dyn Control>, OpenError>;
 }
 
-/// What the classic's disk shows now, if it is there: its view and its
-/// FAT32's mount; an error when the system's disks couldn't be listed
-pub type DiskNow = Box<dyn FnMut() -> Result<Option<(View, Option<PathBuf>)>, String> + Send>;
+/// The classic's disk now, if it is there; an error when the system's
+/// disks couldn't be listed
+pub type DiskNow = Box<dyn FnMut() -> Result<Option<Disk>, String> + Send>;
 
 /// This computer's bus. The classic's disk is asked about only when the
 /// session wants it (a process per ask on the Mac), at most once a second:
@@ -298,7 +327,7 @@ pub type DiskNow = Box<dyn FnMut() -> Result<Option<(View, Option<PathBuf>)>, St
 /// send. An ask that fails keeps the answer before it.
 pub struct SystemUsb {
     disk: DiskNow,
-    last: Option<(View, Option<PathBuf>)>,
+    last: Option<Disk>,
     asked: Option<std::time::Instant>,
 }
 
@@ -307,7 +336,7 @@ impl SystemUsb {
         SystemUsb { disk, last: None, asked: None }
     }
 
-    fn disk(&mut self, wanted: bool) -> Option<(View, Option<PathBuf>)> {
+    fn disk(&mut self, wanted: bool) -> Option<Disk> {
         if wanted && self.asked.is_none_or(|t| t.elapsed() >= Duration::from_secs(1)) {
             if let Ok(d) = (self.disk)() {
                 self.last = d;
@@ -322,13 +351,13 @@ impl SystemUsb {
 impl Usb for SystemUsb {
     fn bus(&mut self, disk: bool) -> io::Result<Bus> {
         #[cfg(target_os = "macos")]
-        let (dfu, dfu_without_driver, recovery) = mac::scan().map(|(d, r)| (d, false, r))?;
+        let mut bus = mac::scan()?;
         #[cfg(target_os = "linux")]
-        let (dfu, dfu_without_driver, recovery) = linux::scan().map(|(d, r)| (d, false, r))?;
+        let mut bus = linux::scan()?;
         #[cfg(windows)]
-        let (dfu, dfu_without_driver, recovery) = windows::scan()?;
-        let classic = self.disk(disk);
-        Ok(Bus { dfu, dfu_without_driver, recovery, classic })
+        let mut bus = windows::scan()?;
+        bus.classic = self.disk(disk);
+        Ok(bus)
     }
 
     fn open(&mut self) -> Result<Box<dyn Control>, OpenError> {
@@ -441,6 +470,19 @@ pub trait Returned {
     fn names_sent(&mut self, mount: &std::path::Path) -> Option<bool>;
 }
 
+/// The classic an attempt is for
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Target<'a> {
+    /// The caller saw its disk in this run and ejected it; otherwise the
+    /// session must see it and see it leave before a 1223 counts (the nano
+    /// 3G shows 1223 too)
+    pub left: bool,
+    /// Its USB serial, which the caller's version gate passed: another
+    /// classic's disk seen before the send ends the attempt. A 1223 carries
+    /// no serial (C7 item 4).
+    pub serial: Option<&'a str>,
+}
+
 /// What a session sends: the image with its trailer ([`with_trailer`])
 #[derive(Debug, Clone, Copy)]
 pub struct Image<'a> {
@@ -476,17 +518,15 @@ impl Since {
 }
 
 /// One attempt: wait for the classic's disk to leave and the DFU device to
-/// come, send at once, watch it leave and the disk come back. `left`: the
-/// caller saw the classic's disk in this run and ejected it; otherwise the
-/// session must see it and see it leave before a 1223 counts (the nano 3G
-/// shows 1223 too). `stop` cancels until the send begins.
+/// come, send at once, watch it leave and the disk come back. `stop`
+/// cancels until the send begins.
 #[allow(clippy::too_many_arguments)]
 pub fn session(
     usb: &mut dyn Usb,
     clock: &mut dyn Clock,
     t: Timers,
     image: Image,
-    left: bool,
+    target: Target,
     report: &mut dyn Returned,
     stop: &AtomicBool,
     progress: &mut dyn FnMut(Progress),
@@ -494,7 +534,7 @@ pub fn session(
     let mut log = Log(Vec::new());
     progress(Progress::Waiting);
     log.mark(clock, "waiting");
-    let early = wait_for_dfu(usb, clock, t, left, stop, progress, &mut log)
+    let early = wait_for_dfu(usb, clock, t, target, stop, progress, &mut log)
         .and_then(|()| open_and_send(usb, clock, t, image, stop, progress, &mut log));
     if let Err((outcome, detail)) = early {
         return Ended { outcome, returned: None, mount: None, seconds: 0, detail, log: log.0 };
@@ -509,17 +549,18 @@ pub fn session(
 /// the classic's disk was seen and left. A state that can pass decides only
 /// once it has lasted, or at the wait's end: a 1223 without Apple's driver
 /// yet, two of them, the bus unread. Apple's recovery decides at once: the
-/// computer has the iPod.
+/// computer has the iPod. So does another classic's disk: after the disk
+/// left, a classic's USB back with no 1223 there is asked about.
 fn wait_for_dfu(
     usb: &mut dyn Usb,
     clock: &mut dyn Clock,
     t: Timers,
-    left: bool,
+    target: Target,
     stop: &AtomicBool,
     progress: &mut dyn FnMut(Progress),
     log: &mut Log,
 ) -> Result<(), Early> {
-    let (mut seen, mut disk_gone, mut arrived) = (left, false, false);
+    let (mut seen, mut disk_gone, mut arrived) = (target.left, false, false);
     let (mut unread, mut bare, mut several) = (Since::default(), Since::default(), Since::default());
     loop {
         if stop.load(Ordering::SeqCst) {
@@ -527,7 +568,7 @@ fn wait_for_dfu(
         }
         let now = clock.now();
         let last = now >= t.wait_ms;
-        let bus = match usb.bus(!disk_gone) {
+        let mut bus = match usb.bus(!disk_gone) {
             Ok(b) => {
                 unread.held(false, now, 0);
                 b
@@ -543,6 +584,21 @@ fn wait_for_dfu(
         if let Some(p) = bus.recovery {
             log.mark(clock, format!("recovery 05ac:{p:04x}"));
             return Err((Outcome::TakenOver, None));
+        }
+        if disk_gone && target.serial.is_some() && bus.classic_usb && bus.dfu == 0 {
+            if let Ok(b) = usb.bus(true) {
+                bus = b;
+            }
+        }
+        if another(&bus, target.serial) {
+            log.mark(clock, "another classic's disk");
+            return Err((Outcome::OtherIpod, None));
+        }
+        // its own disk back: it leaves again before a 1223 counts, so that
+        // no answer of it outlasts it
+        if disk_gone && bus.classic.is_some() {
+            disk_gone = false;
+            log.mark(clock, "the disk came back");
         }
         seen |= bus.classic.is_some();
         if seen && !disk_gone && bus.classic.is_none() {
@@ -573,6 +629,14 @@ fn wait_for_dfu(
             return Err((Outcome::NoDevice, None));
         }
         clock.sleep(t.poll_ms);
+    }
+}
+
+/// Whether the bus shows a classic's disk whose serial isn't `ours`
+fn another(bus: &Bus, ours: Option<&str>) -> bool {
+    match (ours, bus.classic.as_ref().and_then(|d| d.serial.as_deref())) {
+        (Some(a), Some(b)) => !a.eq_ignore_ascii_case(b),
+        _ => false,
     }
 }
 
@@ -653,6 +717,9 @@ fn watch_return(
     mut log: Log,
 ) -> Ended {
     let mut bus = Bus { dfu: 1, ..Bus::default() };
+    // whether `bus` holds a disk asked for after the 1223 left: an earlier
+    // answer may be of a disk that has gone since
+    let mut asked = false;
     let (mut left, mut gone, mut unread, mut unusual) = (false, Since::default(), None::<String>, false);
     loop {
         let now = clock.now();
@@ -661,6 +728,7 @@ fn watch_return(
         match usb.bus(left) {
             Ok(b) => {
                 bus = b;
+                asked = left;
                 unread = None;
             }
             Err(e) => {
@@ -682,7 +750,7 @@ fn watch_return(
             log.mark(clock, "05ac:1223 still there");
             return ended(Outcome::NotRun, log, unread);
         }
-        if let (true, Some((view, mount))) = (left, bus.classic.clone()) {
+        if let (true, Some(Disk { view, mount, .. })) = (asked, bus.classic.clone()) {
             let outcome = match (kind, view) {
                 (_, View::Unusual) => {
                     if !unusual {

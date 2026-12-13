@@ -1007,6 +1007,7 @@ I18N.add("cs", {
    "driver_missing": "Windows nemají ovladač pro režim aktualizace iPodu. Nainstalujte iTunes z webu Applu, pak to zkuste znovu.",
    "permission": "RockWheel nedostal povolení používat režim aktualizace iPodu.",
    "several_devices": "V režimu aktualizace je víc než jedno zařízení. Nechte připojený jen tento iPod, pak to zkuste znovu.",
+   "other_ipod": "Byl připojený jiný iPod, a tak se nic neodeslalo. Nechte připojený jen tento iPod, pak to zkuste znovu.",
    "wrong_image": "Zavaděč z těchto souborů není ten, který tento RockWheel posílá. Nic se nezměnilo."
   }
  }

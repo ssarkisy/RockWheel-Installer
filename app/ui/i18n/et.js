@@ -1007,6 +1007,7 @@ I18N.add("et", {
    "driver_missing": "Windowsil pole iPodi uuendusrežiimi draiverit. Paigalda iTunes Apple'i veebisaidilt ja proovi siis uuesti.",
    "permission": "RockWheelil ei lubatud iPodi uuendusrežiimi kasutada.",
    "several_devices": "Uuendusrežiimis on rohkem kui üks seade. Jäta ühendatuks ainult see iPod ja proovi siis uuesti.",
+   "other_ipod": "Ühendatud oli teine iPod, seega ei saadetud midagi. Jäta ühendatuks ainult see iPod ja proovi siis uuesti.",
    "wrong_image": "Nende failide alglaadur pole see, mida see RockWheel saadab. Midagi ei muudetud."
   }
  }

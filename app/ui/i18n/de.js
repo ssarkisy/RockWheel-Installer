@@ -1007,6 +1007,7 @@ I18N.add("de", {
    "driver_missing": "Windows hat keinen Treiber für den Update-Modus des iPod. Installieren Sie iTunes von Apples Website und versuchen Sie es dann erneut.",
    "permission": "RockWheel durfte den Update-Modus des iPod nicht nutzen.",
    "several_devices": "Mehr als ein Gerät ist im Update-Modus. Lassen Sie nur diesen iPod verbunden und versuchen Sie es dann erneut.",
+   "other_ipod": "Ein anderer iPod war verbunden, deshalb wurde nichts gesendet. Lassen Sie nur diesen iPod verbunden und versuchen Sie es dann erneut.",
    "wrong_image": "Der Bootloader dieser Dateien ist keiner, den dieses RockWheel sendet. Nichts wurde geändert."
   }
  }

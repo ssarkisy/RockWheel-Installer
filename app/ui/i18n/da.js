@@ -1007,6 +1007,7 @@ I18N.add("da", {
    "driver_missing": "Windows har ingen driver til iPod'ens opdateringstilstand. Installer iTunes fra Apples websted, og prøv så igen.",
    "permission": "RockWheel fik ikke lov til at bruge iPod'ens opdateringstilstand.",
    "several_devices": "Mere end én enhed er i opdateringstilstand. Lad kun denne iPod være tilsluttet, og prøv så igen.",
+   "other_ipod": "En anden iPod var tilsluttet, så intet blev sendt. Lad kun denne iPod være tilsluttet, og prøv så igen.",
    "wrong_image": "Disse filers bootloader er ikke en, som denne RockWheel sender. Intet blev ændret."
   }
  }

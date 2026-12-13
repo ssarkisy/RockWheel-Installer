@@ -1007,6 +1007,7 @@ I18N.add("nl", {
    "driver_missing": "Windows heeft geen stuurprogramma voor de updatemodus van de iPod. Installeer iTunes van de website van Apple en probeer het dan opnieuw.",
    "permission": "RockWheel mocht de updatemodus van de iPod niet gebruiken.",
    "several_devices": "Meer dan één apparaat staat in updatemodus. Laat alleen deze iPod aangesloten en probeer het dan opnieuw.",
+   "other_ipod": "Er was een andere iPod aangesloten, dus er is niets verstuurd. Laat alleen deze iPod aangesloten en probeer het dan opnieuw.",
    "wrong_image": "De bootloader van deze bestanden is er geen die deze RockWheel verstuurt. Er is niets gewijzigd."
   }
  }

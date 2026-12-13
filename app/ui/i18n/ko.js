@@ -1007,6 +1007,7 @@ I18N.add("ko", {
    "driver_missing": "Windows에 iPod 업데이트 모드용 드라이버가 없습니다. Apple 웹사이트에서 iTunes를 설치한 다음 다시 시도하세요.",
    "permission": "RockWheel이 iPod의 업데이트 모드를 사용하도록 허용되지 않았습니다.",
    "several_devices": "업데이트 모드인 기기가 둘 이상입니다. 이 iPod만 연결해 둔 다음 다시 시도하세요.",
+   "other_ipod": "다른 iPod이 연결되어 있어 아무것도 보내지 않았습니다. 이 iPod만 연결해 둔 다음 다시 시도하세요.",
    "wrong_image": "이 파일의 부트로더는 이 RockWheel이 보내는 것이 아닙니다. 아무것도 변경되지 않았습니다."
   }
  }

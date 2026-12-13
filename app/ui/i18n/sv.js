@@ -1007,6 +1007,7 @@ I18N.add("sv", {
    "driver_missing": "Windows har ingen drivrutin för iPodens uppdateringsläge. Installera iTunes från Apples webbplats och försök sedan igen.",
    "permission": "RockWheel fick inte använda iPodens uppdateringsläge.",
    "several_devices": "Fler än en enhet är i uppdateringsläge. Låt bara den här iPoden vara ansluten och försök sedan igen.",
+   "other_ipod": "En annan iPod var ansluten, så ingenting skickades. Låt bara den här iPoden vara ansluten och försök sedan igen.",
    "wrong_image": "De här filernas startladdare är inte en som det här RockWheel skickar. Ingenting ändrades."
   }
  }

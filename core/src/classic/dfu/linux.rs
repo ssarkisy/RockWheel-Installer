@@ -6,7 +6,7 @@
 //! for a udev rule in /run (gone at the next restart) that gives the
 //! logged-in user 05ac:1223; the whole app never runs as root.
 
-use super::{Control, OpenError, Setup, APPLE_VID, DFU_PID, RECOVERY_PIDS};
+use super::{Bus, Control, OpenError, Setup, APPLE_VID, DFU_PID};
 use std::fs::{File, OpenOptions};
 use std::io;
 use std::os::unix::io::AsRawFd;
@@ -78,12 +78,10 @@ fn apple_devices() -> io::Result<Vec<(u16, PathBuf)>> {
     Ok(v)
 }
 
-/// (1223s, Apple's recovery)
-pub fn scan() -> io::Result<(usize, Option<u16>)> {
-    let d = apple_devices()?;
-    let dfu = d.iter().filter(|(p, _)| *p == DFU_PID).count();
-    let recovery = d.iter().map(|(p, _)| *p).find(|p| RECOVERY_PIDS.contains(p));
-    Ok((dfu, recovery))
+/// The 1223s, Apple's recovery and a classic's USB on the bus
+pub fn scan() -> io::Result<Bus> {
+    let apple: Vec<u16> = apple_devices()?.into_iter().map(|(p, _)| p).collect();
+    Ok(Bus::of_apple(&apple, false))
 }
 
 /// struct usbdevfs_ctrltransfer

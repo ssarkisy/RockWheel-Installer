@@ -11,6 +11,7 @@
 //! succeeds, the install's mark stays, so the next connection finishes it.
 
 use super::{ask_aside, copy_and_eject, fail, fail_continue, files_for, installing, room_for, Copy, Ctx, Erase, Event, Src, Stop};
+use crate::dfu::record;
 use rw_core::archive::Archive;
 use rw_core::classic::{self, cli, describe, report, Action, Boot, Classified, Content, Layout, View};
 use rw_core::inspect::ClassicRun;
@@ -47,6 +48,9 @@ pub(crate) struct ClassicView {
     /// An unreadable volume a run can mount again as this user (C7
     /// amendment 15); else only the system's settings or a reconnect help
     pub(crate) remount: bool,
+    /// This iPod's name for the window (record::Id::token): the ERASE
+    /// typed for it holds for it only
+    pub(crate) id: String,
 }
 
 /// The classic's state, by its facts and its volume's `installed` (as
@@ -72,7 +76,8 @@ pub(crate) fn view_of(ipod: &IpodDisk, installed: Option<&Installed>) -> Option<
     let unfinished = matches!(installed, Some(Installed::Unfinished { .. }));
     let dfu = classic::dfu_need(&c, content, &boot, unfinished);
     let remount = content == Content::Unreadable && c.mount().is_some_and(|m| classic::remount_helps(m));
-    Some((ClassicView { view: c.view, layout: c.layout, content, action, dfu, boot, remount }, c))
+    let id = record::Id::of(ipod).token();
+    Some((ClassicView { view: c.view, layout: c.layout, content, action, dfu, boot, remount, id }, c))
 }
 
 /// The run of a classic: `ipod` is [`candidate`]'s
@@ -94,7 +99,8 @@ pub(crate) fn flow(
     let facts = ipod.classic.clone().expect("a candidate");
     // the serial never reaches a report
     cx.private.extend(facts.serial.clone());
-    crate::dfu::saw_classic(classic::classify(&facts).view, facts.serial.as_deref());
+    let id = record::Id::of(&ipod);
+    record::saw(classic::classify(&facts).view, &ipod);
     // the FAT32 the files go to; a volume the conversion replaces isn't
     // written, and Linux mounts a Mac-formatted one read-only
     let fat = matches!(classic::classify(&facts).layout, Layout::AppleFat | Layout::Physical);
@@ -156,13 +162,15 @@ pub(crate) fn flow(
     };
     if v.view == View::Window {
         let g = describe::gate(xml.as_deref());
-        if first {
-            gate(cx, &g, confirmed)?;
-        }
+        // the person's version, only if they were asked about this iPod
+        let answer = record::record().answer(&id, confirmed);
+        let verdict = if first { gate(cx, &g, answer.as_deref()) } else { Ok(()) };
         // the DFU after Done is gated too (C7 amendment 16)
         if xml.is_some() || first {
-            crate::dfu::saw_gate(facts.serial.as_deref(), g, confirmed);
+            let asked = matches!(verdict, Err(Stop::VersionUnknown { .. }));
+            record::record().learned(&id, g, asked, answer.as_deref().filter(|_| verdict.is_ok()));
         }
+        verdict?;
     }
     cx.step("ipod", "done", None);
 
@@ -237,7 +245,8 @@ fn refusal(v: &ClassicView, c: &Classified, ipod: &IpodDisk, erase: Option<&Eras
         Action::NeedsDiskMode => Err(fail("ipod", "disk_mode", "a format is needed, which only Apple's disk mode allows")),
         Action::Unreadable => Err(fail_continue("ipod", "unreadable", "this user can't read the classic's FAT32", false)),
         Action::ConvertAndInstall | Action::Reformat => match erase {
-            Some(e) if e.disk == ipod.disk && e.bytes == ipod.disk_bytes => Ok(true),
+            Some(e) if e.disk == ipod.disk && e.bytes == ipod.disk_bytes && e.id.as_deref() == Some(v.id.as_str()) => Ok(true),
+            Some(e) if e.disk == ipod.disk && e.bytes == ipod.disk_bytes => Err(fail("ipod", "ipod_changed", "ERASE was typed for another iPod on the same disk")),
             Some(e) => Err(fail("ipod", "ipod_changed", format!("ERASE was typed for {} ({:?} bytes), and {} ({:?} bytes) is connected", e.disk, e.bytes, ipod.disk, ipod.disk_bytes))),
             None => Err(fail("ipod", "mac_formatted", "the classic is to be converted, and ERASE wasn't typed")),
         },

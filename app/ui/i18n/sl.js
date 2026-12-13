@@ -1007,6 +1007,7 @@ I18N.add("sl", {
    "driver_missing": "Windows nima gonilnika za način posodobitve iPoda. Namestite iTunes z Applovega spletnega mesta, nato poskusite znova.",
    "permission": "RockWheel ni smel uporabiti načina posodobitve iPoda.",
    "several_devices": "V načinu posodobitve je več kot ena naprava. Priključen naj ostane samo ta iPod, nato poskusite znova.",
+   "other_ipod": "Priključen je bil drug iPod, zato ni bilo nič poslano. Priključen naj ostane samo ta iPod, nato poskusite znova.",
    "wrong_image": "Zagonski nalagalnik teh datotek ni tisti, ki ga pošilja ta RockWheel. Nič ni bilo spremenjeno."
   }
  }

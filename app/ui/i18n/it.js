@@ -1007,6 +1007,7 @@ I18N.add("it", {
    "driver_missing": "Windows non ha un driver per la modalità di aggiornamento dell’iPod. Installa iTunes dal sito di Apple, poi riprova.",
    "permission": "RockWheel non ha avuto il permesso di usare la modalità di aggiornamento dell’iPod.",
    "several_devices": "Più di un dispositivo è in modalità di aggiornamento. Lascia collegato solo questo iPod, poi riprova.",
+   "other_ipod": "Era collegato un altro iPod, quindi non è stato inviato nulla. Lascia collegato solo questo iPod, poi riprova.",
    "wrong_image": "Il bootloader di questi file non è uno di quelli che questo RockWheel invia. Non è stato modificato nulla."
   }
  }

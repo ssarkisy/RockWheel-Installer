@@ -1007,6 +1007,7 @@ I18N.add("is", {
    "driver_missing": "Windows er ekki með rekil fyrir uppfærsluham iPodsins. Settu upp iTunes af vef Apple og reyndu svo aftur.",
    "permission": "RockWheel fékk ekki að nota uppfærsluham iPodsins.",
    "several_devices": "Fleiri en eitt tæki eru í uppfærsluham. Hafðu aðeins þennan iPod tengdan og reyndu svo aftur.",
+   "other_ipod": "Annar iPod var tengdur, svo ekkert var sent. Hafðu aðeins þennan iPod tengdan og reyndu svo aftur.",
    "wrong_image": "Ræsiforrit þessara skráa er ekki eitt af þeim sem þetta RockWheel sendir. Engu var breytt."
   }
  }

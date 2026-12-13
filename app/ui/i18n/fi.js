@@ -1007,6 +1007,7 @@ I18N.add("fi", {
    "driver_missing": "Windowsissa ei ole ohjainta iPodin päivitystilalle. Asenna iTunes Applen sivustolta ja yritä sitten uudelleen.",
    "permission": "RockWheel ei saanut käyttää iPodin päivitystilaa.",
    "several_devices": "Useampi kuin yksi laite on päivitystilassa. Jätä vain tämä iPod liitetyksi ja yritä sitten uudelleen.",
+   "other_ipod": "Toinen iPod oli liitettynä, joten mitään ei lähetetty. Jätä vain tämä iPod liitetyksi ja yritä sitten uudelleen.",
    "wrong_image": "Näiden tiedostojen käynnistyslatain ei ole sellainen, jonka tämä RockWheel lähettää. Mitään ei muutettu."
   }
  }

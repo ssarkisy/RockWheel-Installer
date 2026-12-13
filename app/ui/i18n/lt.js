@@ -1007,6 +1007,7 @@ I18N.add("lt", {
    "driver_missing": "Windows neturi tvarkyklės iPod atnaujinimo režimui. Įdiekite iTunes iš Apple svetainės, tada bandykite dar kartą.",
    "permission": "RockWheel neleista naudoti iPod atnaujinimo režimo.",
    "several_devices": "Atnaujinimo režimu yra daugiau nei vienas įrenginys. Palikite prijungtą tik šį iPod, tada bandykite dar kartą.",
+   "other_ipod": "Buvo prijungtas kitas iPod, todėl nieko neišsiųsta. Palikite prijungtą tik šį iPod, tada bandykite dar kartą.",
    "wrong_image": "Šių failų paleidyklė nėra ta, kurią siunčia šis RockWheel. Niekas nepakeista."
   }
  }

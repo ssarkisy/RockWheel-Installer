@@ -1007,6 +1007,7 @@ I18N.add("tr", {
    "driver_missing": "Windows'ta iPod'un güncelleme modu için sürücü yok. Apple'ın web sitesinden iTunes'u yükleyin, sonra yeniden deneyin.",
    "permission": "RockWheel'in iPod'un güncelleme modunu kullanmasına izin verilmedi.",
    "several_devices": "Güncelleme modunda birden fazla aygıt var. Yalnızca bu iPod'u bağlı bırakın, sonra yeniden deneyin.",
+   "other_ipod": "Başka bir iPod bağlıydı, bu yüzden hiçbir şey gönderilmedi. Yalnızca bu iPod'u bağlı bırakın, sonra yeniden deneyin.",
    "wrong_image": "Bu dosyaların önyükleyicisi, bu RockWheel'in gönderdiklerinden biri değil. Hiçbir şey değişmedi."
   }
  }

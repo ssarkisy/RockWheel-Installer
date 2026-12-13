@@ -47,11 +47,12 @@ pub enum Src {
 }
 
 /// The Mac-formatted iPod the person typed ERASE for: its disk and size as
-/// the window showed them
+/// the window showed them, and a classic's ClassicView::id
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Erase {
     pub disk: String,
     pub bytes: Option<u64>,
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]

@@ -1007,6 +1007,7 @@ I18N.add("eo", {
    "driver_missing": "Windows ne havas pelilon por la ĝisdatiga reĝimo de la iPod. Instalu iTunes el la retejo de Apple, poste reprovu.",
    "permission": "RockWheel ne rajtis uzi la ĝisdatigan reĝimon de la iPod.",
    "several_devices": "Pli ol unu aparato estas en ĝisdatiga reĝimo. Lasu konektita nur ĉi tiun iPod, poste reprovu.",
+   "other_ipod": "Alia iPod estis konektita, do nenio estis sendita. Lasu konektita nur ĉi tiun iPod, poste reprovu.",
    "wrong_image": "La ŝargilo de ĉi tiuj dosieroj ne estas unu, kiun ĉi tiu RockWheel sendas. Nenio ŝanĝiĝis."
   }
  }

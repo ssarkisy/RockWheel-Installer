@@ -1007,6 +1007,7 @@ I18N.add("lv", {
    "driver_missing": "Sistēmā Windows nav draivera iPod atjaunināšanas režīmam. Instalējiet iTunes no Apple vietnes, tad mēģiniet vēlreiz.",
    "permission": "RockWheel netika atļauts izmantot iPod atjaunināšanas režīmu.",
    "several_devices": "Atjaunināšanas režīmā ir vairāk nekā viena ierīce. Atstājiet pievienotu tikai šo iPod, tad mēģiniet vēlreiz.",
+   "other_ipod": "Bija pievienots cits iPod, tāpēc nekas netika nosūtīts. Atstājiet pievienotu tikai šo iPod, tad mēģiniet vēlreiz.",
    "wrong_image": "Šo failu sāknēšanas ielādētājs nav tas, ko sūta šis RockWheel. Nekas netika mainīts."
   }
  }

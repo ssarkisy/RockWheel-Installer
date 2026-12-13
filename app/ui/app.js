@@ -49,7 +49,7 @@ let ejectAsked = false; // Eject's refresh before it ejects
 let run = null; // { tag, folder, games, version, finishing, checkOnly, fromFolder, erase }
 // the conversion screen's iPod (a Mac-formatted one, on a Mac): the disk and
 // size it shows, and the release it would install
-let erasing = null; // { disk, bytes, tag }
+let erasing = null; // { disk, bytes, id, tag }
 let lastFailure = null;
 let fdaRun = null; // the run the Full Disk Access screen came from, for Try Again
 
@@ -340,11 +340,16 @@ function showErase(afterFda) {
   const st = view && view.state;
   const go = eraseOffer();
   if (!erasable(view) || !go || run || busy || bringing || covering || ejecting) return;
-  erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, tag: go[1].tag, afterFda: !!afterFda };
+  // a classic's id: the ERASE holds for this iPod only, whatever its disk
+  erasing = { disk: st.ipod.disk, bytes: st.ipod.disk_bytes ?? null, id: classicId(view), tag: go[1].tag, afterFda: !!afterFda };
   $("erase-word").value = "";
   renderErase();
   screen("erase");
   $("erase-word").focus();
+}
+
+function classicId(v) {
+  return (v && v.classic && v.classic.id) || null;
 }
 
 function renderErase() {
@@ -380,7 +385,7 @@ function eraseGo() {
   const word = $("erase-word").value;
   erasing = null;
   $("erase-word").value = "";
-  start({ tag: e.tag, erase: { disk: e.disk, bytes: e.bytes, word }, afterFda: e.afterFda, classic: !!(view && view.classic) });
+  start({ tag: e.tag, erase: { disk: e.disk, bytes: e.bytes, word, id: e.id }, afterFda: e.afterFda, classic: !!(view && view.classic) });
 }
 
 // The conversion's screen again, after a failure or Full Disk Access: the
@@ -537,7 +542,7 @@ function render(v) {
   $("send-logs").disabled = !canSendLogs();
   $("from-folder").disabled = busy || bringing || !!covering || ejecting || !!appUpdating || st.kind !== "one";
   // the conversion's screen is for the iPod it showed, as it was
-  if (erasing && !(erasable(v) && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes)) {
+  if (erasing && !(erasable(v) && st.ipod.disk === erasing.disk && (st.ipod.disk_bytes ?? null) === erasing.bytes && classicId(v) === erasing.id)) {
     erasing = null;
     if (!$("screen-erase").hidden) screen("main");
   }

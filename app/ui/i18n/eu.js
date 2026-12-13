@@ -1007,6 +1007,7 @@ I18N.add("eu", {
    "driver_missing": "Windows-ek ez du iPodaren eguneratze moduko kontrolatzailerik. Instalatu iTunes Apple-ren webgunetik, eta saiatu berriro.",
    "permission": "RockWheel-i ez zaio utzi iPodaren eguneratze modua erabiltzen.",
    "several_devices": "Gailu bat baino gehiago dago eguneratze moduan. Utzi iPod hau bakarrik konektatuta, eta saiatu berriro.",
+   "other_ipod": "Beste iPod bat zegoen konektatuta, eta ez da ezer bidali. Utzi iPod hau bakarrik konektatuta, eta saiatu berriro.",
    "wrong_image": "Fitxategi hauen abio-kargatzailea ez da RockWheel honek bidaltzen duenetako bat. Ez da ezer aldatu."
   }
  }

@@ -546,13 +546,14 @@ pub fn remount_helps(dir: &Path) -> bool {
     false
 }
 
-/// The classic's disk now, for a DFU session: its view and its FAT32's
-/// mount; an error when the disks couldn't be listed, which is no answer
-pub fn now() -> Result<Option<(View, Option<PathBuf>)>, String> {
+/// The classic's disk now, for a DFU session: its view, its FAT32's mount
+/// and its serial; an error when the disks couldn't be listed, which is no
+/// answer
+pub fn now() -> Result<Option<dfu::Disk>, String> {
     let disks = crate::discover::find_ipods()?;
     Ok(disks.into_iter().find_map(|d| d.classic).map(|f| {
         let c = classify(&f);
-        (c.view, c.mount().cloned())
+        dfu::Disk { view: c.view, mount: c.mount().cloned(), serial: f.serial.clone() }
     }))
 }
 

@@ -1007,6 +1007,7 @@ I18N.add("ca", {
    "driver_missing": "El Windows no té controlador per al mode d’actualització de l’iPod. Instal·leu l’iTunes des del web d’Apple i torneu-ho a provar.",
    "permission": "El RockWheel no ha tingut permís per fer servir el mode d’actualització de l’iPod.",
    "several_devices": "Hi ha més d’un dispositiu en mode d’actualització. Deixeu connectat només aquest iPod i torneu-ho a provar.",
+   "other_ipod": "Hi havia un altre iPod connectat, així que no s’ha enviat res. Deixeu connectat només aquest iPod i torneu-ho a provar.",
    "wrong_image": "El carregador d’arrencada d’aquests fitxers no és cap dels que envia aquest RockWheel. No s’ha canviat res."
   }
  }

@@ -103,7 +103,7 @@ fn run(start: Bus, timeline: Vec<(u64, Bus)>, quirk: Quirk, kind: Kind, report: 
     let mut usb = Script::new(&clock, start, timeline, Device::new(quirk));
     let data = with_trailer(&image(20_000, 4));
     let mut seen = vec![];
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind, data: &data }, false, &mut Report(report), &AtomicBool::new(false), &mut |p| seen.push(p));
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind, data: &data }, Target::default(), &mut Report(report), &AtomicBool::new(false), &mut |p| seen.push(p));
     let sent = usb.device.borrow().received.len();
     (e, seen, sent)
 }
@@ -204,7 +204,7 @@ fn the_driver_after_the_device() {
     let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
     usb.open_errors.extend([OpenError::DriverMissing, OpenError::DriverMissing]);
     let data = with_trailer(&image(20_000, 4));
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
     assert_eq!((e.outcome, usb.opened), (Outcome::Installed, 3));
 }
 
@@ -223,7 +223,7 @@ fn passing_states_decide_nothing() {
         let mut usb = Script::new(&clock, w(), timeline, Device::new(Quirk::None));
         usb.unread = unread;
         usb.open_errors.extend(errors);
-        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         let sent = usb.device.borrow().received.len();
         (e, sent, usb.opened)
     };
@@ -256,7 +256,7 @@ fn after_the_send_an_unread_bus_is_no_answer() {
     // the 1223 still there until 19 s, the bus unread from 9 s to 12 s
     let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
     usb.unread = vec![(9_000, 12_000)];
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
     assert_eq!(e.outcome, Outcome::Installed);
     assert!(ms(&e, "1223 left") >= 19_000);
     // gone for less than gone_ms, then there again: it never left
@@ -288,7 +288,7 @@ fn no_disk_ask_around_the_send() {
         let mut clock = TestClock::default();
         let start = if left { Bus::default() } else { w() };
         let mut usb = Script::new(&clock, start, steps(p()), Device::new(Quirk::None));
-        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, left, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target { left, serial: None }, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         assert_eq!(e.outcome, Outcome::Installed, "left {left}");
         let gone = ms(&e, "the disk left");
         let back = ms(&e, "1223 left");
@@ -297,6 +297,49 @@ fn no_disk_ask_around_the_send() {
             assert_eq!(gone, 0);
         }
     }
+}
+
+/// The attempt is held to the classic whose gate passed (Target::serial):
+/// another classic's disk before the send ends it with nothing sent; its
+/// own disk back goes on; a 1223 carries no serial, so the send is to the
+/// lone 1223 after the disk left (C7 item 4). The disk is asked about after
+/// it left only while a classic's USB is on the bus and no 1223.
+#[test]
+fn the_attempt_is_held_to_its_classic() {
+    const A: &str = "000A27001C2D3E4F";
+    const B: &str = "000A270099887766";
+    let data = with_trailer(&image(20_000, 4));
+    let go = |start: Bus, timeline: Vec<(u64, Bus)>, serial: Option<&str>| {
+        let mut clock = TestClock::default();
+        let mut usb = Script::new(&clock, start, timeline, Device::new(Quirk::None));
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target { left: true, serial }, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let sent = usb.device.borrow().received.len();
+        (e, sent, usb.disk_asks.clone())
+    };
+    // another classic's disk after this one's left, in either view: nothing sent
+    for view in [View::Window, View::Physical] {
+        let (e, sent, asks) = go(disk_of(A, View::Window), vec![(2_000, Bus::default()), (4_000, disk_of(B, view)), (8_000, dfu())], Some(A));
+        assert_eq!((e.outcome, sent), (Outcome::OtherIpod, 0), "{view:?}");
+        assert!(e.outcome.retry());
+        assert!(asks.iter().all(|&t| t <= 2_000 || (4_000..8_000).contains(&t)), "{asks:?}");
+    }
+    // another one there from the start
+    let (e, sent, _) = go(disk_of(B, View::Window), vec![(2_000, Bus::default()), (8_000, dfu())], Some(A));
+    assert_eq!((e.outcome, sent), (Outcome::OtherIpod, 0));
+    // its own disk back (any case), then the 1223: sent, no ask around it
+    let back = vec![(2_000, Bus::default()), (4_000, disk_of(&A.to_ascii_lowercase(), View::Window)), (6_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, p())];
+    let (e, sent, asks) = go(disk_of(A, View::Window), back.clone(), Some(A));
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    let (arrived, left) = (ms(&e, "1223 arrived"), ms(&e, "1223 left"));
+    assert!(asks.iter().all(|&t| t < arrived || t >= left), "{asks:?}");
+    // seen to leave again before the 1223
+    assert!((4_000..6_000).contains(&ms(&e, "the disk came back")));
+    assert!(asks.iter().any(|&t| t >= 6_000 && t < arrived), "{asks:?}");
+    // without a serial to hold to (rwclassic), or one the disk doesn't give
+    let other = vec![(2_000, Bus::default()), (4_000, disk_of(B, View::Window)), (6_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, p())];
+    assert_eq!(go(disk_of(A, View::Window), other, None).0.outcome, Outcome::Installed);
+    let unnamed = vec![(2_000, Bus::default()), (4_000, w()), (6_000, Bus::default()), (8_000, dfu()), (19_000, Bus::default()), (23_000, p())];
+    assert_eq!(go(disk_of(A, View::Window), unnamed, Some(A)).0.outcome, Outcome::Installed);
 }
 
 #[test]
@@ -317,7 +360,7 @@ fn open_failures_and_cancel() {
         let mut clock = TestClock::default();
         let mut usb = Script::new(&clock, w(), vec![(2_000, Bus::default()), (8_000, dfu())], Device::new(Quirk::None));
         usb.open_errors = std::iter::repeat_n(err, 1_000).collect();
-        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         assert_eq!(e.outcome, want);
         assert!(usb.device.borrow().received.is_empty());
     }
@@ -326,7 +369,7 @@ fn open_failures_and_cancel() {
     let mut usb = Script::new(&clock, w(), vec![(2_000, Bus::default()), (8_000, dfu())], Device::new(Quirk::None));
     usb.open_errors = std::iter::repeat_n(OpenError::Other("busy".into()), 1_000).collect();
     let stop = AtomicBool::new(false);
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &stop, &mut |p| {
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, Target::default(), &mut Report(None), &stop, &mut |p| {
         if p == Progress::Sending {
             stop.store(true, std::sync::atomic::Ordering::SeqCst);
         }
@@ -336,7 +379,7 @@ fn open_failures_and_cancel() {
     let mut clock = TestClock::default();
     let mut usb = Script::new(&clock, w(), vec![], Device::new(Quirk::None));
     let stop = AtomicBool::new(true);
-    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, false, &mut Report(None), &stop, &mut |_| {});
+    let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, Target::default(), &mut Report(None), &stop, &mut |_| {});
     assert_eq!((e.outcome, usb.opened), (Outcome::Cancelled, 0));
 }
 
@@ -349,7 +392,7 @@ fn a_1223_without_a_classic_seen_first() {
     for (left, want, sent) in [(false, Outcome::NoDevice, 0), (true, Outcome::Installed, 1)] {
         let mut clock = TestClock::default();
         let mut usb = Script::new(&clock, dfu(), steps(p()).into_iter().skip_while(|(_, b)| b.dfu == 0).collect(), Device::new(Quirk::None));
-        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, left, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target { left, serial: None }, &mut Report(None), &AtomicBool::new(false), &mut |_| {});
         assert_eq!(e.outcome, want, "left {left}");
         assert_eq!(usb.opened.min(1), sent, "left {left}");
     }

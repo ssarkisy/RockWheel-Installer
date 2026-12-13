@@ -1007,6 +1007,7 @@ I18N.add("hr", {
    "driver_missing": "Windows nema upravljački program za način ažuriranja iPoda. Instalirajte iTunes s Appleove web-stranice, zatim pokušajte ponovno.",
    "permission": "RockWheelu nije dopušteno koristiti način ažuriranja iPoda.",
    "several_devices": "U načinu ažuriranja je više od jednog uređaja. Ostavite priključen samo ovaj iPod, zatim pokušajte ponovno.",
+   "other_ipod": "Bio je priključen drugi iPod, pa ništa nije poslano. Ostavite priključen samo ovaj iPod, zatim pokušajte ponovno.",
    "wrong_image": "Program za pokretanje iz ovih datoteka nije onaj koji ovaj RockWheel šalje. Ništa nije promijenjeno."
   }
  }

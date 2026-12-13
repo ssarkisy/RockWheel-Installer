@@ -34,7 +34,7 @@
 //!   ejected it before starting `dfu` (the scripts' and the app's order).
 //!   Without `--seen` and without the disk at the start: exit 2.
 
-use super::dfu::{self, Clock, Image, Kind, Progress, Timers, Usb};
+use super::dfu::{self, Clock, Image, Kind, Progress, Target, Timers, Usb};
 use super::{classify, describe, report, Classified, Content, View};
 use crate::bootwrite::SectorWrite;
 use crate::fwpart::SectorRead;
@@ -356,7 +356,8 @@ fn dfu_cmd(env: &mut dyn Env, kind: Kind, file: &Path, sha256: &str, timeout_s: 
     let mut usb = env.usb();
     let mut clock = env.clock();
     // each line as it happens: the scripts say "Let go" on dfu=seen
-    let ended = dfu::session(&mut *usb, &mut *clock, t, Image { kind, data: &data }, left, &mut named, &AtomicBool::new(false), &mut |p| {
+    // the scripts' gate is their own: no serial to hold the session to
+    let ended = dfu::session(&mut *usb, &mut *clock, t, Image { kind, data: &data }, Target { left, serial: None }, &mut named, &AtomicBool::new(false), &mut |p| {
         let line = match p {
             Progress::Waiting => "waiting=1",
             Progress::Seen => "dfu=seen\nrelease=1",

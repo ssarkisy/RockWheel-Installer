@@ -1007,6 +1007,7 @@ I18N.add("hu", {
    "driver_missing": "A Windowsban nincs illesztőprogram az iPod frissítési módjához. Telepítse az iTunest az Apple webhelyéről, majd próbálja újra.",
    "permission": "A RockWheel nem kapott engedélyt az iPod frissítési módjának használatára.",
    "several_devices": "Több eszköz is frissítési módban van. Csak ezt az iPodot hagyja csatlakoztatva, majd próbálja újra.",
+   "other_ipod": "Egy másik iPod volt csatlakoztatva, ezért semmi sem lett elküldve. Csak ezt az iPodot hagyja csatlakoztatva, majd próbálja újra.",
    "wrong_image": "Ezeknek a fájloknak a rendszerbetöltője nem olyan, amelyet ez a RockWheel küld. Semmi sem változott."
   }
  }

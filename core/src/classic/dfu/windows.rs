@@ -4,7 +4,7 @@
 //! and the data, or one ReadFile of a buffer that starts with the setup
 //! packet, on the interface's `\PIPE0`. WinUSB and Zadig are not used.
 
-use super::{Control, OpenError, Setup, DFU_PID, PACKET, RECOVERY_PIDS};
+use super::{Bus, Control, OpenError, Setup, DFU_PID, PACKET};
 use crate::discover::winparse::usb_product;
 use std::io;
 use std::ptr::{null, null_mut};
@@ -116,15 +116,14 @@ fn dfu_paths() -> io::Result<Vec<String>> {
     Ok(v)
 }
 
-/// (1223s, a 1223 without Apple's driver interface yet, Apple's recovery).
-/// The device is listed before its driver has started: the session lets
-/// that pass for Timers::driver_ms.
-pub fn scan() -> io::Result<(usize, bool, Option<u16>)> {
+/// The 1223s, whether one is there without Apple's driver interface yet,
+/// Apple's recovery and a classic's USB. The device is listed before its
+/// driver has started: the session lets that pass for Timers::driver_ms.
+pub fn scan() -> io::Result<Bus> {
     let products = apple_products()?;
     let dfu = products.iter().filter(|&&p| p == DFU_PID).count();
-    let recovery = products.iter().copied().find(|p| RECOVERY_PIDS.contains(p));
     let without_driver = dfu > 0 && dfu_paths()?.is_empty();
-    Ok((dfu, without_driver, recovery))
+    Ok(Bus::of_apple(&products, without_driver))
 }
 
 fn create(path: &str) -> Result<HANDLE, OpenError> {
