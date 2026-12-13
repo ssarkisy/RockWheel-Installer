@@ -155,4 +155,180 @@ fn a_real_description() {
     eprintln!("family {:?} version {:?} latest {:?} ok {:?}, {} bytes", g.family, g.version, g.latest, g.ok, x.len());
     assert_eq!(g.ok, Verdict::Yes);
     writable(&x, &guid).unwrap();
+    assert!(served(&file_bytes(&x), &guid));
+}
+
+/// The review's probe rows (A/review/tools/review_probe.rs), for `guid`:
+/// each with whether the firmware serves it
+fn probe(guid: &str) -> Vec<(&'static str, Vec<u8>, bool)> {
+    let doc = |family: bool, pad: usize| {
+        let fam = if family { "<key>FamilyID</key><integer>11</integer>\n" } else { "" };
+        let filler = " ".repeat(pad);
+        format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\">\n<dict>\n{fam}<key>UpdaterFamilyID</key><integer>33</integer>\n<key>FireWireGUID</key><string>{guid}</string>\n<key>X</key><string>{filler}</string>\n</dict>\n</plist>").into_bytes()
+    };
+    let base = doc(true, 0);
+    let fill = |size: usize| doc(true, size - base.len());
+    let at = base.windows(16).position(|w| w == guid.as_bytes()).unwrap() + 16;
+    vec![
+        ("whole, no newline", base.clone(), true),
+        ("whole and a newline", [&base[..], b"\n"].concat(), true),
+        ("whole, space, tab, CRLF", [&base[..], b" \t\r\n"].concat(), true),
+        ("NULs after </plist>", [&base[..], b"\n\0\0\0\0"].concat(), false),
+        ("a NUL right after </plist>", [&base[..], b"\0"].concat(), false),
+        ("form feed after </plist>", [&base[..], b"\x0c"].concat(), false),
+        ("</plist >", [&base[..base.len() - 1], b" >"].concat(), true),
+        ("cut right after the GUID", base[..at].to_vec(), false),
+        ("cut after the GUID's </string>", base[..at + 9].to_vec(), false),
+        ("no FamilyID, else whole", doc(false, 0), true),
+        ("exactly 15,376 B", fill(WRITE_MAX), true),
+        ("15,376 B and a newline", [&fill(WRITE_MAX)[..], b"\n"].concat(), false),
+        ("15,370 B and 7 spaces", [&fill(WRITE_MAX - 6)[..], b"       "].concat(), false),
+        ("15,377 B", fill(WRITE_MAX + 1), false),
+        ("the app's own file from a 15,376 B description", file_bytes(&fill(WRITE_MAX)), true),
+        ("the app's own file from a 15,375 B description", file_bytes(&fill(WRITE_MAX - 1)), true),
+        ("lower-case GUID", String::from_utf8(base.clone()).unwrap().replace(guid, &guid.to_lowercase()).into_bytes(), true),
+        ("white space before <string>", String::from_utf8(base.clone()).unwrap().replace("</key><string>", "</key>\r\n\t <string>").into_bytes(), true),
+        ("a space inside <string>", String::from_utf8(base.clone()).unwrap().replace("<string>0", "<string> 0").into_bytes(), false),
+        ("another iPod's GUID", String::from_utf8(base.clone()).unwrap().replace(guid, "000A2700000000FF").into_bytes(), false),
+        ("a NUL before the GUID's key", String::from_utf8(base.clone()).unwrap().replace("<key>UpdaterFamilyID", "\0<key>UpdaterFamilyID").into_bytes(), false),
+        ("a NUL inside the list, after the GUID", String::from_utf8(base.clone()).unwrap().replace("<key>X", "\0<key>X").into_bytes(), true),
+        ("empty", Vec::new(), false),
+    ]
+}
+
+#[test]
+fn what_the_firmware_serves() {
+    let root = crate::testvol::scratch("classic-served");
+    let vol = DirVolume::new(&root);
+    std::fs::create_dir_all(root.join("iPod_Control/Device")).unwrap();
+    for (name, bytes, file) in probe(GUID) {
+        assert_eq!(served(&bytes, GUID), file, "{name}");
+        std::fs::write(root.join(SYSINFO_EXTENDED), &bytes).unwrap();
+        assert_eq!(serves(&vol, GUID).unwrap(), file, "{name} on a volume");
+        assert_eq!(needed(&vol, GUID).unwrap(), !file, "{name}");
+    }
+    // no file, a folder in its place, a serial that isn't a GUID
+    std::fs::remove_file(root.join(SYSINFO_EXTENDED)).unwrap();
+    assert!(!serves(&vol, GUID).unwrap());
+    std::fs::create_dir(root.join(SYSINFO_EXTENDED)).unwrap();
+    assert!(!serves(&vol, GUID).unwrap());
+    let mine = xml(11, 33, "<string>2.0.1</string>", GUID);
+    assert!(!served(&mine, "4C530001"));
+    assert!(!served(&mine, ""));
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn what_is_written_is_served() {
+    let mine = xml(11, 33, "<string>2.0.1</string>", GUID);
+    // `size` bytes before the newline xml() ends with
+    let pad = |size: usize| {
+        let mut x = mine.clone();
+        let at = x.len() - "</dict>\n</plist>\n".len();
+        x.splice(at..at, std::iter::repeat_n(b'\n', size + 1 - mine.len()));
+        x
+    };
+    // the trimmed description, and a newline only within the bound
+    for (size, written) in [(WRITE_MAX - 1, WRITE_MAX), (WRITE_MAX, WRITE_MAX), (WRITE_MAX + 1, WRITE_MAX + 1)] {
+        let x = pad(size);
+        assert_eq!(file_bytes(&x).len(), written, "{size}");
+        match writable(&x, GUID) {
+            Ok(()) => assert!(size <= WRITE_MAX && served(&file_bytes(&x), GUID), "{size}"),
+            Err(e) => assert!(size > WRITE_MAX && e.contains("more than"), "{size}: {e}"),
+        }
+    }
+    // NULs or a form feed after Apple's </plist> aren't written
+    let mut tail = mine.clone();
+    tail.extend_from_slice(b"\x0c\0\0");
+    assert!(writable(&tail, GUID).is_ok());
+    assert_eq!(file_bytes(&tail), mine);
+    // a GUID the parse finds and the firmware doesn't: never written
+    let odd = String::from_utf8(mine.clone()).unwrap().replace("<string>000A", "<string >000A").into_bytes();
+    assert!(writable(&odd, GUID).unwrap_err().contains("serve"));
+    // FamilyID decides whether to write, never what is served
+    let video = xml(6, 33, "<string>2.0.1</string>", GUID);
+    assert!(writable(&video, GUID).is_err());
+    assert!(served(&video, GUID));
+    // a gate read through NULs after the list
+    let mut nul = mine.clone();
+    nul.extend_from_slice(&[0; 8]);
+    assert_eq!(gate(Some(&nul)).ok, Verdict::Yes);
+}
+
+/// The firmware's own functions, compiled from B's tree, on B's c5 cases
+/// and fixtures and on the review's probe rows: `served` and `serves` agree
+/// with each. `RW_C5_DIR=<B>/tests/c5 RW_FW_DIR=<B>/fw cargo test … --ignored`
+#[test]
+#[ignore = "needs RW_C5_DIR and RW_FW_DIR, python3 and cc"]
+fn the_firmwares_compiled_rule() {
+    use std::path::{Path, PathBuf};
+    use std::process::Command;
+    let c5 = PathBuf::from(std::env::var_os("RW_C5_DIR").expect("RW_C5_DIR"));
+    let fw = PathBuf::from(std::env::var_os("RW_FW_DIR").expect("RW_FW_DIR"));
+    let out = crate::testvol::scratch("classic-c5");
+    let run = |c: &mut Command| {
+        let o = c.output().unwrap();
+        assert!(o.status.success(), "{c:?}: {}", String::from_utf8_lossy(&o.stderr));
+        o.stdout
+    };
+    let usb_storage = fw.join("firmware/usbstack/usb_storage.c");
+    let load = run(Command::new("python3")
+        .arg("-I")
+        .arg(c5.join("extract.py"))
+        .arg(&usb_storage)
+        .args(["ipod_xml_is_ours", "ipod_xml_is_whole", "usb_storage_load_ipod_xml"]));
+    std::fs::write(out.join("load.inc"), load).unwrap();
+    let bin = out.join("c5-IPOD_6G");
+    run(Command::new("cc").args(["-O2", "-Wall", "-Wextra", "-Werror", "-DIPOD_6G"]).arg("-I").arg(&out).arg("-o").arg(&bin).arg(c5.join("c5_host.c")));
+    let fixtures = c5.join("../scripts/fixtures");
+    let cases = out.join("cases");
+    run(Command::new("python3")
+        .arg("-I")
+        .arg(c5.join("cases.py"))
+        .arg(fw.join("firmware/usbstack/ipod_sysinfo_6g.h"))
+        .arg(fixtures.join("description"))
+        .arg(&cases));
+    const C5_GUID: &str = "000A270000000001";
+    let firmware = |f: &Path| String::from_utf8(run(Command::new(&bin).arg(f))).unwrap().trim().to_string();
+    let vol_root = out.join("vol");
+    std::fs::create_dir_all(vol_root.join("iPod_Control/Device")).unwrap();
+    let vol = DirVolume::new(&vol_root);
+    let mut checked = 0;
+    let mut check = |name: &str, f: &Path, want: Option<&str>| {
+        let bytes = std::fs::read(f).ok();
+        let given = firmware(f);
+        if let Some(w) = want {
+            assert_eq!(given, w, "{name}: the firmware against the expectation");
+        }
+        assert!(given == "file" || given == "template", "{name}: {given}");
+        let ours = bytes.as_deref().is_some_and(|b| served(b, C5_GUID));
+        assert_eq!(ours, given == "file", "{name}: served against the firmware");
+        let _ = std::fs::remove_file(vol_root.join(SYSINFO_EXTENDED));
+        if let Some(b) = &bytes {
+            std::fs::write(vol_root.join(SYSINFO_EXTENDED), b).unwrap();
+        }
+        assert_eq!(serves(&vol, C5_GUID).unwrap(), given == "file", "{name}: serves against the firmware");
+        checked += 1;
+    };
+    let expect = std::fs::read_to_string(cases.join("expect.tsv")).unwrap();
+    for line in expect.lines() {
+        let cols: Vec<&str> = line.split('\t').collect();
+        check(cols[0], &cases.join(cols[0]), Some(cols[1]));
+    }
+    for (name, want) in [
+        ("description", "file"),
+        ("description-other", "template"),
+        ("description-cut", "template"),
+        ("description-cut-after-guid", "template"),
+        ("description-nul-padded", "template"),
+    ] {
+        check(name, &fixtures.join(name), Some(want));
+    }
+    for (i, (name, bytes, file)) in probe(C5_GUID).into_iter().enumerate() {
+        let f = out.join(format!("probe-{i}"));
+        std::fs::write(&f, &bytes).unwrap();
+        check(name, &f, Some(if file { "file" } else { "template" }));
+    }
+    eprintln!("{checked} cases agree with the firmware's compiled functions");
+    let _ = std::fs::remove_dir_all(&out);
 }

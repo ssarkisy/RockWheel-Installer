@@ -21,12 +21,13 @@
 //!   (neither format whole: a restore). Exit 0 is `state=converted` with
 //!   `mount=` its mount point.
 //! - `describe` writes FILE only with what passes C5's checks, the same
-//!   bytes the app writes as SysInfoExtended: the description whole (it
-//!   ends with `</plist>`), at most 15,376 bytes, FamilyID 11, and its
-//!   FireWireGUID equal to the USB serial, cut after `</plist>` with one
-//!   newline. Then exit 0. A description read that fails them: no FILE,
-//!   `error=`, exit 2. Either way `family= version= latest= ok=` follow
-//!   when a description was read.
+//!   bytes the app writes as SysInfoExtended: the description cut after
+//!   `</plist>`, with one newline while that stays within 15,376 bytes;
+//!   FamilyID 11 and its FireWireGUID equal to the USB serial; and FILE as
+//!   written is what RockWheel's firmware serves to this iPod
+//!   (describe::served, C7 amendment 18). Then exit 0. A description read
+//!   that fails them: no FILE, `error=`, exit 2. Either way `family=
+//!   version= latest= ok=` follow when a description was read.
 //! - `dfu` takes a 05ac:1223 only after the classic's disk was seen in
 //!   this run and left: seen by this command at its start and then gone, or,
 //!   with `--seen`, seen by the caller, which found it with `find` and

@@ -3,8 +3,8 @@
 //! the pages whose data, joined, is the XML (ipodpatcher.c's
 //! ipod_get_xmlinfo, RB/utils/ipodvpd/vpd.c's vpd_collect). Its
 //! UpdaterFamilyID and VisibleBuildID give Apple's version for the gate;
-//! the whole of it becomes iPod_Control/Device/SysInfoExtended when that
-//! file is missing, not this iPod's, or cut.
+//! the whole of it becomes iPod_Control/Device/SysInfoExtended when
+//! RockWheel's firmware wouldn't serve the file there (served).
 //!
 //! Only the W view's is Apple's: in the P view RockWheel serves its own.
 
@@ -18,7 +18,8 @@ pub const LIST_PAGE: u8 = 0xc0;
 pub const ALLOC: usize = 255;
 /// vpd.h's VPD_XML_MAX
 pub const XML_MAX: usize = 62 * (ALLOC - 4);
-/// What RockWheel's firmware serves whole (0xF8 × 62, usb_storage.c)
+/// The most of SysInfoExtended RockWheel's firmware reads, whole or not at
+/// all: sizeof(ipod_xml) − 1, 0xF8 × 62 (usb_storage.c)
 pub const WRITE_MAX: usize = 0xf8 * 62;
 pub const CLASSIC_FAMILY: u64 = 11;
 
@@ -143,7 +144,7 @@ impl Gate {
 }
 
 pub fn gate(xml: Option<&[u8]>) -> Gate {
-    let top = xml.and_then(top_level).unwrap_or_default();
+    let top = xml.map(trimmed).and_then(top_level).unwrap_or_default();
     let family = top.updater_family;
     let version = top.visible_build.as_ref().and_then(version_of);
     let latest = family.and_then(latest).filter(|_| top.family == Some(CLASSIC_FAMILY));
@@ -160,50 +161,100 @@ fn trimmed(xml: &[u8]) -> &[u8] {
     &xml[..xml.iter().rposition(|&b| !(b == 0 || b.is_ascii_whitespace())).map_or(0, |i| i + 1)]
 }
 
-/// C5's checks on the description before it is written for `usb_serial`
+/// Whether RockWheel's firmware serves `file`, SysInfoExtended's bytes as
+/// stored, to the iPod whose FireWire GUID is `guid`, rather than its 6.5G
+/// template: usb_storage_load_ipod_xml on IPOD_6G (B's delta 3 r4), ported
+/// as it is. The file is read whole or not at all, 1 to WRITE_MAX bytes;
+/// then ipod_xml_is_ours and ipod_xml_is_whole.
+pub fn served(file: &[u8], guid: &str) -> bool {
+    (1..=WRITE_MAX).contains(&file.len()) && is_ours(file, guid) && is_whole(file)
+}
+
+/// ipod_xml_is_ours: strstr's first `<key>FireWireGUID</key>`, which ends
+/// the text at its first NUL; space, tab, CR or LF; `<string>`; the GUID in
+/// any case (strncasecmp); `<`. The firmware's GUID is always 16 digits.
+fn is_ours(file: &[u8], guid: &str) -> bool {
+    const KEY: &[u8] = b"<key>FireWireGUID</key>";
+    let text = &file[..file.iter().position(|&b| b == 0).unwrap_or(file.len())];
+    let Some(at) = text.windows(KEY.len()).position(|w| w == KEY) else {
+        return false;
+    };
+    let mut v = &text[at + KEY.len()..];
+    while let [b' ' | b'\t' | b'\r' | b'\n', rest @ ..] = v {
+        v = rest;
+    }
+    let Some(v) = v.strip_prefix(b"<string>".as_slice()) else {
+        return false;
+    };
+    super::is_guid(guid) && v.len() > 16 && v[..16].eq_ignore_ascii_case(guid.as_bytes()) && v[16] == b'<'
+}
+
+/// ipod_xml_is_whole: from the end, space, tab, CR and LF skipped wherever
+/// they are, the last bytes are `</plist>`
+fn is_whole(file: &[u8]) -> bool {
+    const END: &[u8] = b"</plist>";
+    let (mut i, mut n) = (END.len(), file.len());
+    while i > 0 && n > 0 {
+        n -= 1;
+        let c = file[n];
+        if matches!(c, b' ' | b'\t' | b'\r' | b'\n') {
+            continue;
+        }
+        i -= 1;
+        if c != END[i] {
+            return false;
+        }
+    }
+    i == 0
+}
+
+/// C5's checks on Apple's description before it is written for
+/// `usb_serial`. The bytes written (file_bytes) must be what the firmware
+/// serves; FamilyID 11 and the GUID's match in the parsed list only decide
+/// whether to write.
 pub fn writable(xml: &[u8], usb_serial: &str) -> Result<(), String> {
-    let xml = trimmed(xml);
-    if !xml.ends_with(b"</plist>") {
+    let file = file_bytes(xml);
+    if !trimmed(xml).ends_with(b"</plist>") {
         return Err("the description isn't whole".into());
     }
-    if xml.len() > WRITE_MAX {
-        return Err(format!("{} bytes, more than {WRITE_MAX}", xml.len()));
+    if file.len() > WRITE_MAX {
+        return Err(format!("{} bytes, more than {WRITE_MAX}", file.len()));
     }
-    let top = top_level(xml).ok_or("the description isn't a property list")?;
+    let top = top_level(trimmed(xml)).ok_or("the description isn't a property list")?;
     if top.family != Some(CLASSIC_FAMILY) {
         return Err("the description isn't an iPod classic's".into());
     }
     if !top.firewire_guid.is_some_and(|g| g.eq_ignore_ascii_case(usb_serial)) {
         return Err("the description is another iPod's".into());
     }
+    if !served(&file, usb_serial) {
+        return Err("RockWheel's firmware wouldn't serve the description as written".into());
+    }
     Ok(())
 }
 
-/// Whether the file there should be (re)written: missing, cut, or not this
-/// iPod's. This iPod's own whole file is never written over.
-pub fn needs_write(existing: Option<&[u8]>, usb_serial: &str) -> bool {
-    existing.is_none_or(|b| writable(b, usb_serial).is_err())
+/// Whether the firmware serves the volume's own file to the iPod whose GUID
+/// is `guid` (served, on the file as stored). None there, an empty one, one
+/// longer than it reads, or a folder: its template.
+pub fn serves(vol: &dyn Volume, guid: &str) -> io::Result<bool> {
+    match vol.stat(SYSINFO_EXTENDED)? {
+        Some(m) if !m.is_dir && (1..=WRITE_MAX as u64).contains(&m.len) => {
+            let mut b = Vec::new();
+            io::Read::read_to_end(&mut io::Read::take(vol.open_read(SYSINFO_EXTENDED)?, WRITE_MAX as u64 + 1), &mut b)?;
+            Ok(served(&b, guid))
+        }
+        _ => Ok(false),
+    }
 }
 
-/// Whether the volume lacks this iPod's own whole description. The firmware
-/// serves the file only when it is whole (`</plist>` at its end) and this
-/// iPod's, else its 6.5G template (§6.4, B's delta 3).
+/// Whether this iPod's description should be written: the firmware
+/// wouldn't serve the volume's file. A file it serves is never written over.
 pub fn needed(vol: &dyn Volume, usb_serial: &str) -> io::Result<bool> {
-    let existing = match vol.stat(SYSINFO_EXTENDED)? {
-        Some(m) if !m.is_dir && m.len <= crate::sysinfo::MAX_BYTES => {
-            let mut b = Vec::new();
-            io::Read::read_to_end(&mut vol.open_read(SYSINFO_EXTENDED)?, &mut b)?;
-            Some(b)
-        }
-        Some(_) => return Err(io::Error::other("SysInfoExtended isn't a file")),
-        None => None,
-    };
-    Ok(needs_write(existing.as_deref(), usb_serial))
+    serves(vol, usb_serial).map(|s| !s)
 }
 
 /// The description into iPod_Control/Device/SysInfoExtended when it is
-/// needed and passes C5's checks, without what follows its `</plist>` but a
-/// newline; whether it was written
+/// needed and passes C5's checks, as file_bytes; whether it was written
 pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool> {
     writable(xml, usb_serial).map_err(io::Error::other)?;
     if !needed(vol, usb_serial)? {
@@ -215,9 +266,12 @@ pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool>
 }
 
 /// The file's bytes: the description cut after `</plist>`, and a newline
+/// where it stays within what the firmware reads
 pub fn file_bytes(xml: &[u8]) -> Vec<u8> {
     let mut bytes = trimmed(xml).to_vec();
-    bytes.push(b'\n');
+    if bytes.len() < WRITE_MAX {
+        bytes.push(b'\n');
+    }
     bytes
 }
 
