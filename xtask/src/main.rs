@@ -32,8 +32,10 @@
 //!       for the triple with the home folder remapped out as `build` does,
 //!       under its release name in <out dir> (target/rwclassic by default):
 //!       rwclassic for universal-apple-darwin (both architectures joined),
-//!       rwclassic-linux-x86_64, rwclassic-linux-aarch64, rwclassic.exe.
-//!       No default features: on Linux only udisks. Prints its SHA-256.
+//!       rwclassic-linux-x86_64 and rwclassic-linux-aarch64 for
+//!       <arch>-unknown-linux-musl (static), rwclassic.exe for
+//!       x86_64-pc-windows-gnu. No default features: on Linux only udisks.
+//!       Prints its line of a SHA256SUMS file.
 //!
 //!   cargo xtask dmg [<path to .app>]
 //!       Makes a compressed .dmg of a built .app with `hdiutil makehybrid` and
@@ -231,8 +233,9 @@ fn build_helper(triple: &str) -> PathBuf {
 fn rwclassic_name(triple: &str) -> Option<&'static str> {
     match triple {
         UNIVERSAL => Some("rwclassic"),
-        "x86_64-unknown-linux-gnu" => Some("rwclassic-linux-x86_64"),
-        "aarch64-unknown-linux-gnu" => Some("rwclassic-linux-aarch64"),
+        // static, as ipodpatcher's Linux files: they run on any 64-bit Linux
+        "x86_64-unknown-linux-musl" => Some("rwclassic-linux-x86_64"),
+        "aarch64-unknown-linux-musl" => Some("rwclassic-linux-aarch64"),
         t if t.starts_with("x86_64-pc-windows") => Some("rwclassic.exe"),
         _ => None,
     }
@@ -1031,5 +1034,27 @@ mod tests {
         assert!(only["platforms"].get("linux-x86_64").is_none());
         let linux = latest_json("1.1.0", "", "x", RELEASES, "v2.2.0", None, None, Some(("RockWheel-linux-x86_64.AppImage", "L")));
         assert_eq!(linux["platforms"].as_object().unwrap().keys().collect::<Vec<_>>(), ["linux-x86_64"]);
+    }
+
+    /// The names install.sh and install.ps1 download (C6), each from the
+    /// build the Linux workflow lists in SHA256SUMS-linux; a glibc build has
+    /// no release name
+    #[test]
+    fn rwclassic_s_release_names() {
+        assert_eq!(rwclassic_name(UNIVERSAL), Some("rwclassic"));
+        assert_eq!(rwclassic_name("x86_64-pc-windows-gnu"), Some("rwclassic.exe"));
+        assert_eq!(rwclassic_name("x86_64-unknown-linux-gnu"), None);
+        assert_eq!(rwclassic_name("aarch64-unknown-linux-gnu"), None);
+        let workflow = fs::read_to_string(root().join(".github/workflows/linux.yml")).unwrap();
+        assert!(workflow.contains("cargo xtask rwclassic \"${{ matrix.arch }}-unknown-linux-musl\" out"));
+        let mut listed = vec![];
+        for arch in ["x86_64", "aarch64"] {
+            let name = format!("rwclassic-linux-{arch}");
+            assert_eq!(rwclassic_name(&format!("{arch}-unknown-linux-musl")), Some(name.as_str()));
+            assert!(workflow.contains(&format!("arch: {arch}")));
+            listed.push(format!("ipodpatcher-linux-{arch}"));
+        }
+        listed.extend(["rwclassic-linux-x86_64".into(), "rwclassic-linux-aarch64".into()]);
+        assert!(workflow.contains(&format!("sha256sum {} > SHA256SUMS-linux", listed.join(" "))));
     }
 }

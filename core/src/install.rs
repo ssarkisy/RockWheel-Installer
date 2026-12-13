@@ -744,6 +744,8 @@ fn free_old_name(vol: &dyn Volume, stamp: &str) -> io::Result<String> {
 pub(crate) fn local_now() -> (i32, u32, u32, u32, u32, u32) {
     #[cfg(unix)]
     {
+        // musl deprecates the alias for 32-bit targets; it is i64 on ours
+        #[allow(deprecated)]
         let t = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs() as libc::time_t)

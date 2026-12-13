@@ -256,6 +256,8 @@ impl Clock {
     pub fn at(secs: i64, micros: u32) -> Clock {
         #[cfg(unix)]
         {
+            // musl deprecates the alias for 32-bit targets; it is i64 on ours
+            #[allow(deprecated)]
             let t = secs as libc::time_t;
             // SAFETY: a zeroed tm for localtime_r to fill
             let mut tm: libc::tm = unsafe { std::mem::zeroed() };

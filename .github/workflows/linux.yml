@@ -1,10 +1,12 @@
 # Linux builds (plan-linux §4.1): ipodpatcher for Linux as static musl
-# binaries for x86_64 and aarch64, from RockWheel's tree at a given ref, and
-# the app's AppImage (x86_64, on Ubuntu 22.04: the AppImage's glibc
-# baseline; README, "The Linux AppImage"). Run by hand; nothing here signs or
-# publishes: the updater's signature is made on the owner's Mac. The
-# release's ipodpatcher files and the AppImage are checked by their SHA-256
-# in this log before anything goes into a release.
+# binaries for x86_64 and aarch64, from RockWheel's tree at a given ref;
+# rwclassic, the iPod classic's engine for install.sh (SPEC C6), as static
+# musl binaries for both, from this tree at the workflow's ref; the four in
+# SHA256SUMS-linux; and the app's AppImage (x86_64, on Ubuntu 22.04: the
+# AppImage's glibc baseline; README, "The Linux AppImage"). Run by hand;
+# nothing here signs or publishes: the updater's signature is made on the
+# owner's Mac. The release's Linux files and the AppImage are checked by
+# their SHA-256 in this log before anything goes into a release.
 name: Linux
 
 on:
@@ -79,8 +81,55 @@ jobs:
           path: out/ipodpatcher-linux-${{ matrix.arch }}
           if-no-files-found: error
 
+  rwclassic:
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust and its musl target
+        run: |
+          # rustup's own installer where the runner's image has no Rust
+          if ! command -v rustup >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup target add "${{ matrix.arch }}-unknown-linux-musl"
+          rustc --version
+      - name: Build
+        # pure Rust (no C in its dependencies): musl's own libc and start
+        # files come with the target, and the runner's cc links them
+        run: cargo xtask rwclassic "${{ matrix.arch }}-unknown-linux-musl" out
+      - name: Check
+        run: |
+          f=out/rwclassic-linux-${{ matrix.arch }}
+          file "$f"
+          # x86_64's musl target links a static PIE
+          file "$f" | grep -qE 'statically linked|static-pie linked'
+          if readelf -lW "$f" | grep -q INTERP || readelf -dW "$f" | grep -q NEEDED; then
+            echo "$f needs a dynamic loader or libraries"
+            exit 1
+          fi
+          # no arguments: its usage and exit 1, and nothing touches a device
+          s=0
+          "$f" > "$RUNNER_TEMP/usage.txt" || s=$?
+          test "$s" = 1
+          head -1 "$RUNNER_TEMP/usage.txt" | grep -qF 'usage: rwclassic find'
+          sha256sum "$f"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rwclassic-linux-${{ matrix.arch }}
+          path: out/rwclassic-linux-${{ matrix.arch }}
+          if-no-files-found: error
+
   sums:
-    needs: ipodpatcher
+    needs: [ipodpatcher, rwclassic]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
@@ -88,10 +137,15 @@ jobs:
           pattern: ipodpatcher-linux-*
           merge-multiple: true
           path: out
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rwclassic-linux-*
+          merge-multiple: true
+          path: out
       - name: SHA256SUMS-linux
         run: |
           cd out
-          sha256sum ipodpatcher-linux-x86_64 ipodpatcher-linux-aarch64 > SHA256SUMS-linux
+          sha256sum ipodpatcher-linux-x86_64 ipodpatcher-linux-aarch64 rwclassic-linux-x86_64 rwclassic-linux-aarch64 > SHA256SUMS-linux
           cat SHA256SUMS-linux
       - uses: actions/upload-artifact@v4
         with:

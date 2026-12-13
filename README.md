@@ -70,7 +70,7 @@ This README is for developers.
 | `app/macos/*.lproj`, `app/nsis/`, `app/i18n-bundle.json` | macOS's own texts per language (`InfoPlist.strings`: the Music and removable-volume questions), made from the catalogs by `scripts/make-infoplist-strings.py`; NSIS strings for the setup's languages Tauri has no file for, and Hebrew, whose file Tauri 2.10 ships but doesn't use; each catalog's `.lproj` and NSIS language. |
 | `app/src/flow/classic.rs`, `app/src/dfu.rs`, `app/src/remove.rs` | The classic's run (its conversion after ERASE, the version gate, the description, the files, then the DFU when §1.4 requires it), one DFU attempt as the window's update-mode screen starts it, and Remove RockWheel… on any of the three. |
 | `app/` | The Tauri 2 app. `src/` has the commands, the run of an update (`flow.rs`), the app's own updates (`updater.rs`, "Updates" below), the Covers card's reading and Make Covers for the sideloaded songs (`covers.rs`: the reading again once the watched files, the frames' files among them, have changed and settled, a failed one not repeated while they stay; none started during an install, Make Covers, Bring Over or an eject, which stop one under way; the run with no install or Bring Over meanwhile, the Last.fm helper held off, Stop with nothing written) and the elevation for the helper (`elevate.rs`: `ShellExecuteExW` "runas" on Windows; the osascript path, unused on a Mac now), the words the window hands the Rust side for the password prompts, the folder picker and the Mac's menu bar (`texts.rs`, `menu.rs`); `ui/` is static HTML, CSS and JS, with its words in `ui/i18n/`. |
-| `app/tauri.linux.conf.json`, `scripts/appimage.sh`, `.github/workflows/linux.yml` | Linux: the AppImage bundle (no sidecars; `cargo xtask prepare` only checks the bootloaders), then the script that writes the bundled libraries' notices into it and packs it with a pinned runtime ("The Linux AppImage" below); the GitHub Actions workflow that builds it and ipodpatcher for Linux, run by hand. |
+| `app/tauri.linux.conf.json`, `scripts/appimage.sh`, `.github/workflows/linux.yml` | Linux: the AppImage bundle (no sidecars; `cargo xtask prepare` only checks the bootloaders), then the script that writes the bundled libraries' notices into it and packs it with a pinned runtime ("The Linux AppImage" below); the GitHub Actions workflow that builds it, ipodpatcher and rwclassic for Linux, and SHA256SUMS-linux, run by hand. |
 | `app/src/linux.rs` | Linux: WebKitGTK's NVIDIA quirk (`WEBKIT_DISABLE_DMABUF_RENDERER`, and on Wayland `__NV_DISABLE_EXPLICIT_SYNC`, unless set already) and links opened with `xdg-open` without the AppImage's library variables. The system's languages come from `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` (`texts.rs`). |
 | `app/tauri.conf.json` | The app's configuration. `app/tauri.bundle.json` adds the two sidecars (`rw-helper`, `ipodpatcher`) for bundling, and on a Mac the Last.fm helper's app in `Contents/Library/LoginItems`. `app/tauri.windows.conf.json`, which Tauri merges for a Windows target, adds `read-folders.ps1` and `rw-lastfm-agent.exe` to the resources, so that the setup puts them beside the app. It also adds `app/nsis/hooks.nsh`, which closes the running helper before an install or uninstall. Its start at login is left as it is on an uninstall: a manual upgrade runs the old uninstaller first, and must not turn it off. `app/tauri.test.json` names a test build ("A test build with a local release"). |
 | `xtask/` | Build steps: `cargo xtask record-patcher`, `prepare`, `dmg` (the disk image, with the app's icon as its volume icon), `build` (the release build), `updater-archive`, `updater-sign` and `latest-json` ("Updates"). |
@@ -226,12 +226,24 @@ says Finder will show a 120 GB model until a later run reads it. The FAT32
 is written only where this user can write its mount; one a root process
 mounted is unmounted and mounted again by the app first.
 
-`rwclassic` gives the scripts the same code. Build it for the four targets:
+`rwclassic` gives the scripts the same code. A release carries it under
+the names install.sh and install.ps1 download, each listed in the checksum
+file its system's ipodpatcher is in:
 
-    cargo xtask rwclassic universal-apple-darwin
-    cargo xtask rwclassic x86_64-pc-windows-gnu
-    cargo xtask rwclassic aarch64-unknown-linux-gnu    # on Linux
-    cargo xtask rwclassic x86_64-unknown-linux-gnu     # on Linux
+| File | Built by | Listed in |
+|---|---|---|
+| `rwclassic` | `cargo xtask rwclassic universal-apple-darwin <dir>`, on a Mac | `SHA256SUMS` |
+| `rwclassic.exe` | `cargo xtask rwclassic x86_64-pc-windows-gnu <dir>`, on a Mac | `SHA256SUMS-windows` |
+| `rwclassic-linux-x86_64`, `rwclassic-linux-aarch64` | the Linux workflow (`.github/workflows/linux.yml`), static musl builds that run on any 64-bit Linux | `SHA256SUMS-linux` |
+
+Each `cargo xtask rwclassic` prints the file's line in `sha256sum`'s
+format: add it to the release's `SHA256SUMS` or `SHA256SUMS-windows` as
+they are written for the firmware and ipodpatcher. The Linux workflow's
+`SHA256SUMS-linux` artifact lists both ipodpatchers and both rwclassics:
+upload it as it is, after checking each of the four files against it and
+against the workflow's log. A file the release lacks stops the scripts' install on an
+iPod classic as a release without RockWheel for it; a file its checksum file
+doesn't list stops it as a damaged download.
 
 The tests touch no device. The conversion's oracles run on image files:
 Apple's `newfs_msdos` (ignored by default, macOS:
