@@ -133,6 +133,39 @@ fn find_needs_exactly_one_candidate() {
 }
 
 #[test]
+fn the_plain_drive_as_b_s_scripts_judge_it() {
+    // RockWheel's plain drive is a candidate only where the scripts'
+    // says_classic reads ipod6g; the app keeps one it can't read
+    let dir = std::env::temp_dir().join(format!("rw-cli-plain-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join(".rockbox")).unwrap();
+    let file = dir.join(ROCKBOX_INFO);
+    std::fs::write(&file, "Target: ipod6g\n").unwrap();
+    let mut f = crate::classic::tests::physical();
+    (f.vid, f.pid, f.serial) = (crate::classic::PLAIN_VID, crate::classic::PLAIN_PID, None);
+    for p in &mut f.parts {
+        p.mount = p.mount.as_ref().map(|_| dir.clone());
+    }
+    let find = |f: &Facts| {
+        let mut e = Images { disks: vec![disk("disk5", Some(f.clone()))], ..Default::default() };
+        let code = run(&args("find"), &mut e);
+        (code, value(&e.out, "candidates").map(str::to_string))
+    };
+    assert_eq!(find(&f), (exit::DONE, None));
+    std::fs::write(&file, "Target: ipodvideo\n").unwrap();
+    assert_eq!(find(&f), (exit::CANDIDATES, Some("0".into())));
+    std::fs::write(&file, "Target: ipod6g\n").unwrap();
+    #[cfg(unix)]
+    if unsafe { libc::geteuid() } != 0 {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+        assert!(crate::classic::accept(f.clone()).is_some());
+        assert_eq!(find(&f), (exit::CANDIDATES, Some("0".into())));
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
 fn find_s_lines() {
     let root = crate::testvol::scratch("rwclassic-find");
     std::fs::create_dir_all(root.join(".rockbox")).unwrap();

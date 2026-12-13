@@ -91,7 +91,7 @@ fn the_one(env: &mut dyn Env) -> Result<(IpodDisk, usize), u8> {
         env.out(&format!("error={}", clean(&e)));
         exit::USAGE
     })?;
-    let mut c: Vec<IpodDisk> = all.into_iter().filter(|d| d.classic.is_some()).collect();
+    let mut c: Vec<IpodDisk> = all.into_iter().filter(|d| d.classic.as_ref().is_some_and(super::scripts_accept)).collect();
     let n = c.len();
     if n != 1 {
         say(env, "candidates", n);

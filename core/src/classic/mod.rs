@@ -128,8 +128,23 @@ pub fn says_classic(mount: &Path) -> Option<bool> {
 /// mounted volumes says ipod6g: every RockWheel iPod without its GUID shows
 /// that drive. One this user can't read stays, to be told unreadable.
 pub fn accept(f: Facts) -> Option<Facts> {
-    let plain = (f.vid, f.pid) == (PLAIN_VID, PLAIN_PID);
-    (!plain || f.parts.iter().filter_map(|p| p.mount.as_deref()).any(|m| says_classic(m) != Some(false))).then_some(f)
+    (!is_plain(&f) || plain_says(&f).any(|s| s != Some(false))).then_some(f)
+}
+
+/// rwclassic's candidates, by B's scripts' says_classic, whose own checks
+/// its lines answer: the plain drive only with a volume this user reads
+/// that says ipod6g
+pub fn scripts_accept(f: &Facts) -> bool {
+    !is_plain(f) || plain_says(f).any(|s| s == Some(true))
+}
+
+fn is_plain(f: &Facts) -> bool {
+    (f.vid, f.pid) == (PLAIN_VID, PLAIN_PID)
+}
+
+/// says_classic of each of the plain drive's mounted volumes
+fn plain_says(f: &Facts) -> impl Iterator<Item = Option<bool>> + '_ {
+    f.parts.iter().filter_map(|p| p.mount.as_deref()).map(says_classic)
 }
 
 /// A USB serial that can be a FireWire GUID: 16 hex digits
