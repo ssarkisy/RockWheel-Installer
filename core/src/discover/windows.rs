@@ -269,8 +269,14 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
     let vols = volumes();
     Ok(disks
         .into_iter()
-        .map(|d| {
+        .filter_map(|d| {
             let mine: Vec<&Volume> = vols.iter().filter(|v| v.disk == d.number).collect();
+            let classic = classic_facts(&d, &mine).and_then(crate::classic::accept);
+            // a plain drive whose volume isn't the classic's is another model's
+            let plain = (d.inquiry.0.trim(), d.inquiry.1.trim()) == crate::classic::PLAIN_INQUIRY;
+            if plain && classic.is_none() {
+                return None;
+            }
             let systems: Vec<&str> = mine.iter().map(|v| v.fs.as_str()).collect();
             let format = windows_format(&systems, d.layout);
             let vol = match format {
@@ -278,7 +284,7 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 _ => mine.first().copied(),
             };
             let mount = vol.map(|v| PathBuf::from(&v.root));
-            IpodDisk {
+            Some(IpodDisk {
                 disk: format!("PhysicalDrive{}", d.number),
                 format,
                 volume_name: vol.map(|v| v.label.clone()).filter(|l| !l.is_empty()),
@@ -288,8 +294,8 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 partition: None,
                 disk_bytes: d.size,
                 usb_product: crate::eject::windows::usb_product(d.number),
-                classic: classic_facts(&d, &mine),
-            }
+                classic,
+            })
         })
         .collect())
 }

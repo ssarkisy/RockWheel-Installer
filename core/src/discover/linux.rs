@@ -96,6 +96,13 @@ pub fn candidate(objs: &Objects, disk_block: &str, sys: Option<&Sys>, free: impl
     } else {
         (DiskFormat::NoVolume, None)
     };
+    let classic = sys.and_then(|s| classic_facts(objs, disk_block, s)).and_then(crate::classic::accept);
+    // a plain drive whose volume isn't the classic's is another model's
+    let drive = text(b, "Drive").and_then(|d| iface(objs, &d, DRIVE));
+    let names = drive.map(|d| (text(d, "Vendor").unwrap_or_default(), text(d, "Model").unwrap_or_default()));
+    if classic.is_none() && names.is_some_and(|(v, m)| (v.trim(), m.trim()) == crate::classic::PLAIN_INQUIRY) {
+        return None;
+    }
     let mount = part.and_then(|p| udisks::mount_points(objs, p).into_iter().next()).map(PathBuf::from);
     let label = part.map(|p| id(p, "IdLabel")).filter(|l| !l.is_empty());
     let serial = part.filter(|_| format == DiskFormat::Fat32).and_then(|p| fat_serial(&id(p, "IdUUID")));
@@ -109,7 +116,7 @@ pub fn candidate(objs: &Objects, disk_block: &str, sys: Option<&Sys>, free: impl
         volume_serial: serial,
         disk_bytes: number(b, "Size").filter(|&n| n > 0),
         usb_product: sys.filter(|s| s.vid == crate::model::APPLE_USB_VENDOR).map(|s| s.pid),
-        classic: sys.and_then(|s| classic_facts(objs, disk_block, s)),
+        classic,
     })
 }
 

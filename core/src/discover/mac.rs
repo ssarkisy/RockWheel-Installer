@@ -224,7 +224,8 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
         let classic = usb.as_ref().filter(|u| {
             crate::classic::is_candidate(u.vid, u.pid, u.inquiry.as_ref().map(|(v, p)| (v.as_str(), p.as_str())))
         });
-        if classic.is_none() && !media_name(&info).is_some_and(|n| looks_like_ipod(&n)) {
+        let ipod = media_name(&info).is_some_and(|n| looks_like_ipod(&n));
+        if classic.is_none() && !ipod {
             continue;
         }
         let mut c = candidate(disk, |m| super::free_bytes(std::path::Path::new(m)));
@@ -236,7 +237,11 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 .iter()
                 .filter_map(|p| Some((p.id.clone(), parse_info(&diskutil(&["info", "-plist", &p.id]).ok()?)?)))
                 .collect();
-            c.classic = Some(classic_facts(disk, &whole, &parts, u));
+            c.classic = crate::classic::accept(classic_facts(disk, &whole, &parts, u));
+        }
+        // a plain drive whose volume isn't the classic's is another model's
+        if c.classic.is_none() && !ipod {
+            continue;
         }
         found.push(c);
     }

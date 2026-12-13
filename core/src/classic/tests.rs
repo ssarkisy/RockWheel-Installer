@@ -146,6 +146,49 @@ fn candidates() {
     for pid in [0x1223, 0x1245, 0x1241, 0x1247, 0x1250, 0x1209, 0x1262] {
         assert!(!is_candidate(0x05ac, pid, Some(("Apple", "iPod"))), "{pid:#x}");
     }
+    // the plain drive only with a volume whose firmware is the classic's
+    let dir = std::env::temp_dir().join(format!("rw-says-classic-{}", std::process::id()));
+    let info = |text: &[u8]| {
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join(".rockbox")).unwrap();
+        std::fs::write(dir.join(crate::state::ROCKBOX_INFO), text).unwrap();
+        says_classic(&dir)
+    };
+    assert_eq!(info(b"Target: ipod6g\nVersion: 3.0.0\n"), Some(true));
+    assert_eq!(info(b"Version: 3.0.0\r\nTarget: ipod6g\r\n"), Some(true));
+    assert_eq!(info(b"Target: ipod6g"), Some(true));
+    assert_eq!(info(b"Target: ipodvideo\n"), Some(false));
+    assert_eq!(info(b"Target: ipod6g \n"), Some(false));
+    assert_eq!(info(b"target: ipod6g\n"), Some(false));
+    let mut late = vec![b'#'; 65536];
+    late.extend_from_slice(b"\nTarget: ipod6g\n");
+    assert_eq!(info(&late), Some(false));
+    let mut plain = physical();
+    (plain.vid, plain.pid) = (PLAIN_VID, PLAIN_PID);
+    for p in &mut plain.parts {
+        p.mount = p.mount.as_ref().map(|_| dir.clone());
+    }
+    info(b"Target: ipod6g\n");
+    assert!(accept(plain.clone()).is_some());
+    info(b"Target: ipodvideo\n");
+    assert!(accept(plain.clone()).is_none());
+    // a volume this user can't read (root's 0700 mount, macOS's privacy
+    // settings) may be the classic's: it stays, to be told unreadable
+    #[cfg(unix)]
+    if unsafe { libc::geteuid() } != 0 {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o000)).unwrap();
+        assert_eq!(says_classic(&dir), None);
+        assert!(accept(plain.clone()).is_some());
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert_eq!(says_classic(&dir), Some(false));
+    assert!(accept(plain.clone()).is_none());
+    plain.parts.iter_mut().for_each(|p| p.mount = None);
+    assert!(accept(plain).is_none());
+    // Apple's IDs need no volume
+    assert!(accept(window_mac()).is_some());
     assert!(is_guid("000A27001A2B3C4D"));
     assert!(!is_guid("000A27001A2B3C4"));
     assert!(!is_guid("000A27001A2B3C4G"));

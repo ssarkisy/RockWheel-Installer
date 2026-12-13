@@ -103,6 +103,33 @@ pub fn is_candidate(vid: u16, pid: u16, inquiry: Option<(&str, &str)>) -> bool {
     }
 }
 
+/// Whether the firmware on a mounted volume is the classic's: a line
+/// `Target: ipod6g` in the first 64 KiB of its rockbox-info.txt, CRs aside
+/// (B's says_classic). None when this user can't read the volume, which
+/// tells nothing of its model.
+pub fn says_classic(mount: &Path) -> Option<bool> {
+    use std::io::Read;
+    let path = mount.join(crate::state::ROCKBOX_INFO);
+    let Some(f) = crate::sysinfo::open_plain(&path) else {
+        return match std::fs::symlink_metadata(&path) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => None,
+            _ => Some(false),
+        };
+    };
+    let mut head = Vec::new();
+    f.take(65536).read_to_end(&mut head).ok()?;
+    head.retain(|&b| b != b'\r');
+    Some(head.split(|&b| b == b'\n').any(|l| l == b"Target: ipod6g"))
+}
+
+/// A candidate's facts, or none for RockWheel's plain drive unless one of its
+/// mounted volumes says ipod6g: every RockWheel iPod without its GUID shows
+/// that drive. One this user can't read stays, to be told unreadable.
+pub fn accept(f: Facts) -> Option<Facts> {
+    let plain = (f.vid, f.pid) == (PLAIN_VID, PLAIN_PID);
+    (!plain || f.parts.iter().filter_map(|p| p.mount.as_deref()).any(|m| says_classic(m) != Some(false))).then_some(f)
+}
+
 /// A USB serial that can be a FireWire GUID: 16 hex digits
 pub fn is_guid(serial: &str) -> bool {
     serial.len() == 16 && serial.bytes().all(|b| b.is_ascii_hexdigit())
