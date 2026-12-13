@@ -257,6 +257,11 @@ I18N.add("zh-Hant", {
    "mac": "Finder 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它並執行 RockWheel。",
    "windows": "iTunes 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它，執行 RockWheel，並在 Windows 詢問時允許。",
    "linux": "Finder 和 iTunes 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它，執行 RockWheel，並在系統詢問時輸入密碼。"
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder 會把這台 iPod 顯示為 120 GB 的機型：RockWheel 沒能儲存 iPod 對自身的描述。",
+   "windows": "iTunes 會把這台 iPod 顯示為 120 GB 的機型：RockWheel 沒能儲存 iPod 對自身的描述。",
+   "linux": "Finder 和 iTunes 會把這台 iPod 顯示為 120 GB 的機型：RockWheel 沒能儲存 iPod 對自身的描述。"
   }
  },
  "errors": {

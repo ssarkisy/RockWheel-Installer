@@ -257,6 +257,11 @@ I18N.add("ja", {
    "mac": "FinderにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行してください。",
    "windows": "iTunesにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行し、Windowsに尋ねられたら許可してください。",
    "linux": "FinderとiTunesにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行し、求められたらパスワードを入力してください。"
+  },
+  "descriptionUnsaved": {
+   "mac": "FinderにはこのiPodが120 GBのモデルとして表示されます。RockWheelはiPodが自身をどう説明しているかを保存できませんでした。",
+   "windows": "iTunesにはこのiPodが120 GBのモデルとして表示されます。RockWheelはiPodが自身をどう説明しているかを保存できませんでした。",
+   "linux": "FinderとiTunesにはこのiPodが120 GBのモデルとして表示されます。RockWheelはiPodが自身をどう説明しているかを保存できませんでした。"
   }
  },
  "errors": {

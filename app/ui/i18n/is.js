@@ -257,6 +257,11 @@ I18N.add("is", {
    "mac": "Finder mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple og opna RockWheel.",
    "windows": "iTunes mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple, opna RockWheel og leyfa það þegar Windows spyr.",
    "linux": "Finder og iTunes munu sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple, opna RockWheel og slá inn lykilorðið þitt þegar beðið er um það."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki vistað hvernig iPodinn lýsir sér.",
+   "windows": "iTunes mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki vistað hvernig iPodinn lýsir sér.",
+   "linux": "Finder og iTunes munu sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki vistað hvernig iPodinn lýsir sér."
   }
  },
  "errors": {

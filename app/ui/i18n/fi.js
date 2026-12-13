@@ -257,6 +257,11 @@ I18N.add("fi", {
    "mac": "Finder näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa ja avaamalla RockWheel.",
    "windows": "iTunes näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa, avaamalla RockWheel ja sallimalla se, kun Windows kysyy.",
    "linux": "Finder ja iTunes näyttävät tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa, avaamalla RockWheel ja antamalla salasanasi, kun sitä kysytään."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei voinut tallentaa, miten iPod kuvaa itsensä.",
+   "windows": "iTunes näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei voinut tallentaa, miten iPod kuvaa itsensä.",
+   "linux": "Finder ja iTunes näyttävät tämän iPodin 120 Gt:n mallina: RockWheel ei voinut tallentaa, miten iPod kuvaa itsensä."
   }
  },
  "errors": {

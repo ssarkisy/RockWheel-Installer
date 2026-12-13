@@ -257,6 +257,11 @@ I18N.add("ko", {
    "mac": "Finder에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행하세요.",
    "windows": "iTunes에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행한 다음, Windows가 물으면 허용하세요.",
    "linux": "Finder와 iTunes에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행한 다음, 요청하면 암호를 입력하세요."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder에 이 iPod이 120GB 모델로 표시됩니다. RockWheel이 iPod이 스스로를 어떻게 설명하는지 저장하지 못했습니다.",
+   "windows": "iTunes에 이 iPod이 120GB 모델로 표시됩니다. RockWheel이 iPod이 스스로를 어떻게 설명하는지 저장하지 못했습니다.",
+   "linux": "Finder와 iTunes에 이 iPod이 120GB 모델로 표시됩니다. RockWheel이 iPod이 스스로를 어떻게 설명하는지 저장하지 못했습니다."
   }
  },
  "errors": {

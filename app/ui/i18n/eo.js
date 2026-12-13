@@ -257,6 +257,11 @@ I18N.add("eo", {
    "mac": "Finder montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple kaj lanĉu RockWheel.",
    "windows": "iTunes montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple, lanĉu RockWheel kaj permesu, kiam Windows demandas.",
    "linux": "Finder kaj iTunes montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple, lanĉu RockWheel kaj donu vian pasvorton, kiam la sistemo petas."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder montros ĉi tiun iPod kiel modelon de 120 GB: RockWheel ne povis konservi, kiel la iPod priskribas sin.",
+   "windows": "iTunes montros ĉi tiun iPod kiel modelon de 120 GB: RockWheel ne povis konservi, kiel la iPod priskribas sin.",
+   "linux": "Finder kaj iTunes montros ĉi tiun iPod kiel modelon de 120 GB: RockWheel ne povis konservi, kiel la iPod priskribas sin."
   }
  },
  "errors": {

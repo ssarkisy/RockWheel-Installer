@@ -257,6 +257,11 @@ I18N.add("eu", {
    "mac": "Finder-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan eta ireki RockWheel.",
    "windows": "iTunes-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan, ireki RockWheel eta eman baimena Windows-ek eskatzen duenean.",
    "linux": "Finder-ek eta iTunes-ek 120 GB-ko modelo gisa erakutsiko dute iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan, ireki RockWheel eta idatzi pasahitza eskatzen dizunean."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: RockWheel-ek ezin izan du gorde iPodak bere burua nola deskribatzen duen.",
+   "windows": "iTunes-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: RockWheel-ek ezin izan du gorde iPodak bere burua nola deskribatzen duen.",
+   "linux": "Finder-ek eta iTunes-ek 120 GB-ko modelo gisa erakutsiko dute iPod hau: RockWheel-ek ezin izan du gorde iPodak bere burua nola deskribatzen duen."
   }
  },
  "errors": {

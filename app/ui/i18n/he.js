@@ -257,6 +257,11 @@ I18N.add("he", {
    "mac": "Finder יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple ולהפעיל את RockWheel.",
    "windows": "iTunes יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple, להפעיל את RockWheel ולאשר כש-Windows מבקש.",
    "linux": "Finder ו-iTunes יציגו את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple, להפעיל את RockWheel ולהזין את הסיסמה כשהיא מתבקשת."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder יציג את ה-iPod הזה כדגם של 120 GB: RockWheel לא הצליח לשמור איך ה-iPod מתאר את עצמו.",
+   "windows": "iTunes יציג את ה-iPod הזה כדגם של 120 GB: RockWheel לא הצליח לשמור איך ה-iPod מתאר את עצמו.",
+   "linux": "Finder ו-iTunes יציגו את ה-iPod הזה כדגם של 120 GB: RockWheel לא הצליח לשמור איך ה-iPod מתאר את עצמו."
   }
  },
  "errors": {

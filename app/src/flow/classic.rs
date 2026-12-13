@@ -176,11 +176,15 @@ pub(crate) fn flow(
 
     // 3. The conversion, after ERASE
     let ipod = if converting { convert(cx, &mut way, &ipod)? } else { ipod };
+    let mut unsaved = false;
     if let (Some(x), Some(m)) = (&xml, &ipod.mount_point) {
         let said = match describe::write(&DirVolume::new(m), x, serial) {
             Ok(true) => "written".to_string(),
             Ok(false) => "already there".to_string(),
-            Err(e) => format!("not written: {e}"),
+            Err(e) => {
+                unsaved = true;
+                format!("not written: {e}")
+            }
         };
         cx.details.push(("Description".into(), said));
     }
@@ -215,6 +219,7 @@ pub(crate) fn flow(
         bootloader_unseen: v.view == View::Window && !first,
         over_rockbox: v.view == View::Window && v.action == Action::OverRockbox,
         description_unread: template,
+        description_unsaved: template && unsaved,
     })
 }
 

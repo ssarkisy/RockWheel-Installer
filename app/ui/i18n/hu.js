@@ -257,6 +257,11 @@ I18N.add("hu", {
    "mac": "A Finder 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, és indítsa el a RockWheelt.",
    "windows": "Az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, indítsa el a RockWheelt, és engedélyezze, amikor a Windows kéri.",
    "linux": "A Finder és az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, indítsa el a RockWheelt, és adja meg a jelszavát, amikor a rendszer kéri."
+  },
+  "descriptionUnsaved": {
+   "mac": "A Finder 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel nem tudta elmenteni, hogyan írja le magát az iPod.",
+   "windows": "Az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel nem tudta elmenteni, hogyan írja le magát az iPod.",
+   "linux": "A Finder és az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel nem tudta elmenteni, hogyan írja le magát az iPod."
   }
  },
  "errors": {

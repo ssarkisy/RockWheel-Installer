@@ -257,6 +257,11 @@ I18N.add("nb", {
    "mac": "Finder kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus og åpne RockWheel.",
    "windows": "iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus, åpne RockWheel og gi tillatelse når Windows spør.",
    "linux": "Finder og iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus, åpne RockWheel og skrive inn passordet ditt når du blir spurt."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lagret hvordan iPod-en beskriver seg selv.",
+   "windows": "iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lagret hvordan iPod-en beskriver seg selv.",
+   "linux": "Finder og iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lagret hvordan iPod-en beskriver seg selv."
   }
  },
  "errors": {

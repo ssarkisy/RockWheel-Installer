@@ -257,6 +257,11 @@ I18N.add("lv", {
    "mac": "Finder rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā un palaidiet RockWheel.",
    "windows": "iTunes rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā, palaidiet RockWheel un atļaujiet, kad Windows jautā.",
    "linux": "Finder un iTunes rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā, palaidiet RockWheel un ievadiet paroli, kad tā tiek prasīta."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder rādīs šo iPod kā 120 GB modeli: RockWheel nevarēja saglabāt, kā iPod pats sevi apraksta.",
+   "windows": "iTunes rādīs šo iPod kā 120 GB modeli: RockWheel nevarēja saglabāt, kā iPod pats sevi apraksta.",
+   "linux": "Finder un iTunes rādīs šo iPod kā 120 GB modeli: RockWheel nevarēja saglabāt, kā iPod pats sevi apraksta."
   }
  },
  "errors": {

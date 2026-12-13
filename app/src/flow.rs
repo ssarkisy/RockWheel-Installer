@@ -96,6 +96,10 @@ pub(crate) enum Event {
         /// given its 6.5G template (C7 amendments 12, 18)
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         description_unread: bool,
+        /// With description_unread: the description was read, and refused
+        /// or not written
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        description_unsaved: bool,
     },
     /// The password dialog was cancelled: nothing changed
     Cancelled,
@@ -650,6 +654,7 @@ fn flow(
         bootloader_unseen: false,
         over_rockbox: false,
         description_unread: false,
+        description_unsaved: false,
     })
 }
 

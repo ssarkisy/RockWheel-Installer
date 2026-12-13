@@ -257,6 +257,11 @@ I18N.add("zh-Hans", {
    "mac": "“访达”会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它并运行 RockWheel。",
    "windows": "iTunes 会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它，运行 RockWheel，并在 Windows 询问时允许。",
    "linux": "“访达”和 iTunes 会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它，运行 RockWheel，并在系统询问时输入密码。"
+  },
+  "descriptionUnsaved": {
+   "mac": "“访达”会把这台 iPod 显示为 120 GB 的机型：RockWheel 没能保存 iPod 对自身的描述。",
+   "windows": "iTunes 会把这台 iPod 显示为 120 GB 的机型：RockWheel 没能保存 iPod 对自身的描述。",
+   "linux": "“访达”和 iTunes 会把这台 iPod 显示为 120 GB 的机型：RockWheel 没能保存 iPod 对自身的描述。"
   }
  },
  "errors": {

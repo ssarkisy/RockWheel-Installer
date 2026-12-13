@@ -257,6 +257,11 @@ I18N.add("et", {
    "mac": "Finder näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis ja käivita RockWheel.",
    "windows": "iTunes näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis, käivita RockWheel ja luba see, kui Windows küsib.",
    "linux": "Finder ja iTunes näitavad seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis, käivita RockWheel ja sisesta parool, kui seda küsitakse."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder näitab seda iPodi 120 GB mudelina: RockWheel ei saanud salvestada, kuidas iPod ennast kirjeldab.",
+   "windows": "iTunes näitab seda iPodi 120 GB mudelina: RockWheel ei saanud salvestada, kuidas iPod ennast kirjeldab.",
+   "linux": "Finder ja iTunes näitavad seda iPodi 120 GB mudelina: RockWheel ei saanud salvestada, kuidas iPod ennast kirjeldab."
   }
  },
  "errors": {

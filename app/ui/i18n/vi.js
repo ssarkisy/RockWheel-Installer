@@ -257,6 +257,11 @@ I18N.add("vi", {
    "mac": "Finder sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple và chạy RockWheel.",
    "windows": "iTunes sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple, chạy RockWheel và cho phép khi Windows hỏi.",
    "linux": "Finder và iTunes sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple, chạy RockWheel và nhập mật khẩu khi được hỏi."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder sẽ hiển thị iPod này là một mẫu 120 GB: RockWheel không lưu được cách iPod tự mô tả.",
+   "windows": "iTunes sẽ hiển thị iPod này là một mẫu 120 GB: RockWheel không lưu được cách iPod tự mô tả.",
+   "linux": "Finder và iTunes sẽ hiển thị iPod này là một mẫu 120 GB: RockWheel không lưu được cách iPod tự mô tả."
   }
  },
  "errors": {

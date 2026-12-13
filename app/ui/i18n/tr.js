@@ -257,6 +257,11 @@ I18N.add("tr", {
    "mac": "Finder bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın ve RockWheel'i çalıştırın.",
    "windows": "iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın, RockWheel'i çalıştırın ve Windows sorduğunda izin verin.",
    "linux": "Finder ve iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın, RockWheel'i çalıştırın ve sorulduğunda parolanızı girin."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel iPod'un kendini nasıl tanıttığını kaydedemedi.",
+   "windows": "iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel iPod'un kendini nasıl tanıttığını kaydedemedi.",
+   "linux": "Finder ve iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel iPod'un kendini nasıl tanıttığını kaydedemedi."
   }
  },
  "errors": {

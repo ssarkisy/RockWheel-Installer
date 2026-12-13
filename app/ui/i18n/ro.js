@@ -257,6 +257,11 @@ I18N.add("ro", {
    "mac": "Finder va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple și deschide RockWheel.",
    "windows": "iTunes va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple, deschide RockWheel și dă-i voie când Windows întreabă.",
    "linux": "Finder și iTunes vor afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple, deschide RockWheel și introdu parola când ți se cere."
+  },
+  "descriptionUnsaved": {
+   "mac": "Finder va afișa acest iPod ca model de 120 GB: RockWheel nu a putut salva cum se descrie iPodul.",
+   "windows": "iTunes va afișa acest iPod ca model de 120 GB: RockWheel nu a putut salva cum se descrie iPodul.",
+   "linux": "Finder și iTunes vor afișa acest iPod ca model de 120 GB: RockWheel nu a putut salva cum se descrie iPodul."
   }
  },
  "errors": {

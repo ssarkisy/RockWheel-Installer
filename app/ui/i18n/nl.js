@@ -257,6 +257,11 @@ I18N.add("nl", {
    "mac": "De Finder zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit je hem opnieuw aan in de schijfmodus van Apple en open je RockWheel.",
    "windows": "iTunes zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit je hem opnieuw aan in de schijfmodus van Apple, open je RockWheel en geef je toestemming wanneer Windows erom vraagt.",
    "linux": "De Finder en iTunes zullen deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit je hem opnieuw aan in de schijfmodus van Apple, open je RockWheel en typ je je wachtwoord wanneer erom gevraagd wordt."
+  },
+  "descriptionUnsaved": {
+   "mac": "De Finder zal deze iPod tonen als een model van 120 GB: RockWheel kon niet opslaan hoe de iPod zichzelf beschrijft.",
+   "windows": "iTunes zal deze iPod tonen als een model van 120 GB: RockWheel kon niet opslaan hoe de iPod zichzelf beschrijft.",
+   "linux": "De Finder en iTunes zullen deze iPod tonen als een model van 120 GB: RockWheel kon niet opslaan hoe de iPod zichzelf beschrijft."
   }
  },
  "errors": {
