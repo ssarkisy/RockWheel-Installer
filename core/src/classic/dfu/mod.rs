@@ -322,9 +322,11 @@ pub trait Usb {
 pub type DiskNow = Box<dyn FnMut() -> Result<Option<Disk>, String> + Send>;
 
 /// This computer's bus. The classic's disk is asked about only when the
-/// session wants it (a process per ask on the Mac), at most once a second:
-/// so never while a 1223 is awaited once the disk has left, nor around the
-/// send. An ask that fails keeps the answer before it.
+/// session wants it (a process per ask on the Mac), at most once a second.
+/// Once the disk has left, it wants it only while the scan shows a classic's
+/// 05ac:1261 and no 1223, and after the send only once the 1223 has left:
+/// so never while a 1223 is there, nor around the send. An ask that fails
+/// keeps the answer before it.
 pub struct SystemUsb {
     disk: DiskNow,
     last: Option<Disk>,
