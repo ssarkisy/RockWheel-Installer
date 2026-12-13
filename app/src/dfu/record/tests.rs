@@ -297,3 +297,129 @@ fn a_video_s_id_for_its_erase() {
     assert_eq!(Id::of_any(&video), Id::Disk("image0".into()));
     assert_eq!(Id::of_any(&video).token(), Id::of_any(&video).token());
 }
+
+mod review_r4 {
+    //! Review r4: the record driven as its callers drive it at c4eb563
+    //! (main.rs:243 saw; flow/classic.rs:103 saw, :170 run_gate; dfu.rs:32
+    //! gate_with -> gate_on), counting the description reads an attempt makes.
+    //! review/tools/review_r4_record_probe.rs, its last case given its
+    //! assertions (N-R4-2).
+
+    use super::super::*;
+    use describe::{Gate, Verdict};
+    use std::cell::Cell;
+
+    const A: &str = "000A27001C2D3E4F";
+
+    fn gate(ok: Verdict, version: Option<&str>) -> Gate {
+        Gate { family: Some(33), version: version.map(str::to_string), latest: Some("2.0.1"), ok }
+    }
+    fn old() -> Gate { gate(Verdict::Old, Some("2.0")) }
+    fn yes() -> Gate { gate(Verdict::Yes, Some("2.0.1")) }
+    fn unknown() -> Gate { gate(Verdict::Unknown, None) }
+    fn a() -> Id { Id::Serial(A.into()) }
+
+    /// S1, main.rs's poll
+    fn poll(r: &Mutex<Record>) { lock(r).saw(Instant::now(), View::Window, a()); }
+
+    /// S2 then L1, as flow::classic
+    fn run(r: &Mutex<Record>, read: Option<Gate>, first: bool, answer: Option<&str>) -> Result<(), Gated> {
+        lock(r).saw(Instant::now(), View::Window, a());
+        let g = read.clone().unwrap_or_else(|| describe::gate(None));
+        lock(r).run_gate(&a(), g, read.is_some(), first, answer)
+    }
+
+    /// D1, as dfu::gate; `reads` counts the description reads it makes
+    fn attempt(r: &Mutex<Record>, connected: bool, answer: Option<&str>, read: Gate, reads: &Cell<u32>) -> Result<Option<Id>, Gated> {
+        let now = connected.then(|| (View::Window, a()));
+        gate_on(r, Instant::now(), Kind::Install, now, answer, || { reads.set(reads.get() + 1); read })
+    }
+
+    #[test]
+    fn probe_1_then_the_answer_passes() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        assert!(matches!(attempt(&r, true, None, old(), &n), Err(Gated::OldFirmware { .. })));
+        poll(&r);
+        assert_eq!(run(&r, None, false, None), Ok(()));
+        let asked = attempt(&r, false, None, old(), &n);
+        println!("probe 1, done screen: {asked:?}");
+        assert_eq!(asked, Err(Gated::VersionUnknown { needs: "2.0.1".into() }));
+        assert_eq!(attempt(&r, false, Some("2.0.1"), old(), &n), Ok(Some(a())));
+        assert_eq!(n.get(), 1, "only the first attempt reads");
+    }
+
+    #[test]
+    fn probe_2_through_run_gate_then_the_answer_passes() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        assert_eq!(run(&r, Some(old()), false, None), Ok(()));
+        assert!(matches!(attempt(&r, false, None, old(), &n), Err(Gated::OldFirmware { .. })));
+        poll(&r);
+        assert_eq!(run(&r, None, false, None), Ok(()));
+        let asked = attempt(&r, false, None, old(), &n);
+        println!("probe 2, done screen: {asked:?}");
+        assert_eq!(asked, Err(Gated::VersionUnknown { needs: "2.0.1".into() }));
+        assert_eq!(attempt(&r, false, Some("2.0.1"), old(), &n), Ok(Some(a())));
+        assert_eq!(n.get(), 0);
+    }
+
+    #[test]
+    fn a_run_that_read_old_with_nothing_seen_after_refuses() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        assert_eq!(run(&r, Some(old()), false, None), Ok(()));
+        for answer in [None, Some("2.0.1")] {
+            assert!(matches!(attempt(&r, false, answer, old(), &n), Err(Gated::OldFirmware { .. })), "{answer:?}");
+        }
+        assert_eq!(n.get(), 0);
+    }
+
+    /// The residual of forgetting at every poll: a run read Old, its eject
+    /// didn't take, so the done screen's polls list the disk; the person
+    /// ejects and unplugs, then Reinstall: asked rather than told Old
+    #[test]
+    fn an_old_read_seconds_ago_becomes_a_question_after_a_poll() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        assert_eq!(run(&r, Some(old()), false, None), Ok(()));
+        poll(&r);
+        let got = attempt(&r, false, None, old(), &n);
+        println!("Old, one poll, unplugged: {got:?}");
+        assert!(matches!(got, Err(Gated::VersionUnknown { .. })));
+    }
+
+    /// Connected after a forgotten Old: always read again (no answer in hand)
+    #[test]
+    fn connected_after_a_forgotten_old_reads_again() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        assert_eq!(run(&r, Some(old()), false, None), Ok(()));
+        poll(&r);
+        assert_eq!(attempt(&r, true, None, yes(), &n), Ok(Some(a())));
+        assert_eq!(n.get(), 1);
+    }
+
+    /// The one way a forgotten Old passes on a word: an answer the window
+    /// holds with `asked` set. The window only holds one right after a
+    /// version_unknown question (err-continue's f.e.needs, dfu.confirmed in
+    /// that same DFU screen), so this documents the record, not a path.
+    #[test]
+    fn a_held_answer_after_a_forgotten_old() {
+        let r = Mutex::new(Record::default());
+        let n = Cell::new(0);
+        // asked once (Unknown), answered, passed
+        assert!(matches!(attempt(&r, true, None, unknown(), &n), Err(Gated::VersionUnknown { .. })));
+        assert_eq!(attempt(&r, true, Some("2.0.1"), unknown(), &n), Ok(Some(a())));
+        // later a run reads Old: the earlier word is dropped
+        assert_eq!(run(&r, Some(old()), false, None), Ok(()));
+        poll(&r);
+        let before = n.get();
+        let got = attempt(&r, true, Some("2.0.1"), old(), &n);
+        println!("held answer, connected, after a forgotten Old: {got:?}, reads {}", n.get() - before);
+        // N-R4-2: the Old read cleared the question too, so the held answer
+        // passes nothing; the attempt reads, and the iPod's own Old decides
+        assert!(matches!(got, Err(Gated::OldFirmware { .. })), "{got:?}");
+        assert_eq!(n.get() - before, 1);
+    }
+}

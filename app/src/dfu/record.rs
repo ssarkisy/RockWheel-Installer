@@ -76,10 +76,11 @@ struct Sighting {
 
 impl Sighting {
     /// A description's verdict, read now: an Old one refutes what the
-    /// person said before (their word never passes an Old version)
+    /// person said before, and the question it answered (their word never
+    /// passes an Old version; a later question asks again)
     fn store(&mut self, g: describe::Gate) {
         if g.ok == Verdict::Old {
-            self.confirmed = None;
+            (self.confirmed, self.asked) = (None, false);
         }
         self.gate = Some(g);
     }
