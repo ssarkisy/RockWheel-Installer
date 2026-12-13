@@ -452,7 +452,7 @@ I18N.add("sl", {
   },
   "ipod_changed": {
    "head": "iPod se je spremenil",
-   "text": "Priključite samo iPod, s katerim ste začeli, in pritisnite Nadaljuj."
+   "text": "Priključite samo iPod, s katerim ste začeli, nato poskusite znova."
   },
   "write": {
    "head": "Kopiranje se je ustavilo",

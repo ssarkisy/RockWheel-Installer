@@ -452,7 +452,7 @@ I18N.add("tl", {
   },
   "ipod_changed": {
    "head": "Nagbago ang iPod",
-   "text": "Ikonekta lang ang iPod na sinimulan mo, at pindutin ang Magpatuloy."
+   "text": "Ikonekta lang ang iPod na sinimulan mo, saka subukan ulit."
   },
   "write": {
    "head": "Huminto ang pagkopya",

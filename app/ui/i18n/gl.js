@@ -452,7 +452,7 @@ I18N.add("gl", {
   },
   "ipod_changed": {
    "head": "O iPod cambiou",
-   "text": "Conecta só o iPod co que comezaches e preme Continuar."
+   "text": "Conecta só o iPod co que comezaches e téntao de novo."
   },
   "write": {
    "head": "A copia detívose",

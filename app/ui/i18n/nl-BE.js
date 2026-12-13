@@ -452,7 +452,7 @@ I18N.add("nl-BE", {
   },
   "ipod_changed": {
    "head": "De iPod is veranderd",
-   "text": "Sluit alleen de iPod aan waarmee u begon, en druk op Ga door."
+   "text": "Sluit alleen de iPod aan waarmee u begon, en probeer het dan opnieuw."
   },
   "write": {
    "head": "Het kopiëren is gestopt",

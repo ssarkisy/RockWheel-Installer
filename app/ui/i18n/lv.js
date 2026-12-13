@@ -452,7 +452,7 @@ I18N.add("lv", {
   },
   "ipod_changed": {
    "head": "iPod ir mainījies",
-   "text": "Pievienojiet tikai to iPod, ar kuru sākāt, un nospiediet Turpināt."
+   "text": "Pievienojiet tikai to iPod, ar kuru sākāt, tad mēģiniet vēlreiz."
   },
   "write": {
    "head": "Kopēšana apstājās",

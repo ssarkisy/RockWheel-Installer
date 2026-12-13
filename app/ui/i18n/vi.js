@@ -452,7 +452,7 @@ I18N.add("vi", {
   },
   "ipod_changed": {
    "head": "iPod đã thay đổi",
-   "text": "Chỉ kết nối iPod bạn đã dùng lúc đầu, rồi bấm Tiếp tục."
+   "text": "Chỉ kết nối iPod bạn đã dùng lúc đầu, rồi thử lại."
   },
   "write": {
    "head": "Quá trình sao chép đã dừng",

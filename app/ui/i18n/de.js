@@ -452,7 +452,7 @@ I18N.add("de", {
   },
   "ipod_changed": {
    "head": "Der iPod hat gewechselt",
-   "text": "Schließen Sie nur den iPod an, mit dem Sie begonnen haben, und klicken Sie auf „Fortfahren“."
+   "text": "Schließen Sie nur den iPod an, mit dem Sie begonnen haben, und versuchen Sie es dann erneut."
   },
   "write": {
    "head": "Das Kopieren wurde unterbrochen",

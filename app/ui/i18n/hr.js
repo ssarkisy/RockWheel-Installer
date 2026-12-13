@@ -452,7 +452,7 @@ I18N.add("hr", {
   },
   "ipod_changed": {
    "head": "iPod se promijenio",
-   "text": "Spojite samo iPod s kojim ste počeli i pritisnite Nastavi."
+   "text": "Spojite samo iPod s kojim ste počeli, zatim pokušajte ponovno."
   },
   "write": {
    "head": "Kopiranje se zaustavilo",

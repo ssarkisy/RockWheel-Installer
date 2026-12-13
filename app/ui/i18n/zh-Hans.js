@@ -452,7 +452,7 @@ I18N.add("zh-Hans", {
   },
   "ipod_changed": {
    "head": "iPod 已更换",
-   "text": "请只连接你开始时使用的那台 iPod，然后按“继续”。"
+   "text": "请只连接你开始时使用的那台 iPod，然后再试一次。"
   },
   "write": {
    "head": "拷贝已停止",

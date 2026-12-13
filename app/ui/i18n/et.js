@@ -452,7 +452,7 @@ I18N.add("et", {
   },
   "ipod_changed": {
    "head": "iPod muutus",
-   "text": "Ühenda ainult see iPod, millega alustasid, ja vajuta Jätka."
+   "text": "Ühenda ainult see iPod, millega alustasid, ja proovi siis uuesti."
   },
   "write": {
    "head": "Kopeerimine peatus",

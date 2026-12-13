@@ -452,7 +452,7 @@ I18N.add("ko", {
   },
   "ipod_changed": {
    "head": "iPod이 바뀌었습니다",
-   "text": "처음에 사용한 iPod만 연결하고 계속을 누르세요."
+   "text": "처음에 사용한 iPod만 연결한 다음 다시 시도하세요."
   },
   "write": {
    "head": "복사가 중단되었습니다",

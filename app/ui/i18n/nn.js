@@ -452,7 +452,7 @@ I18N.add("nn", {
   },
   "ipod_changed": {
    "head": "iPod-en er bytt",
-   "text": "Kople berre til den iPod-en du byrja med, og trykk på Hald fram."
+   "text": "Kople berre til den iPod-en du byrja med, og prøv så igjen."
   },
   "write": {
    "head": "Kopieringa stoppa",

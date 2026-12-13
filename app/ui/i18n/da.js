@@ -452,7 +452,7 @@ I18N.add("da", {
   },
   "ipod_changed": {
    "head": "iPod'en er skiftet",
-   "text": "Tilslut kun den iPod, du startede med, og tryk på Fortsæt."
+   "text": "Tilslut kun den iPod, du startede med, og prøv så igen."
   },
   "write": {
    "head": "Kopieringen stoppede",

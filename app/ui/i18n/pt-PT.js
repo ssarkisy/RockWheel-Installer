@@ -452,7 +452,7 @@ I18N.add("pt-PT", {
   },
   "ipod_changed": {
    "head": "O iPod mudou",
-   "text": "Ligue apenas o iPod com que começou e prima Continuar."
+   "text": "Ligue apenas o iPod com que começou e tente novamente."
   },
   "write": {
    "head": "A cópia parou",

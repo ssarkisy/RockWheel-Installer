@@ -452,7 +452,7 @@ I18N.add("it", {
   },
   "ipod_changed": {
    "head": "L’iPod è cambiato",
-   "text": "Collega solo l’iPod con cui hai iniziato, e premi Continua."
+   "text": "Collega solo l’iPod con cui hai iniziato, poi riprova."
   },
   "write": {
    "head": "La copia si è interrotta",

@@ -452,7 +452,7 @@ I18N.add("is", {
   },
   "ipod_changed": {
    "head": "iPodinn breyttist",
-   "text": "Tengdu aðeins iPodinn sem þú byrjaðir með og ýttu á Halda áfram."
+   "text": "Tengdu aðeins iPodinn sem þú byrjaðir með og reyndu svo aftur."
   },
   "write": {
    "head": "Afritun stöðvaðist",

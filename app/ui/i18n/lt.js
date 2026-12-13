@@ -452,7 +452,7 @@ I18N.add("lt", {
   },
   "ipod_changed": {
    "head": "iPod pasikeitė",
-   "text": "Prijunkite tik tą iPod, su kuriuo pradėjote, ir paspauskite Tęsti."
+   "text": "Prijunkite tik tą iPod, su kuriuo pradėjote, tada bandykite dar kartą."
   },
   "write": {
    "head": "Kopijavimas sustojo",

@@ -452,7 +452,7 @@ I18N.add("zh-Hant", {
   },
   "ipod_changed": {
    "head": "iPod 已更換",
-   "text": "請只連接你一開始使用的那部 iPod，然後按「繼續」。"
+   "text": "請只連接你一開始使用的那部 iPod，然後再試一次。"
   },
   "write": {
    "head": "拷貝已停止",

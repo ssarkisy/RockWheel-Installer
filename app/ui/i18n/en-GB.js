@@ -452,7 +452,7 @@ I18N.add("en-GB", {
   },
   "ipod_changed": {
    "head": "The iPod changed",
-   "text": "Connect only the iPod you started with, and press Continue."
+   "text": "Connect only the iPod you started with, then try again."
   },
   "write": {
    "head": "Copying stopped",

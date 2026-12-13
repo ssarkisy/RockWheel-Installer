@@ -452,7 +452,7 @@ I18N.add("pl", {
   },
   "ipod_changed": {
    "head": "iPod się zmienił",
-   "text": "Podłącz tylko tego iPoda, od którego zacząłeś, i naciśnij Dalej."
+   "text": "Podłącz tylko tego iPoda, od którego zacząłeś, potem spróbuj jeszcze raz."
   },
   "write": {
    "head": "Kopiowanie zostało przerwane",

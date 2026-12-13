@@ -452,7 +452,7 @@ I18N.add("ro", {
   },
   "ipod_changed": {
    "head": "iPodul s-a schimbat",
-   "text": "Conectează doar iPodul cu care ai început și apasă Continuă."
+   "text": "Conectează doar iPodul cu care ai început, apoi încearcă din nou."
   },
   "write": {
    "head": "Copierea s-a oprit",

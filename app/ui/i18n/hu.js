@@ -452,7 +452,7 @@ I18N.add("hu", {
   },
   "ipod_changed": {
    "head": "Az iPod megváltozott",
-   "text": "Csak azt az iPodot csatlakoztassa, amellyel kezdte, és nyomja meg a Folytatás gombot."
+   "text": "Csak azt az iPodot csatlakoztassa, amellyel kezdte, majd próbálja újra."
   },
   "write": {
    "head": "A másolás leállt",

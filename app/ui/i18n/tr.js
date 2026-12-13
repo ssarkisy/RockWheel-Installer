@@ -452,7 +452,7 @@ I18N.add("tr", {
   },
   "ipod_changed": {
    "head": "iPod değişti",
-   "text": "Yalnızca başladığınız iPod'u bağlayın ve Devam'a basın."
+   "text": "Yalnızca başladığınız iPod'u bağlayın, sonra yeniden deneyin."
   },
   "write": {
    "head": "Kopyalama durdu",

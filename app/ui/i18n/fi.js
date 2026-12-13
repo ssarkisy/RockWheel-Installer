@@ -452,7 +452,7 @@ I18N.add("fi", {
   },
   "ipod_changed": {
    "head": "iPod vaihtui",
-   "text": "Liitä vain se iPod, jolla aloitit, ja paina Jatka."
+   "text": "Liitä vain se iPod, jolla aloitit, ja yritä sitten uudelleen."
   },
   "write": {
    "head": "Kopiointi keskeytyi",

@@ -452,7 +452,7 @@ I18N.add("eu", {
   },
   "ipod_changed": {
    "head": "iPoda aldatu da",
-   "text": "Konektatu hasieran zenuen iPoda bakarrik, eta sakatu Jarraitu."
+   "text": "Konektatu hasieran zenuen iPoda bakarrik, eta saiatu berriro."
   },
   "write": {
    "head": "Kopia gelditu da",
