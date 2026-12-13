@@ -105,16 +105,18 @@ pub fn is_candidate(vid: u16, pid: u16, inquiry: Option<(&str, &str)>) -> bool {
 
 /// Whether the firmware on a mounted volume is the classic's: a line
 /// `Target: ipod6g` in the first 64 KiB of its rockbox-info.txt, CRs aside
-/// (B's says_classic). None when this user can't read the volume, which
-/// tells nothing of its model.
+/// (B's says_classic). None when this user can't read the volume or the
+/// file, which tells nothing of its model.
 pub fn says_classic(mount: &Path) -> Option<bool> {
     use std::io::Read;
     let path = mount.join(crate::state::ROCKBOX_INFO);
-    let Some(f) = crate::sysinfo::open_plain(&path) else {
-        return match std::fs::symlink_metadata(&path) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => None,
-            _ => Some(false),
-        };
+    let f = match crate::sysinfo::open_file(&path) {
+        Ok(Some(f)) => f,
+        Ok(None) => return Some(false),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Some(false),
+        // a link or a folder isn't the firmware's file (Unix opens no link
+        // here, Windows no folder); a file this user can't open tells nothing
+        Err(_) => return std::fs::symlink_metadata(&path).ok().filter(|m| !m.is_file()).map(|_| false),
     };
     let mut head = Vec::new();
     f.take(65536).read_to_end(&mut head).ok()?;

@@ -182,6 +182,12 @@ pub(crate) fn read_plain(path: &Path, max: u64) -> Option<Vec<u8>> {
 
 /// `path` opened for reading if it is a plain file (see read_plain)
 pub(crate) fn open_plain(path: &Path) -> Option<std::fs::File> {
+    open_file(path).ok().flatten()
+}
+
+/// open_plain, with why it couldn't open: None for something opened that
+/// isn't a plain file. A link is an error (O_NOFOLLOW's ELOOP) on Unix.
+pub(crate) fn open_file(path: &Path) -> std::io::Result<Option<std::fs::File>> {
     let mut o = std::fs::OpenOptions::new();
     o.read(true);
     #[cfg(unix)]
@@ -189,8 +195,8 @@ pub(crate) fn open_plain(path: &Path) -> Option<std::fs::File> {
         use std::os::unix::fs::OpenOptionsExt;
         o.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
     }
-    let f = o.open(path).ok()?;
-    f.metadata().ok()?.is_file().then_some(f)
+    let f = o.open(path)?;
+    Ok(f.metadata()?.is_file().then_some(f))
 }
 
 /// The family of the iPod whose music volume is mounted at `root`

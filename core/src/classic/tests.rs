@@ -181,7 +181,23 @@ fn candidates() {
         assert_eq!(says_classic(&dir), None);
         assert!(accept(plain.clone()).is_some());
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        // the file there, and this user can't open it
+        let file = dir.join(crate::state::ROCKBOX_INFO);
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+        assert_eq!(says_classic(&dir), None);
+        assert!(accept(plain.clone()).is_some());
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        // a link to the classic's file isn't one
+        let real = dir.join("info");
+        std::fs::rename(&file, &real).unwrap();
+        std::os::unix::fs::symlink(&real, &file).unwrap();
+        assert_eq!(says_classic(&dir), Some(false));
+        std::fs::remove_file(&file).unwrap();
     }
+    // a folder in its place isn't it either
+    let _ = std::fs::remove_file(dir.join(crate::state::ROCKBOX_INFO));
+    std::fs::create_dir_all(dir.join(crate::state::ROCKBOX_INFO)).unwrap();
+    assert_eq!(says_classic(&dir), Some(false));
     std::fs::remove_dir_all(&dir).unwrap();
     assert_eq!(says_classic(&dir), Some(false));
     assert!(accept(plain.clone()).is_none());
