@@ -246,7 +246,12 @@ I18N.add("fr", {
    "linux": "Ne choisissez pas Mettre à jour ni Restaurer dans le Finder ou iTunes : la mise à jour supprime le chargeur d’amorçage de RockWheel, et la restauration efface l’iPod."
   },
   "bootloaderOffered": "Le chargeur d’amorçage de cet iPod n’est peut-être pas encore celui de RockWheel : Réinstaller le chargeur d’amorçage… l’installe par le mode de mise à jour de l’iPod.",
-  "bootloaderIfApple": "Débranchez l’iPod. Ses fichiers sont mis à jour. S’il démarre ensuite le logiciel d’Apple, Réinstaller le chargeur d’amorçage… installe le chargeur d’amorçage de RockWheel."
+  "bootloaderIfApple": "Débranchez l’iPod. Ses fichiers sont mis à jour. S’il démarre ensuite le logiciel d’Apple, Réinstaller le chargeur d’amorçage… installe le chargeur d’amorçage de RockWheel.",
+  "descriptionUnread": {
+   "mac": "Le Finder affichera cet iPod comme un modèle de 120 Go : cette fois, RockWheel n’a pas pu lire la description que l’iPod donne de lui-même. Pour y remédier, reconnectez-le en mode disque d’Apple et lancez RockWheel.",
+   "windows": "iTunes affichera cet iPod comme un modèle de 120 Go : cette fois, RockWheel n’a pas pu lire la description que l’iPod donne de lui-même. Pour y remédier, reconnectez-le en mode disque d’Apple, lancez RockWheel et autorisez-le quand Windows le demande.",
+   "linux": "Le Finder et iTunes afficheront cet iPod comme un modèle de 120 Go : cette fois, RockWheel n’a pas pu lire la description que l’iPod donne de lui-même. Pour y remédier, reconnectez-le en mode disque d’Apple, lancez RockWheel et saisissez votre mot de passe quand il est demandé."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("fr", {
   "text": "Sur l’iPod, ouvrez Réglages › Informations. La ligne Version doit indiquer {needs}.",
   "yes": "Il indique {needs}"
  },
- "bootloaderReplace": "Le chargeur d’amorçage de RockWheel remplace celui de Rockbox : il démarre en silence avec le logo d’Apple, et Hold démarre le logiciel d’Apple.",
+ "bootloaderReplace": "Le chargeur d’amorçage de RockWheel remplace celui de Rockbox : il démarre en silence, et Hold démarre le logiciel d’Apple.",
  "reinstall": {
   "button": "Réinstaller le chargeur d’amorçage…"
  },

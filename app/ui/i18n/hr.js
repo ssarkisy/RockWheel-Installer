@@ -246,7 +246,12 @@ I18N.add("hr", {
    "linux": "U Finderu ni iTunesu ne birajte Ažuriraj ni Vrati: ažuriranje uklanja program za pokretanje RockWheela, a vraćanje briše iPod."
   },
   "bootloaderOffered": "Program za pokretanje ovog iPoda možda još nije RockWheelov: „Ponovno instaliraj program za pokretanje…” stavlja ga kroz način ažuriranja iPoda.",
-  "bootloaderIfApple": "Odspojite iPod. Njegove datoteke su ažurirane. Ako zatim pokrene Appleov softver, „Ponovno instaliraj program za pokretanje…” stavlja program za pokretanje RockWheela."
+  "bootloaderIfApple": "Odspojite iPod. Njegove datoteke su ažurirane. Ako zatim pokrene Appleov softver, „Ponovno instaliraj program za pokretanje…” stavlja program za pokretanje RockWheela.",
+  "descriptionUnread": {
+   "mac": "Finder će ovaj iPod prikazivati kao model od 120 GB: RockWheel ovaj put nije mogao pročitati kako se iPod sam opisuje. Da to popravite, ponovno ga priključite u Appleovom načinu diska i pokrenite RockWheel.",
+   "windows": "iTunes će ovaj iPod prikazivati kao model od 120 GB: RockWheel ovaj put nije mogao pročitati kako se iPod sam opisuje. Da to popravite, ponovno ga priključite u Appleovom načinu diska, pokrenite RockWheel i dopustite to kad Windows pita.",
+   "linux": "Finder i iTunes prikazivat će ovaj iPod kao model od 120 GB: RockWheel ovaj put nije mogao pročitati kako se iPod sam opisuje. Da to popravite, ponovno ga priključite u Appleovom načinu diska, pokrenite RockWheel i upišite lozinku kad se zatraži."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("hr", {
   "text": "Na iPodu otvorite Postavke › Informacije. Redak Verzija mora pokazivati {needs}.",
   "yes": "Piše {needs}"
  },
- "bootloaderReplace": "Program za pokretanje RockWheela zamjenjuje Rockboxov: pokreće se tiho s Appleovim logotipom, a Hold pokreće Appleov softver.",
+ "bootloaderReplace": "Program za pokretanje RockWheela zamjenjuje Rockboxov: pokreće se tiho, a Hold pokreće Appleov softver.",
  "reinstall": {
   "button": "Ponovno instaliraj program za pokretanje…"
  },

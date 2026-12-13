@@ -246,7 +246,12 @@ I18N.add("pl", {
    "linux": "Nie wybieraj w Finderze ani w iTunes Uaktualnij ani Odtwórz: uaktualnienie usuwa program rozruchowy RockWheel, a odtworzenie wymazuje iPoda."
   },
   "bootloaderOffered": "Program rozruchowy tego iPoda może jeszcze nie być programem RockWheel: „Zainstaluj ponownie program rozruchowy…” wgrywa go przez tryb aktualizacji iPoda.",
-  "bootloaderIfApple": "Odłącz iPoda. Jego pliki są zaktualizowane. Jeśli potem uruchomi oprogramowanie Apple, „Zainstaluj ponownie program rozruchowy…” wgra program rozruchowy RockWheel."
+  "bootloaderIfApple": "Odłącz iPoda. Jego pliki są zaktualizowane. Jeśli potem uruchomi oprogramowanie Apple, „Zainstaluj ponownie program rozruchowy…” wgra program rozruchowy RockWheel.",
+  "descriptionUnread": {
+   "mac": "Finder będzie pokazywał tego iPoda jako model 120 GB: tym razem RockWheel nie mógł odczytać, jak iPod sam się opisuje. Aby to naprawić, podłącz go ponownie w trybie dysku Apple i uruchom RockWheel.",
+   "windows": "iTunes będzie pokazywał tego iPoda jako model 120 GB: tym razem RockWheel nie mógł odczytać, jak iPod sam się opisuje. Aby to naprawić, podłącz go ponownie w trybie dysku Apple, uruchom RockWheel i zezwól, gdy Windows zapyta.",
+   "linux": "Finder i iTunes będą pokazywać tego iPoda jako model 120 GB: tym razem RockWheel nie mógł odczytać, jak iPod sam się opisuje. Aby to naprawić, podłącz go ponownie w trybie dysku Apple, uruchom RockWheel i podaj hasło, gdy system o nie poprosi."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("pl", {
   "text": "Na iPodzie otwórz Ustawienia › Informacje. Wiersz Wersja musi pokazywać {needs}.",
   "yes": "Pokazuje {needs}"
  },
- "bootloaderReplace": "Program rozruchowy RockWheel zastępuje program Rockboksa: uruchamia się cicho z logo Apple, a Hold uruchamia oprogramowanie Apple.",
+ "bootloaderReplace": "Program rozruchowy RockWheel zastępuje program Rockboksa: uruchamia się cicho, a Hold uruchamia oprogramowanie Apple.",
  "reinstall": {
   "button": "Zainstaluj ponownie program rozruchowy…"
  },

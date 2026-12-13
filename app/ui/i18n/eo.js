@@ -246,7 +246,12 @@ I18N.add("eo", {
    "linux": "Ne elektu Ĝisdatigi aŭ Restarigi en Finder aŭ iTunes: ĝisdatigo forigas la ŝargilon de RockWheel, kaj restarigo forviŝas la iPod."
   },
   "bootloaderOffered": "La ŝargilo de ĉi tiu iPod eble ankoraŭ ne estas tiu de RockWheel: Reinstali ŝargilon… metas ĝin per la ĝisdatiga reĝimo de la iPod.",
-  "bootloaderIfApple": "Malkonektu la iPod-on. Ĝiaj dosieroj estas ĝisdatigitaj. Se ĝi poste startigas la programaron de Apple, Reinstali ŝargilon… metas la ŝargilon de RockWheel."
+  "bootloaderIfApple": "Malkonektu la iPod-on. Ĝiaj dosieroj estas ĝisdatigitaj. Se ĝi poste startigas la programaron de Apple, Reinstali ŝargilon… metas la ŝargilon de RockWheel.",
+  "descriptionUnread": {
+   "mac": "Finder montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple kaj lanĉu RockWheel.",
+   "windows": "iTunes montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple, lanĉu RockWheel kaj permesu, kiam Windows demandas.",
+   "linux": "Finder kaj iTunes montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple, lanĉu RockWheel kaj donu vian pasvorton, kiam la sistemo petas."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("eo", {
   "text": "En la iPod, malfermu Agordoj › Pri iPod. La linio Versio devas diri {needs}.",
   "yes": "Ĝi diras {needs}"
  },
- "bootloaderReplace": "La ŝargilo de RockWheel anstataŭas tiun de Rockbox: ĝi startas silente kun la emblemo de Apple, kaj Hold startigas la programaron de Apple.",
+ "bootloaderReplace": "La ŝargilo de RockWheel anstataŭas tiun de Rockbox: ĝi startas silente, kaj Hold startigas la programaron de Apple.",
  "reinstall": {
   "button": "Reinstali ŝargilon…"
  },

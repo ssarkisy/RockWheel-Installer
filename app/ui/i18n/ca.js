@@ -246,7 +246,12 @@ I18N.add("ca", {
    "linux": "No trieu Actualitza ni Restaura al Finder ni a l’iTunes: actualitzar treu el carregador d’arrencada del RockWheel, i restaurar esborra l’iPod."
   },
   "bootloaderOffered": "Pot ser que el carregador d’arrencada d’aquest iPod encara no sigui el del RockWheel: Reinstal·la el carregador d’arrencada… l’hi posa pel mode d’actualització de l’iPod.",
-  "bootloaderIfApple": "Desconnecteu l’iPod. Els seus fitxers estan actualitzats. Si després inicia el programari d’Apple, Reinstal·la el carregador d’arrencada… hi posa el carregador d’arrencada del RockWheel."
+  "bootloaderIfApple": "Desconnecteu l’iPod. Els seus fitxers estan actualitzats. Si després inicia el programari d’Apple, Reinstal·la el carregador d’arrencada… hi posa el carregador d’arrencada del RockWheel.",
+  "descriptionUnread": {
+   "mac": "El Finder mostrarà aquest iPod com un model de 120 GB: aquesta vegada el RockWheel no ha pogut llegir com es descriu l’iPod. Per arreglar-ho, torneu-lo a connectar en el mode de disc d’Apple i obriu el RockWheel.",
+   "windows": "L’iTunes mostrarà aquest iPod com un model de 120 GB: aquesta vegada el RockWheel no ha pogut llegir com es descriu l’iPod. Per arreglar-ho, torneu-lo a connectar en el mode de disc d’Apple, obriu el RockWheel i doneu-li permís quan el Windows us ho demani.",
+   "linux": "El Finder i l’iTunes mostraran aquest iPod com un model de 120 GB: aquesta vegada el RockWheel no ha pogut llegir com es descriu l’iPod. Per arreglar-ho, torneu-lo a connectar en el mode de disc d’Apple, obriu el RockWheel i escriviu la contrasenya quan us la demani."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("ca", {
   "text": "A l’iPod, obriu Configuració › Informació. La línia Versió ha de dir {needs}.",
   "yes": "Diu {needs}"
  },
- "bootloaderReplace": "El carregador d’arrencada del RockWheel substitueix el del Rockbox: arrenca en silenci amb el logotip d’Apple, i Hold arrenca el programari d’Apple.",
+ "bootloaderReplace": "El carregador d’arrencada del RockWheel substitueix el del Rockbox: arrenca en silenci, i Hold arrenca el programari d’Apple.",
  "reinstall": {
   "button": "Reinstal·la el carregador d’arrencada…"
  },

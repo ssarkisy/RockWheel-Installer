@@ -246,7 +246,12 @@ I18N.add("gl", {
    "linux": "Non escollas Actualizar nin Restaurar no Finder nin en iTunes: Actualizar quita o cargador de arranque de RockWheel, e Restaurar borra o iPod."
   },
   "bootloaderOffered": "Pode que o cargador de arranque deste iPod aínda non sexa o de RockWheel: Reinstalar o cargador de arranque… pono mediante o modo de actualización do iPod.",
-  "bootloaderIfApple": "Desconecta o iPod. Os seus ficheiros están actualizados. Se despois inicia o software de Apple, Reinstalar o cargador de arranque… pon o cargador de arranque de RockWheel."
+  "bootloaderIfApple": "Desconecta o iPod. Os seus ficheiros están actualizados. Se despois inicia o software de Apple, Reinstalar o cargador de arranque… pon o cargador de arranque de RockWheel.",
+  "descriptionUnread": {
+   "mac": "O Finder mostrará este iPod como un modelo de 120 GB: esta vez RockWheel non puido ler como se describe o iPod. Para arranxalo, volve conectalo no modo disco de Apple e abre RockWheel.",
+   "windows": "iTunes mostrará este iPod como un modelo de 120 GB: esta vez RockWheel non puido ler como se describe o iPod. Para arranxalo, volve conectalo no modo disco de Apple, abre RockWheel e dálle permiso cando Windows o pida.",
+   "linux": "O Finder e iTunes mostrarán este iPod como un modelo de 120 GB: esta vez RockWheel non puido ler como se describe o iPod. Para arranxalo, volve conectalo no modo disco de Apple, abre RockWheel e escribe o teu contrasinal cando cho pida."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("gl", {
   "text": "No iPod, abre Axustes › Información. A liña Versión debe dicir {needs}.",
   "yes": "Di {needs}"
  },
- "bootloaderReplace": "O cargador de arranque de RockWheel substitúe o de Rockbox: arrinca en silencio co logotipo de Apple, e Hold arrinca o software de Apple.",
+ "bootloaderReplace": "O cargador de arranque de RockWheel substitúe o de Rockbox: arrinca en silencio, e Hold arrinca o software de Apple.",
  "reinstall": {
   "button": "Reinstalar o cargador de arranque…"
  },

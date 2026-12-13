@@ -246,7 +246,12 @@ I18N.add("sl", {
    "linux": "V Finderju ali iTunes ne izberite Posodobi ali Obnovi: posodobitev odstrani zagonski nalagalnik RockWheela, obnovitev pa izbriše iPod."
   },
   "bootloaderOffered": "Zagonski nalagalnik tega iPoda morda še ni RockWheelov: »Znova namesti zagonski nalagalnik…« ga namesti prek načina posodobitve iPoda.",
-  "bootloaderIfApple": "Izključite iPod. Njegove datoteke so posodobljene. Če nato zažene Applovo programsko opremo, »Znova namesti zagonski nalagalnik…« namesti zagonski nalagalnik RockWheela."
+  "bootloaderIfApple": "Izključite iPod. Njegove datoteke so posodobljene. Če nato zažene Applovo programsko opremo, »Znova namesti zagonski nalagalnik…« namesti zagonski nalagalnik RockWheela.",
+  "descriptionUnread": {
+   "mac": "Finder bo ta iPod prikazoval kot model s 120 GB: RockWheel tokrat ni mogel prebrati, kako se iPod sam opisuje. Da to popravite, ga znova priključite v Applovem načinu diska in zaženite RockWheel.",
+   "windows": "iTunes bo ta iPod prikazoval kot model s 120 GB: RockWheel tokrat ni mogel prebrati, kako se iPod sam opisuje. Da to popravite, ga znova priključite v Applovem načinu diska, zaženite RockWheel in to dovolite, ko Windows vpraša.",
+   "linux": "Finder in iTunes bosta ta iPod prikazovala kot model s 120 GB: RockWheel tokrat ni mogel prebrati, kako se iPod sam opisuje. Da to popravite, ga znova priključite v Applovem načinu diska, zaženite RockWheel in vnesite geslo, ko sistem vpraša."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("sl", {
   "text": "Na iPodu odprite Nastavitve › Informacije. Vrstica Različica mora kazati {needs}.",
   "yes": "Kaže {needs}"
  },
- "bootloaderReplace": "Zagonski nalagalnik RockWheela zamenja Rockboxovega: zažene se tiho z Applovim logotipom, Hold pa zažene Applovo programsko opremo.",
+ "bootloaderReplace": "Zagonski nalagalnik RockWheela zamenja Rockboxovega: zažene se tiho, Hold pa zažene Applovo programsko opremo.",
  "reinstall": {
   "button": "Znova namesti zagonski nalagalnik…"
  },

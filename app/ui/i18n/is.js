@@ -246,7 +246,12 @@ I18N.add("is", {
    "linux": "Ekki velja Uppfæra eða Endurheimta í Finder eða iTunes: uppfærsla fjarlægir ræsiforrit RockWheel, og endurheimt eyðir iPodinum."
   },
   "bootloaderOffered": "Ræsiforrit þessa iPods er kannski ekki enn ræsiforrit RockWheel: „Setja ræsiforrit upp aftur…“ setur það inn í gegnum uppfærsluham iPodsins.",
-  "bootloaderIfApple": "Taktu iPodinn úr sambandi. Skrár hans eru uppfærðar. Ef hann ræsir síðan hugbúnað Apple setur „Setja ræsiforrit upp aftur…“ ræsiforrit RockWheel inn."
+  "bootloaderIfApple": "Taktu iPodinn úr sambandi. Skrár hans eru uppfærðar. Ef hann ræsir síðan hugbúnað Apple setur „Setja ræsiforrit upp aftur…“ ræsiforrit RockWheel inn.",
+  "descriptionUnread": {
+   "mac": "Finder mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple og opna RockWheel.",
+   "windows": "iTunes mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple, opna RockWheel og leyfa það þegar Windows spyr.",
+   "linux": "Finder og iTunes munu sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple, opna RockWheel og slá inn lykilorðið þitt þegar beðið er um það."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("is", {
   "text": "Opnaðu Stillingar › Um á iPodinum. Línan Útgáfa verður að sýna {needs}.",
   "yes": "Þar stendur {needs}"
  },
- "bootloaderReplace": "Ræsiforrit RockWheel kemur í stað ræsiforrits Rockbox: það ræsist hljóðlaust með merki Apple, og Hold ræsir hugbúnað Apple.",
+ "bootloaderReplace": "Ræsiforrit RockWheel kemur í stað ræsiforrits Rockbox: það ræsist hljóðlaust, og Hold ræsir hugbúnað Apple.",
  "reinstall": {
   "button": "Setja ræsiforrit upp aftur…"
  },

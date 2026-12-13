@@ -246,7 +246,12 @@ I18N.add("nb", {
    "linux": "Ikke velg Oppdater eller Gjenopprett i Finder eller iTunes: Oppdater fjerner oppstartslasteren til RockWheel, og Gjenopprett sletter iPod-en."
   },
   "bootloaderOffered": "Oppstartslasteren på denne iPod-en er kanskje ikke RockWheels egen ennå: «Installer oppstartslasteren på nytt …» legger den inn via oppdateringsmodusen til iPod-en.",
-  "bootloaderIfApple": "Koble fra iPod-en. Filene på den er oppdatert. Starter den deretter Apples programvare, legger «Installer oppstartslasteren på nytt …» inn RockWheels oppstartslaster."
+  "bootloaderIfApple": "Koble fra iPod-en. Filene på den er oppdatert. Starter den deretter Apples programvare, legger «Installer oppstartslasteren på nytt …» inn RockWheels oppstartslaster.",
+  "descriptionUnread": {
+   "mac": "Finder kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus og åpne RockWheel.",
+   "windows": "iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus, åpne RockWheel og gi tillatelse når Windows spør.",
+   "linux": "Finder og iTunes kommer til å vise denne iPod-en som en 120 GB-modell: RockWheel fikk ikke lest hvordan iPod-en beskriver seg selv denne gangen. Du retter det ved å koble den til igjen i Apples diskmodus, åpne RockWheel og skrive inn passordet ditt når du blir spurt."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("nb", {
   "text": "Åpne Innstillinger › Om på iPod-en. Linjen Versjon må vise {needs}.",
   "yes": "Det står {needs}"
  },
- "bootloaderReplace": "Oppstartslasteren til RockWheel erstatter den til Rockbox: den starter stille med Apples logo, og Hold starter Apples programvare.",
+ "bootloaderReplace": "Oppstartslasteren til RockWheel erstatter den til Rockbox: den starter stille, og Hold starter Apples programvare.",
  "reinstall": {
   "button": "Installer oppstartslasteren på nytt …"
  },

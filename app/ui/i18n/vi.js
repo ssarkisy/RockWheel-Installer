@@ -246,7 +246,12 @@ I18N.add("vi", {
    "linux": "Đừng chọn Cập nhật hay Khôi phục trong Finder hoặc iTunes: Cập nhật sẽ gỡ trình khởi động của RockWheel, và Khôi phục sẽ xóa iPod."
   },
   "bootloaderOffered": "Trình khởi động của iPod này có thể chưa phải của RockWheel: “Cài lại trình khởi động…” đưa nó vào qua chế độ cập nhật của iPod.",
-  "bootloaderIfApple": "Rút iPod ra. Các tệp của nó đã được cập nhật. Nếu sau đó nó khởi động phần mềm của Apple, “Cài lại trình khởi động…” sẽ đưa trình khởi động của RockWheel vào."
+  "bootloaderIfApple": "Rút iPod ra. Các tệp của nó đã được cập nhật. Nếu sau đó nó khởi động phần mềm của Apple, “Cài lại trình khởi động…” sẽ đưa trình khởi động của RockWheel vào.",
+  "descriptionUnread": {
+   "mac": "Finder sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple và chạy RockWheel.",
+   "windows": "iTunes sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple, chạy RockWheel và cho phép khi Windows hỏi.",
+   "linux": "Finder và iTunes sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple, chạy RockWheel và nhập mật khẩu khi được hỏi."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("vi", {
   "text": "Trên iPod, mở Cài đặt › Giới thiệu. Dòng Phiên bản phải ghi {needs}.",
   "yes": "Ghi {needs}"
  },
- "bootloaderReplace": "Trình khởi động của RockWheel thay cho trình của Rockbox: nó khởi động yên lặng với logo Apple, và Hold khởi động phần mềm của Apple.",
+ "bootloaderReplace": "Trình khởi động của RockWheel thay cho trình của Rockbox: nó khởi động yên lặng, và Hold khởi động phần mềm của Apple.",
  "reinstall": {
   "button": "Cài lại trình khởi động…"
  },

@@ -246,7 +246,12 @@ I18N.add("nn", {
    "linux": "Ikkje vel Oppdater eller Gjenopprett i Finder eller iTunes: Oppdater fjernar oppstartslastaren til RockWheel, og Gjenopprett slettar iPod-en."
   },
   "bootloaderOffered": "Oppstartslastaren på denne iPod-en er kanskje ikkje RockWheel sin eigen enno: «Installer oppstartslastaren på nytt …» legg han inn via oppdateringsmodusen til iPod-en.",
-  "bootloaderIfApple": "Kople frå iPod-en. Filene på han er oppdaterte. Startar han deretter programvara til Apple, legg «Installer oppstartslastaren på nytt …» inn oppstartslastaren til RockWheel."
+  "bootloaderIfApple": "Kople frå iPod-en. Filene på han er oppdaterte. Startar han deretter programvara til Apple, legg «Installer oppstartslastaren på nytt …» inn oppstartslastaren til RockWheel.",
+  "descriptionUnread": {
+   "mac": "Finder kjem til å vise denne iPod-en som ein 120 GB-modell: RockWheel fekk ikkje lese korleis iPod-en skildrar seg sjølv denne gongen. Du rettar det ved å kople han til att i diskmodusen til Apple og opne RockWheel.",
+   "windows": "iTunes kjem til å vise denne iPod-en som ein 120 GB-modell: RockWheel fekk ikkje lese korleis iPod-en skildrar seg sjølv denne gongen. Du rettar det ved å kople han til att i diskmodusen til Apple, opne RockWheel og gje løyve når Windows spør.",
+   "linux": "Finder og iTunes kjem til å vise denne iPod-en som ein 120 GB-modell: RockWheel fekk ikkje lese korleis iPod-en skildrar seg sjølv denne gongen. Du rettar det ved å kople han til att i diskmodusen til Apple, opne RockWheel og skrive inn passordet ditt når du vert spurd."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("nn", {
   "text": "Opne Innstillingar › Om på iPod-en. Lina Versjon må vise {needs}.",
   "yes": "Det står {needs}"
  },
- "bootloaderReplace": "Oppstartslastaren til RockWheel erstattar den til Rockbox: han startar stilt med logoen til Apple, og Hold startar programvara til Apple.",
+ "bootloaderReplace": "Oppstartslastaren til RockWheel erstattar den til Rockbox: han startar stilt, og Hold startar programvara til Apple.",
  "reinstall": {
   "button": "Installer oppstartslastaren på nytt …"
  },

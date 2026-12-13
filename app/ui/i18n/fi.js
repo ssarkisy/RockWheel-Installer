@@ -246,7 +246,12 @@ I18N.add("fi", {
    "linux": "Älä valitse Finderissa tai iTunesissa Päivitä tai Palauta: päivitys poistaa RockWheelin käynnistyslataimen, ja palautus tyhjentää iPodin."
   },
   "bootloaderOffered": "Tämän iPodin käynnistyslatain ei ehkä ole vielä RockWheelin oma: Asenna käynnistyslatain uudelleen… asentaa sen iPodin päivitystilan kautta.",
-  "bootloaderIfApple": "Irrota iPod. Sen tiedostot on päivitetty. Jos se käynnistää sitten Applen ohjelmiston, Asenna käynnistyslatain uudelleen… asentaa RockWheelin käynnistyslataimen."
+  "bootloaderIfApple": "Irrota iPod. Sen tiedostot on päivitetty. Jos se käynnistää sitten Applen ohjelmiston, Asenna käynnistyslatain uudelleen… asentaa RockWheelin käynnistyslataimen.",
+  "descriptionUnread": {
+   "mac": "Finder näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa ja avaamalla RockWheel.",
+   "windows": "iTunes näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa, avaamalla RockWheel ja sallimalla se, kun Windows kysyy.",
+   "linux": "Finder ja iTunes näyttävät tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa, avaamalla RockWheel ja antamalla salasanasi, kun sitä kysytään."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("fi", {
   "text": "Avaa iPodissa Asetukset › Tietoja. Versio-rivillä täytyy lukea {needs}.",
   "yes": "Siinä lukee {needs}"
  },
- "bootloaderReplace": "RockWheelin käynnistyslatain korvaa Rockboxin latain: se käynnistyy hiljaa Applen logolla, ja Hold käynnistää Applen ohjelmiston.",
+ "bootloaderReplace": "RockWheelin käynnistyslatain korvaa Rockboxin latain: se käynnistyy hiljaa, ja Hold käynnistää Applen ohjelmiston.",
  "reinstall": {
   "button": "Asenna käynnistyslatain uudelleen…"
  },

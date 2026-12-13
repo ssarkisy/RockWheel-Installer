@@ -246,7 +246,12 @@ I18N.add("cs", {
    "linux": "Ve Finderu ani v iTunes nevolte Aktualizovat ani Obnovit: aktualizace odebere zavaděč RockWheelu a obnovení iPod smaže."
   },
   "bootloaderOffered": "Zavaděč tohoto iPodu možná ještě není ten od RockWheelu: „Přeinstalovat zavaděč…“ ho nahraje přes režim aktualizace iPodu.",
-  "bootloaderIfApple": "Odpojte iPod. Jeho soubory jsou aktualizované. Pokud pak spustí software od Applu, „Přeinstalovat zavaděč…“ do něj nahraje zavaděč RockWheelu."
+  "bootloaderIfApple": "Odpojte iPod. Jeho soubory jsou aktualizované. Pokud pak spustí software od Applu, „Přeinstalovat zavaděč…“ do něj nahraje zavaděč RockWheelu.",
+  "descriptionUnread": {
+   "mac": "Finder bude tento iPod ukazovat jako model se 120 GB: RockWheel tentokrát nepřečetl, jak se iPod sám popisuje. Napravíte to, když iPod připojíte znovu v diskovém režimu Applu a spustíte RockWheel.",
+   "windows": "iTunes bude tento iPod ukazovat jako model se 120 GB: RockWheel tentokrát nepřečetl, jak se iPod sám popisuje. Napravíte to, když iPod připojíte znovu v diskovém režimu Applu, spustíte RockWheel a povolíte mu to, až se Windows zeptají.",
+   "linux": "Finder i iTunes budou tento iPod ukazovat jako model se 120 GB: RockWheel tentokrát nepřečetl, jak se iPod sám popisuje. Napravíte to, když iPod připojíte znovu v diskovém režimu Applu, spustíte RockWheel a zadáte heslo, až se systém zeptá."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("cs", {
   "text": "Na iPodu otevřete Nastavení › Informace. Na řádku Verze musí být {needs}.",
   "yes": "Je tam {needs}"
  },
- "bootloaderReplace": "Zavaděč RockWheelu nahrazuje zavaděč Rockboxu: spouští se potichu s logem Applu a Hold spustí software od Applu.",
+ "bootloaderReplace": "Zavaděč RockWheelu nahrazuje zavaděč Rockboxu: spouští se potichu a Hold spustí software od Applu.",
  "reinstall": {
   "button": "Přeinstalovat zavaděč…"
  },

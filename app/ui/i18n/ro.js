@@ -246,7 +246,12 @@ I18N.add("ro", {
    "linux": "Nu alege Actualizează sau Restaurează în Finder sau iTunes: actualizarea elimină bootloaderul RockWheel, iar restaurarea șterge iPodul."
   },
   "bootloaderOffered": "Bootloaderul acestui iPod poate să nu fie încă al RockWheel: Reinstalează bootloaderul… îl pune prin modul de actualizare al iPodului.",
-  "bootloaderIfApple": "Deconectează iPodul. Fișierele lui sunt actualizate. Dacă apoi pornește software-ul Apple, Reinstalează bootloaderul… pune bootloaderul RockWheel."
+  "bootloaderIfApple": "Deconectează iPodul. Fișierele lui sunt actualizate. Dacă apoi pornește software-ul Apple, Reinstalează bootloaderul… pune bootloaderul RockWheel.",
+  "descriptionUnread": {
+   "mac": "Finder va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple și deschide RockWheel.",
+   "windows": "iTunes va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple, deschide RockWheel și dă-i voie când Windows întreabă.",
+   "linux": "Finder și iTunes vor afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple, deschide RockWheel și introdu parola când ți se cere."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("ro", {
   "text": "Pe iPod, deschide Setări › Despre. Rândul Versiune trebuie să arate {needs}.",
   "yes": "Arată {needs}"
  },
- "bootloaderReplace": "Bootloaderul RockWheel îl înlocuiește pe cel al Rockbox: pornește în liniște cu sigla Apple, iar Hold pornește software-ul Apple.",
+ "bootloaderReplace": "Bootloaderul RockWheel îl înlocuiește pe cel al Rockbox: pornește în liniște, iar Hold pornește software-ul Apple.",
  "reinstall": {
   "button": "Reinstalează bootloaderul…"
  },

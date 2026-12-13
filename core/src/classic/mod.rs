@@ -24,7 +24,7 @@ pub mod report;
 use crate::bootloaders::Role;
 use crate::state::Installed;
 use serde::Serialize;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Apple's block on the classic, and the only logical block size accepted
 pub const BLOCK: u32 = 4096;
@@ -380,7 +380,7 @@ pub enum Action {
     /// P view without a FAT32 volume to use: a format would be needed, which
     /// only Apple's disk mode allows
     NeedsDiskMode,
-    /// Another player's firmware
+    /// Another player's firmware: its folder set aside, then a first install
     OtherModel,
     /// Anything else: nothing is changed
     Refuse,
@@ -410,35 +410,51 @@ pub enum DfuNeed {
     Offered,
 }
 
-impl Boot {
-    /// §1.4's "unknown": a report that doesn't name RockWheel's own
-    fn unknown(&self) -> bool {
-        !self.is_ours() && *self != Boot::None
+/// SPEC §1.4, row by row (C7 amendments 8, 10, 11):
+/// - W / mac, misplaced or unfinished: the conversion's first install;
+/// - none, and another player's folder (other_model, whose files the
+///   classic's replace): a first install, required in Apple's disk mode and
+///   wherever C4 doesn't name ours;
+/// - rockwheel: files only; offered where C4 doesn't name ours. In Apple's
+///   disk mode a report naming ours may be stale (amendment 9), so the done
+///   screen keeps "Reinstall Bootloader…" there whatever this says;
+/// - rockbox: W offers the replace (the NOR can't be seen), P requires it;
+/// - an unfinished install of ours (§4.3) requires it until C4 names ours.
+///
+/// Offered is the person's choice after the files, never started for them.
+pub fn dfu_need(c: &Classified, content: Content, boot: &Boot, unfinished: bool) -> Option<DfuNeed> {
+    let w = c.view == View::Window;
+    let ours = boot.is_ours();
+    match action(c, content) {
+        Action::ConvertAndInstall | Action::Reformat => Some(DfuNeed::Required),
+        Action::FirstInstall if w => Some(DfuNeed::Required),
+        Action::FirstInstall | Action::OtherModel => (!ours).then_some(DfuNeed::Required),
+        Action::Update if unfinished => (!ours).then_some(DfuNeed::Required),
+        Action::Update => (!ours).then_some(DfuNeed::Offered),
+        Action::OverRockbox if w => Some(DfuNeed::Offered),
+        Action::OverRockbox => Some(DfuNeed::Required),
+        Action::NeedsDiskMode | Action::Refuse => None,
     }
 }
 
-/// SPEC §1.4, row by row (C7 amendment 8):
-/// - W / mac, misplaced or unfinished: the conversion's first install;
-/// - W / none: a first install; P / none (a bootloader's USB mode): only
-///   if C4 is unknown;
-/// - W / rockwheel: files only; offered when no report is on the volume
-///   (C7 amendment 5), "Reinstall Bootloader…" otherwise;
-/// - P / rockwheel: offered when C4 is missing or unknown;
-/// - rockbox: W offers the replace (the NOR can't be seen), P requires it;
-/// - other_model: the Video's path for it, an install over another
-///   player's folder set aside, so as rockbox;
-/// - an unfinished install of ours (§4.3) requires it until C4 names ours.
-pub fn dfu_need(c: &Classified, content: Content, boot: &Boot, unfinished: bool) -> Option<DfuNeed> {
-    let w = c.view == View::Window;
-    match action(c, content) {
-        Action::ConvertAndInstall | Action::Reformat => Some(DfuNeed::Required),
-        Action::FirstInstall if w || boot.unknown() => Some(DfuNeed::Required),
-        Action::Update if unfinished => (!boot.is_ours()).then_some(DfuNeed::Required),
-        Action::Update if w => (*boot == Boot::None).then_some(DfuNeed::Offered),
-        Action::Update => (!boot.is_ours()).then_some(DfuNeed::Offered),
-        Action::OverRockbox | Action::OtherModel if w => Some(DfuNeed::Offered),
-        Action::OverRockbox | Action::OtherModel => Some(DfuNeed::Required),
-        Action::FirstInstall | Action::NeedsDiskMode | Action::Refuse => None,
+/// Whether this user can write in `dir`, the FAT32's mount (C7 amendment
+/// 15): udisks2 mounts for root, as rwclassic run with sudo, under
+/// /run/media/root, 0700 and root's files. access() asks for the real user.
+pub fn user_can_write(dir: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::OsStrExt;
+        let Ok(c) = std::ffi::CString::new(dir.as_os_str().as_bytes()) else {
+            return false;
+        };
+        // SAFETY: a NUL-terminated path that outlives the call
+        unsafe { libc::access(c.as_ptr(), libc::W_OK | libc::X_OK) == 0 }
+    }
+    // a FAT32's drive letter carries no owner
+    #[cfg(not(unix))]
+    {
+        let _ = dir;
+        true
     }
 }
 

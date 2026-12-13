@@ -185,28 +185,33 @@ fn actions_and_the_dfu() {
     let rw = Content::Rockwheel;
     let req = Some(DfuNeed::Required);
     let off = Some(DfuNeed::Offered);
-    // W / rockwheel: files only, offered with no report at all on the
-    // volume (C7 amendment 5)
-    for b in [Boot::Unknown, Boot::Unread, known(KnownRole::Replaced), known(KnownRole::Writes)] {
-        assert_eq!(dfu_need(&w, rw, &b, false), None, "{b:?}");
+    let not_ours = [Boot::None, Boot::Unknown, Boot::Unread, known(KnownRole::Replaced)];
+    // rockwheel: files only, offered in both views where C4 doesn't name
+    // ours (C7 amendments 5, 11)
+    for v in [&w, &p] {
+        for b in [known(KnownRole::Writes), known(KnownRole::Kept)] {
+            assert_eq!(dfu_need(v, rw, &b, false), None, "{:?} {b:?}", v.view);
+        }
+        for b in &not_ours {
+            assert_eq!(dfu_need(v, rw, b, false), off, "{:?} {b:?}", v.view);
+        }
     }
-    assert_eq!(dfu_need(&w, rw, &Boot::None, false), off);
-    // P / rockwheel: offered when C4 is missing or unknown
-    assert_eq!(dfu_need(&p, rw, &known(KnownRole::Writes), false), None);
-    assert_eq!(dfu_need(&p, rw, &known(KnownRole::Kept), false), None);
-    for b in [Boot::None, Boot::Unknown, Boot::Unread, known(KnownRole::Replaced)] {
-        assert_eq!(dfu_need(&p, rw, &b, false), off, "{b:?}");
+    // none, and another player's folder (amendment 10): a first install,
+    // required in W, and in P unless C4 names ours
+    for c in [none, Content::OtherModel] {
+        for b in &not_ours {
+            assert_eq!(dfu_need(&w, c, b, false), req, "{c:?} {b:?}");
+            assert_eq!(dfu_need(&p, c, b, false), req, "{c:?} {b:?}");
+        }
+        assert_eq!(dfu_need(&p, c, &known(KnownRole::Writes), false), None, "{c:?}");
+        assert_eq!(dfu_need(&p, c, &known(KnownRole::Kept), false), None, "{c:?}");
     }
-    // W / none: a first install; P / none: only when C4 is unknown
-    assert_eq!(dfu_need(&w, none, &Boot::None, false), req);
-    assert_eq!(dfu_need(&p, none, &Boot::None, false), None);
-    assert_eq!(dfu_need(&p, none, &Boot::Unknown, false), req);
-    assert_eq!(dfu_need(&p, none, &known(KnownRole::Writes), false), None);
-    // rockbox, and another player's folder: W offers, P requires
-    for c in [Content::Rockbox, Content::OtherModel] {
-        assert_eq!(dfu_need(&w, c, &Boot::None, false), off, "{c:?}");
-        assert_eq!(dfu_need(&p, c, &known(KnownRole::Replaced), false), req, "{c:?}");
-        assert_eq!(dfu_need(&p, c, &Boot::None, false), req, "{c:?}");
+    assert_eq!(dfu_need(&w, none, &known(KnownRole::Writes), false), req);
+    assert_eq!(dfu_need(&w, Content::OtherModel, &known(KnownRole::Kept), false), None);
+    // rockbox: W offers the replace, P requires it
+    for b in not_ours.iter().chain(&[known(KnownRole::Writes)]) {
+        assert_eq!(dfu_need(&w, Content::Rockbox, b, false), off, "{b:?}");
+        assert_eq!(dfu_need(&p, Content::Rockbox, b, false), req, "{b:?}");
     }
     // the conversion's first install
     assert_eq!(dfu_need(&m, Content::NoVolume, &Boot::Unread, false), req);
@@ -230,4 +235,33 @@ fn codes() {
     assert_eq!(Content::OtherModel.name(), "other_model");
     assert!(Layout::Unfinished.converts() && Layout::Mac.converts() && Layout::MisplacedFat.converts());
     assert!(!Layout::AppleFat.converts() && !Layout::Physical.converts() && !Layout::Other.converts());
+}
+
+/// C7 amendment 15: a mount this user can't write isn't used, whether its
+/// folder or the way to it is closed
+#[cfg(unix)]
+#[test]
+fn a_mount_is_used_only_where_this_user_writes() {
+    use std::os::unix::fs::PermissionsExt;
+    let root = crate::testvol::scratch("classic-mount-owner");
+    let open = root.join("open");
+    let closed = root.join("closed");
+    let behind = root.join("root-only");
+    let inside = behind.join("IPOD");
+    for d in [&open, &closed, &inside] {
+        std::fs::create_dir_all(d).unwrap();
+    }
+    let mode = |d: &Path, m: u32| std::fs::set_permissions(d, std::fs::Permissions::from_mode(m)).unwrap();
+    mode(&closed, 0o555);
+    mode(&behind, 0o000);
+    // root writes anywhere: the check means nothing as root
+    let root_user = unsafe { libc::geteuid() } == 0;
+    assert!(user_can_write(&open));
+    assert_eq!(user_can_write(&closed), root_user);
+    assert_eq!(user_can_write(&inside), root_user);
+    assert!(!user_can_write(&root.join("gone")));
+    mode(&behind, 0o755);
+    assert!(user_can_write(&inside));
+    mode(&closed, 0o755);
+    let _ = std::fs::remove_dir_all(&root);
 }

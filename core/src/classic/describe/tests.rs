@@ -119,7 +119,9 @@ fn what_is_written_and_what_never_is() {
     let root = crate::testvol::scratch("classic-describe");
     let vol = DirVolume::new(&root);
     // missing: written, with its folder
+    assert!(needed(&vol, GUID).unwrap());
     assert!(write(&vol, &nul, GUID).unwrap());
+    assert!(!needed(&vol, GUID).unwrap());
     assert_eq!(std::fs::read(root.join(SYSINFO_EXTENDED)).unwrap(), mine);
     // this iPod's own whole file: never again
     let older_own = xml(11, 33, "<string>2.0</string>", GUID);
@@ -128,8 +130,10 @@ fn what_is_written_and_what_never_is() {
     assert_eq!(std::fs::read(root.join(SYSINFO_EXTENDED)).unwrap(), older_own);
     // cut, or another iPod's: written over
     std::fs::write(root.join(SYSINFO_EXTENDED), &mine[..mine.len() / 2]).unwrap();
+    assert!(needed(&vol, GUID).unwrap());
     assert!(write(&vol, &mine, GUID).unwrap());
     std::fs::write(root.join(SYSINFO_EXTENDED), xml(11, 33, "<string>2.0.1</string>", "000A27001C2D3E40")).unwrap();
+    assert!(needed(&vol, GUID).unwrap());
     assert!(write(&vol, &mine, GUID).unwrap());
     assert_eq!(std::fs::read(root.join(SYSINFO_EXTENDED)).unwrap(), mine);
     // a description that fails the checks is never written

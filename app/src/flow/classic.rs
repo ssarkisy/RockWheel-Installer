@@ -91,6 +91,13 @@ pub(crate) fn flow(
     // the serial never reaches a report
     cx.private.extend(facts.serial.clone());
     crate::dfu::saw_classic();
+    // the FAT32 the files go to; a volume the conversion replaces isn't
+    // written, and Linux mounts a Mac-formatted one read-only
+    let fat = matches!(classic::classify(&facts).layout, Layout::AppleFat | Layout::Physical);
+    let ipod = match fat && !check_only {
+        false => ipod,
+        true => for_this_user(cx, ipod).ok_or_else(|| fail_continue("ipod", "unreadable", "this user can't write the classic's FAT32, and mounting it again didn't help", false))?,
+    };
     let installed = facts_installed(&ipod)?;
     let (v, c) = view_of(&ipod, installed.as_ref()).expect("a candidate");
     cx.details.push((
@@ -126,9 +133,23 @@ pub(crate) fn flow(
     }
     let mut way = Way::new(hwnd, &cache);
     let first = v.dfu == Some(Dfu::Required);
-    // an update asks no password: its description only where none is needed
-    let describe_now = v.view == View::Window && (first || converting || Way::DESCRIBES_FREELY);
-    let xml = if describe_now { way.describe(cx, &ipod, converting)? } else { None };
+    let serial = facts.serial.as_deref().unwrap_or_default();
+    // §6.4: this iPod's own whole description isn't on the volume
+    let wanted = v.view == View::Window
+        && match (c.mount(), converting) {
+            (Some(m), false) => describe::needed(&DirVolume::new(m), serial).unwrap_or(true),
+            _ => true,
+        };
+    // an update asks for a password or UAC only for a description it needs
+    let update = !(first || converting);
+    let describe_now = v.view == View::Window && (!update || wanted || Way::DESCRIBES_FREELY);
+    let xml = match way.describe_if(cx, &ipod, converting, describe_now) {
+        Err(st) if update => {
+            cx.details.push(("Description".into(), format!("not read, the update goes on: {}", stop_words(&st))));
+            None
+        }
+        r => r?,
+    };
     if v.view == View::Window && first {
         gate(cx, xml.as_deref(), confirmed)?;
     }
@@ -136,9 +157,11 @@ pub(crate) fn flow(
 
     // 3. The conversion, after ERASE
     let ipod = if converting { convert(cx, &mut way, &ipod)? } else { ipod };
+    let mut described = false;
     if let (Some(x), Some(m)) = (&xml, &ipod.mount_point) {
-        let serial = facts.serial.as_deref().unwrap_or_default();
-        let said = match describe::write(&DirVolume::new(m), x, serial) {
+        let written = describe::write(&DirVolume::new(m), x, serial);
+        described = written.is_ok();
+        let said = match written {
             Ok(true) => "written".to_string(),
             Ok(false) => "already there".to_string(),
             Err(e) => format!("not written: {e}"),
@@ -155,13 +178,23 @@ pub(crate) fn flow(
         ejected,
         moved_aside: outcome.moved_aside,
         rewritten: outcome.rewritten.len(),
-        first_install: matches!(v.action, Action::FirstInstall | Action::ConvertAndInstall | Action::Reformat),
+        first_install: matches!(v.action, Action::FirstInstall | Action::OtherModel | Action::ConvertAndInstall | Action::Reformat),
         converted: converting,
         games: games_action,
         games_missing,
         dfu: v.dfu,
         bootloader_unseen: v.view == View::Window && !first,
+        description_unread: wanted && !described,
     })
+}
+
+/// A stop the update went on after, for its report
+fn stop_words(st: &Stop) -> String {
+    match st {
+        Stop::Cancelled => "the prompt was declined".into(),
+        Stop::Failed { code, detail, .. } => format!("{code}: {detail}"),
+        _ => "it stopped".into(),
+    }
 }
 
 /// The volume's RockWheel, when there is a volume to read
@@ -235,14 +268,62 @@ fn convert(cx: &mut Ctx, way: &mut Way, ipod: &IpodDisk) -> Result<IpodDisk, Sto
     // the new FAT32, mounted (rwclassic waited half a minute for it)
     for _ in 0..10 {
         if let Some(i) = candidate() {
-            let (v, c) = view_of(&i, None).expect("a candidate");
-            if i.disk == ipod.disk && c.layout == Layout::AppleFat && v.view == View::Window && i.mount_point.is_some() {
-                return Ok(i);
+            let c = classic::classify(i.classic.as_ref().expect("a candidate"));
+            if i.disk == ipod.disk && c.layout == Layout::AppleFat && c.view == View::Window && i.mount_point.is_some() {
+                return for_this_user(cx, i).ok_or_else(|| fail("erase", "classic_not_seen", "this user can't write the classic's new FAT32, and mounting it again didn't help"));
             }
         }
         std::thread::sleep(std::time::Duration::from_secs(1));
     }
     Err(fail("erase", "classic_not_seen", "the classic's new FAT32 isn't mounted"))
+}
+
+/// C7 amendment 15: the classic with a FAT32 this user can write. A mount
+/// it can't (root's, as a helper's rescan may leave) is unmounted and
+/// mounted again by this user's own process, and the classic found again;
+/// None when that didn't take.
+fn for_this_user(cx: &mut Ctx, ipod: IpodDisk) -> Option<IpodDisk> {
+    match &ipod.mount_point {
+        Some(m) if !classic::user_can_write(m) => cx.private.push(m.to_string_lossy().into_owned()),
+        _ => return Some(ipod),
+    }
+    let r = remount_for_user(&ipod.disk);
+    cx.details.push(("Mount".into(), format!("this user can't write the FAT32's mount: mounted again, {}", r.as_ref().err().map_or("done", String::as_str))));
+    if r.is_err() {
+        return None;
+    }
+    for _ in 0..10 {
+        if let Some(i) = candidate().filter(|i| i.disk == ipod.disk) {
+            if let Some(m) = &i.mount_point {
+                cx.private.push(m.to_string_lossy().into_owned());
+                if classic::user_can_write(m) {
+                    return Some(i);
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
+    None
+}
+
+/// The classic's FAT32 unmounted and mounted again through diskutil or
+/// udisks2 from this process, so that the mount is this user's
+fn remount_for_user(disk: &str) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        rw_core::mac_volume::unmount_disk(disk).map_err(|e| e.to_string())?;
+        rw_core::mac_volume::mount_disk(disk).map_err(|e| e.to_string())
+    }
+    #[cfg(target_os = "linux")]
+    {
+        rw_core::linux_disk::unmount_disk(disk).map_err(|e| e.detail)?;
+        rw_core::linux_disk::mount_music(disk, std::time::Duration::from_secs(30)).map(|_| ())
+    }
+    #[cfg(windows)]
+    {
+        let _ = disk;
+        Ok(())
+    }
 }
 
 /// This app's way to the classic's disk for rwclassic's commands
@@ -271,10 +352,14 @@ impl Way {
         }
     }
 
-    /// The description, when the iPod gives one (None: the gate asks the
-    /// person). `converting`: Windows reads the plan in the same prompt.
-    fn describe(&mut self, cx: &mut Ctx, ipod: &IpodDisk, converting: bool) -> Result<Option<Vec<u8>>, Stop> {
+    /// The description when `now`, and when the iPod gives one (None: the
+    /// gate asks the person). `converting`: Windows reads the plan in the
+    /// same prompt.
+    fn describe_if(&mut self, cx: &mut Ctx, ipod: &IpodDisk, converting: bool, now: bool) -> Result<Option<Vec<u8>>, Stop> {
         let _ = converting;
+        if !now {
+            return Ok(None);
+        }
         #[cfg(any(target_os = "macos", target_os = "linux"))]
         let got = self.env.description(ipod);
         #[cfg(windows)]

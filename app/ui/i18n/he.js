@@ -246,7 +246,12 @@ I18N.add("he", {
    "linux": "אין לבחור „עדכון” או „שחזור” ב-Finder או ב-iTunes: העדכון מסיר את מנהל האתחול של RockWheel, והשחזור מוחק את ה-iPod."
   },
   "bootloaderOffered": "ייתכן שמנהל האתחול של ה-iPod הזה עדיין אינו של RockWheel: „התקנה מחדש של מנהל האתחול…” מכניס אותו דרך מצב העדכון של ה-iPod.",
-  "bootloaderIfApple": "יש לנתק את ה-iPod. הקבצים שלו עודכנו. אם אחר כך הוא מפעיל את התוכנה של Apple, „התקנה מחדש של מנהל האתחול…” מכניס את מנהל האתחול של RockWheel."
+  "bootloaderIfApple": "יש לנתק את ה-iPod. הקבצים שלו עודכנו. אם אחר כך הוא מפעיל את התוכנה של Apple, „התקנה מחדש של מנהל האתחול…” מכניס את מנהל האתחול של RockWheel.",
+  "descriptionUnread": {
+   "mac": "Finder יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple ולהפעיל את RockWheel.",
+   "windows": "iTunes יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple, להפעיל את RockWheel ולאשר כש-Windows מבקש.",
+   "linux": "Finder ו-iTunes יציגו את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple, להפעיל את RockWheel ולהזין את הסיסמה כשהיא מתבקשת."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("he", {
   "text": "ב-iPod, יש לפתוח הגדרות › אודות. בשורה גרסה צריך להופיע {needs}.",
   "yes": "מופיע {needs}"
  },
- "bootloaderReplace": "מנהל האתחול של RockWheel מחליף את זה של Rockbox: הוא מופעל בשקט עם הלוגו של Apple, ו-Hold מפעיל את התוכנה של Apple.",
+ "bootloaderReplace": "מנהל האתחול של RockWheel מחליף את זה של Rockbox: הוא מופעל בשקט, ו-Hold מפעיל את התוכנה של Apple.",
  "reinstall": {
   "button": "התקנה מחדש של מנהל האתחול…"
  },

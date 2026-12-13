@@ -246,7 +246,12 @@ I18N.add("tl", {
    "linux": "Huwag piliin ang Update o Restore sa Finder o iTunes: inaalis ng Update ang bootloader ng RockWheel, at binubura ng Restore ang iPod."
   },
   "bootloaderOffered": "Maaaring hindi pa sariling bootloader ng RockWheel ang bootloader ng iPod na ito: inilalagay ito ng I-install Muli ang Bootloader… sa pamamagitan ng update mode ng iPod.",
-  "bootloaderIfApple": "Tanggalin ang iPod. Na-update na ang mga file nito. Kung software ng Apple ang buksan nito pagkatapos, ilalagay ng I-install Muli ang Bootloader… ang bootloader ng RockWheel."
+  "bootloaderIfApple": "Tanggalin ang iPod. Na-update na ang mga file nito. Kung software ng Apple ang buksan nito pagkatapos, ilalagay ng I-install Muli ang Bootloader… ang bootloader ng RockWheel.",
+  "descriptionUnread": {
+   "mac": "Ipapakita ng Finder ang iPod na ito bilang modelong 120 GB: hindi nabasa ng RockWheel ngayon kung paano inilalarawan ng iPod ang sarili nito. Para maayos ito, ikonekta itong muli sa disk mode ng Apple at patakbuhin ang RockWheel.",
+   "windows": "Ipapakita ng iTunes ang iPod na ito bilang modelong 120 GB: hindi nabasa ng RockWheel ngayon kung paano inilalarawan ng iPod ang sarili nito. Para maayos ito, ikonekta itong muli sa disk mode ng Apple, patakbuhin ang RockWheel at payagan ito kapag nagtanong ang Windows.",
+   "linux": "Ipapakita ng Finder at iTunes ang iPod na ito bilang modelong 120 GB: hindi nabasa ng RockWheel ngayon kung paano inilalarawan ng iPod ang sarili nito. Para maayos ito, ikonekta itong muli sa disk mode ng Apple, patakbuhin ang RockWheel at ibigay ang password mo kapag hiningi."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("tl", {
   "text": "Sa iPod, buksan ang Mga Setting › Tungkol. Dapat {needs} ang nasa linyang Bersyon.",
   "yes": "{needs} ang Nakalagay"
  },
- "bootloaderReplace": "Pinapalitan ng bootloader ng RockWheel ang sa Rockbox: tahimik itong nagsisimula sa logo ng Apple, at binubuksan ng Hold ang software ng Apple.",
+ "bootloaderReplace": "Pinapalitan ng bootloader ng RockWheel ang sa Rockbox: tahimik itong nagsisimula, at binubuksan ng Hold ang software ng Apple.",
  "reinstall": {
   "button": "I-install Muli ang Bootloader…"
  },

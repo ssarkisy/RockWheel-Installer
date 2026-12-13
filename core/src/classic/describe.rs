@@ -185,11 +185,9 @@ pub fn needs_write(existing: Option<&[u8]>, usb_serial: &str) -> bool {
     existing.is_none_or(|b| writable(b, usb_serial).is_err())
 }
 
-/// The description into iPod_Control/Device/SysInfoExtended when it is
-/// needed and passes C5's checks, without what follows its `</plist>` but a
-/// newline; whether it was written
-pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool> {
-    writable(xml, usb_serial).map_err(io::Error::other)?;
+/// Whether the volume lacks this iPod's own whole description, so that
+/// the firmware serves its 6.5G template (§6.4)
+pub fn needed(vol: &dyn Volume, usb_serial: &str) -> io::Result<bool> {
     let existing = match vol.stat(SYSINFO_EXTENDED)? {
         Some(m) if !m.is_dir && m.len <= crate::sysinfo::MAX_BYTES => {
             let mut b = Vec::new();
@@ -199,7 +197,15 @@ pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool>
         Some(_) => return Err(io::Error::other("SysInfoExtended isn't a file")),
         None => None,
     };
-    if !needs_write(existing.as_deref(), usb_serial) {
+    Ok(needs_write(existing.as_deref(), usb_serial))
+}
+
+/// The description into iPod_Control/Device/SysInfoExtended when it is
+/// needed and passes C5's checks, without what follows its `</plist>` but a
+/// newline; whether it was written
+pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool> {
+    writable(xml, usb_serial).map_err(io::Error::other)?;
+    if !needed(vol, usb_serial)? {
         return Ok(false);
     }
     vol.create_dir_all("iPod_Control/Device")?;

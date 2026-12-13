@@ -246,7 +246,12 @@ I18N.add("et", {
    "linux": "Ära vali Finderis ega iTunesis Uuenda ega Taasta: uuendamine eemaldab RockWheeli alglaaduri ja taastamine kustutab iPodi."
   },
   "bootloaderOffered": "Selle iPodi alglaadur ei pruugi veel olla RockWheeli oma: „Paigalda alglaadur uuesti…” paneb selle sinna iPodi uuendusrežiimi kaudu.",
-  "bootloaderIfApple": "Ühenda iPod lahti. Selle failid on uuendatud. Kui see käivitab seejärel Apple'i tarkvara, paneb „Paigalda alglaadur uuesti…” RockWheeli alglaaduri sinna."
+  "bootloaderIfApple": "Ühenda iPod lahti. Selle failid on uuendatud. Kui see käivitab seejärel Apple'i tarkvara, paneb „Paigalda alglaadur uuesti…” RockWheeli alglaaduri sinna.",
+  "descriptionUnread": {
+   "mac": "Finder näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis ja käivita RockWheel.",
+   "windows": "iTunes näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis, käivita RockWheel ja luba see, kui Windows küsib.",
+   "linux": "Finder ja iTunes näitavad seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis, käivita RockWheel ja sisesta parool, kui seda küsitakse."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("et", {
   "text": "Ava iPodis Seaded › Teave. Rida Versioon peab ütlema {needs}.",
   "yes": "Seal on {needs}"
  },
- "bootloaderReplace": "RockWheeli alglaadur asendab Rockboxi oma: see käivitub vaikselt Apple'i logoga ja Hold käivitab Apple'i tarkvara.",
+ "bootloaderReplace": "RockWheeli alglaadur asendab Rockboxi oma: see käivitub vaikselt ja Hold käivitab Apple'i tarkvara.",
  "reinstall": {
   "button": "Paigalda alglaadur uuesti…"
  },

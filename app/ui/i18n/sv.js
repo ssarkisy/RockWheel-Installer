@@ -246,7 +246,12 @@ I18N.add("sv", {
    "linux": "Välj inte Uppdatera eller Återställ i Finder eller iTunes: Uppdatera tar bort RockWheels startladdare, och Återställ raderar iPoden."
   },
   "bootloaderOffered": "Den här iPodens startladdare är kanske ännu inte RockWheels egen: Installera om startladdaren… lägger in den via iPodens uppdateringsläge.",
-  "bootloaderIfApple": "Koppla från iPoden. Dess filer är uppdaterade. Startar den sedan Apples programvara lägger Installera om startladdaren… in RockWheels startladdare."
+  "bootloaderIfApple": "Koppla från iPoden. Dess filer är uppdaterade. Startar den sedan Apples programvara lägger Installera om startladdaren… in RockWheels startladdare.",
+  "descriptionUnread": {
+   "mac": "Finder kommer att visa den här iPoden som en 120 GB-modell: RockWheel kunde inte läsa hur iPoden beskriver sig själv den här gången. Åtgärda det genom att ansluta den igen i Apples skivläge och öppna RockWheel.",
+   "windows": "iTunes kommer att visa den här iPoden som en 120 GB-modell: RockWheel kunde inte läsa hur iPoden beskriver sig själv den här gången. Åtgärda det genom att ansluta den igen i Apples skivläge, öppna RockWheel och ge tillåtelse när Windows frågar.",
+   "linux": "Finder och iTunes kommer att visa den här iPoden som en 120 GB-modell: RockWheel kunde inte läsa hur iPoden beskriver sig själv den här gången. Åtgärda det genom att ansluta den igen i Apples skivläge, öppna RockWheel och ange ditt lösenord när du blir tillfrågad."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("sv", {
   "text": "Öppna Inställningar › Om på iPoden. Raden Version måste visa {needs}.",
   "yes": "Det står {needs}"
  },
- "bootloaderReplace": "RockWheels startladdare ersätter Rockbox: den startar tyst med Apples logotyp, och Hold startar Apples programvara.",
+ "bootloaderReplace": "RockWheels startladdare ersätter Rockbox: den startar tyst, och Hold startar Apples programvara.",
  "reinstall": {
   "button": "Installera om startladdaren…"
  },

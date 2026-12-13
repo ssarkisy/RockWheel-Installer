@@ -246,7 +246,12 @@ I18N.add("pt-BR", {
    "linux": "Não escolha Atualizar nem Restaurar no Finder nem no iTunes: Atualizar remove o carregador de inicialização do RockWheel, e Restaurar apaga o iPod."
   },
   "bootloaderOffered": "O carregador de inicialização deste iPod pode ainda não ser o do RockWheel: Reinstalar Carregador de Inicialização… o instala pelo modo de atualização do iPod.",
-  "bootloaderIfApple": "Desconecte o iPod. Os arquivos dele estão atualizados. Se depois ele iniciar o software da Apple, Reinstalar Carregador de Inicialização… instala o carregador de inicialização do RockWheel."
+  "bootloaderIfApple": "Desconecte o iPod. Os arquivos dele estão atualizados. Se depois ele iniciar o software da Apple, Reinstalar Carregador de Inicialização… instala o carregador de inicialização do RockWheel.",
+  "descriptionUnread": {
+   "mac": "O Finder vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, conecte-o de novo no modo de disco da Apple e abra o RockWheel.",
+   "windows": "O iTunes vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, conecte-o de novo no modo de disco da Apple, abra o RockWheel e dê permissão quando o Windows pedir.",
+   "linux": "O Finder e o iTunes vão mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, conecte-o de novo no modo de disco da Apple, abra o RockWheel e digite sua senha quando for pedida."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("pt-BR", {
   "text": "No iPod, abra Ajustes › Sobre. A linha Versão deve dizer {needs}.",
   "yes": "Diz {needs}"
  },
- "bootloaderReplace": "O carregador de inicialização do RockWheel substitui o do Rockbox: ele inicia em silêncio com o logotipo da Apple, e Hold inicia o software da Apple.",
+ "bootloaderReplace": "O carregador de inicialização do RockWheel substitui o do Rockbox: ele inicia em silêncio, e Hold inicia o software da Apple.",
  "reinstall": {
   "button": "Reinstalar Carregador de Inicialização…"
  },

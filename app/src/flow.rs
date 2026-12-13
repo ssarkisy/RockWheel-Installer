@@ -86,6 +86,11 @@ pub(crate) enum Event {
         /// installed or that the iPod restarts into RockWheel (C7 amendment 9)
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         bootloader_unseen: bool,
+        /// A classic in Apple's disk mode without its own whole description
+        /// on the volume, none read this time: Finder is served the
+        /// firmware's 6.5G template (C7 amendment 12)
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        description_unread: bool,
     },
     /// The password dialog was cancelled: nothing changed
     Cancelled,
@@ -638,6 +643,7 @@ fn flow(
         games_missing,
         dfu: None,
         bootloader_unseen: false,
+        description_unread: false,
     })
 }
 

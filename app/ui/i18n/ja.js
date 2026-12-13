@@ -246,7 +246,12 @@ I18N.add("ja", {
    "linux": "FinderやiTunesで「アップデート」や「復元」を選ばないでください。アップデートするとRockWheelのブートローダが消え、復元するとiPodが消去されます。"
   },
   "bootloaderOffered": "このiPodのブートローダは、まだRockWheelのものではないかもしれません。「ブートローダを再インストール…」で、iPodのアップデートモードからインストールできます。",
-  "bootloaderIfApple": "iPodを外してください。ファイルはアップデートされています。そのあとAppleのソフトウェアが起動した場合は、「ブートローダを再インストール…」でRockWheelのブートローダをインストールできます。"
+  "bootloaderIfApple": "iPodを外してください。ファイルはアップデートされています。そのあとAppleのソフトウェアが起動した場合は、「ブートローダを再インストール…」でRockWheelのブートローダをインストールできます。",
+  "descriptionUnread": {
+   "mac": "FinderにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行してください。",
+   "windows": "iTunesにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行し、Windowsに尋ねられたら許可してください。",
+   "linux": "FinderとiTunesにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行し、求められたらパスワードを入力してください。"
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("ja", {
   "text": "iPodで「設定 › 情報」を開いてください。「バージョン」の行が{needs}である必要があります。",
   "yes": "{needs}と表示されている"
  },
- "bootloaderReplace": "RockWheelのブートローダはRockboxのものに置き換わります。Appleのロゴとともに静かに起動し、HoldでAppleのソフトウェアが起動します。",
+ "bootloaderReplace": "RockWheelのブートローダはRockboxのものに置き換わります。静かに起動し、HoldでAppleのソフトウェアが起動します。",
  "reinstall": {
   "button": "ブートローダを再インストール…"
  },

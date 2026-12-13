@@ -246,7 +246,12 @@ I18N.add("es", {
    "linux": "No elijas Actualizar ni Restaurar en el Finder ni en iTunes: Actualizar quita el cargador de arranque de RockWheel, y Restaurar borra el iPod."
   },
   "bootloaderOffered": "Puede que el cargador de arranque de este iPod aún no sea el de RockWheel: Reinstalar el cargador de arranque… lo pone mediante el modo de actualización del iPod.",
-  "bootloaderIfApple": "Desconecta el iPod. Sus archivos están actualizados. Si después inicia el software de Apple, Reinstalar el cargador de arranque… instala el cargador de arranque de RockWheel."
+  "bootloaderIfApple": "Desconecta el iPod. Sus archivos están actualizados. Si después inicia el software de Apple, Reinstalar el cargador de arranque… instala el cargador de arranque de RockWheel.",
+  "descriptionUnread": {
+   "mac": "El Finder mostrará este iPod como un modelo de 120 GB: esta vez RockWheel no ha podido leer cómo se describe el iPod. Para arreglarlo, vuelve a conectarlo en el modo disco de Apple y abre RockWheel.",
+   "windows": "iTunes mostrará este iPod como un modelo de 120 GB: esta vez RockWheel no ha podido leer cómo se describe el iPod. Para arreglarlo, vuelve a conectarlo en el modo disco de Apple, abre RockWheel y dale permiso cuando Windows lo pida.",
+   "linux": "El Finder e iTunes mostrarán este iPod como un modelo de 120 GB: esta vez RockWheel no ha podido leer cómo se describe el iPod. Para arreglarlo, vuelve a conectarlo en el modo disco de Apple, abre RockWheel y escribe tu contraseña cuando te la pida."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("es", {
   "text": "En el iPod, abre Ajustes › Información. La línea Versión debe decir {needs}.",
   "yes": "Dice {needs}"
  },
- "bootloaderReplace": "El cargador de arranque de RockWheel sustituye al de Rockbox: arranca en silencio con el logotipo de Apple, y Hold arranca el software de Apple.",
+ "bootloaderReplace": "El cargador de arranque de RockWheel sustituye al de Rockbox: arranca en silencio, y Hold arranca el software de Apple.",
  "reinstall": {
   "button": "Reinstalar el cargador de arranque…"
  },

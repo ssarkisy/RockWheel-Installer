@@ -246,7 +246,12 @@ I18N.add("it", {
    "linux": "Non scegliere Aggiorna o Ripristina nel Finder o in iTunes: Aggiorna rimuove il bootloader di RockWheel, e Ripristina cancella l’iPod."
   },
   "bootloaderOffered": "Il bootloader di questo iPod potrebbe non essere ancora quello di RockWheel: Reinstalla bootloader… lo installa tramite la modalità di aggiornamento dell’iPod.",
-  "bootloaderIfApple": "Scollega l’iPod. I suoi file sono aggiornati. Se poi avvia il software di Apple, Reinstalla bootloader… installa il bootloader di RockWheel."
+  "bootloaderIfApple": "Scollega l’iPod. I suoi file sono aggiornati. Se poi avvia il software di Apple, Reinstalla bootloader… installa il bootloader di RockWheel.",
+  "descriptionUnread": {
+   "mac": "Il Finder mostrerà questo iPod come un modello da 120 GB: questa volta RockWheel non è riuscito a leggere come l’iPod descrive sé stesso. Per rimediare, ricollegalo nella modalità disco di Apple e apri RockWheel.",
+   "windows": "iTunes mostrerà questo iPod come un modello da 120 GB: questa volta RockWheel non è riuscito a leggere come l’iPod descrive sé stesso. Per rimediare, ricollegalo nella modalità disco di Apple, apri RockWheel e dagli il permesso quando Windows lo chiede.",
+   "linux": "Il Finder e iTunes mostreranno questo iPod come un modello da 120 GB: questa volta RockWheel non è riuscito a leggere come l’iPod descrive sé stesso. Per rimediare, ricollegalo nella modalità disco di Apple, apri RockWheel e inserisci la password quando viene chiesta."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("it", {
   "text": "Sull’iPod, apri Impostazioni › Info. La riga Versione deve indicare {needs}.",
   "yes": "Indica {needs}"
  },
- "bootloaderReplace": "Il bootloader di RockWheel sostituisce quello di Rockbox: si avvia in silenzio con il logo Apple, e Hold avvia il software di Apple.",
+ "bootloaderReplace": "Il bootloader di RockWheel sostituisce quello di Rockbox: si avvia in silenzio, e Hold avvia il software di Apple.",
  "reinstall": {
   "button": "Reinstalla bootloader…"
  },

@@ -246,7 +246,12 @@ I18N.add("tr", {
    "linux": "Finder'da veya iTunes'da Güncelle'yi veya Geri Yükle'yi seçmeyin: güncelleme RockWheel'in önyükleyicisini kaldırır, geri yükleme iPod'u siler."
   },
   "bootloaderOffered": "Bu iPod'un önyükleyicisi henüz RockWheel'in kendi önyükleyicisi olmayabilir: “Önyükleyiciyi Yeniden Yükle…” onu iPod'un güncelleme modu üzerinden yükler.",
-  "bootloaderIfApple": "iPod'un kablosunu çıkarın. Dosyaları güncellendi. Ardından Apple'ın yazılımını başlatırsa, “Önyükleyiciyi Yeniden Yükle…” RockWheel'in önyükleyicisini yükler."
+  "bootloaderIfApple": "iPod'un kablosunu çıkarın. Dosyaları güncellendi. Ardından Apple'ın yazılımını başlatırsa, “Önyükleyiciyi Yeniden Yükle…” RockWheel'in önyükleyicisini yükler.",
+  "descriptionUnread": {
+   "mac": "Finder bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın ve RockWheel'i çalıştırın.",
+   "windows": "iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın, RockWheel'i çalıştırın ve Windows sorduğunda izin verin.",
+   "linux": "Finder ve iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın, RockWheel'i çalıştırın ve sorulduğunda parolanızı girin."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("tr", {
   "text": "iPod'da Ayarlar › Hakkında'yı açın. Sürüm satırında {needs} yazmalı.",
   "yes": "{needs} Yazıyor"
  },
- "bootloaderReplace": "RockWheel'in önyükleyicisi Rockbox'ınkinin yerini alır: Apple logosuyla sessizce başlar ve Hold, Apple'ın yazılımını başlatır.",
+ "bootloaderReplace": "RockWheel'in önyükleyicisi Rockbox'ınkinin yerini alır: sessizce başlar ve Hold, Apple'ın yazılımını başlatır.",
  "reinstall": {
   "button": "Önyükleyiciyi Yeniden Yükle…"
  },

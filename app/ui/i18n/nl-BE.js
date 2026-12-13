@@ -246,7 +246,12 @@ I18N.add("nl-BE", {
    "linux": "Kies in de Finder of iTunes niet Werk bij of Herstel: bijwerken verwijdert de bootloader van RockWheel, en herstellen wist de iPod."
   },
   "bootloaderOffered": "De bootloader van deze iPod is misschien nog niet die van RockWheel: Installeer bootloader opnieuw… zet hem erin via de updatemodus van de iPod.",
-  "bootloaderIfApple": "Koppel de iPod los. Zijn bestanden zijn bijgewerkt. Start hij daarna de software van Apple, dan zet Installeer bootloader opnieuw… de bootloader van RockWheel erop."
+  "bootloaderIfApple": "Koppel de iPod los. Zijn bestanden zijn bijgewerkt. Start hij daarna de software van Apple, dan zet Installeer bootloader opnieuw… de bootloader van RockWheel erop.",
+  "descriptionUnread": {
+   "mac": "De Finder zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit u hem opnieuw aan in de schijfmodus van Apple en opent u RockWheel.",
+   "windows": "iTunes zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit u hem opnieuw aan in de schijfmodus van Apple, opent u RockWheel en geeft u toestemming wanneer Windows erom vraagt.",
+   "linux": "De Finder en iTunes zullen deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit u hem opnieuw aan in de schijfmodus van Apple, opent u RockWheel en typt u uw wachtwoord wanneer erom gevraagd wordt."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("nl-BE", {
   "text": "Open op de iPod Instellingen › Info. De regel Versie moet {needs} zijn.",
   "yes": "Er staat {needs}"
  },
- "bootloaderReplace": "De bootloader van RockWheel vervangt die van Rockbox: hij start stil met het logo van Apple, en Hold start de software van Apple.",
+ "bootloaderReplace": "De bootloader van RockWheel vervangt die van Rockbox: hij start stil, en Hold start de software van Apple.",
  "reinstall": {
   "button": "Installeer bootloader opnieuw…"
  },

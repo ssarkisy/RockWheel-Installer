@@ -246,7 +246,12 @@ I18N.add("ko", {
    "linux": "Finder나 iTunes에서 업데이트나 복원을 선택하지 마세요. 업데이트하면 RockWheel 부트로더가 제거되고, 복원하면 iPod이 지워집니다."
   },
   "bootloaderOffered": "이 iPod의 부트로더는 아직 RockWheel 것이 아닐 수 있습니다. ‘부트로더 다시 설치…’가 iPod의 업데이트 모드를 통해 설치합니다.",
-  "bootloaderIfApple": "iPod을 분리하세요. 파일은 업데이트되었습니다. 그다음 iPod이 Apple 소프트웨어를 시작하면 ‘부트로더 다시 설치…’로 RockWheel 부트로더를 설치할 수 있습니다."
+  "bootloaderIfApple": "iPod을 분리하세요. 파일은 업데이트되었습니다. 그다음 iPod이 Apple 소프트웨어를 시작하면 ‘부트로더 다시 설치…’로 RockWheel 부트로더를 설치할 수 있습니다.",
+  "descriptionUnread": {
+   "mac": "Finder에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행하세요.",
+   "windows": "iTunes에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행한 다음, Windows가 물으면 허용하세요.",
+   "linux": "Finder와 iTunes에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행한 다음, 요청하면 암호를 입력하세요."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("ko", {
   "text": "iPod에서 설정 › 정보를 여세요. 버전 줄에 {needs}이(가) 표시되어야 합니다.",
   "yes": "{needs}(으)로 표시됨"
  },
- "bootloaderReplace": "RockWheel 부트로더는 Rockbox 부트로더를 대신합니다. Apple 로고와 함께 조용히 시작되며, Hold를 켜면 Apple 소프트웨어가 시작됩니다.",
+ "bootloaderReplace": "RockWheel 부트로더는 Rockbox 부트로더를 대신합니다. 조용히 시작되며, Hold를 켜면 Apple 소프트웨어가 시작됩니다.",
  "reinstall": {
   "button": "부트로더 다시 설치…"
  },

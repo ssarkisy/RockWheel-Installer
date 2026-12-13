@@ -246,7 +246,12 @@ I18N.add("hu", {
    "linux": "Ne válassza a Finderben vagy az iTunesban a Frissítés vagy a Visszaállítás lehetőséget: a frissítés eltávolítja a RockWheel rendszerbetöltőjét, a visszaállítás pedig törli az iPodot."
   },
   "bootloaderOffered": "Lehet, hogy ennek az iPodnak a rendszerbetöltője még nem a RockWheelé: a „Rendszerbetöltő újratelepítése…” az iPod frissítési módján keresztül teszi fel.",
-  "bootloaderIfApple": "Húzza ki az iPodot. A fájljai frissítve vannak. Ha ezután az Apple szoftverét indítja, a „Rendszerbetöltő újratelepítése…” felteszi a RockWheel rendszerbetöltőjét."
+  "bootloaderIfApple": "Húzza ki az iPodot. A fájljai frissítve vannak. Ha ezután az Apple szoftverét indítja, a „Rendszerbetöltő újratelepítése…” felteszi a RockWheel rendszerbetöltőjét.",
+  "descriptionUnread": {
+   "mac": "A Finder 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, és indítsa el a RockWheelt.",
+   "windows": "Az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, indítsa el a RockWheelt, és engedélyezze, amikor a Windows kéri.",
+   "linux": "A Finder és az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, indítsa el a RockWheelt, és adja meg a jelszavát, amikor a rendszer kéri."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("hu", {
   "text": "Az iPodon nyissa meg a Beállítások › Névjegy menüt. A Verzió sorban {needs} kell, hogy álljon.",
   "yes": "{needs} áll ott"
  },
- "bootloaderReplace": "A RockWheel rendszerbetöltője a Rockboxét váltja fel: csendben indul az Apple logójával, a Hold pedig az Apple szoftverét indítja.",
+ "bootloaderReplace": "A RockWheel rendszerbetöltője a Rockboxét váltja fel: csendben indul, a Hold pedig az Apple szoftverét indítja.",
  "reinstall": {
   "button": "Rendszerbetöltő újratelepítése…"
  },

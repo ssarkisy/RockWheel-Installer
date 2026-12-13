@@ -1391,6 +1391,9 @@ function doneScreen(e, afterDfu) {
   if (e.games_missing) extra.push(S.done.gamesMissing);
   if (e.rewritten > 0) extra.push(S.done.rewritten(e.rewritten));
   if (e.dfu === "offered" && !e.bootloader_unseen) extra.push(S.done.bootloaderOffered);
+  // Apple's disk mode, and the iPod's own description wasn't read: what
+  // Finder is told instead (C7 amendment 12)
+  if (e.description_unread) extra.push(per(S.done.descriptionUnread));
   if (e.model === "classic") extra.push(per(S.done.classicNote));
   show("done-extra", extra.length > 0);
   setText("done-extra", extra.join(" "));

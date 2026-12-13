@@ -246,7 +246,12 @@ I18N.add("da", {
    "linux": "Vælg ikke Opdater eller Gendan i Finder eller iTunes: Opdater fjerner RockWheels bootloader, og Gendan sletter iPod'en."
   },
   "bootloaderOffered": "Denne iPods bootloader er måske endnu ikke RockWheels egen: Geninstaller bootloader… sætter den ind via iPod'ens opdateringstilstand.",
-  "bootloaderIfApple": "Tag iPod'en ud. Dens filer er opdateret. Starter den derefter Apples software, sætter Geninstaller bootloader… RockWheels bootloader ind."
+  "bootloaderIfApple": "Tag iPod'en ud. Dens filer er opdateret. Starter den derefter Apples software, sætter Geninstaller bootloader… RockWheels bootloader ind.",
+  "descriptionUnread": {
+   "mac": "Finder vil vise denne iPod som en 120 GB-model: RockWheel kunne ikke læse, hvordan iPod'en beskriver sig selv, denne gang. Ret det ved at tilslutte den igen i Apples disktilstand og åbne RockWheel.",
+   "windows": "iTunes vil vise denne iPod som en 120 GB-model: RockWheel kunne ikke læse, hvordan iPod'en beskriver sig selv, denne gang. Ret det ved at tilslutte den igen i Apples disktilstand, åbne RockWheel og give tilladelse, når Windows spørger.",
+   "linux": "Finder og iTunes vil vise denne iPod som en 120 GB-model: RockWheel kunne ikke læse, hvordan iPod'en beskriver sig selv, denne gang. Ret det ved at tilslutte den igen i Apples disktilstand, åbne RockWheel og skrive din adgangskode, når du bliver spurgt."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("da", {
   "text": "Åbn Indstillinger › Om på iPod'en. Linjen Version skal vise {needs}.",
   "yes": "Der står {needs}"
  },
- "bootloaderReplace": "RockWheels bootloader erstatter Rockbox' bootloader: den starter stille med Apples logo, og Hold starter Apples software.",
+ "bootloaderReplace": "RockWheels bootloader erstatter Rockbox' bootloader: den starter stille, og Hold starter Apples software.",
  "reinstall": {
   "button": "Geninstaller bootloader…"
  },

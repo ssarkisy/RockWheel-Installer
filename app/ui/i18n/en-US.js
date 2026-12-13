@@ -246,7 +246,12 @@ I18N.add("en-US", {
    "linux": "Don’t choose Update or Restore in Finder or iTunes: Update removes RockWheel’s bootloader, and Restore erases the iPod."
   },
   "bootloaderOffered": "This iPod’s bootloader may not be RockWheel’s own yet: Reinstall Bootloader… puts it in through the iPod’s update mode.",
-  "bootloaderIfApple": "Unplug the iPod. Its files are updated. If it then starts Apple’s software, Reinstall Bootloader… puts RockWheel’s bootloader in."
+  "bootloaderIfApple": "Unplug the iPod. Its files are updated. If it then starts Apple’s software, Reinstall Bootloader… puts RockWheel’s bootloader in.",
+  "descriptionUnread": {
+   "mac": "Finder will show this iPod as a 120 GB model: RockWheel couldn’t read how the iPod describes itself this time. To fix this, connect it again in Apple’s disk mode and run RockWheel.",
+   "windows": "iTunes will show this iPod as a 120 GB model: RockWheel couldn’t read how the iPod describes itself this time. To fix this, connect it again in Apple’s disk mode, run RockWheel and allow it when Windows asks.",
+   "linux": "Finder and iTunes will show this iPod as a 120 GB model: RockWheel couldn’t read how the iPod describes itself this time. To fix this, connect it again in Apple’s disk mode, run RockWheel and give your password when asked."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("en-US", {
   "text": "On the iPod, open Settings › About. The Version line must say {needs}.",
   "yes": "It Says {needs}"
  },
- "bootloaderReplace": "RockWheel’s bootloader replaces Rockbox’s: it starts quietly with Apple’s logo, and Hold starts Apple’s software.",
+ "bootloaderReplace": "RockWheel’s bootloader replaces Rockbox’s: it starts quietly, and Hold starts Apple’s software.",
  "reinstall": {
   "button": "Reinstall Bootloader…"
  },

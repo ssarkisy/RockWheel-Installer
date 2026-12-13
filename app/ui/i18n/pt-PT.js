@@ -246,7 +246,12 @@ I18N.add("pt-PT", {
    "linux": "Não escolha Atualizar nem Restaurar no Finder nem no iTunes: Atualizar remove o carregador de arranque do RockWheel, e Restaurar apaga o iPod."
   },
   "bootloaderOffered": "O carregador de arranque deste iPod pode ainda não ser o do RockWheel: Reinstalar carregador de arranque… instala-o pelo modo de atualização do iPod.",
-  "bootloaderIfApple": "Desligue o iPod. Os ficheiros dele estão atualizados. Se depois iniciar o software da Apple, Reinstalar carregador de arranque… instala o carregador de arranque do RockWheel."
+  "bootloaderIfApple": "Desligue o iPod. Os ficheiros dele estão atualizados. Se depois iniciar o software da Apple, Reinstalar carregador de arranque… instala o carregador de arranque do RockWheel.",
+  "descriptionUnread": {
+   "mac": "O Finder vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, volte a ligá-lo no modo de disco da Apple e abra o RockWheel.",
+   "windows": "O iTunes vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, volte a ligá-lo no modo de disco da Apple, abra o RockWheel e dê autorização quando o Windows a pedir.",
+   "linux": "O Finder e o iTunes vão mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, volte a ligá-lo no modo de disco da Apple, abra o RockWheel e escreva a sua palavra-passe quando for pedida."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("pt-PT", {
   "text": "No iPod, abra Definições › Acerca. A linha Versão deve indicar {needs}.",
   "yes": "Indica {needs}"
  },
- "bootloaderReplace": "O carregador de arranque do RockWheel substitui o do Rockbox: arranca em silêncio com o logótipo da Apple, e Hold arranca o software da Apple.",
+ "bootloaderReplace": "O carregador de arranque do RockWheel substitui o do Rockbox: arranca em silêncio, e Hold arranca o software da Apple.",
  "reinstall": {
   "button": "Reinstalar carregador de arranque…"
  },

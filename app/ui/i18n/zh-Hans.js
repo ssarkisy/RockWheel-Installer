@@ -246,7 +246,12 @@ I18N.add("zh-Hans", {
    "linux": "不要在“访达”或 iTunes 中选择“更新”或“恢复”：更新会移除 RockWheel 的引导程序，恢复会抹掉 iPod。"
   },
   "bootloaderOffered": "这台 iPod 的引导程序可能还不是 RockWheel 自己的：“重新安装引导程序…”会通过 iPod 的更新模式把它装进去。",
-  "bootloaderIfApple": "拔下 iPod。它的文件已更新。如果之后它启动的是 Apple 的软件，“重新安装引导程序…”会把 RockWheel 的引导程序装进去。"
+  "bootloaderIfApple": "拔下 iPod。它的文件已更新。如果之后它启动的是 Apple 的软件，“重新安装引导程序…”会把 RockWheel 的引导程序装进去。",
+  "descriptionUnread": {
+   "mac": "“访达”会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它并运行 RockWheel。",
+   "windows": "iTunes 会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它，运行 RockWheel，并在 Windows 询问时允许。",
+   "linux": "“访达”和 iTunes 会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它，运行 RockWheel，并在系统询问时输入密码。"
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("zh-Hans", {
   "text": "在 iPod 上打开“设置 › 关于本机”。“版本”一行必须显示 {needs}。",
   "yes": "显示 {needs}"
  },
- "bootloaderReplace": "RockWheel 的引导程序会取代 Rockbox 的：它会安静地以 Apple 标志启动，Hold 会启动 Apple 的软件。",
+ "bootloaderReplace": "RockWheel 的引导程序会取代 Rockbox 的：它会安静地启动，Hold 会启动 Apple 的软件。",
  "reinstall": {
   "button": "重新安装引导程序…"
  },

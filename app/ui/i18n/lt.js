@@ -246,7 +246,12 @@ I18N.add("lt", {
    "linux": "Finder ar iTunes nesirinkite Atnaujinti ar Atkurti: atnaujinimas pašalina RockWheel paleidyklę, o atkūrimas ištrina iPod."
   },
   "bootloaderOffered": "Šio iPod paleidyklė gali būti dar ne RockWheel: „Įdiegti paleidyklę iš naujo…“ ją įdiegia per iPod atnaujinimo režimą.",
-  "bootloaderIfApple": "Atjunkite iPod. Jo failai atnaujinti. Jei paskui jis paleis Apple programinę įrangą, „Įdiegti paleidyklę iš naujo…“ įdiegs RockWheel paleidyklę."
+  "bootloaderIfApple": "Atjunkite iPod. Jo failai atnaujinti. Jei paskui jis paleis Apple programinę įrangą, „Įdiegti paleidyklę iš naujo…“ įdiegs RockWheel paleidyklę.",
+  "descriptionUnread": {
+   "mac": "Finder rodys šį iPod kaip 120 GB modelį: šį kartą RockWheel nepavyko perskaityti, kaip iPod pats save aprašo. Kad tai ištaisytumėte, vėl prijunkite jį Apple disko režimu ir paleiskite RockWheel.",
+   "windows": "iTunes rodys šį iPod kaip 120 GB modelį: šį kartą RockWheel nepavyko perskaityti, kaip iPod pats save aprašo. Kad tai ištaisytumėte, vėl prijunkite jį Apple disko režimu, paleiskite RockWheel ir leiskite, kai „Windows“ paklaus.",
+   "linux": "Finder ir iTunes rodys šį iPod kaip 120 GB modelį: šį kartą RockWheel nepavyko perskaityti, kaip iPod pats save aprašo. Kad tai ištaisytumėte, vėl prijunkite jį Apple disko režimu, paleiskite RockWheel ir įveskite slaptažodį, kai jo paprašys."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("lt", {
   "text": "iPod atidarykite Nuostatos › Apie iPod. Eilutėje Versija turi būti {needs}.",
   "yes": "Ten parašyta {needs}"
  },
- "bootloaderReplace": "RockWheel paleidyklė pakeičia Rockbox paleidyklę: ji paleidžiama tyliai su Apple logotipu, o Hold paleidžia Apple programinę įrangą.",
+ "bootloaderReplace": "RockWheel paleidyklė pakeičia Rockbox paleidyklę: ji paleidžiama tyliai, o Hold paleidžia Apple programinę įrangą.",
  "reinstall": {
   "button": "Įdiegti paleidyklę iš naujo…"
  },

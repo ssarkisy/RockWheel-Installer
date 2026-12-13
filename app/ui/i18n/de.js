@@ -246,7 +246,12 @@ I18N.add("de", {
    "linux": "Wählen Sie im Finder oder in iTunes nicht „Aktualisieren“ oder „Wiederherstellen“: Aktualisieren entfernt RockWheels Bootloader, und Wiederherstellen löscht den iPod."
   },
   "bootloaderOffered": "Der Bootloader dieses iPod ist vielleicht noch nicht RockWheels eigener: „Bootloader neu installieren …“ bringt ihn über den Update-Modus des iPod hinein.",
-  "bootloaderIfApple": "Trennen Sie den iPod. Seine Dateien sind aktualisiert. Startet er danach Apples Software, bringt „Bootloader neu installieren …“ RockWheels Bootloader hinein."
+  "bootloaderIfApple": "Trennen Sie den iPod. Seine Dateien sind aktualisiert. Startet er danach Apples Software, bringt „Bootloader neu installieren …“ RockWheels Bootloader hinein.",
+  "descriptionUnread": {
+   "mac": "Der Finder zeigt diesen iPod als 120-GB-Modell: RockWheel konnte diesmal nicht lesen, wie sich der iPod selbst beschreibt. Um das zu beheben, verbinden Sie ihn erneut in Apples Festplattenmodus und starten Sie RockWheel.",
+   "windows": "iTunes zeigt diesen iPod als 120-GB-Modell: RockWheel konnte diesmal nicht lesen, wie sich der iPod selbst beschreibt. Um das zu beheben, verbinden Sie ihn erneut in Apples Festplattenmodus, starten Sie RockWheel und erlauben Sie es, wenn Windows fragt.",
+   "linux": "Der Finder und iTunes zeigen diesen iPod als 120-GB-Modell: RockWheel konnte diesmal nicht lesen, wie sich der iPod selbst beschreibt. Um das zu beheben, verbinden Sie ihn erneut in Apples Festplattenmodus, starten Sie RockWheel und geben Sie Ihr Passwort ein, wenn danach gefragt wird."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("de", {
   "text": "Öffnen Sie auf dem iPod Einstellungen › Info. Die Zeile „Version“ muss {needs} lauten.",
   "yes": "Dort steht {needs}"
  },
- "bootloaderReplace": "RockWheels Bootloader ersetzt den von Rockbox: Er startet still mit Apples Logo, und Hold startet Apples Software.",
+ "bootloaderReplace": "RockWheels Bootloader ersetzt den von Rockbox: Er startet still, und Hold startet Apples Software.",
  "reinstall": {
   "button": "Bootloader neu installieren …"
  },

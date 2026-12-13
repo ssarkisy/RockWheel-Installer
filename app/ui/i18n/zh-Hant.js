@@ -246,7 +246,12 @@ I18N.add("zh-Hant", {
    "linux": "不要在 Finder 或 iTunes 中選擇「更新」或「回復」：更新會移除 RockWheel 的開機載入程式，回復會清除 iPod。"
   },
   "bootloaderOffered": "這台 iPod 的開機載入程式可能還不是 RockWheel 自己的：「重新安裝開機載入程式…」會透過 iPod 的更新模式把它裝進去。",
-  "bootloaderIfApple": "拔除 iPod。它的檔案已更新。如果之後它啟動的是 Apple 的軟體，「重新安裝開機載入程式…」會把 RockWheel 的開機載入程式裝進去。"
+  "bootloaderIfApple": "拔除 iPod。它的檔案已更新。如果之後它啟動的是 Apple 的軟體，「重新安裝開機載入程式…」會把 RockWheel 的開機載入程式裝進去。",
+  "descriptionUnread": {
+   "mac": "Finder 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它並執行 RockWheel。",
+   "windows": "iTunes 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它，執行 RockWheel，並在 Windows 詢問時允許。",
+   "linux": "Finder 和 iTunes 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它，執行 RockWheel，並在系統詢問時輸入密碼。"
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("zh-Hant", {
   "text": "在 iPod 上打開「設定 › 關於本機」。「版本」一行必須顯示 {needs}。",
   "yes": "顯示 {needs}"
  },
- "bootloaderReplace": "RockWheel 的開機載入程式會取代 Rockbox 的：它會安靜地以 Apple 標誌啟動，Hold 會啟動 Apple 的軟體。",
+ "bootloaderReplace": "RockWheel 的開機載入程式會取代 Rockbox 的：它會安靜地啟動，Hold 會啟動 Apple 的軟體。",
  "reinstall": {
   "button": "重新安裝開機載入程式…"
  },

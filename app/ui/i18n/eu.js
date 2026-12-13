@@ -246,7 +246,12 @@ I18N.add("eu", {
    "linux": "Ez aukeratu Eguneratu edo Leheneratu Finder-en edo iTunes-en: eguneratzeak RockWheel-en abio-kargatzailea kentzen du, eta leheneratzeak iPoda ezabatzen du."
   },
   "bootloaderOffered": "Baliteke iPod honen abio-kargatzailea oraindik RockWheel-ena ez izatea: Berrinstalatu abio-kargatzailea… aukerak iPodaren eguneratze moduaren bidez jartzen du.",
-  "bootloaderIfApple": "Deskonektatu iPoda. Bere fitxategiak eguneratuta daude. Gero Apple-ren softwarea abiarazten badu, Berrinstalatu abio-kargatzailea… aukerak RockWheel-en abio-kargatzailea jartzen du."
+  "bootloaderIfApple": "Deskonektatu iPoda. Bere fitxategiak eguneratuta daude. Gero Apple-ren softwarea abiarazten badu, Berrinstalatu abio-kargatzailea… aukerak RockWheel-en abio-kargatzailea jartzen du.",
+  "descriptionUnread": {
+   "mac": "Finder-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan eta ireki RockWheel.",
+   "windows": "iTunes-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan, ireki RockWheel eta eman baimena Windows-ek eskatzen duenean.",
+   "linux": "Finder-ek eta iTunes-ek 120 GB-ko modelo gisa erakutsiko dute iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan, ireki RockWheel eta idatzi pasahitza eskatzen dizunean."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("eu", {
   "text": "iPodean, ireki Aukerak › Honi buruz. Bertsioa lerroak {needs} esan behar du.",
   "yes": "{needs} dio"
  },
- "bootloaderReplace": "RockWheel-en abio-kargatzaileak Rockbox-ena ordezten du: isilik abiarazten da Apple-ren logoarekin, eta Hold-ek Apple-ren softwarea abiarazten du.",
+ "bootloaderReplace": "RockWheel-en abio-kargatzaileak Rockbox-ena ordezten du: isilik abiarazten da, eta Hold-ek Apple-ren softwarea abiarazten du.",
  "reinstall": {
   "button": "Berrinstalatu abio-kargatzailea…"
  },

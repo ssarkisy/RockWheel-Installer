@@ -246,7 +246,12 @@ I18N.add("lv", {
    "linux": "Neizvēlieties programmā Finder vai iTunes Atjaunināt vai Atjaunot: atjaunināšana noņem RockWheel sāknēšanas ielādētāju, un atjaunošana izdzēš iPod."
   },
   "bootloaderOffered": "Šī iPod sāknēšanas ielādētājs, iespējams, vēl nav RockWheel: “Pārinstalēt sāknēšanas ielādētāju…” to ieliek caur iPod atjaunināšanas režīmu.",
-  "bootloaderIfApple": "Atvienojiet iPod. Tā faili ir atjaunināti. Ja pēc tam tas palaiž Apple programmatūru, “Pārinstalēt sāknēšanas ielādētāju…” ieliek RockWheel sāknēšanas ielādētāju."
+  "bootloaderIfApple": "Atvienojiet iPod. Tā faili ir atjaunināti. Ja pēc tam tas palaiž Apple programmatūru, “Pārinstalēt sāknēšanas ielādētāju…” ieliek RockWheel sāknēšanas ielādētāju.",
+  "descriptionUnread": {
+   "mac": "Finder rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā un palaidiet RockWheel.",
+   "windows": "iTunes rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā, palaidiet RockWheel un atļaujiet, kad Windows jautā.",
+   "linux": "Finder un iTunes rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā, palaidiet RockWheel un ievadiet paroli, kad tā tiek prasīta."
+  }
  },
  "errors": {
   "no_room": {
@@ -944,7 +949,7 @@ I18N.add("lv", {
   "text": "Atveriet iPod ierīcē Iestatījumi › Par iPod. Rindā Versija jābūt {needs}.",
   "yes": "Tur rakstīts {needs}"
  },
- "bootloaderReplace": "RockWheel sāknēšanas ielādētājs aizstāj Rockbox ielādētāju: tas startējas klusi ar Apple logotipu, un Hold palaiž Apple programmatūru.",
+ "bootloaderReplace": "RockWheel sāknēšanas ielādētājs aizstāj Rockbox ielādētāju: tas startējas klusi, un Hold palaiž Apple programmatūru.",
  "reinstall": {
   "button": "Pārinstalēt sāknēšanas ielādētāju…"
  },
