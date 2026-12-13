@@ -112,7 +112,8 @@ I18N.add("ko", {
   "update": "{to}(으)로 업데이트",
   "reinstall": "{version} 다시 설치",
   "finish": "{to}(으)로의 업데이트 완료",
-  "erase": "지우고 RockWheel 설치…"
+  "erase": "지우고 RockWheel 설치…",
+  "remount": "다시 마운트하고 계속"
  },
  "passwordNote": {
   "mac": "iPod의 디스크를 읽기 위해 macOS가 암호를 묻습니다. ‘iPod 확인’은 아무것도 쓰지 않습니다.",

@@ -112,7 +112,8 @@ I18N.add("zh-Hant", {
   "update": "更新到 {to}",
   "reinstall": "重新安裝 {version}",
   "finish": "完成更新到 {to}",
-  "erase": "清除並安裝 RockWheel…"
+  "erase": "清除並安裝 RockWheel…",
+  "remount": "重新掛載並繼續"
  },
  "passwordNote": {
   "mac": "macOS 會要求輸入你的密碼來讀取 iPod 的磁碟。「檢查 iPod」不會寫入任何內容。",

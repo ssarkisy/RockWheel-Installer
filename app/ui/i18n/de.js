@@ -112,7 +112,8 @@ I18N.add("de", {
   "update": "Auf {to} aktualisieren",
   "reinstall": "{version} neu installieren",
   "finish": "Update auf {to} abschließen",
-  "erase": "Löschen und RockWheel installieren …"
+  "erase": "Löschen und RockWheel installieren …",
+  "remount": "Neu einbinden und fortfahren"
  },
  "passwordNote": {
   "mac": "macOS fragt nach Ihrem Passwort, um die Festplatte des iPod zu lesen. „iPod prüfen“ schreibt nichts.",

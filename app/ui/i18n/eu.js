@@ -112,7 +112,8 @@ I18N.add("eu", {
   "update": "Eguneratu {to} bertsiora",
   "reinstall": "Berriro instalatu {version}",
   "finish": "Amaitu {to} bertsiorako eguneratzea",
-  "erase": "Ezabatu eta instalatu RockWheel…"
+  "erase": "Ezabatu eta instalatu RockWheel…",
+  "remount": "Muntatu berriro eta jarraitu"
  },
  "passwordNote": {
   "mac": "macOS-ek pasahitza eskatzen dizu iPodaren diskoa irakurtzeko. «Egiaztatu iPoda» aukerak ez du ezer idazten.",

@@ -112,7 +112,8 @@ I18N.add("ca", {
   "update": "Actualitza a {to}",
   "reinstall": "Reinstal·la {version}",
   "finish": "Acaba l’actualització a {to}",
-  "erase": "Esborra i instal·la el RockWheel…"
+  "erase": "Esborra i instal·la el RockWheel…",
+  "remount": "Torna a muntar i continua"
  },
  "passwordNote": {
   "mac": "El macOS demana la contrasenya per llegir el disc de l’iPod. «Comprova l’iPod» no hi escriu res.",

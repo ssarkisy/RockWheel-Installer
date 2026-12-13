@@ -112,7 +112,8 @@ I18N.add("lt", {
   "update": "Atnaujinti į {to}",
   "reinstall": "Įdiegti {version} iš naujo",
   "finish": "Baigti atnaujinimą į {to}",
-  "erase": "Ištrinti ir įdiegti RockWheel…"
+  "erase": "Ištrinti ir įdiegti RockWheel…",
+  "remount": "Prijungti iš naujo ir tęsti"
  },
  "passwordNote": {
   "mac": "„macOS“ paprašys jūsų slaptažodžio, kad nuskaitytų iPod diską. „Tikrinti iPod“ nieko nerašo.",

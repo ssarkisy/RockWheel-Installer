@@ -112,7 +112,8 @@ I18N.add("fi", {
   "update": "Päivitä versioon {to}",
   "reinstall": "Asenna {version} uudelleen",
   "finish": "Viimeistele päivitys versioon {to}",
-  "erase": "Tyhjennä ja asenna RockWheel…"
+  "erase": "Tyhjennä ja asenna RockWheel…",
+  "remount": "Liitä uudelleen ja jatka"
  },
  "passwordNote": {
   "mac": "macOS kysyy salasanaasi lukeakseen iPodin levyn. ”Tarkista iPod” ei kirjoita mitään.",

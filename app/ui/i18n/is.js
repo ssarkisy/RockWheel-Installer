@@ -112,7 +112,8 @@ I18N.add("is", {
   "update": "Uppfæra í {to}",
   "reinstall": "Setja {version} upp aftur",
   "finish": "Ljúka uppfærslu í {to}",
-  "erase": "Eyða og setja upp RockWheel…"
+  "erase": "Eyða og setja upp RockWheel…",
+  "remount": "Tengja aftur og halda áfram"
  },
  "passwordNote": {
   "mac": "macOS biður um aðgangsorðið þitt til að lesa disk iPodsins. „Athuga iPod“ skrifar ekkert.",

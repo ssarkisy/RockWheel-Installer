@@ -112,7 +112,8 @@ I18N.add("da", {
   "update": "Opdater til {to}",
   "reinstall": "Geninstaller {version}",
   "finish": "Færdiggør opdateringen til {to}",
-  "erase": "Slet og installer RockWheel…"
+  "erase": "Slet og installer RockWheel…",
+  "remount": "Monter igen og fortsæt"
  },
  "passwordNote": {
   "mac": "macOS beder om din adgangskode for at læse iPod'ens disk. \"Tjek iPod\" skriver intet.",

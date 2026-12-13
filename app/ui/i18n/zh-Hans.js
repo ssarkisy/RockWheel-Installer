@@ -112,7 +112,8 @@ I18N.add("zh-Hans", {
   "update": "更新到 {to}",
   "reinstall": "重新安装 {version}",
   "finish": "完成更新到 {to}",
-  "erase": "抹掉并安装 RockWheel…"
+  "erase": "抹掉并安装 RockWheel…",
+  "remount": "重新装载并继续"
  },
  "passwordNote": {
   "mac": "macOS 会要求输入你的密码以读取 iPod 的磁盘。“检查 iPod”不会写入任何内容。",

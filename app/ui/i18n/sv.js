@@ -112,7 +112,8 @@ I18N.add("sv", {
   "update": "Uppdatera till {to}",
   "reinstall": "Installera om {version}",
   "finish": "Slutför uppdateringen till {to}",
-  "erase": "Radera och installera RockWheel …"
+  "erase": "Radera och installera RockWheel …",
+  "remount": "Montera igen och fortsätt"
  },
  "passwordNote": {
   "mac": "macOS ber om ditt lösenord för att läsa iPodens skiva. ”Kontrollera iPod” skriver ingenting.",

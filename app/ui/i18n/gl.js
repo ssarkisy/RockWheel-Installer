@@ -112,7 +112,8 @@ I18N.add("gl", {
   "update": "Actualizar a {to}",
   "reinstall": "Reinstalar {version}",
   "finish": "Rematar a actualización a {to}",
-  "erase": "Borrar e instalar RockWheel…"
+  "erase": "Borrar e instalar RockWheel…",
+  "remount": "Volver montar e continuar"
  },
  "passwordNote": {
   "mac": "macOS pídeche o contrasinal para ler o disco do iPod. «Comprobar o iPod» non escribe nada.",

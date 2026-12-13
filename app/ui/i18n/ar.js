@@ -112,7 +112,8 @@ I18N.add("ar", {
   "update": "التحديث إلى {to}",
   "reinstall": "إعادة تثبيت {version}",
   "finish": "إكمال التحديث إلى {to}",
-  "erase": "محو وتثبيت RockWheel…"
+  "erase": "محو وتثبيت RockWheel…",
+  "remount": "إعادة التركيب والمتابعة"
  },
  "passwordNote": {
   "mac": "يطلب macOS كلمة السر لقراءة قرص iPod. «فحص iPod» لا يكتب شيئًا.",

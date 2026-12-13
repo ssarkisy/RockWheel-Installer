@@ -112,7 +112,8 @@ I18N.add("ro", {
   "update": "Actualizează la {to}",
   "reinstall": "Reinstalează {version}",
   "finish": "Termină actualizarea la {to}",
-  "erase": "Șterge și instalează RockWheel…"
+  "erase": "Șterge și instalează RockWheel…",
+  "remount": "Montează din nou și continuă"
  },
  "passwordNote": {
   "mac": "macOS îți cere parola pentru a citi discul iPodului. „Verifică iPodul” nu scrie nimic.",

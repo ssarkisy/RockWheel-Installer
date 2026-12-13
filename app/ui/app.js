@@ -434,7 +434,8 @@ function remountGo(v) {
   const rel = latest && latest.release;
   if (!c || c.action !== "unreadable" || !c.remount || !rel || !rel.tag) return null;
   if (Array.isArray(rel.assets) && rel.assets.length > 0 && !releaseAsset()) return null;
-  return [S.go.install(rel.version || rel.tag), { tag: rel.tag }, false];
+  // the run then installs or updates, by what the volume holds
+  return [S.go.remount, { tag: rel.tag }, false];
 }
 
 // The main button's [label, run, secondary]: the erase's, the offer's, or

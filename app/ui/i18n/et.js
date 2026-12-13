@@ -112,7 +112,8 @@ I18N.add("et", {
   "update": "Uuenda versioonile {to}",
   "reinstall": "Paigalda {version} uuesti",
   "finish": "Lõpeta uuendus versioonile {to}",
-  "erase": "Kustuta ja paigalda RockWheel…"
+  "erase": "Kustuta ja paigalda RockWheel…",
+  "remount": "Haagi uuesti ja jätka"
  },
  "passwordNote": {
   "mac": "macOS küsib iPodi ketta lugemiseks sinu parooli. „Kontrolli iPodi” ei kirjuta midagi.",

@@ -112,7 +112,8 @@ I18N.add("pt-PT", {
   "update": "Atualizar para {to}",
   "reinstall": "Reinstalar {version}",
   "finish": "Terminar a atualização para {to}",
-  "erase": "Apagar e instalar o RockWheel…"
+  "erase": "Apagar e instalar o RockWheel…",
+  "remount": "Voltar a montar e continuar"
  },
  "passwordNote": {
   "mac": "O macOS pede a sua palavra-passe para ler o disco do iPod. «Verificar iPod» não escreve nada.",

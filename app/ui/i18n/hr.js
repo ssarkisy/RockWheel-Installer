@@ -112,7 +112,8 @@ I18N.add("hr", {
   "update": "Ažuriraj na {to}",
   "reinstall": "Ponovno instaliraj {version}",
   "finish": "Dovrši ažuriranje na {to}",
-  "erase": "Izbriši i instaliraj RockWheel…"
+  "erase": "Izbriši i instaliraj RockWheel…",
+  "remount": "Ponovno montiraj i nastavi"
  },
  "passwordNote": {
   "mac": "macOS traži vašu lozinku kako bi pročitao disk iPoda. „Provjeri iPod” ništa ne zapisuje.",

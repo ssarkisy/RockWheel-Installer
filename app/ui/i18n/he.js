@@ -112,7 +112,8 @@ I18N.add("he", {
   "update": "עדכון ל-{to}",
   "reinstall": "התקנה מחדש של {version}",
   "finish": "השלמת העדכון ל-{to}",
-  "erase": "מחיקה והתקנה של RockWheel…"
+  "erase": "מחיקה והתקנה של RockWheel…",
+  "remount": "עיגון מחדש והמשך"
  },
  "passwordNote": {
   "mac": "macOS יבקש את הסיסמה כדי לקרוא את הדיסק של ה-iPod. „בדיקת iPod” לא כותבת דבר.",

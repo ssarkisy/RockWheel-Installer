@@ -112,7 +112,8 @@ I18N.add("lv", {
   "update": "Atjaunināt uz {to}",
   "reinstall": "Instalēt {version} vēlreiz",
   "finish": "Pabeigt atjaunināšanu uz {to}",
-  "erase": "Dzēst un instalēt RockWheel…"
+  "erase": "Dzēst un instalēt RockWheel…",
+  "remount": "Piemontēt no jauna un turpināt"
  },
  "passwordNote": {
   "mac": "macOS prasa jūsu paroli, lai nolasītu iPod disku. “Pārbaudīt iPod” neko neraksta.",

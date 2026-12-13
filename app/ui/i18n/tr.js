@@ -112,7 +112,8 @@ I18N.add("tr", {
   "update": "{to} Sürümüne Güncelle",
   "reinstall": "{version} Sürümünü Yeniden Yükle",
   "finish": "{to} Güncellemesini Bitir",
-  "erase": "Sil ve RockWheel'i Yükle…"
+  "erase": "Sil ve RockWheel'i Yükle…",
+  "remount": "Yeniden Bağla ve Devam Et"
  },
  "passwordNote": {
   "mac": "macOS, iPod'un diskini okumak için parolanızı ister. “iPod'u Denetle” hiçbir şey yazmaz.",

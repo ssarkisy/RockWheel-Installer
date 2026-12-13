@@ -112,7 +112,8 @@ I18N.add("cs", {
   "update": "Aktualizovat na {to}",
   "reinstall": "Přeinstalovat {version}",
   "finish": "Dokončit aktualizaci na {to}",
-  "erase": "Smazat a nainstalovat RockWheel…"
+  "erase": "Smazat a nainstalovat RockWheel…",
+  "remount": "Znovu připojit svazek a pokračovat"
  },
  "passwordNote": {
   "mac": "macOS se zeptá na vaše heslo, aby mohl číst disk iPodu. „Zkontrolovat iPod“ nic nezapisuje.",

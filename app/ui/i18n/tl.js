@@ -112,7 +112,8 @@ I18N.add("tl", {
   "update": "I-update sa {to}",
   "reinstall": "I-install Ulit ang {version}",
   "finish": "Tapusin ang Update sa {to}",
-  "erase": "Burahin at I-install ang RockWheel…"
+  "erase": "Burahin at I-install ang RockWheel…",
+  "remount": "I-mount Ulit at Ituloy"
  },
  "passwordNote": {
   "mac": "Hihingin ng macOS ang iyong password para mabasa ang disk ng iPod. Walang isinusulat ang Suriin ang iPod.",

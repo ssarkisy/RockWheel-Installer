@@ -112,7 +112,8 @@ I18N.add("nb", {
   "update": "Oppdater til {to}",
   "reinstall": "Installer {version} på nytt",
   "finish": "Fullfør oppdateringen til {to}",
-  "erase": "Slett og installer RockWheel …"
+  "erase": "Slett og installer RockWheel …",
+  "remount": "Monter på nytt og fortsett"
  },
  "passwordNote": {
   "mac": "macOS ber om passordet ditt for å lese disken til iPod-en. «Sjekk iPod» skriver ingenting.",

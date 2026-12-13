@@ -112,7 +112,8 @@ I18N.add("nl-BE", {
   "update": "Werk bij naar {to}",
   "reinstall": "Installeer {version} opnieuw",
   "finish": "Voltooi de update naar {to}",
-  "erase": "Wis en installeer RockWheel…"
+  "erase": "Wis en installeer RockWheel…",
+  "remount": "Opnieuw aankoppelen en doorgaan"
  },
  "passwordNote": {
   "mac": "macOS vraagt om uw wachtwoord om de schijf van de iPod te lezen. 'Controleer iPod' schrijft niets.",

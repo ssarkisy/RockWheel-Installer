@@ -112,7 +112,8 @@ I18N.add("ja", {
   "update": "{to}にアップデート",
   "reinstall": "{version}を再インストール",
   "finish": "{to}へのアップデートを完了",
-  "erase": "消去してRockWheelをインストール…"
+  "erase": "消去してRockWheelをインストール…",
+  "remount": "マウントし直して続ける"
  },
  "passwordNote": {
   "mac": "iPodのディスクを読むため、macOSがパスワードを求めます。「iPodを確認」は何も書き込みません。",

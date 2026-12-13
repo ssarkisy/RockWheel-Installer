@@ -112,7 +112,8 @@ I18N.add("fr", {
   "update": "Mettre à jour vers {to}",
   "reinstall": "Réinstaller {version}",
   "finish": "Terminer la mise à jour vers {to}",
-  "erase": "Effacer et installer RockWheel…"
+  "erase": "Effacer et installer RockWheel…",
+  "remount": "Remonter et continuer"
  },
  "passwordNote": {
   "mac": "macOS demande votre mot de passe pour lire le disque de l’iPod. « Vérifier l’iPod » n’écrit rien.",

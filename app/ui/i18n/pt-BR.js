@@ -112,7 +112,8 @@ I18N.add("pt-BR", {
   "update": "Atualizar para {to}",
   "reinstall": "Reinstalar {version}",
   "finish": "Concluir a atualização para {to}",
-  "erase": "Apagar e instalar o RockWheel…"
+  "erase": "Apagar e instalar o RockWheel…",
+  "remount": "Montar de novo e continuar"
  },
  "passwordNote": {
   "mac": "O macOS pede sua senha para ler o disco do iPod. «Verificar iPod» não grava nada.",

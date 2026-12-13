@@ -112,7 +112,8 @@ I18N.add("th", {
   "update": "อัปเดตเป็น {to}",
   "reinstall": "ติดตั้ง {version} ใหม่",
   "finish": "อัปเดตเป็น {to} ให้เสร็จ",
-  "erase": "ลบและติดตั้ง RockWheel…"
+  "erase": "ลบและติดตั้ง RockWheel…",
+  "remount": "เมานต์ใหม่แล้วดำเนินการต่อ"
  },
  "passwordNote": {
   "mac": "macOS จะขอรหัสผ่านเพื่ออ่านดิสก์ของ iPod “ตรวจสอบ iPod” ไม่เขียนสิ่งใด",

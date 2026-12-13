@@ -112,7 +112,8 @@ I18N.add("vi", {
   "update": "Cập nhật lên {to}",
   "reinstall": "Cài lại {version}",
   "finish": "Hoàn tất cập nhật lên {to}",
-  "erase": "Xóa và cài RockWheel…"
+  "erase": "Xóa và cài RockWheel…",
+  "remount": "Gắn lại và tiếp tục"
  },
  "passwordNote": {
   "mac": "macOS sẽ hỏi mật khẩu của bạn để đọc ổ đĩa của iPod. “Kiểm tra iPod” không ghi gì cả.",

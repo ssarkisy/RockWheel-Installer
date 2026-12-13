@@ -112,7 +112,8 @@ I18N.add("sl", {
   "update": "Posodobi na {to}",
   "reinstall": "Znova namesti {version}",
   "finish": "Dokončaj posodobitev na {to}",
-  "erase": "Izbriši in namesti RockWheel …"
+  "erase": "Izbriši in namesti RockWheel …",
+  "remount": "Znova priklopi in nadaljuj"
  },
  "passwordNote": {
   "mac": "macOS zahteva vaše geslo za branje diska iPoda. »Preveri iPod« ničesar ne zapiše.",

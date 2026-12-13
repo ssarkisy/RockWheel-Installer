@@ -112,7 +112,8 @@ I18N.add("eo", {
   "update": "Ĝisdatigi al {to}",
   "reinstall": "Reinstali {version}",
   "finish": "Fini la ĝisdatigon al {to}",
-  "erase": "Forviŝi kaj instali RockWheel…"
+  "erase": "Forviŝi kaj instali RockWheel…",
+  "remount": "Resurmeti kaj daŭrigi"
  },
  "passwordNote": {
   "mac": "macOS petas vian pasvorton por legi la diskon de la iPod. «Kontroli iPod-on» skribas nenion.",

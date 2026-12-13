@@ -112,7 +112,8 @@ I18N.add("hu", {
   "update": "Frissítés erre: {to}",
   "reinstall": "{version} újratelepítése",
   "finish": "A(z) {to} frissítés befejezése",
-  "erase": "Törlés és a RockWheel telepítése…"
+  "erase": "Törlés és a RockWheel telepítése…",
+  "remount": "Újracsatolás és folytatás"
  },
  "passwordNote": {
   "mac": "A macOS kéri a jelszavát az iPod lemezének olvasásához. Az „iPod ellenőrzése” semmit sem ír.",
