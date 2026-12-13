@@ -4,11 +4,13 @@
 //! and an answer the person gave applies only to the iPod it was asked
 //! about. A verdict that passes stands, since Apple's software only moves
 //! forward through Finder or iTunes; any other is read again whenever the
-//! iPod is connected, and stands only while it isn't (the done screen,
-//! after the run's eject).
+//! iPod is connected. An Old one stands only until the window sees the
+//! iPod again (main.rs, a run), since Finder may have updated it meanwhile:
+//! then its version is forgotten, and the gate asks unless it reads.
 
 use rw_core::classic::dfu::Kind;
 use rw_core::classic::{classify, describe, dfu_gate, gate_passes, Gated, View};
+use describe::Verdict;
 use rw_core::state::IpodDisk;
 use std::collections::hash_map::RandomState;
 use std::hash::BuildHasher;
@@ -58,6 +60,17 @@ struct Sighting {
     confirmed: Option<String>,
 }
 
+impl Sighting {
+    /// A description's verdict, read now: an Old one refutes what the
+    /// person said before (their word never passes an Old version)
+    fn store(&mut self, g: describe::Gate) {
+        if g.ok == Verdict::Old {
+            self.confirmed = None;
+        }
+        self.gate = Some(g);
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Record(Option<Sighting>);
 
@@ -71,14 +84,25 @@ fn lock(r: &Mutex<Record>) -> MutexGuard<'_, Record> {
     r.lock().unwrap_or_else(|p| p.into_inner())
 }
 
-/// A classic connected in `view`
+/// A classic connected in `view`, as main.rs's state or a run sees it
 pub(crate) fn saw(view: View, ipod: &IpodDisk) {
     record().saw(Instant::now(), view, Id::of(ipod));
 }
 
 impl Record {
-    /// What was known stays for the same iPod only
+    /// The window sees the classic (main.rs's state, a run's start): what
+    /// was known stays for the same iPod only, and an Old version is
+    /// forgotten, its generation kept, since Finder may have updated it
     pub(crate) fn saw(&mut self, at: Instant, view: View, id: Id) {
+        self.register(at, view, id);
+        if let Some(g) = self.0.as_mut().and_then(|x| x.gate.as_mut()).filter(|g| g.ok == Verdict::Old) {
+            (g.version, g.ok) = (None, Verdict::Unknown);
+        }
+    }
+
+    /// An attempt's own sighting, between its question and the answer:
+    /// nothing forgotten, so that the answer meets the gate it was asked by
+    fn register(&mut self, at: Instant, view: View, id: Id) {
         match &mut self.0 {
             Some(x) if x.id == id => {
                 x.at = at;
@@ -104,7 +128,7 @@ impl Record {
     /// the person was asked, and the answer it passed with
     pub(crate) fn learned(&mut self, id: &Id, gate: describe::Gate, asked: bool, confirmed: Option<&str>) {
         if let Some(x) = self.0.as_mut().filter(|x| &x.id == id) {
-            x.gate = Some(gate);
+            x.store(gate);
             x.asked |= asked;
             if let Some(c) = confirmed {
                 x.confirmed = Some(c.to_string());
@@ -112,11 +136,27 @@ impl Record {
         }
     }
 
+    /// A run's gate in Apple's disk mode (flow::classic), after its saw:
+    /// `g` is its description's verdict (gate(None) when `read` is false);
+    /// a first install is stopped by it. What the run read is learnt, for
+    /// the DFU after Done; a run that read nothing leaves the record as its
+    /// sighting left it.
+    pub(crate) fn run_gate(&mut self, id: &Id, g: describe::Gate, read: bool, first: bool, answer: Option<&str>) -> Result<(), Gated> {
+        let answer = self.answer(id, answer);
+        let verdict = if first { gate_passes(&g, answer.as_deref()) } else { Ok(()) };
+        if read || first {
+            let asked = matches!(verdict, Err(Gated::VersionUnknown { .. }));
+            // the answer is recorded only where this gate took it
+            self.learned(id, g, asked, answer.as_deref().filter(|_| first && verdict.is_ok()));
+        }
+        verdict
+    }
+
     /// Before an install DFU on the classic connected `now`: whether its
     /// description is to be read again
     fn wants_read(&mut self, at: Instant, kind: Kind, now: Option<&(View, Id)>, answer: Option<&str>) -> bool {
         let Some((view, id)) = now else { return false };
-        self.saw(at, *view, id.clone());
+        self.register(at, *view, id.clone());
         if kind == Kind::Uninstall || *view == View::Physical {
             return false;
         }
@@ -129,11 +169,11 @@ impl Record {
     fn decide(&mut self, at: Instant, kind: Kind, now: Option<(View, Id)>, read: Option<describe::Gate>, answer: Option<&str>) -> Result<Option<Id>, Gated> {
         // again: the window may have seen another iPod while this one was read
         if let Some((view, id)) = now {
-            self.saw(at, view, id);
+            self.register(at, view, id);
         }
         let Some(x) = self.0.as_mut() else { return Ok(None) };
         if let Some(g) = read {
-            x.gate = Some(g);
+            x.store(g);
         }
         if kind == Kind::Uninstall {
             return Ok(Some(x.id.clone()));

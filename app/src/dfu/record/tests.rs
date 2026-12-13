@@ -132,3 +132,148 @@ fn which_ipod_a_sighting_is() {
     assert!(attempt(&r, Kind::Install, disk("disk5"), None, Some(old())).is_err());
     assert!(lock(&r).last_seen().is_some());
 }
+
+/// The window, as its three callers drive the record: main.rs's state (the
+/// poll, on any screen while nothing runs), a run (flow::classic: its
+/// sighting, then in Apple's disk mode run_gate on what it read) and an
+/// attempt (dfu::run: gate_with on the classic connected, if any)
+struct Window(Mutex<Record>);
+
+impl Window {
+    fn new() -> Window {
+        Window(Mutex::new(Record::default()))
+    }
+
+    fn poll(&self, s: &str) {
+        lock(&self.0).saw(Instant::now(), View::Window, id(s));
+    }
+
+    /// `read`: the description's verdict, if the run read one
+    fn run(&self, view: View, s: &str, read: Option<Gate>, first: bool, answer: Option<&str>) -> Result<(), Gated> {
+        lock(&self.0).saw(Instant::now(), view, id(s));
+        if view != View::Window {
+            return Ok(());
+        }
+        let g = read.clone().unwrap_or_else(|| describe::gate(None));
+        lock(&self.0).run_gate(&id(s), g, read.is_some(), first, answer)
+    }
+
+    /// `connected`: the classic in Apple's disk mode now; the done screen's
+    /// attempt comes after the run's eject, with none
+    fn attempt(&self, connected: Option<&str>, answer: Option<&str>, read: Option<Gate>) -> Result<Option<Id>, Gated> {
+        attempt(&self.0, Kind::Install, connected.and_then(w), answer, read)
+    }
+}
+
+fn refused_old() -> Result<Option<Id>, Gated> {
+    Err(Gated::OldFirmware { has: "2.0".into(), needs: "2.0.1".into() })
+}
+
+fn asks() -> Result<Option<Id>, Gated> {
+    Err(Gated::VersionUnknown { needs: "2.0.1".into() })
+}
+
+#[test]
+fn review_r3_old_then_an_update_run_then_the_done_screen() {
+    let win = Window::new();
+    // the main screen's Reinstall Bootloader…, connected: read, Old
+    assert_eq!(win.attempt(Some(A), None, Some(old())), refused_old());
+    // updated in Finder or iTunes and connected again: the poll; the main
+    // button's update run reads nothing (Linux, Windows: served already)
+    win.poll(A);
+    assert_eq!(win.run(View::Window, A, None, false, None), Ok(()));
+    // the done screen's Reinstall Bootloader…, unplugged as told: it asks,
+    // and the person's answer passes
+    assert_eq!(win.attempt(None, None, None), asks());
+    assert_eq!(win.attempt(None, Some("2.0.1"), None), Ok(Some(id(A))));
+}
+
+#[test]
+fn review_r3_a_run_reads_old_then_the_next_update_run() {
+    let win = Window::new();
+    // an update whose volume had no served description: read, Old; the
+    // done screen refuses it, rightly
+    assert_eq!(win.run(View::Window, A, Some(old()), false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), refused_old());
+    // iTunes Update, connected again, the main button's run reads nothing
+    win.poll(A);
+    assert_eq!(win.run(View::Window, A, None, false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), asks());
+    assert_eq!(win.attempt(None, Some("2.0.1"), None), Ok(Some(id(A))));
+}
+
+#[test]
+fn a_run_that_read_old_refuses_until_the_ipod_is_seen_again() {
+    let win = Window::new();
+    // an update that read Old, nothing seen after it
+    assert_eq!(win.run(View::Window, A, Some(old()), false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), refused_old());
+    assert_eq!(win.attempt(None, Some("2.0.1"), None), refused_old());
+    // a first install stopped by Old: the same
+    let win = Window::new();
+    assert_eq!(win.run(View::Window, A, Some(old()), true, None), Err(Gated::OldFirmware { has: "2.0".into(), needs: "2.0.1".into() }));
+    assert_eq!(win.attempt(None, None, None), refused_old());
+    // still connected when the attempt starts: read again
+    assert_eq!(win.attempt(Some(A), None, Some(old())), refused_old());
+    assert_eq!(win.attempt(Some(A), None, Some(yes())), Ok(Some(id(A))));
+}
+
+#[test]
+fn r2_1_old_then_an_update_then_the_main_screen() {
+    let win = Window::new();
+    assert_eq!(win.attempt(Some(A), None, Some(old())), refused_old());
+    win.poll(A);
+    assert_eq!(win.attempt(Some(A), None, Some(yes())), Ok(Some(id(A))));
+    // a pass stands through later sightings and runs that read nothing
+    win.poll(A);
+    assert_eq!(win.run(View::Window, A, None, false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), Ok(Some(id(A))));
+    assert_eq!(win.attempt(Some(A), None, None), Ok(Some(id(A))));
+}
+
+#[test]
+fn an_answer_meets_the_question_it_answers() {
+    // asked with the iPod connected; the poll runs while the question is
+    // shown; the answer then passes with no second read (no second prompt)
+    let win = Window::new();
+    let unknown = g(Verdict::Unknown, "");
+    let unknown = Gate { version: None, ..unknown };
+    assert_eq!(win.attempt(Some(A), None, Some(unknown.clone())), asks());
+    win.poll(A);
+    assert_eq!(win.attempt(Some(A), Some("2.0.1"), None), Ok(Some(id(A))));
+    assert_eq!(win.attempt(None, None, None), Ok(Some(id(A))));
+    // a first install asked, then run again with the answer: Done's DFU
+    // passes without asking
+    let win = Window::new();
+    assert_eq!(win.run(View::Window, A, Some(unknown.clone()), true, None), Err(Gated::VersionUnknown { needs: "2.0.1".into() }));
+    win.poll(A);
+    assert_eq!(win.run(View::Window, A, Some(unknown), true, Some("2.0.1")), Ok(()));
+    assert_eq!(win.attempt(None, None, None), Ok(Some(id(A))));
+}
+
+#[test]
+fn an_old_read_outweighs_an_earlier_answer() {
+    let win = Window::new();
+    let unknown = Gate { version: None, ..g(Verdict::Unknown, "") };
+    assert_eq!(win.attempt(Some(A), None, Some(unknown)), asks());
+    assert_eq!(win.attempt(Some(A), Some("2.0.1"), None), Ok(Some(id(A))));
+    // a Mac update reads Old later: the earlier word doesn't pass it, nor
+    // the question after a sighting
+    assert_eq!(win.run(View::Window, A, Some(old()), false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), refused_old());
+    win.poll(A);
+    assert_eq!(win.attempt(None, None, None), asks());
+}
+
+#[test]
+fn the_p_view_and_other_ipods_through_the_window() {
+    let win = Window::new();
+    // a run in the P view: Done's DFU isn't gated
+    assert_eq!(win.run(View::Physical, A, None, false, None), Ok(()));
+    assert_eq!(win.attempt(None, None, None), Ok(Some(id(A))));
+    // A's Old, then B seen: B's own record, which asks
+    let win = Window::new();
+    assert_eq!(win.run(View::Window, A, Some(old()), false, None), Ok(()));
+    win.poll(B);
+    assert_eq!(win.attempt(None, Some("2.0.1"), None), Err(Gated::VersionUnknown { needs: describe::gate(None).needs().into() }));
+}

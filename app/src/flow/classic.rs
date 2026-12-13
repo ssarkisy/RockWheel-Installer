@@ -162,15 +162,15 @@ pub(crate) fn flow(
     };
     if v.view == View::Window {
         let g = describe::gate(xml.as_deref());
-        // the person's version, only if they were asked about this iPod
-        let answer = record::record().answer(&id, confirmed);
-        let verdict = if first { gate(cx, &g, answer.as_deref()) } else { Ok(()) };
-        // the DFU after Done is gated too (C7 amendment 16)
-        if xml.is_some() || first {
-            let asked = matches!(verdict, Err(Stop::VersionUnknown { .. }));
-            record::record().learned(&id, g, asked, answer.as_deref().filter(|_| verdict.is_ok()));
+        if first {
+            cx.details.push(("Apple's software".into(), format!("family {:?}, version {:?}, latest {:?}: {}", g.family, g.version, g.latest, g.ok.code())));
         }
-        verdict?;
+        // G5 for a first install; what was read stays for the DFU after
+        // Done, which is gated too (C7 amendment 16)
+        record::record().run_gate(&id, g.clone(), xml.is_some(), first, confirmed).map_err(gated)?;
+        if first && g.ok == describe::Verdict::Unknown {
+            cx.details.push(("Apple's software".into(), format!("the person read {} in Settings › About", g.needs())));
+        }
     }
     cx.step("ipod", "done", None);
 
@@ -257,17 +257,6 @@ fn refusal(v: &ClassicView, c: &Classified, ipod: &IpodDisk, erase: Option<&Eras
         },
         _ => Ok(false),
     }
-}
-
-/// G5: Apple's software is its generation's last, or the person read it
-/// in Settings › About and said so
-fn gate(cx: &mut Ctx, g: &describe::Gate, confirmed: Option<&str>) -> Result<(), Stop> {
-    cx.details.push(("Apple's software".into(), format!("family {:?}, version {:?}, latest {:?}: {}", g.family, g.version, g.latest, g.ok.code())));
-    classic::gate_passes(g, confirmed).map_err(gated)?;
-    if g.ok == describe::Verdict::Unknown {
-        cx.details.push(("Apple's software".into(), format!("the person read {} in Settings › About", g.needs())));
-    }
-    Ok(())
 }
 
 /// The gate's stop, as the window shows it
