@@ -71,6 +71,11 @@ I18N.add("it", {
   "windows": "RockWheel non è riuscito a leggere l’unità dell’iPod.",
   "linux": "RockWheel non è riuscito a leggere l’unità dell’iPod."
  },
+ "classicRemountText": {
+  "mac": "Il volume di musica dell’iPod è montato in modo che RockWheel non possa usarlo. RockWheel lo rimonta quando inizi.",
+  "windows": "Il volume di musica dell’iPod è montato in modo che RockWheel non possa usarlo. RockWheel lo rimonta quando inizi.",
+  "linux": "Il volume di musica dell’iPod è montato in modo che RockWheel non possa usarlo. RockWheel lo rimonta quando inizi; Linux potrebbe chiederti la password."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} liberi}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("it", {
   },
   "bootloaderOffered": "Il bootloader di questo iPod potrebbe non essere ancora quello di RockWheel: Reinstalla bootloader… lo installa tramite la modalità di aggiornamento dell’iPod.",
   "bootloaderIfApple": "Scollega l’iPod. I suoi file sono aggiornati. Se poi avvia il software di Apple, Reinstalla bootloader… installa il bootloader di RockWheel.",
+  "rockboxBootloaderStays": "Scollega l’iPod. I suoi file sono aggiornati, e il bootloader di Rockbox, se c’è, li avvia. Reinstalla bootloader… lo sostituisce con quello di RockWheel, che si installa anche se invece si avvia il software di Apple.",
   "descriptionUnread": {
    "mac": "Il Finder mostrerà questo iPod come un modello da 120 GB: questa volta RockWheel non è riuscito a leggere come l’iPod descrive sé stesso. Per rimediare, ricollegalo nella modalità disco di Apple e apri RockWheel.",
    "windows": "iTunes mostrerà questo iPod come un modello da 120 GB: questa volta RockWheel non è riuscito a leggere come l’iPod descrive sé stesso. Per rimediare, ricollegalo nella modalità disco di Apple, apri RockWheel e dagli il permesso quando Windows lo chiede.",
@@ -950,6 +956,7 @@ I18N.add("it", {
   "yes": "Indica {needs}"
  },
  "bootloaderReplace": "Il bootloader di RockWheel sostituisce quello di Rockbox: si avvia in silenzio, e Hold avvia il software di Apple.",
+ "bootloaderReplaceLater": "Il bootloader di Rockbox, se l’iPod lo ha, resta finché non scegli Reinstalla bootloader… dopo la copia dei file. Quello di RockWheel si avvia in silenzio, e Hold avvia il software di Apple.",
  "reinstall": {
   "button": "Reinstalla bootloader…"
  },

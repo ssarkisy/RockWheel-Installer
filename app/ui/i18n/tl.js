@@ -71,6 +71,11 @@ I18N.add("tl", {
   "windows": "Hindi mabasa ng RockWheel ang drive ng iPod.",
   "linux": "Hindi mabasa ng RockWheel ang drive ng iPod."
  },
+ "classicRemountText": {
+  "mac": "Naka-mount ang volume ng musika ng iPod sa paraang hindi ito magamit ng RockWheel. Ima-mount ito ulit ng RockWheel kapag nagsimula ka.",
+  "windows": "Naka-mount ang volume ng musika ng iPod sa paraang hindi ito magamit ng RockWheel. Ima-mount ito ulit ng RockWheel kapag nagsimula ka.",
+  "linux": "Naka-mount ang volume ng musika ng iPod sa paraang hindi ito magamit ng RockWheel. Ima-mount ito ulit ng RockWheel kapag nagsimula ka; maaaring hingin ng Linux ang password mo."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} bakante}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("tl", {
   },
   "bootloaderOffered": "Maaaring hindi pa sariling bootloader ng RockWheel ang bootloader ng iPod na ito: inilalagay ito ng I-install Muli ang Bootloader… sa pamamagitan ng update mode ng iPod.",
   "bootloaderIfApple": "Tanggalin ang iPod. Na-update na ang mga file nito. Kung software ng Apple ang buksan nito pagkatapos, ilalagay ng I-install Muli ang Bootloader… ang bootloader ng RockWheel.",
+  "rockboxBootloaderStays": "Tanggalin ang iPod. Na-update na ang mga file nito, at binubuksan ang mga ito ng bootloader ng Rockbox kung naroon ito. Papalitan ito ng I-install Muli ang Bootloader… ng sa RockWheel, na ilalagay rin kung software ng Apple ang magbukas sa halip.",
   "descriptionUnread": {
    "mac": "Ipapakita ng Finder ang iPod na ito bilang modelong 120 GB: hindi nabasa ng RockWheel ngayon kung paano inilalarawan ng iPod ang sarili nito. Para maayos ito, ikonekta itong muli sa disk mode ng Apple at patakbuhin ang RockWheel.",
    "windows": "Ipapakita ng iTunes ang iPod na ito bilang modelong 120 GB: hindi nabasa ng RockWheel ngayon kung paano inilalarawan ng iPod ang sarili nito. Para maayos ito, ikonekta itong muli sa disk mode ng Apple, patakbuhin ang RockWheel at payagan ito kapag nagtanong ang Windows.",
@@ -950,6 +956,7 @@ I18N.add("tl", {
   "yes": "{needs} ang Nakalagay"
  },
  "bootloaderReplace": "Pinapalitan ng bootloader ng RockWheel ang sa Rockbox: tahimik itong nagsisimula, at binubuksan ng Hold ang software ng Apple.",
+ "bootloaderReplaceLater": "Mananatili ang bootloader ng Rockbox, kung mayroon nito ang iPod, hanggang piliin mo ang I-install Muli ang Bootloader… pagkatapos makopya ang mga file. Tahimik na nagsisimula ang sa RockWheel, at binubuksan ng Hold ang software ng Apple.",
  "reinstall": {
   "button": "I-install Muli ang Bootloader…"
  },

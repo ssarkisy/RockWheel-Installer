@@ -303,12 +303,17 @@ pub enum Content {
     Rockbox,
     OtherModel,
     NoVolume,
+    /// A mounted volume this user can't read: macOS's Removable Volumes
+    /// permission denied, a mount root made (Linux: 0700 under
+    /// /run/media/root). Not a missing one.
+    Unreadable,
 }
 
 impl Content {
     pub fn of(installed: Option<&Installed>) -> Content {
         match installed {
-            None | Some(Installed::Unreadable { .. }) => Content::NoVolume,
+            None => Content::NoVolume,
+            Some(Installed::Unreadable { .. }) => Content::Unreadable,
             Some(Installed::StockOnly) => Content::None,
             Some(Installed::RockWheel { .. }) => Content::Rockwheel,
             Some(Installed::Rockbox { .. }) => Content::Rockbox,
@@ -324,7 +329,8 @@ impl Content {
             Content::Rockwheel => "rockwheel",
             Content::Rockbox => "rockbox",
             Content::OtherModel => "other_model",
-            Content::NoVolume => "no_volume",
+            // C7's find has no other word for it; the scripts tell it apart by the mount
+            Content::NoVolume | Content::Unreadable => "no_volume",
         }
     }
 }
@@ -409,6 +415,9 @@ pub enum Action {
     NeedsDiskMode,
     /// Another player's firmware: its folder set aside, then a first install
     OtherModel,
+    /// A mounted volume this user can't read: the run mounts it again as
+    /// this user where it can (C7 amendments 15, 17), then decides
+    Unreadable,
     /// Anything else: nothing is changed
     Refuse,
 }
@@ -422,6 +431,7 @@ pub fn action(c: &Classified, content: Content) -> Action {
         (Layout::AppleFat | Layout::Physical, Content::None) => Action::FirstInstall,
         (Layout::AppleFat | Layout::Physical, Content::Rockwheel) => Action::Update,
         (Layout::AppleFat | Layout::Physical, Content::Rockbox) => Action::OverRockbox,
+        (Layout::AppleFat | Layout::Physical, Content::Unreadable) => Action::Unreadable,
         (Layout::AppleFat, Content::NoVolume) => Action::Refuse,
         (Layout::Physical, Content::NoVolume) => Action::NeedsDiskMode,
     }
@@ -460,7 +470,40 @@ pub fn dfu_need(c: &Classified, content: Content, boot: &Boot, unfinished: bool)
         Action::Update => (!ours).then_some(DfuNeed::Offered),
         Action::OverRockbox if w => Some(DfuNeed::Offered),
         Action::OverRockbox => Some(DfuNeed::Required),
-        Action::NeedsDiskMode | Action::Refuse => None,
+        Action::NeedsDiskMode | Action::Refuse | Action::Unreadable => None,
+    }
+}
+
+/// Why the version gate stops a run or a DFU
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "code", rename_all = "snake_case")]
+pub enum Gated {
+    /// Apple's software is older than its generation's last
+    OldFirmware { has: String, needs: String },
+    /// Its version isn't known, and the person hasn't read `needs` on it
+    VersionUnknown { needs: String },
+}
+
+/// G5 (§3.8): Apple's software is its generation's last, or the person
+/// read it in Settings › About and said so (`confirmed` is what it says)
+pub fn gate_passes(g: &describe::Gate, confirmed: Option<&str>) -> Result<(), Gated> {
+    match g.ok {
+        describe::Verdict::Yes => Ok(()),
+        describe::Verdict::Old => Err(Gated::OldFirmware { has: g.version.clone().unwrap_or_default(), needs: g.latest.unwrap_or_default().to_string() }),
+        describe::Verdict::Unknown if confirmed == Some(g.needs()) => Ok(()),
+        describe::Verdict::Unknown => Err(Gated::VersionUnknown { needs: g.needs().to_string() }),
+    }
+}
+
+/// C7 amendment 16: the gate before a DFU, by the view the classic was last
+/// seen in and its description there (`gate(None)` when none was read).
+/// RockWheel's bootloader goes in only past G5 unless the classic is in the
+/// P view, which shows RockWheel's own description; the uninstaller always
+/// may go.
+pub fn dfu_gate(kind: dfu::Kind, view: View, g: &describe::Gate, confirmed: Option<&str>) -> Result<(), Gated> {
+    match (kind, view) {
+        (dfu::Kind::Uninstall, _) | (_, View::Physical) => Ok(()),
+        _ => gate_passes(g, confirmed),
     }
 }
 
@@ -483,6 +526,24 @@ pub fn user_can_write(dir: &Path) -> bool {
         let _ = dir;
         true
     }
+}
+
+/// Whether mounting the FAT32 again as this user can make its mount usable
+/// (C7 amendment 15): this user can't write it, and not because the
+/// system's policy forbids it. macOS's Removable Volumes permission denies
+/// with EPERM, which no mount changes; a mount's owner and mode deny with
+/// EACCES.
+pub fn remount_helps(dir: &Path) -> bool {
+    if user_can_write(dir) {
+        return false;
+    }
+    #[cfg(unix)]
+    {
+        let policy = |e: &std::io::Error| e.raw_os_error() == Some(libc::EPERM);
+        !std::fs::read_dir(dir).as_ref().err().is_some_and(policy)
+    }
+    #[cfg(not(unix))]
+    false
 }
 
 /// The classic's disk now, for a DFU session: its view and its FAT32's

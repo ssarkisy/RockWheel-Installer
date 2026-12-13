@@ -71,6 +71,11 @@ I18N.add("ja", {
   "windows": "RockWheelはiPodのドライブを読み取れませんでした。",
   "linux": "RockWheelはiPodのドライブを読み取れませんでした。"
  },
+ "classicRemountText": {
+  "mac": "iPodのミュージックのボリュームは、RockWheelが使えない形でマウントされています。開始するとRockWheelがマウントし直します。",
+  "windows": "iPodのミュージックのボリュームは、RockWheelが使えない形でマウントされています。開始するとRockWheelがマウントし直します。",
+  "linux": "iPodのミュージックのボリュームは、RockWheelが使えない形でマウントされています。開始するとRockWheelがマウントし直します。Linuxがパスワードを求めることがあります。"
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size}・空き {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("ja", {
   },
   "bootloaderOffered": "このiPodのブートローダは、まだRockWheelのものではないかもしれません。「ブートローダを再インストール…」で、iPodのアップデートモードからインストールできます。",
   "bootloaderIfApple": "iPodを外してください。ファイルはアップデートされています。そのあとAppleのソフトウェアが起動した場合は、「ブートローダを再インストール…」でRockWheelのブートローダをインストールできます。",
+  "rockboxBootloaderStays": "iPodを外してください。ファイルはアップデートされ、Rockboxのブートローダがある場合はそれがファイルを起動します。「ブートローダを再インストール…」で、それをRockWheelのブートローダに置き換えられます。代わりにAppleのソフトウェアが起動する場合も、これでインストールできます。",
   "descriptionUnread": {
    "mac": "FinderにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行してください。",
    "windows": "iTunesにはこのiPodが120 GBのモデルとして表示されます。今回、RockWheelはiPodが自身をどう説明しているかを読み取れませんでした。直すには、Appleのディスクモードでもう一度接続してRockWheelを実行し、Windowsに尋ねられたら許可してください。",
@@ -950,6 +956,7 @@ I18N.add("ja", {
   "yes": "{needs}と表示されている"
  },
  "bootloaderReplace": "RockWheelのブートローダはRockboxのものに置き換わります。静かに起動し、HoldでAppleのソフトウェアが起動します。",
+ "bootloaderReplaceLater": "Rockboxのブートローダは、iPodにある場合、ファイルのコピー後に「ブートローダを再インストール…」を選ぶまでそのまま残ります。RockWheelのブートローダは静かに起動し、HoldでAppleのソフトウェアが起動します。",
  "reinstall": {
   "button": "ブートローダを再インストール…"
  },

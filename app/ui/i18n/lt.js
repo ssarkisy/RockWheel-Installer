@@ -71,6 +71,11 @@ I18N.add("lt", {
   "windows": "RockWheel nepavyko nuskaityti iPod disko.",
   "linux": "RockWheel nepavyko nuskaityti iPod disko."
  },
+ "classicRemountText": {
+  "mac": "iPod muzikos tomas prijungtas taip, kad RockWheel negali jo naudoti. RockWheel jį prijungia iš naujo, kai pradedate.",
+  "windows": "iPod muzikos tomas prijungtas taip, kad RockWheel negali jo naudoti. RockWheel jį prijungia iš naujo, kai pradedate.",
+  "linux": "iPod muzikos tomas prijungtas taip, kad RockWheel negali jo naudoti. RockWheel jį prijungia iš naujo, kai pradedate; „Linux“ gali paprašyti slaptažodžio."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · laisva {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("lt", {
   },
   "bootloaderOffered": "Šio iPod paleidyklė gali būti dar ne RockWheel: „Įdiegti paleidyklę iš naujo…“ ją įdiegia per iPod atnaujinimo režimą.",
   "bootloaderIfApple": "Atjunkite iPod. Jo failai atnaujinti. Jei paskui jis paleis Apple programinę įrangą, „Įdiegti paleidyklę iš naujo…“ įdiegs RockWheel paleidyklę.",
+  "rockboxBootloaderStays": "Atjunkite iPod. Jo failai atnaujinti, o Rockbox paleidyklė, jei ji yra, juos paleidžia. „Įdiegti paleidyklę iš naujo…“ ją pakeičia RockWheel paleidykle, kuri įdiegiama ir tada, jei vietoj to paleidžiama Apple programinė įranga.",
   "descriptionUnread": {
    "mac": "Finder rodys šį iPod kaip 120 GB modelį: šį kartą RockWheel nepavyko perskaityti, kaip iPod pats save aprašo. Kad tai ištaisytumėte, vėl prijunkite jį Apple disko režimu ir paleiskite RockWheel.",
    "windows": "iTunes rodys šį iPod kaip 120 GB modelį: šį kartą RockWheel nepavyko perskaityti, kaip iPod pats save aprašo. Kad tai ištaisytumėte, vėl prijunkite jį Apple disko režimu, paleiskite RockWheel ir leiskite, kai „Windows“ paklaus.",
@@ -950,6 +956,7 @@ I18N.add("lt", {
   "yes": "Ten parašyta {needs}"
  },
  "bootloaderReplace": "RockWheel paleidyklė pakeičia Rockbox paleidyklę: ji paleidžiama tyliai, o Hold paleidžia Apple programinę įrangą.",
+ "bootloaderReplaceLater": "Rockbox paleidyklė, jei ji yra iPod, lieka, kol nukopijavus failus pasirinksite „Įdiegti paleidyklę iš naujo…“. RockWheel paleidyklė paleidžiama tyliai, o Hold paleidžia Apple programinę įrangą.",
  "reinstall": {
   "button": "Įdiegti paleidyklę iš naujo…"
  },

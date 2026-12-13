@@ -71,6 +71,11 @@ I18N.add("ca", {
   "windows": "RockWheel no ha pogut llegir la unitat de l’iPod.",
   "linux": "RockWheel no ha pogut llegir la unitat de l’iPod."
  },
+ "classicRemountText": {
+  "mac": "El volum de música de l’iPod està muntat de manera que el RockWheel no el pot fer servir. El RockWheel el torna a muntar quan comenceu.",
+  "windows": "El volum de música de l’iPod està muntat de manera que el RockWheel no el pot fer servir. El RockWheel el torna a muntar quan comenceu.",
+  "linux": "El volum de música de l’iPod està muntat de manera que el RockWheel no el pot fer servir. El RockWheel el torna a muntar quan comenceu; el Linux us pot demanar la contrasenya."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} lliures}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("ca", {
   },
   "bootloaderOffered": "Pot ser que el carregador d’arrencada d’aquest iPod encara no sigui el del RockWheel: Reinstal·la el carregador d’arrencada… l’hi posa pel mode d’actualització de l’iPod.",
   "bootloaderIfApple": "Desconnecteu l’iPod. Els seus fitxers estan actualitzats. Si després inicia el programari d’Apple, Reinstal·la el carregador d’arrencada… hi posa el carregador d’arrencada del RockWheel.",
+  "rockboxBootloaderStays": "Desconnecteu l’iPod. Els seus fitxers estan actualitzats, i el carregador d’arrencada del Rockbox, si en té, els inicia. Reinstal·la el carregador d’arrencada… el substitueix pel del RockWheel, que també s’hi posa si en lloc d’això s’inicia el programari d’Apple.",
   "descriptionUnread": {
    "mac": "El Finder mostrarà aquest iPod com un model de 120 GB: aquesta vegada el RockWheel no ha pogut llegir com es descriu l’iPod. Per arreglar-ho, torneu-lo a connectar en el mode de disc d’Apple i obriu el RockWheel.",
    "windows": "L’iTunes mostrarà aquest iPod com un model de 120 GB: aquesta vegada el RockWheel no ha pogut llegir com es descriu l’iPod. Per arreglar-ho, torneu-lo a connectar en el mode de disc d’Apple, obriu el RockWheel i doneu-li permís quan el Windows us ho demani.",
@@ -950,6 +956,7 @@ I18N.add("ca", {
   "yes": "Diu {needs}"
  },
  "bootloaderReplace": "El carregador d’arrencada del RockWheel substitueix el del Rockbox: arrenca en silenci, i Hold arrenca el programari d’Apple.",
+ "bootloaderReplaceLater": "El carregador d’arrencada del Rockbox, si l’iPod en té, es queda fins que trieu Reinstal·la el carregador d’arrencada… un cop copiats els fitxers. El del RockWheel arrenca en silenci, i Hold arrenca el programari d’Apple.",
  "reinstall": {
   "button": "Reinstal·la el carregador d’arrencada…"
  },

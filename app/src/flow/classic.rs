@@ -44,6 +44,9 @@ pub(crate) struct ClassicView {
     pub(crate) action: Action,
     pub(crate) dfu: Option<Dfu>,
     pub(crate) boot: Boot,
+    /// An unreadable volume a run can mount again as this user (C7
+    /// amendment 15); else only the system's settings or a reconnect help
+    pub(crate) remount: bool,
 }
 
 /// The classic's state, by its facts and its volume's `installed` (as
@@ -68,7 +71,8 @@ pub(crate) fn view_of(ipod: &IpodDisk, installed: Option<&Installed>) -> Option<
     };
     let unfinished = matches!(installed, Some(Installed::Unfinished { .. }));
     let dfu = classic::dfu_need(&c, content, &boot, unfinished);
-    Some((ClassicView { view: c.view, layout: c.layout, content, action, dfu, boot }, c))
+    let remount = content == Content::Unreadable && c.mount().is_some_and(|m| classic::remount_helps(m));
+    Some((ClassicView { view: c.view, layout: c.layout, content, action, dfu, boot, remount }, c))
 }
 
 /// The run of a classic: `ipod` is [`candidate`]'s
@@ -90,7 +94,7 @@ pub(crate) fn flow(
     let facts = ipod.classic.clone().expect("a candidate");
     // the serial never reaches a report
     cx.private.extend(facts.serial.clone());
-    crate::dfu::saw_classic();
+    crate::dfu::saw_classic(classic::classify(&facts).view, facts.serial.as_deref());
     // the FAT32 the files go to; a volume the conversion replaces isn't
     // written, and Linux mounts a Mac-formatted one read-only
     let fat = matches!(classic::classify(&facts).layout, Layout::AppleFat | Layout::Physical);
@@ -150,24 +154,41 @@ pub(crate) fn flow(
         }
         r => r?,
     };
-    if v.view == View::Window && first {
-        gate(cx, xml.as_deref(), confirmed)?;
+    if v.view == View::Window {
+        let g = describe::gate(xml.as_deref());
+        if first {
+            gate(cx, &g, confirmed)?;
+        }
+        // the DFU after Done is gated too (C7 amendment 16)
+        if xml.is_some() || first {
+            crate::dfu::saw_gate(facts.serial.as_deref(), g, confirmed);
+        }
     }
     cx.step("ipod", "done", None);
 
     // 3. The conversion, after ERASE
     let ipod = if converting { convert(cx, &mut way, &ipod)? } else { ipod };
-    let mut described = false;
     if let (Some(x), Some(m)) = (&xml, &ipod.mount_point) {
-        let written = describe::write(&DirVolume::new(m), x, serial);
-        described = written.is_ok();
-        let said = match written {
+        let said = match describe::write(&DirVolume::new(m), x, serial) {
             Ok(true) => "written".to_string(),
             Ok(false) => "already there".to_string(),
             Err(e) => format!("not written: {e}"),
         };
         cx.details.push(("Description".into(), said));
     }
+    // C7 amendment 18: what RockWheel's firmware will give Finder, the
+    // file or its template, by the firmware's own rule. Only Apple's disk
+    // mode is sure to show the GUID that rule compares with.
+    let template = match (&ipod.mount_point, v.view) {
+        (Some(m), View::Window) => match describe::serves(&DirVolume::new(m), serial) {
+            Ok(file) => !file,
+            Err(e) => {
+                cx.details.push(("Description".into(), format!("what Finder will be given is unknown: {e}")));
+                false
+            }
+        },
+        _ => false,
+    };
 
     // 4.–6. The files, their check, the eject
     let copy = Copy { fw: &mut fw, games: games.as_mut(), choice, version: &version, tag: files.tag.clone(), aside_agreed, check_only, finish: !first };
@@ -184,7 +205,8 @@ pub(crate) fn flow(
         games_missing,
         dfu: v.dfu,
         bootloader_unseen: v.view == View::Window && !first,
-        description_unread: wanted && !described,
+        over_rockbox: v.view == View::Window && v.action == Action::OverRockbox,
+        description_unread: template,
     })
 }
 
@@ -213,6 +235,7 @@ fn refusal(v: &ClassicView, c: &Classified, ipod: &IpodDisk, erase: Option<&Eras
         Action::Refuse if c.layout == Layout::AppleFat => Err(fail_continue("ipod", "no_volume", "the classic's FAT32 isn't mounted", false)),
         Action::Refuse => Err(fail("ipod", "convert_refused", format!("the classic's disk is laid out as {}", c.layout.name()))),
         Action::NeedsDiskMode => Err(fail("ipod", "disk_mode", "a format is needed, which only Apple's disk mode allows")),
+        Action::Unreadable => Err(fail_continue("ipod", "unreadable", "this user can't read the classic's FAT32", false)),
         Action::ConvertAndInstall | Action::Reformat => match erase {
             Some(e) if e.disk == ipod.disk && e.bytes == ipod.disk_bytes => Ok(true),
             Some(e) => Err(fail("ipod", "ipod_changed", format!("ERASE was typed for {} ({:?} bytes), and {} ({:?} bytes) is connected", e.disk, e.bytes, ipod.disk, ipod.disk_bytes))),
@@ -224,18 +247,30 @@ fn refusal(v: &ClassicView, c: &Classified, ipod: &IpodDisk, erase: Option<&Eras
 
 /// G5: Apple's software is its generation's last, or the person read it
 /// in Settings › About and said so
-fn gate(cx: &mut Ctx, xml: Option<&[u8]>, confirmed: Option<&str>) -> Result<(), Stop> {
-    let g = describe::gate(xml);
+fn gate(cx: &mut Ctx, g: &describe::Gate, confirmed: Option<&str>) -> Result<(), Stop> {
     cx.details.push(("Apple's software".into(), format!("family {:?}, version {:?}, latest {:?}: {}", g.family, g.version, g.latest, g.ok.code())));
-    match g.ok {
-        describe::Verdict::Yes => Ok(()),
-        describe::Verdict::Old => Err(Stop::OldFirmware { has: g.version.unwrap_or_default(), needs: g.latest.unwrap_or_default().to_string() }),
-        describe::Verdict::Unknown if confirmed == Some(g.needs()) => {
-            cx.details.push(("Apple's software".into(), format!("the person read {} in Settings › About", g.needs())));
-            Ok(())
-        }
-        describe::Verdict::Unknown => Err(Stop::VersionUnknown { needs: g.needs().to_string() }),
+    classic::gate_passes(g, confirmed).map_err(gated)?;
+    if g.ok == describe::Verdict::Unknown {
+        cx.details.push(("Apple's software".into(), format!("the person read {} in Settings › About", g.needs())));
     }
+    Ok(())
+}
+
+/// The gate's stop, as the window shows it
+fn gated(g: classic::Gated) -> Stop {
+    match g {
+        classic::Gated::OldFirmware { has, needs } => Stop::OldFirmware { has, needs },
+        classic::Gated::VersionUnknown { needs } => Stop::VersionUnknown { needs },
+    }
+}
+
+/// Apple's version for the DFU's gate, read now from the classic connected
+/// in Apple's disk mode, with the system's prompt where one is needed;
+/// gate(None) when it gives none or the prompt is declined
+pub(crate) fn gate_now(app: &tauri::AppHandle, ipod: &IpodDisk, hwnd: isize) -> describe::Gate {
+    let Ok(cache) = crate::cache_dir(app) else { return describe::gate(None) };
+    let xml = Way::new(hwnd, &cache).description(ipod).ok().and_then(Result::ok);
+    describe::gate(xml.as_deref())
 }
 
 /// rwclassic's lines: the value of `key`
@@ -284,7 +319,8 @@ fn convert(cx: &mut Ctx, way: &mut Way, ipod: &IpodDisk) -> Result<IpodDisk, Sto
 /// None when that didn't take.
 fn for_this_user(cx: &mut Ctx, ipod: IpodDisk) -> Option<IpodDisk> {
     match &ipod.mount_point {
-        Some(m) if !classic::user_can_write(m) => cx.private.push(m.to_string_lossy().into_owned()),
+        Some(m) if classic::remount_helps(m) => cx.private.push(m.to_string_lossy().into_owned()),
+        // writable, or denied by the system's policy: as it is
         _ => return Some(ipod),
     }
     let r = remount_for_user(&ipod.disk);
@@ -360,24 +396,31 @@ impl Way {
         if !now {
             return Ok(None);
         }
-        #[cfg(any(target_os = "macos", target_os = "linux"))]
-        let got = self.env.description(ipod);
-        #[cfg(windows)]
-        let got = self.win.describe(ipod)?;
-        match got {
+        match self.description(ipod)? {
             Ok(x) => {
                 cx.details.push(("Description".into(), format!("{} bytes read", x.len())));
                 Ok(Some(x))
             }
             Err(e) => {
                 cx.details.push(("Description".into(), format!("not read: {e}")));
-                #[cfg(any(target_os = "macos", target_os = "linux"))]
-                if let Some(st) = self.env.stop.take() {
-                    return Err(st);
-                }
                 Ok(None)
             }
         }
+    }
+
+    /// The description, or why the iPod gave none; Err when the disk
+    /// couldn't be opened, as the run tells it
+    fn description(&mut self, ipod: &IpodDisk) -> Result<Result<Vec<u8>, String>, Stop> {
+        #[cfg(any(target_os = "macos", target_os = "linux"))]
+        {
+            let got = self.env.description(ipod);
+            match self.env.stop.take() {
+                Some(st) if got.is_err() => Err(st),
+                _ => Ok(got),
+            }
+        }
+        #[cfg(windows)]
+        self.win.describe(ipod)
     }
 
     /// rwclassic's plan: its identity, which the convert must find again

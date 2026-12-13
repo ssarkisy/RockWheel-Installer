@@ -235,8 +235,8 @@ async fn ipod_state(
     if !HELPER_STARTED.swap(true, Ordering::SeqCst) {
         std::thread::spawn(lastfm::start_if_due);
     }
-    if seen.classic.is_some() {
-        dfu::saw_classic();
+    if let (Some(v), Some(d)) = (&seen.classic, seen.disks.first()) {
+        dfu::saw_classic(v.view, d.classic.as_ref().and_then(|f| f.serial.as_deref()));
     }
     let latest = latest.as_deref().and_then(Version::parse);
     let not_supported = matches!(seen.said, Said::Other { .. });
@@ -606,7 +606,8 @@ fn take_slot(running: &Running, bringing: &BringingFolders) -> Result<Arc<Atomic
 }
 
 /// The classic's bootloader through its update mode (crate::dfu): one
-/// attempt; Stop (stop_install) cancels it until the send
+/// attempt, past the version gate in Apple's disk mode (`confirmed`: the
+/// version the person read); Stop (stop_install) cancels it until the send
 #[tauri::command]
 fn start_dfu(
     app: AppHandle,
@@ -615,6 +616,7 @@ fn start_dfu(
     tag: Option<String>,
     folder: Option<String>,
     uninstall: bool,
+    confirmed: Option<String>,
 ) -> Result<(), String> {
     let src = match (tag, folder) {
         (_, Some(f)) => flow::Src::Folder(PathBuf::from(f)),
@@ -624,9 +626,10 @@ fn start_dfu(
     let kind = if uninstall { rw_core::classic::dfu::Kind::Uninstall } else { rw_core::classic::dfu::Kind::Install };
     let stop = take_slot(&running, &bringing)?;
     covers::stop_reading(&app);
+    let hwnd = window_handle(&app);
     std::thread::spawn(move || {
         let _done = Done(app.clone());
-        dfu::run(&app, src, kind, &stop);
+        dfu::run(&app, src, kind, confirmed.as_deref(), hwnd, &stop);
     });
     Ok(())
 }
@@ -834,8 +837,10 @@ fn bring_folders_now(resources: Option<&std::path::Path>) -> FoldersResult {
         return folders_failed("no_volume", "the iPod's music volume isn't mounted");
     };
     // before Music is asked: no prompt for an iPod the file can't go on
-    if !mount.join(".rockbox").is_dir() {
-        return folders_failed("no_rockwheel", "no .rockbox folder on the iPod");
+    match std::fs::metadata(mount.join(".rockbox")) {
+        Ok(m) if m.is_dir() => {}
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return folders_failed("cant_read", format!("the iPod's music volume can't be read: {e}")),
+        _ => return folders_failed("no_rockwheel", "no .rockbox folder on the iPod"),
     }
     let before = match flow::volume_id(&ipod) {
         Ok(id) => id,

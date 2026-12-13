@@ -412,11 +412,32 @@ function classicMessage(v) {
       return c.layout === "unfinished" ? [S.unfinishedHead, S.unfinishedText] : [S.misplacedHead, S.misplacedText];
     case "needs_disk_mode":
       return [S.diskModeHead, S.diskModeText];
+    // mounted where RockWheel can't use it: not a missing volume (C7 amendment 17)
+    case "unreadable":
+      return [S.errors.unreadable.head, per(c.remount ? S.classicRemountText : S.cantReadText)];
     case "refuse":
       return c.layout === "other" ? [S.errors.convert_refused.head, S.errors.convert_refused.text] : [S.noVolumeHead, per(S.noVolumeText)];
     default:
       return null;
   }
+}
+
+// A classic whose music volume a run can mount again as this user (C7
+// amendment 15): it starts, mounts it again, then does what the volume holds
+function remountGo(v) {
+  const c = v.classic;
+  const rel = latest && latest.release;
+  if (!c || c.action !== "unreadable" || !c.remount || !rel || !rel.tag) return null;
+  if (Array.isArray(rel.assets) && rel.assets.length > 0 && !releaseAsset()) return null;
+  return [S.go.install(rel.version || rel.tag), { tag: rel.tag }, false];
+}
+
+// The main button's [label, run, secondary]: the erase's, the offer's, or
+// a classic's whose volume is mounted again first
+function goOf(v) {
+  if (erasable(v)) return eraseOffer();
+  if (v.state.kind !== "one") return null;
+  return classicMessage(v) ? remountGo(v) : goFor(v.offer);
 }
 
 function render(v) {
@@ -469,8 +490,11 @@ function render(v) {
       renderLatest();
       show("versions", true);
       text = offerText(v.offer, st.installed);
-      // over plain Rockbox on a classic: its bootloader is replaced too
-      if (v.classic && v.classic.action === "over_rockbox" && text) text = `${text} ${S.bootloaderReplace}`;
+      // over plain Rockbox on a classic: the P view's run replaces its
+      // bootloader; Apple's disk mode offers that after the files
+      if (v.classic && v.classic.action === "over_rockbox" && text) {
+        text = `${text} ${v.classic.view === "physical" ? S.bootloaderReplace : S.bootloaderReplaceLater}`;
+      }
       canCheck = true;
       break;
     }
@@ -487,7 +511,7 @@ function render(v) {
   show("games-note", !!change);
   setText("games-note", change);
 
-  const go = erasable(v) ? eraseOffer() : st.kind === "one" && !classicSays ? goFor(v.offer) : null;
+  const go = goOf(v);
   const goBtn = $("go");
   show("go", !!go);
   if (go) {
@@ -1176,7 +1200,8 @@ function foldersStatus(res) {
     status.textContent = per(f.none);
   } else {
     status.className = "status bad";
-    status.textContent = per(own(f.errors, res.code) || f.errors.generic);
+    // a volume this user can't read is not one without RockWheel
+    status.textContent = per(res.code === "cant_read" ? S.cantReadText : own(f.errors, res.code) || f.errors.generic);
     status.title = res.detail || "";
     show("folders-open", platform === "mac" && res.code === "not_allowed");
     setText("folders-open", f.openAutomation);
@@ -1381,12 +1406,16 @@ function doneScreen(e, afterDfu) {
     );
     show("done-steps", true);
     extra.push(S.done.firstNote(e.model || "video"));
+    // Apple's disk mode, with no DFU required: the NOR there can't be seen
+    if (e.bootloader_unseen) extra.push(S.done.bootloaderIfApple);
   } else {
     show("done-next", true);
     show("done-steps", false);
     // Apple's disk mode doesn't show the bootloader: no promise that the
     // iPod restarts into RockWheel, and how to put the bootloader in
-    setText("done-next", e.bootloader_unseen ? S.done.bootloaderIfApple : S.done.next(e.version));
+    // over Rockbox's files, Rockbox's bootloader may start them now
+    const unseen = e.over_rockbox ? S.done.rockboxBootloaderStays : S.done.bootloaderIfApple;
+    setText("done-next", e.bootloader_unseen ? unseen : S.done.next(e.version));
   }
   if (e.games_missing) extra.push(S.done.gamesMissing);
   if (e.rewritten > 0) extra.push(S.done.rewritten(e.rewritten));
@@ -1463,9 +1492,11 @@ function failTexts(code) {
   return S.errors[code] || S.errors.generic;
 }
 
-function failScreen(e) {
-  const r = endRun() || {};
-  lastFailure = { e, run: r };
+// `dfuOf`: the update mode's attempt the version gate stopped (its kind and
+// files, and the run's Done it finishes)
+function failScreen(e, dfuOf = null) {
+  const r = endRun() || (dfuOf ? { classic: true } : {});
+  lastFailure = { e, run: r, dfu: dfuOf };
   const t = failTexts(e.code);
   // Stop, or a password dialog cancelled, after the erase (flow.rs)
   const head = e.code === "stopped" ? S.stopped.head : e.code === "cancelled" ? S.errors.cancelledHead : val(t.head, e);
@@ -1547,11 +1578,12 @@ async function copyReport(text = lastFailure && lastFailure.e && lastFailure.e.r
 // it finishes (null from a link), the attempts so far, and where the last
 // one is ("starting", "asking", "not_ejected", "waiting", "seen",
 // "sending", "sent", "left", "ended")
-let dfu = null; // { kind, tag, folder, done, tries, phase, end, ejected, tones }
+let dfu = null; // { kind, tag, folder, done, confirmed, tries, phase, end, ejected, tones }
 const DFU_TRIES = 3;
 
+// `confirmed`: Apple's version the person read on the classic for the gate
 function dfuScreen(d) {
-  dfu = { kind: d.kind, tag: d.tag || null, folder: d.folder || null, done: d.done || null, tries: 0, phase: "starting", end: null, ejected: null, tones: null };
+  dfu = { kind: d.kind, tag: d.tag || null, folder: d.folder || null, done: d.done || null, confirmed: d.confirmed || null, tries: 0, phase: "starting", end: null, ejected: null, tones: null };
   screen("dfu");
   dfuStart();
 }
@@ -1562,7 +1594,7 @@ async function dfuStart() {
   Object.assign(dfu, { phase: "starting", end: null, ejected: null, tones: null });
   renderDfu();
   try {
-    await invoke("start_dfu", { tag: dfu.tag, folder: dfu.folder, uninstall: dfu.kind === "uninstall" });
+    await invoke("start_dfu", { tag: dfu.tag, folder: dfu.folder, uninstall: dfu.kind === "uninstall", confirmed: dfu.confirmed });
   } catch (e) {
     onDfu({ kind: "ended", outcome: "not_run", retry: true, report: String(e) });
   }
@@ -1570,6 +1602,13 @@ async function dfuStart() {
 
 function onDfu(e) {
   if (!dfu) return;
+  // the version gate in Apple's disk mode (C7 amendment 16): its screen, as
+  // a first install's; It Says … starts the attempt again, told
+  if (e.kind === "gate") {
+    const d = dfu;
+    dfu = null;
+    return failScreen({ step: "ipod", code: e.code, has: e.has, needs: e.needs, can_continue: false }, { kind: d.kind, tag: d.tag, folder: d.folder, done: d.done });
+  }
   if (e.kind === "not_ejected") {
     // nothing was sent: this attempt doesn't count
     dfu.tries -= 1;
@@ -2627,7 +2666,7 @@ $("check").addEventListener("click", () => check(false));
 $("from-folder").addEventListener("click", fromFolder);
 $("go").addEventListener("click", () => {
   if (erasable(view)) return showErase(false);
-  const go = view && view.state.kind === "one" && !classicMessage(view) ? goFor(view.offer) : null;
+  const go = view && goOf(view);
   if (go && !busy) start(go[1]);
 });
 $("erase-word").addEventListener("input", () => {
@@ -2676,6 +2715,9 @@ $("err-continue").addEventListener("click", () => {
   const f = lastFailure;
   if (!f || !f.run) return backToMain();
   const r = f.run;
+  // the update mode's attempt the gate stopped: the same attempt, told
+  if (f.dfu && f.e && f.e.code === "version_unknown") return dfuScreen({ ...f.dfu, confirmed: f.e.needs });
+  if (f.dfu) return backToMain();
   // the person read Apple's version on the classic: the same run, told
   if (f.e && f.e.code === "version_unknown") {
     return start({ tag: r.tag, folder: r.folder, games: r.games ?? null, finishing: r.finishing, afterFda: r.afterFda, erase: r.erase, confirmed: f.e.needs, classic: true });

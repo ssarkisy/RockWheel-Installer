@@ -71,6 +71,11 @@ I18N.add("cs", {
   "windows": "RockWheel nemohl přečíst jednotku iPodu.",
   "linux": "RockWheel nemohl přečíst jednotku iPodu."
  },
+ "classicRemountText": {
+  "mac": "Hudební svazek iPodu je připojený tak, že ho RockWheel nemůže použít. RockWheel ho připojí znovu, až začnete.",
+  "windows": "Hudební svazek iPodu je připojený tak, že ho RockWheel nemůže použít. RockWheel ho připojí znovu, až začnete.",
+  "linux": "Hudební svazek iPodu je připojený tak, že ho RockWheel nemůže použít. RockWheel ho připojí znovu, až začnete; Linux se může zeptat na heslo."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · volno {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("cs", {
   },
   "bootloaderOffered": "Zavaděč tohoto iPodu možná ještě není ten od RockWheelu: „Přeinstalovat zavaděč…“ ho nahraje přes režim aktualizace iPodu.",
   "bootloaderIfApple": "Odpojte iPod. Jeho soubory jsou aktualizované. Pokud pak spustí software od Applu, „Přeinstalovat zavaděč…“ do něj nahraje zavaděč RockWheelu.",
+  "rockboxBootloaderStays": "Odpojte iPod. Jeho soubory jsou aktualizované a zavaděč Rockboxu, pokud ho iPod má, je spustí. „Přeinstalovat zavaděč…“ ho nahradí zavaděčem RockWheelu, který se nahraje i tehdy, když se místo toho spustí software od Applu.",
   "descriptionUnread": {
    "mac": "Finder bude tento iPod ukazovat jako model se 120 GB: RockWheel tentokrát nepřečetl, jak se iPod sám popisuje. Napravíte to, když iPod připojíte znovu v diskovém režimu Applu a spustíte RockWheel.",
    "windows": "iTunes bude tento iPod ukazovat jako model se 120 GB: RockWheel tentokrát nepřečetl, jak se iPod sám popisuje. Napravíte to, když iPod připojíte znovu v diskovém režimu Applu, spustíte RockWheel a povolíte mu to, až se Windows zeptají.",
@@ -950,6 +956,7 @@ I18N.add("cs", {
   "yes": "Je tam {needs}"
  },
  "bootloaderReplace": "Zavaděč RockWheelu nahrazuje zavaděč Rockboxu: spouští se potichu a Hold spustí software od Applu.",
+ "bootloaderReplaceLater": "Zavaděč Rockboxu, pokud ho iPod má, zůstane, dokud po zkopírování souborů nezvolíte „Přeinstalovat zavaděč…“. Zavaděč RockWheelu se spouští potichu a Hold spustí software od Applu.",
  "reinstall": {
   "button": "Přeinstalovat zavaděč…"
  },

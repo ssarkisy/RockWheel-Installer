@@ -71,6 +71,11 @@ I18N.add("pt-BR", {
   "windows": "O RockWheel não conseguiu ler a unidade do iPod.",
   "linux": "O RockWheel não conseguiu ler a unidade do iPod."
  },
+ "classicRemountText": {
+  "mac": "O volume de música do iPod está montado de um jeito que o RockWheel não consegue usar. O RockWheel o monta de novo quando você começar.",
+  "windows": "O volume de música do iPod está montado de um jeito que o RockWheel não consegue usar. O RockWheel o monta de novo quando você começar.",
+  "linux": "O volume de música do iPod está montado de um jeito que o RockWheel não consegue usar. O RockWheel o monta de novo quando você começar; o Linux pode pedir sua senha."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} livres}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("pt-BR", {
   },
   "bootloaderOffered": "O carregador de inicialização deste iPod pode ainda não ser o do RockWheel: Reinstalar Carregador de Inicialização… o instala pelo modo de atualização do iPod.",
   "bootloaderIfApple": "Desconecte o iPod. Os arquivos dele estão atualizados. Se depois ele iniciar o software da Apple, Reinstalar Carregador de Inicialização… instala o carregador de inicialização do RockWheel.",
+  "rockboxBootloaderStays": "Desconecte o iPod. Os arquivos dele estão atualizados, e o carregador de inicialização do Rockbox, se houver, os inicia. Reinstalar Carregador de Inicialização… o substitui pelo do RockWheel, que também é instalado se o software da Apple iniciar no lugar.",
   "descriptionUnread": {
    "mac": "O Finder vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, conecte-o de novo no modo de disco da Apple e abra o RockWheel.",
    "windows": "O iTunes vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, conecte-o de novo no modo de disco da Apple, abra o RockWheel e dê permissão quando o Windows pedir.",
@@ -950,6 +956,7 @@ I18N.add("pt-BR", {
   "yes": "Diz {needs}"
  },
  "bootloaderReplace": "O carregador de inicialização do RockWheel substitui o do Rockbox: ele inicia em silêncio, e Hold inicia o software da Apple.",
+ "bootloaderReplaceLater": "O carregador de inicialização do Rockbox, se o iPod tiver, fica até você escolher Reinstalar Carregador de Inicialização… depois que os arquivos forem copiados. O do RockWheel inicia em silêncio, e Hold inicia o software da Apple.",
  "reinstall": {
   "button": "Reinstalar Carregador de Inicialização…"
  },

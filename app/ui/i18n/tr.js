@@ -71,6 +71,11 @@ I18N.add("tr", {
   "windows": "RockWheel iPod'un sürücüsünü okuyamadı.",
   "linux": "RockWheel iPod'un sürücüsünü okuyamadı."
  },
+ "classicRemountText": {
+  "mac": "iPod'un müzik birimi, RockWheel'in kullanamayacağı şekilde bağlanmış. Başladığınızda RockWheel onu yeniden bağlar.",
+  "windows": "iPod'un müzik birimi, RockWheel'in kullanamayacağı şekilde bağlanmış. Başladığınızda RockWheel onu yeniden bağlar.",
+  "linux": "iPod'un müzik birimi, RockWheel'in kullanamayacağı şekilde bağlanmış. Başladığınızda RockWheel onu yeniden bağlar; Linux parolanızı isteyebilir."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} boş}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("tr", {
   },
   "bootloaderOffered": "Bu iPod'un önyükleyicisi henüz RockWheel'in kendi önyükleyicisi olmayabilir: “Önyükleyiciyi Yeniden Yükle…” onu iPod'un güncelleme modu üzerinden yükler.",
   "bootloaderIfApple": "iPod'un kablosunu çıkarın. Dosyaları güncellendi. Ardından Apple'ın yazılımını başlatırsa, “Önyükleyiciyi Yeniden Yükle…” RockWheel'in önyükleyicisini yükler.",
+  "rockboxBootloaderStays": "iPod'un kablosunu çıkarın. Dosyaları güncellendi ve Rockbox'ın önyükleyicisi, oradaysa, onları başlatır. “Önyükleyiciyi Yeniden Yükle…” onu RockWheel'inkiyle değiştirir; bunun yerine Apple'ın yazılımı başlarsa da onu yükler.",
   "descriptionUnread": {
    "mac": "Finder bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın ve RockWheel'i çalıştırın.",
    "windows": "iTunes bu iPod'u 120 GB'lık bir model olarak gösterecek: RockWheel bu kez iPod'un kendini nasıl tanıttığını okuyamadı. Bunu düzeltmek için iPod'u Apple'ın disk modunda yeniden bağlayın, RockWheel'i çalıştırın ve Windows sorduğunda izin verin.",
@@ -950,6 +956,7 @@ I18N.add("tr", {
   "yes": "{needs} Yazıyor"
  },
  "bootloaderReplace": "RockWheel'in önyükleyicisi Rockbox'ınkinin yerini alır: sessizce başlar ve Hold, Apple'ın yazılımını başlatır.",
+ "bootloaderReplaceLater": "Rockbox'ın önyükleyicisi, iPod'da varsa, dosyalar kopyalandıktan sonra “Önyükleyiciyi Yeniden Yükle…” seçeneğini seçene dek yerinde kalır. RockWheel'inki sessizce başlar ve Hold, Apple'ın yazılımını başlatır.",
  "reinstall": {
   "button": "Önyükleyiciyi Yeniden Yükle…"
  },

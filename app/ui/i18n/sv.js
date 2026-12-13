@@ -71,6 +71,11 @@ I18N.add("sv", {
   "windows": "RockWheel kunde inte läsa iPodens enhet.",
   "linux": "RockWheel kunde inte läsa iPodens enhet."
  },
+ "classicRemountText": {
+  "mac": "iPodens musikvolym är monterad så att RockWheel inte kan använda den. RockWheel monterar den igen när du börjar.",
+  "windows": "iPodens musikvolym är monterad så att RockWheel inte kan använda den. RockWheel monterar den igen när du börjar.",
+  "linux": "iPodens musikvolym är monterad så att RockWheel inte kan använda den. RockWheel monterar den igen när du börjar, och Linux kan fråga efter ditt lösenord."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} ledigt}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("sv", {
   },
   "bootloaderOffered": "Den här iPodens startladdare är kanske ännu inte RockWheels egen: Installera om startladdaren… lägger in den via iPodens uppdateringsläge.",
   "bootloaderIfApple": "Koppla från iPoden. Dess filer är uppdaterade. Startar den sedan Apples programvara lägger Installera om startladdaren… in RockWheels startladdare.",
+  "rockboxBootloaderStays": "Koppla från iPoden. Dess filer är uppdaterade, och Rockbox startladdare startar dem om den finns där. Installera om startladdaren… ersätter den med RockWheels, som också läggs in om Apples programvara startar i stället.",
   "descriptionUnread": {
    "mac": "Finder kommer att visa den här iPoden som en 120 GB-modell: RockWheel kunde inte läsa hur iPoden beskriver sig själv den här gången. Åtgärda det genom att ansluta den igen i Apples skivläge och öppna RockWheel.",
    "windows": "iTunes kommer att visa den här iPoden som en 120 GB-modell: RockWheel kunde inte läsa hur iPoden beskriver sig själv den här gången. Åtgärda det genom att ansluta den igen i Apples skivläge, öppna RockWheel och ge tillåtelse när Windows frågar.",
@@ -950,6 +956,7 @@ I18N.add("sv", {
   "yes": "Det står {needs}"
  },
  "bootloaderReplace": "RockWheels startladdare ersätter Rockbox: den startar tyst, och Hold startar Apples programvara.",
+ "bootloaderReplaceLater": "Rockbox startladdare, om iPoden har den, ligger kvar tills du väljer Installera om startladdaren… när filerna har kopierats. RockWheels startar tyst, och Hold startar Apples programvara.",
  "reinstall": {
   "button": "Installera om startladdaren…"
  },

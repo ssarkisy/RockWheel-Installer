@@ -71,6 +71,11 @@ I18N.add("is", {
   "windows": "RockWheel gat ekki lesið drif iPodsins.",
   "linux": "RockWheel gat ekki lesið drif iPodsins."
  },
+ "classicRemountText": {
+  "mac": "Tónlistardrif iPodsins er tengt þannig að RockWheel getur ekki notað það. RockWheel tengir það aftur þegar þú byrjar.",
+  "windows": "Tónlistardrif iPodsins er tengt þannig að RockWheel getur ekki notað það. RockWheel tengir það aftur þegar þú byrjar.",
+  "linux": "Tónlistardrif iPodsins er tengt þannig að RockWheel getur ekki notað það. RockWheel tengir það aftur þegar þú byrjar; Linux gæti beðið um lykilorðið þitt."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} laus}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("is", {
   },
   "bootloaderOffered": "Ræsiforrit þessa iPods er kannski ekki enn ræsiforrit RockWheel: „Setja ræsiforrit upp aftur…“ setur það inn í gegnum uppfærsluham iPodsins.",
   "bootloaderIfApple": "Taktu iPodinn úr sambandi. Skrár hans eru uppfærðar. Ef hann ræsir síðan hugbúnað Apple setur „Setja ræsiforrit upp aftur…“ ræsiforrit RockWheel inn.",
+  "rockboxBootloaderStays": "Taktu iPodinn úr sambandi. Skrár hans eru uppfærðar, og ræsiforrit Rockbox ræsir þær ef það er þar. „Setja ræsiforrit upp aftur…“ setur ræsiforrit RockWheel í stað þess, og það fer líka inn ef hugbúnaður Apple ræsist í staðinn.",
   "descriptionUnread": {
    "mac": "Finder mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple og opna RockWheel.",
    "windows": "iTunes mun sýna þennan iPod sem 120 GB gerð: RockWheel gat ekki lesið í þetta sinn hvernig iPodinn lýsir sér. Til að laga það skaltu tengja hann aftur í diskham Apple, opna RockWheel og leyfa það þegar Windows spyr.",
@@ -950,6 +956,7 @@ I18N.add("is", {
   "yes": "Þar stendur {needs}"
  },
  "bootloaderReplace": "Ræsiforrit RockWheel kemur í stað ræsiforrits Rockbox: það ræsist hljóðlaust, og Hold ræsir hugbúnað Apple.",
+ "bootloaderReplaceLater": "Ræsiforrit Rockbox, ef það er á iPodinum, verður áfram þar til þú velur „Setja ræsiforrit upp aftur…“ eftir að skrárnar eru afritaðar. Ræsiforrit RockWheel ræsist hljóðlaust, og Hold ræsir hugbúnað Apple.",
  "reinstall": {
   "button": "Setja ræsiforrit upp aftur…"
  },

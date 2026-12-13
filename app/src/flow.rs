@@ -86,9 +86,13 @@ pub(crate) enum Event {
         /// installed or that the iPod restarts into RockWheel (C7 amendment 9)
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         bootloader_unseen: bool,
-        /// A classic in Apple's disk mode without its own whole description
-        /// on the volume, none read this time: Finder is served the
-        /// firmware's 6.5G template (C7 amendment 12)
+        /// A classic in Apple's disk mode over Rockbox's files: Rockbox's
+        /// bootloader, if there, stays until the DFU offered replaces it
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        over_rockbox: bool,
+        /// A classic in Apple's disk mode whose volume's description
+        /// RockWheel's firmware wouldn't serve, by its own rule: Finder is
+        /// given its 6.5G template (C7 amendments 12, 18)
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         description_unread: bool,
     },
@@ -643,6 +647,7 @@ fn flow(
         games_missing,
         dfu: None,
         bootloader_unseen: false,
+        over_rockbox: false,
         description_unread: false,
     })
 }

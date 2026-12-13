@@ -71,6 +71,11 @@ I18N.add("zh-Hans", {
   "windows": "RockWheel 无法读取 iPod 的驱动器。",
   "linux": "RockWheel 无法读取 iPod 的驱动器。"
  },
+ "classicRemountText": {
+  "mac": "iPod 的音乐卷宗装载的方式让 RockWheel 无法使用它。开始后 RockWheel 会重新装载它。",
+  "windows": "iPod 的音乐卷宗装载的方式让 RockWheel 无法使用它。开始后 RockWheel 会重新装载它。",
+  "linux": "iPod 的音乐卷宗装载的方式让 RockWheel 无法使用它。开始后 RockWheel 会重新装载它，Linux 可能会要求输入密码。"
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · 可用 {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("zh-Hans", {
   },
   "bootloaderOffered": "这台 iPod 的引导程序可能还不是 RockWheel 自己的：“重新安装引导程序…”会通过 iPod 的更新模式把它装进去。",
   "bootloaderIfApple": "拔下 iPod。它的文件已更新。如果之后它启动的是 Apple 的软件，“重新安装引导程序…”会把 RockWheel 的引导程序装进去。",
+  "rockboxBootloaderStays": "拔下 iPod。它的文件已更新，如果有 Rockbox 的引导程序，它会启动这些文件。“重新安装引导程序…”会把它换成 RockWheel 的引导程序；如果启动的是 Apple 的软件，也会把 RockWheel 的引导程序装进去。",
   "descriptionUnread": {
    "mac": "“访达”会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它并运行 RockWheel。",
    "windows": "iTunes 会把这台 iPod 显示为 120 GB 的机型：这次 RockWheel 没能读到 iPod 对自身的描述。要修正，请以 Apple 的磁盘模式重新连接它，运行 RockWheel，并在 Windows 询问时允许。",
@@ -950,6 +956,7 @@ I18N.add("zh-Hans", {
   "yes": "显示 {needs}"
  },
  "bootloaderReplace": "RockWheel 的引导程序会取代 Rockbox 的：它会安静地启动，Hold 会启动 Apple 的软件。",
+ "bootloaderReplaceLater": "如果 iPod 上有 Rockbox 的引导程序，它会一直保留，直到你在文件拷贝完成后选择“重新安装引导程序…”。RockWheel 的引导程序会安静地启动，Hold 会启动 Apple 的软件。",
  "reinstall": {
   "button": "重新安装引导程序…"
  },

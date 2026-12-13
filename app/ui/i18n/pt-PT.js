@@ -71,6 +71,11 @@ I18N.add("pt-PT", {
   "windows": "O RockWheel não conseguiu ler a unidade do iPod.",
   "linux": "O RockWheel não conseguiu ler a unidade do iPod."
  },
+ "classicRemountText": {
+  "mac": "O volume de música do iPod está montado de forma que o RockWheel não o pode usar. O RockWheel volta a montá-lo quando começar.",
+  "windows": "O volume de música do iPod está montado de forma que o RockWheel não o pode usar. O RockWheel volta a montá-lo quando começar.",
+  "linux": "O volume de música do iPod está montado de forma que o RockWheel não o pode usar. O RockWheel volta a montá-lo quando começar; o Linux pode pedir a sua palavra-passe."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} livres}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("pt-PT", {
   },
   "bootloaderOffered": "O carregador de arranque deste iPod pode ainda não ser o do RockWheel: Reinstalar carregador de arranque… instala-o pelo modo de atualização do iPod.",
   "bootloaderIfApple": "Desligue o iPod. Os ficheiros dele estão atualizados. Se depois iniciar o software da Apple, Reinstalar carregador de arranque… instala o carregador de arranque do RockWheel.",
+  "rockboxBootloaderStays": "Desligue o iPod. Os ficheiros dele estão atualizados, e o carregador de arranque do Rockbox, se existir, inicia-os. Reinstalar carregador de arranque… substitui-o pelo do RockWheel, que também é instalado se, em vez disso, arrancar o software da Apple.",
   "descriptionUnread": {
    "mac": "O Finder vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, volte a ligá-lo no modo de disco da Apple e abra o RockWheel.",
    "windows": "O iTunes vai mostrar este iPod como um modelo de 120 GB: desta vez o RockWheel não conseguiu ler como o iPod se descreve. Para corrigir, volte a ligá-lo no modo de disco da Apple, abra o RockWheel e dê autorização quando o Windows a pedir.",
@@ -950,6 +956,7 @@ I18N.add("pt-PT", {
   "yes": "Indica {needs}"
  },
  "bootloaderReplace": "O carregador de arranque do RockWheel substitui o do Rockbox: arranca em silêncio, e Hold arranca o software da Apple.",
+ "bootloaderReplaceLater": "O carregador de arranque do Rockbox, se o iPod o tiver, fica até escolher Reinstalar carregador de arranque… depois de os ficheiros serem copiados. O do RockWheel arranca em silêncio, e Hold arranca o software da Apple.",
  "reinstall": {
   "button": "Reinstalar carregador de arranque…"
  },

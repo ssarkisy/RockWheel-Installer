@@ -9,7 +9,7 @@
 use crate::flow::Src;
 use rw_core::bootloaders::{classic_dfu, DfuKind};
 use rw_core::classic::dfu::{self, Image, Kind, Progress, RealClock, SystemUsb, Timers};
-use rw_core::classic::report;
+use rw_core::classic::{describe, report, Gated, View};
 use rw_core::eject::EjectOutcome;
 use rw_core::model::Model;
 use rw_core::source;
@@ -20,14 +20,75 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter};
 
-/// When this window last saw a classic (main.rs's state)
-pub(crate) static SEEN: Mutex<Option<Instant>> = Mutex::new(None);
+/// The classic this window saw last (main.rs's state, a run, an attempt):
+/// when, in which view, and what the version gate knows of it there
+struct Sighting {
+    at: Instant,
+    view: View,
+    /// Kept in memory only, to tell one iPod from another
+    serial: Option<String>,
+    /// Apple's version from its description, read in this window
+    gate: Option<describe::Gate>,
+    /// What the person read in Settings › About for the gate
+    confirmed: Option<String>,
+}
+
+static SEEN: Mutex<Option<Sighting>> = Mutex::new(None);
 
 /// A classic seen this long ago still counts for a session's start
 const SEEN_FOR: Duration = Duration::from_secs(30 * 60);
 
-pub(crate) fn saw_classic() {
-    *SEEN.lock().unwrap_or_else(|p| p.into_inner()) = Some(Instant::now());
+fn seen() -> std::sync::MutexGuard<'static, Option<Sighting>> {
+    SEEN.lock().unwrap_or_else(|p| p.into_inner())
+}
+
+/// A classic is connected in `view`; what the gate knew stays for the
+/// same iPod
+pub(crate) fn saw_classic(view: View, serial: Option<&str>) {
+    let mut s = seen();
+    let same = s.as_ref().is_some_and(|x| x.serial.as_deref() == serial);
+    let (gate, confirmed) = match s.take() {
+        Some(x) if same => (x.gate, x.confirmed),
+        _ => (None, None),
+    };
+    *s = Some(Sighting { at: Instant::now(), view, serial: serial.map(str::to_string), gate, confirmed });
+}
+
+/// Apple's version, read from this iPod's description in Apple's disk mode
+/// (gate(None) when the run read none), and what the person read for it
+pub(crate) fn saw_gate(serial: Option<&str>, gate: describe::Gate, confirmed: Option<&str>) {
+    if let Some(x) = seen().as_mut().filter(|x| x.serial.as_deref() == serial) {
+        x.gate = Some(gate);
+        x.confirmed = confirmed.map(str::to_string).or(x.confirmed.take());
+    }
+}
+
+/// C7 amendment 16: before RockWheel's bootloader goes in, the version
+/// gate where the classic is in Apple's disk mode, or was when last seen
+/// (the done screen's button comes after the run's eject). A connected one
+/// without a description read in this window is described now; one not
+/// connected is asked about.
+fn gate(app: &AppHandle, kind: Kind, confirmed: Option<&str>, hwnd: isize) -> Result<(), Gated> {
+    if kind == Kind::Uninstall {
+        return Ok(());
+    }
+    let now = crate::flow::classic::candidate().and_then(|i| Some((i.classic.clone()?, i)));
+    if let Some((f, ipod)) = &now {
+        let view = rw_core::classic::classify(f).view;
+        saw_classic(view, f.serial.as_deref());
+        let known = seen().as_ref().is_some_and(|x| x.gate.is_some());
+        if view != View::Physical && !known {
+            let g = crate::flow::classic::gate_now(app, ipod, hwnd);
+            saw_gate(f.serial.as_deref(), g, None);
+        }
+    }
+    let mut s = seen();
+    let Some(x) = s.as_mut() else { return Ok(()) };
+    let g = x.gate.clone().unwrap_or_else(|| describe::gate(None));
+    let confirmed = confirmed.or(x.confirmed.as_deref()).map(str::to_string);
+    rw_core::classic::dfu_gate(kind, x.view, &g, confirmed.as_deref())?;
+    x.confirmed = confirmed;
+    Ok(())
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -38,6 +99,8 @@ enum Event {
     Asking,
     /// The classic didn't eject: what holds it
     NotEjected { ejected: EjectOutcome },
+    /// The version gate stopped it before anything was sent
+    Gate(Gated),
     /// Watching: the steps can be followed
     Waiting,
     /// 1223 is there: let go
@@ -105,22 +168,28 @@ fn ended(app: &AppHandle, outcome: dfu::Outcome, detail: Option<&str>, log: &[df
     emit(app, Event::Ended { outcome: outcome.code(), returned: None, seconds: 0, retry: outcome.retry(), report });
 }
 
-/// One attempt, on its own thread; `stop` cancels it until the send
-pub fn run(app: &AppHandle, src: Src, kind: Kind, stop: &AtomicBool) {
+/// One attempt, on its own thread; `stop` cancels it until the send.
+/// `confirmed`: the Apple version the person read for the gate.
+pub fn run(app: &AppHandle, src: Src, kind: Kind, confirmed: Option<&str>, hwnd: isize, stop: &AtomicBool) {
+    if let Err(g) = gate(app, kind, confirmed, hwnd) {
+        return emit(app, Event::Gate(g));
+    }
     let (bytes, sha) = match image(app, &src, kind, stop) {
         Ok(x) => x,
         Err(e) => return ended(app, dfu::Outcome::WrongImage, Some(&e), &[]),
     };
     // the classic still connected: ejected first, as the steps need
     if let Some(ipod) = crate::flow::classic::candidate() {
-        saw_classic();
+        if let Some(f) = &ipod.classic {
+            saw_classic(rw_core::classic::classify(f).view, f.serial.as_deref());
+        }
         let ej = rw_core::eject::eject(&ipod.disk);
         if ej != EjectOutcome::Ejected {
             return emit(app, Event::NotEjected { ejected: ej });
         }
     }
-    let seen = SEEN.lock().unwrap_or_else(|p| p.into_inner()).is_some_and(|t| t.elapsed() < SEEN_FOR);
-    if !seen {
+    let recent = seen().as_ref().is_some_and(|x| x.at.elapsed() < SEEN_FOR);
+    if !recent {
         return ended(app, dfu::Outcome::NoDevice, Some("no classic was seen in this window"), &[]);
     }
     #[cfg(target_os = "linux")]
@@ -157,4 +226,19 @@ pub fn run(app: &AppHandle, src: Src, kind: Kind, stop: &AtomicBool) {
     }
     let report = report_of(e.outcome.code(), e.detail.as_deref(), &e.log);
     emit(app, Event::Ended { outcome: e.outcome.code(), returned: e.returned.map(|v| v.name()), seconds: e.seconds, retry: e.outcome.retry(), report });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The window reads the gate's event as a run's failure: its code and
+    /// versions beside the event's kind
+    #[test]
+    fn the_gate_s_event() {
+        let old = Event::Gate(Gated::OldFirmware { has: "2.0".into(), needs: "2.0.1".into() });
+        assert_eq!(serde_json::to_value(&old).unwrap(), serde_json::json!({ "kind": "gate", "code": "old_firmware", "has": "2.0", "needs": "2.0.1" }));
+        let unknown = Event::Gate(Gated::VersionUnknown { needs: "2.0.1".into() });
+        assert_eq!(serde_json::to_value(&unknown).unwrap(), serde_json::json!({ "kind": "gate", "code": "version_unknown", "needs": "2.0.1" }));
+    }
 }

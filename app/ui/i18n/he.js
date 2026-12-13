@@ -71,6 +71,11 @@ I18N.add("he", {
   "windows": "RockWheel לא הצליח לקרוא את הכונן של ה-iPod.",
   "linux": "RockWheel לא הצליח לקרוא את הכונן של ה-iPod."
  },
+ "classicRemountText": {
+  "mac": "אמצעי האחסון של המוזיקה ב-iPod מעוגן כך ש-RockWheel לא יכול להשתמש בו. RockWheel מעגן אותו מחדש כשמתחילים.",
+  "windows": "אמצעי האחסון של המוזיקה ב-iPod מעוגן כך ש-RockWheel לא יכול להשתמש בו. RockWheel מעגן אותו מחדש כשמתחילים.",
+  "linux": "אמצעי האחסון של המוזיקה ב-iPod מעוגן כך ש-RockWheel לא יכול להשתמש בו. RockWheel מעגן אותו מחדש כשמתחילים; ייתכן ש-Linux יבקש את הסיסמה."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} פנויים}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("he", {
   },
   "bootloaderOffered": "ייתכן שמנהל האתחול של ה-iPod הזה עדיין אינו של RockWheel: „התקנה מחדש של מנהל האתחול…” מכניס אותו דרך מצב העדכון של ה-iPod.",
   "bootloaderIfApple": "יש לנתק את ה-iPod. הקבצים שלו עודכנו. אם אחר כך הוא מפעיל את התוכנה של Apple, „התקנה מחדש של מנהל האתחול…” מכניס את מנהל האתחול של RockWheel.",
+  "rockboxBootloaderStays": "יש לנתק את ה-iPod. הקבצים שלו עודכנו, ומנהל האתחול של Rockbox, אם הוא שם, מפעיל אותם. „התקנה מחדש של מנהל האתחול…” מחליף אותו בזה של RockWheel, שנכנס גם אם במקום זאת מופעלת התוכנה של Apple.",
   "descriptionUnread": {
    "mac": "Finder יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple ולהפעיל את RockWheel.",
    "windows": "iTunes יציג את ה-iPod הזה כדגם של 120 GB: הפעם RockWheel לא הצליח לקרוא איך ה-iPod מתאר את עצמו. כדי לתקן זאת, יש לחבר אותו שוב במצב הדיסק של Apple, להפעיל את RockWheel ולאשר כש-Windows מבקש.",
@@ -950,6 +956,7 @@ I18N.add("he", {
   "yes": "מופיע {needs}"
  },
  "bootloaderReplace": "מנהל האתחול של RockWheel מחליף את זה של Rockbox: הוא מופעל בשקט, ו-Hold מפעיל את התוכנה של Apple.",
+ "bootloaderReplaceLater": "מנהל האתחול של Rockbox, אם הוא ב-iPod, נשאר עד שבוחרים „התקנה מחדש של מנהל האתחול…” אחרי העתקת הקבצים. זה של RockWheel מופעל בשקט, ו-Hold מפעיל את התוכנה של Apple.",
  "reinstall": {
   "button": "התקנה מחדש של מנהל האתחול…"
  },

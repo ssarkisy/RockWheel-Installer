@@ -265,6 +265,14 @@ fn actions_and_the_dfu() {
     assert_eq!(dfu_need(&p, rw, &Boot::Unknown, true), req);
     // nothing for what isn't installed on
     assert_eq!(dfu_need(&p, Content::NoVolume, &Boot::None, false), None);
+    // a volume this user can't read isn't a missing one, in either view
+    let unread = Content::of(Some(&Installed::Unreadable { error: "EACCES".into() }));
+    assert_eq!(unread, Content::Unreadable);
+    assert_eq!((action(&w, unread), action(&p, unread)), (Action::Unreadable, Action::Unreadable));
+    assert_eq!(dfu_need(&w, unread, &Boot::Unread, false), None);
+    assert_eq!(Content::of(None), Content::NoVolume);
+    assert_eq!(action(&w, Content::NoVolume), Action::Refuse);
+    assert_eq!(action(&m, unread), Action::ConvertAndInstall);
 }
 
 #[test]
@@ -276,6 +284,9 @@ fn codes() {
     assert_eq!(Layout::AppleFat.name(), "apple_fat");
     assert_eq!(Layout::Physical.view().name(), "physical");
     assert_eq!(Content::OtherModel.name(), "other_model");
+    // C7's find keeps its words
+    assert_eq!(Content::Unreadable.name(), "no_volume");
+    assert_eq!(serde_json::to_string(&Content::Unreadable).unwrap(), r#""unreadable""#);
     assert!(Layout::Unfinished.converts() && Layout::Mac.converts() && Layout::MisplacedFat.converts());
     assert!(!Layout::AppleFat.converts() && !Layout::Physical.converts() && !Layout::Other.converts());
 }
@@ -303,8 +314,43 @@ fn a_mount_is_used_only_where_this_user_writes() {
     assert_eq!(user_can_write(&closed), root_user);
     assert_eq!(user_can_write(&inside), root_user);
     assert!(!user_can_write(&root.join("gone")));
+    // a mount behind root's folder, or root's own: mounted again; one this
+    // user writes: kept
+    assert_eq!(remount_helps(&inside), !root_user);
+    assert_eq!(remount_helps(&closed), !root_user);
+    assert!(!remount_helps(&open));
     mode(&behind, 0o755);
     assert!(user_can_write(&inside));
+    assert!(!remount_helps(&inside));
     mode(&closed, 0o755);
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// C7 amendment 16: a DFU that puts RockWheel's bootloader in from the W
+/// view (or an unusual one) passes G5 first, Required or offered alike
+#[test]
+fn the_gate_before_a_dfu() {
+    use describe::{gate, Gate, Verdict};
+    use dfu::Kind;
+    let g = |ok, version: Option<&str>, latest: Option<&'static str>| Gate { family: Some(33), version: version.map(String::from), latest, ok };
+    let yes = g(Verdict::Yes, Some("2.0.1"), Some("2.0.1"));
+    let old = g(Verdict::Old, Some("2.0"), Some("2.0.1"));
+    let unknown = gate(None);
+    for view in [View::Window, View::Unusual] {
+        assert_eq!(dfu_gate(Kind::Install, view, &yes, None), Ok(()));
+        assert_eq!(dfu_gate(Kind::Install, view, &old, None), Err(Gated::OldFirmware { has: "2.0".into(), needs: "2.0.1".into() }));
+        // a person's word never passes an old version
+        assert!(dfu_gate(Kind::Install, view, &old, Some("2.0.1")).is_err());
+        let needs = unknown.needs().to_string();
+        assert_eq!(dfu_gate(Kind::Install, view, &unknown, None), Err(Gated::VersionUnknown { needs: needs.clone() }));
+        assert_eq!(dfu_gate(Kind::Install, view, &unknown, Some(&needs)), Ok(()));
+        assert!(dfu_gate(Kind::Install, view, &unknown, Some("2.0.1")).is_err());
+        // Remove's uninstaller isn't gated
+        assert_eq!(dfu_gate(Kind::Uninstall, view, &old, None), Ok(()));
+    }
+    // the P view shows RockWheel's own description: no gate
+    assert_eq!(dfu_gate(Kind::Install, View::Physical, &old, None), Ok(()));
+    assert_eq!(dfu_gate(Kind::Install, View::Physical, &unknown, None), Ok(()));
+    let json = serde_json::to_string(&Gated::VersionUnknown { needs: "2.0.1".into() }).unwrap();
+    assert_eq!(json, r#"{"code":"version_unknown","needs":"2.0.1"}"#);
 }

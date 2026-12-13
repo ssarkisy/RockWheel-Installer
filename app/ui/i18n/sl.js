@@ -71,6 +71,11 @@ I18N.add("sl", {
   "windows": "RockWheel ni mogel prebrati pogona iPoda.",
   "linux": "RockWheel ni mogel prebrati pogona iPoda."
  },
+ "classicRemountText": {
+  "mac": "Glasbeni nosilec iPoda je priklopljen tako, da ga RockWheel ne more uporabiti. RockWheel ga znova priklopi, ko začnete.",
+  "windows": "Glasbeni nosilec iPoda je priklopljen tako, da ga RockWheel ne more uporabiti. RockWheel ga znova priklopi, ko začnete.",
+  "linux": "Glasbeni nosilec iPoda je priklopljen tako, da ga RockWheel ne more uporabiti. RockWheel ga znova priklopi, ko začnete; Linux vas lahko vpraša za geslo."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · prosto {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("sl", {
   },
   "bootloaderOffered": "Zagonski nalagalnik tega iPoda morda še ni RockWheelov: »Znova namesti zagonski nalagalnik…« ga namesti prek načina posodobitve iPoda.",
   "bootloaderIfApple": "Izključite iPod. Njegove datoteke so posodobljene. Če nato zažene Applovo programsko opremo, »Znova namesti zagonski nalagalnik…« namesti zagonski nalagalnik RockWheela.",
+  "rockboxBootloaderStays": "Izključite iPod. Njegove datoteke so posodobljene, Rockboxov zagonski nalagalnik pa jih, če obstaja, zažene. »Znova namesti zagonski nalagalnik…« ga zamenja z RockWheelovim, ki se namesti tudi, če se namesto tega zažene Applova programska oprema.",
   "descriptionUnread": {
    "mac": "Finder bo ta iPod prikazoval kot model s 120 GB: RockWheel tokrat ni mogel prebrati, kako se iPod sam opisuje. Da to popravite, ga znova priključite v Applovem načinu diska in zaženite RockWheel.",
    "windows": "iTunes bo ta iPod prikazoval kot model s 120 GB: RockWheel tokrat ni mogel prebrati, kako se iPod sam opisuje. Da to popravite, ga znova priključite v Applovem načinu diska, zaženite RockWheel in to dovolite, ko Windows vpraša.",
@@ -950,6 +956,7 @@ I18N.add("sl", {
   "yes": "Kaže {needs}"
  },
  "bootloaderReplace": "Zagonski nalagalnik RockWheela zamenja Rockboxovega: zažene se tiho, Hold pa zažene Applovo programsko opremo.",
+ "bootloaderReplaceLater": "Rockboxov zagonski nalagalnik, če ga iPod ima, ostane, dokler po kopiranju datotek ne izberete »Znova namesti zagonski nalagalnik…«. RockWheelov se zažene tiho, Hold pa zažene Applovo programsko opremo.",
  "reinstall": {
   "button": "Znova namesti zagonski nalagalnik…"
  },

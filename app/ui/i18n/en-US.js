@@ -71,6 +71,11 @@ I18N.add("en-US", {
   "windows": "RockWheel couldn’t read the iPod’s drive.",
   "linux": "RockWheel couldn’t read the iPod’s drive."
  },
+ "classicRemountText": {
+  "mac": "The iPod’s music volume is mounted so that RockWheel can’t use it. RockWheel mounts it again when you start.",
+  "windows": "The iPod’s music volume is mounted so that RockWheel can’t use it. RockWheel mounts it again when you start.",
+  "linux": "The iPod’s music volume is mounted so that RockWheel can’t use it. RockWheel mounts it again when you start; Linux may ask for your password."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} free}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("en-US", {
   },
   "bootloaderOffered": "This iPod’s bootloader may not be RockWheel’s own yet: Reinstall Bootloader… puts it in through the iPod’s update mode.",
   "bootloaderIfApple": "Unplug the iPod. Its files are updated. If it then starts Apple’s software, Reinstall Bootloader… puts RockWheel’s bootloader in.",
+  "rockboxBootloaderStays": "Unplug the iPod. Its files are updated, and Rockbox’s bootloader, if the iPod has it, starts them. Reinstall Bootloader… replaces it with RockWheel’s, which also goes in if Apple’s software starts instead.",
   "descriptionUnread": {
    "mac": "Finder will show this iPod as a 120 GB model: RockWheel couldn’t read how the iPod describes itself this time. To fix this, connect it again in Apple’s disk mode and run RockWheel.",
    "windows": "iTunes will show this iPod as a 120 GB model: RockWheel couldn’t read how the iPod describes itself this time. To fix this, connect it again in Apple’s disk mode, run RockWheel and allow it when Windows asks.",
@@ -950,6 +956,7 @@ I18N.add("en-US", {
   "yes": "It Says {needs}"
  },
  "bootloaderReplace": "RockWheel’s bootloader replaces Rockbox’s: it starts quietly, and Hold starts Apple’s software.",
+ "bootloaderReplaceLater": "Rockbox’s bootloader, if the iPod has it, stays until you choose Reinstall Bootloader… after the files are copied. RockWheel’s starts quietly, and Hold starts Apple’s software.",
  "reinstall": {
   "button": "Reinstall Bootloader…"
  },

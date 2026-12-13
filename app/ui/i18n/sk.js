@@ -71,6 +71,11 @@ I18N.add("sk", {
   "windows": "RockWheel nemohol prečítať jednotku iPodu.",
   "linux": "RockWheel nemohol prečítať jednotku iPodu."
  },
+ "classicRemountText": {
+  "mac": "Hudobný zväzok iPodu je pripojený tak, že ho RockWheel nemôže použiť. RockWheel ho pripojí znova, keď začnete.",
+  "windows": "Hudobný zväzok iPodu je pripojený tak, že ho RockWheel nemôže použiť. RockWheel ho pripojí znova, keď začnete.",
+  "linux": "Hudobný zväzok iPodu je pripojený tak, že ho RockWheel nemôže použiť. RockWheel ho pripojí znova, keď začnete; Linux sa môže spýtať na heslo."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · voľné {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("sk", {
   },
   "bootloaderOffered": "Zavádzač tohto iPodu možno ešte nie je ten od RockWheelu: „Preinštalovať zavádzač…“ ho nahrá cez režim aktualizácie iPodu.",
   "bootloaderIfApple": "Odpojte iPod. Jeho súbory sú aktualizované. Ak potom spustí softvér od Apple, „Preinštalovať zavádzač…“ doň nahrá zavádzač RockWheelu.",
+  "rockboxBootloaderStays": "Odpojte iPod. Jeho súbory sú aktualizované a zavádzač Rockboxu, ak ho iPod má, ich spustí. „Preinštalovať zavádzač…“ ho nahradí zavádzačom RockWheelu, ktorý sa nahrá aj vtedy, keď sa namiesto toho spustí softvér od Apple.",
   "descriptionUnread": {
    "mac": "Finder bude tento iPod ukazovať ako model so 120 GB: RockWheel tentoraz neprečítal, ako sa iPod sám opisuje. Napravíte to, keď iPod pripojíte znova v diskovom režime Apple a spustíte RockWheel.",
    "windows": "iTunes bude tento iPod ukazovať ako model so 120 GB: RockWheel tentoraz neprečítal, ako sa iPod sám opisuje. Napravíte to, keď iPod pripojíte znova v diskovom režime Apple, spustíte RockWheel a povolíte mu to, keď sa Windows opýta.",
@@ -950,6 +956,7 @@ I18N.add("sk", {
   "yes": "Je tam {needs}"
  },
  "bootloaderReplace": "Zavádzač RockWheelu nahrádza zavádzač Rockboxu: spúšťa sa potichu a Hold spustí softvér od Apple.",
+ "bootloaderReplaceLater": "Zavádzač Rockboxu, ak ho iPod má, zostane, kým po skopírovaní súborov nezvolíte „Preinštalovať zavádzač…“. Zavádzač RockWheelu sa spúšťa potichu a Hold spustí softvér od Apple.",
  "reinstall": {
   "button": "Preinštalovať zavádzač…"
  },

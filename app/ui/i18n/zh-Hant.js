@@ -71,6 +71,11 @@ I18N.add("zh-Hant", {
   "windows": "RockWheel 無法讀取 iPod 的磁碟機。",
   "linux": "RockWheel 無法讀取 iPod 的磁碟機。"
  },
+ "classicRemountText": {
+  "mac": "iPod 的音樂卷宗掛載的方式讓 RockWheel 無法使用它。開始後 RockWheel 會重新掛載它。",
+  "windows": "iPod 的音樂卷宗掛載的方式讓 RockWheel 無法使用它。開始後 RockWheel 會重新掛載它。",
+  "linux": "iPod 的音樂卷宗掛載的方式讓 RockWheel 無法使用它。開始後 RockWheel 會重新掛載它，Linux 可能會要求輸入密碼。"
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · 可用 {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("zh-Hant", {
   },
   "bootloaderOffered": "這台 iPod 的開機載入程式可能還不是 RockWheel 自己的：「重新安裝開機載入程式…」會透過 iPod 的更新模式把它裝進去。",
   "bootloaderIfApple": "拔除 iPod。它的檔案已更新。如果之後它啟動的是 Apple 的軟體，「重新安裝開機載入程式…」會把 RockWheel 的開機載入程式裝進去。",
+  "rockboxBootloaderStays": "拔除 iPod。它的檔案已更新，如果有 Rockbox 的開機載入程式，它會啟動這些檔案。「重新安裝開機載入程式…」會把它換成 RockWheel 的開機載入程式；如果啟動的是 Apple 的軟體，也會把 RockWheel 的開機載入程式裝進去。",
   "descriptionUnread": {
    "mac": "Finder 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它並執行 RockWheel。",
    "windows": "iTunes 會把這台 iPod 顯示為 120 GB 的機型：這次 RockWheel 沒能讀到 iPod 對自身的描述。要修正，請以 Apple 的磁碟模式重新連接它，執行 RockWheel，並在 Windows 詢問時允許。",
@@ -950,6 +956,7 @@ I18N.add("zh-Hant", {
   "yes": "顯示 {needs}"
  },
  "bootloaderReplace": "RockWheel 的開機載入程式會取代 Rockbox 的：它會安靜地啟動，Hold 會啟動 Apple 的軟體。",
+ "bootloaderReplaceLater": "如果 iPod 上有 Rockbox 的開機載入程式，它會一直保留，直到你在檔案拷貝完成後選擇「重新安裝開機載入程式…」。RockWheel 的開機載入程式會安靜地啟動，Hold 會啟動 Apple 的軟體。",
  "reinstall": {
   "button": "重新安裝開機載入程式…"
  },

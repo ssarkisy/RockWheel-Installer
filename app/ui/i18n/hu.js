@@ -71,6 +71,11 @@ I18N.add("hu", {
   "windows": "A RockWheel nem tudta olvasni az iPod meghajtóját.",
   "linux": "A RockWheel nem tudta olvasni az iPod meghajtóját."
  },
+ "classicRemountText": {
+  "mac": "Az iPod zenekötete úgy van csatolva, hogy a RockWheel nem tudja használni. A RockWheel újra csatolja, amikor elkezdi.",
+  "windows": "Az iPod zenekötete úgy van csatolva, hogy a RockWheel nem tudja használni. A RockWheel újra csatolja, amikor elkezdi.",
+  "linux": "Az iPod zenekötete úgy van csatolva, hogy a RockWheel nem tudja használni. A RockWheel újra csatolja, amikor elkezdi; a Linux kérheti a jelszavát."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} szabad}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("hu", {
   },
   "bootloaderOffered": "Lehet, hogy ennek az iPodnak a rendszerbetöltője még nem a RockWheelé: a „Rendszerbetöltő újratelepítése…” az iPod frissítési módján keresztül teszi fel.",
   "bootloaderIfApple": "Húzza ki az iPodot. A fájljai frissítve vannak. Ha ezután az Apple szoftverét indítja, a „Rendszerbetöltő újratelepítése…” felteszi a RockWheel rendszerbetöltőjét.",
+  "rockboxBootloaderStays": "Húzza ki az iPodot. A fájljai frissítve vannak, és a Rockbox rendszerbetöltője, ha ott van, elindítja őket. A „Rendszerbetöltő újratelepítése…” lecseréli a RockWheelére, amely akkor is felkerül, ha helyette az Apple szoftvere indul.",
   "descriptionUnread": {
    "mac": "A Finder 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, és indítsa el a RockWheelt.",
    "windows": "Az iTunes 120 GB-os modellként fogja mutatni ezt az iPodot: a RockWheel ezúttal nem tudta kiolvasni, hogyan írja le magát az iPod. A javításhoz csatlakoztassa újra az Apple lemezmódjában, indítsa el a RockWheelt, és engedélyezze, amikor a Windows kéri.",
@@ -950,6 +956,7 @@ I18N.add("hu", {
   "yes": "{needs} áll ott"
  },
  "bootloaderReplace": "A RockWheel rendszerbetöltője a Rockboxét váltja fel: csendben indul, a Hold pedig az Apple szoftverét indítja.",
+ "bootloaderReplaceLater": "A Rockbox rendszerbetöltője, ha az iPodon van, a helyén marad, amíg a fájlok másolása után nem választja a „Rendszerbetöltő újratelepítése…” lehetőséget. A RockWheelé csendben indul, a Hold pedig az Apple szoftverét indítja.",
  "reinstall": {
   "button": "Rendszerbetöltő újratelepítése…"
  },

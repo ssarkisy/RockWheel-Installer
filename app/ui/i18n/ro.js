@@ -71,6 +71,11 @@ I18N.add("ro", {
   "windows": "RockWheel nu a putut citi unitatea iPodului.",
   "linux": "RockWheel nu a putut citi unitatea iPodului."
  },
+ "classicRemountText": {
+  "mac": "Volumul de muzică al iPodului e montat astfel încât RockWheel nu îl poate folosi. RockWheel îl montează din nou când începi.",
+  "windows": "Volumul de muzică al iPodului e montat astfel încât RockWheel nu îl poate folosi. RockWheel îl montează din nou când începi.",
+  "linux": "Volumul de muzică al iPodului e montat astfel încât RockWheel nu îl poate folosi. RockWheel îl montează din nou când începi; Linux îți poate cere parola."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libere}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("ro", {
   },
   "bootloaderOffered": "Bootloaderul acestui iPod poate să nu fie încă al RockWheel: Reinstalează bootloaderul… îl pune prin modul de actualizare al iPodului.",
   "bootloaderIfApple": "Deconectează iPodul. Fișierele lui sunt actualizate. Dacă apoi pornește software-ul Apple, Reinstalează bootloaderul… pune bootloaderul RockWheel.",
+  "rockboxBootloaderStays": "Deconectează iPodul. Fișierele lui sunt actualizate, iar bootloaderul Rockbox, dacă există, le pornește. Reinstalează bootloaderul… îl înlocuiește cu cel al RockWheel, care se pune și dacă în locul lui pornește software-ul Apple.",
   "descriptionUnread": {
    "mac": "Finder va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple și deschide RockWheel.",
    "windows": "iTunes va afișa acest iPod ca model de 120 GB: de data aceasta RockWheel nu a putut citi cum se descrie iPodul. Ca să repari asta, conectează-l din nou în modul disc al Apple, deschide RockWheel și dă-i voie când Windows întreabă.",
@@ -950,6 +956,7 @@ I18N.add("ro", {
   "yes": "Arată {needs}"
  },
  "bootloaderReplace": "Bootloaderul RockWheel îl înlocuiește pe cel al Rockbox: pornește în liniște, iar Hold pornește software-ul Apple.",
+ "bootloaderReplaceLater": "Bootloaderul Rockbox, dacă iPodul îl are, rămâne până alegi Reinstalează bootloaderul… după copierea fișierelor. Cel al RockWheel pornește în liniște, iar Hold pornește software-ul Apple.",
  "reinstall": {
   "button": "Reinstalează bootloaderul…"
  },

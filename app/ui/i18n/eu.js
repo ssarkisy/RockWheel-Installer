@@ -71,6 +71,11 @@ I18N.add("eu", {
   "windows": "RockWheel-ek ezin izan du iPodaren unitatea irakurri.",
   "linux": "RockWheel-ek ezin izan du iPodaren unitatea irakurri."
  },
+ "classicRemountText": {
+  "mac": "iPodaren musika-bolumena RockWheel-ek erabili ezin duen moduan dago muntatuta. RockWheel-ek berriro muntatzen du hasten zarenean.",
+  "windows": "iPodaren musika-bolumena RockWheel-ek erabili ezin duen moduan dago muntatuta. RockWheel-ek berriro muntatzen du hasten zarenean.",
+  "linux": "iPodaren musika-bolumena RockWheel-ek erabili ezin duen moduan dago muntatuta. RockWheel-ek berriro muntatzen du hasten zarenean; baliteke Linux-ek pasahitza eskatzea."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} libre}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("eu", {
   },
   "bootloaderOffered": "Baliteke iPod honen abio-kargatzailea oraindik RockWheel-ena ez izatea: Berrinstalatu abio-kargatzailea… aukerak iPodaren eguneratze moduaren bidez jartzen du.",
   "bootloaderIfApple": "Deskonektatu iPoda. Bere fitxategiak eguneratuta daude. Gero Apple-ren softwarea abiarazten badu, Berrinstalatu abio-kargatzailea… aukerak RockWheel-en abio-kargatzailea jartzen du.",
+  "rockboxBootloaderStays": "Deskonektatu iPoda. Bere fitxategiak eguneratuta daude, eta Rockbox-en abio-kargatzaileak, badago, abiarazten ditu. Berrinstalatu abio-kargatzailea… aukerak RockWheel-enarekin ordezten du, eta hura jartzen du baita horren ordez Apple-ren softwarea abiarazten bada ere.",
   "descriptionUnread": {
    "mac": "Finder-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan eta ireki RockWheel.",
    "windows": "iTunes-ek 120 GB-ko modelo gisa erakutsiko du iPod hau: oraingoan RockWheel-ek ezin izan du irakurri iPodak bere burua nola deskribatzen duen. Konpontzeko, konektatu berriro Apple-ren disko moduan, ireki RockWheel eta eman baimena Windows-ek eskatzen duenean.",
@@ -950,6 +956,7 @@ I18N.add("eu", {
   "yes": "{needs} dio"
  },
  "bootloaderReplace": "RockWheel-en abio-kargatzaileak Rockbox-ena ordezten du: isilik abiarazten da, eta Hold-ek Apple-ren softwarea abiarazten du.",
+ "bootloaderReplaceLater": "Rockbox-en abio-kargatzailea, iPodak badu, bertan geratzen da fitxategiak kopiatu ondoren Berrinstalatu abio-kargatzailea… aukeratu arte. RockWheel-ena isilik abiarazten da, eta Hold-ek Apple-ren softwarea abiarazten du.",
  "reinstall": {
   "button": "Berrinstalatu abio-kargatzailea…"
  },

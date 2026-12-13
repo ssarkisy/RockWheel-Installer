@@ -71,6 +71,11 @@ I18N.add("pl", {
   "windows": "RockWheel nie mógł odczytać dysku iPoda.",
   "linux": "RockWheel nie mógł odczytać dysku iPoda."
  },
+ "classicRemountText": {
+  "mac": "Wolumin iPoda z muzyką jest zamontowany tak, że RockWheel nie może go użyć. RockWheel zamontuje go ponownie, gdy zaczniesz.",
+  "windows": "Wolumin iPoda z muzyką jest zamontowany tak, że RockWheel nie może go użyć. RockWheel zamontuje go ponownie, gdy zaczniesz.",
+  "linux": "Wolumin iPoda z muzyką jest zamontowany tak, że RockWheel nie może go użyć. RockWheel zamontuje go ponownie, gdy zaczniesz; Linux może poprosić o hasło."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · wolne {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("pl", {
   },
   "bootloaderOffered": "Program rozruchowy tego iPoda może jeszcze nie być programem RockWheel: „Zainstaluj ponownie program rozruchowy…” wgrywa go przez tryb aktualizacji iPoda.",
   "bootloaderIfApple": "Odłącz iPoda. Jego pliki są zaktualizowane. Jeśli potem uruchomi oprogramowanie Apple, „Zainstaluj ponownie program rozruchowy…” wgra program rozruchowy RockWheel.",
+  "rockboxBootloaderStays": "Odłącz iPoda. Jego pliki są zaktualizowane, a program rozruchowy Rockboksa, jeśli jest, je uruchamia. „Zainstaluj ponownie program rozruchowy…” zastępuje go programem RockWheel, który wgrywa się też wtedy, gdy zamiast tego uruchomi się oprogramowanie Apple.",
   "descriptionUnread": {
    "mac": "Finder będzie pokazywał tego iPoda jako model 120 GB: tym razem RockWheel nie mógł odczytać, jak iPod sam się opisuje. Aby to naprawić, podłącz go ponownie w trybie dysku Apple i uruchom RockWheel.",
    "windows": "iTunes będzie pokazywał tego iPoda jako model 120 GB: tym razem RockWheel nie mógł odczytać, jak iPod sam się opisuje. Aby to naprawić, podłącz go ponownie w trybie dysku Apple, uruchom RockWheel i zezwól, gdy Windows zapyta.",
@@ -950,6 +956,7 @@ I18N.add("pl", {
   "yes": "Pokazuje {needs}"
  },
  "bootloaderReplace": "Program rozruchowy RockWheel zastępuje program Rockboksa: uruchamia się cicho, a Hold uruchamia oprogramowanie Apple.",
+ "bootloaderReplaceLater": "Program rozruchowy Rockboksa, jeśli iPod go ma, zostaje, dopóki po skopiowaniu plików nie wybierzesz „Zainstaluj ponownie program rozruchowy…”. Program RockWheel uruchamia się cicho, a Hold uruchamia oprogramowanie Apple.",
  "reinstall": {
   "button": "Zainstaluj ponownie program rozruchowy…"
  },

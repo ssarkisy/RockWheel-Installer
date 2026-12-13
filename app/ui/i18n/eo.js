@@ -71,6 +71,11 @@ I18N.add("eo", {
   "windows": "RockWheel ne povis legi la diskon de la iPod.",
   "linux": "RockWheel ne povis legi la diskon de la iPod."
  },
+ "classicRemountText": {
+  "mac": "La muzika volumo de la iPod estas surmetita tiel, ke RockWheel ne povas uzi ĝin. RockWheel resurmetas ĝin, kiam vi komencas.",
+  "windows": "La muzika volumo de la iPod estas surmetita tiel, ke RockWheel ne povas uzi ĝin. RockWheel resurmetas ĝin, kiam vi komencas.",
+  "linux": "La muzika volumo de la iPod estas surmetita tiel, ke RockWheel ne povas uzi ĝin. RockWheel resurmetas ĝin, kiam vi komencas; Linux eble petos vian pasvorton."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} liberaj}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("eo", {
   },
   "bootloaderOffered": "La ŝargilo de ĉi tiu iPod eble ankoraŭ ne estas tiu de RockWheel: Reinstali ŝargilon… metas ĝin per la ĝisdatiga reĝimo de la iPod.",
   "bootloaderIfApple": "Malkonektu la iPod-on. Ĝiaj dosieroj estas ĝisdatigitaj. Se ĝi poste startigas la programaron de Apple, Reinstali ŝargilon… metas la ŝargilon de RockWheel.",
+  "rockboxBootloaderStays": "Malkonektu la iPod-on. Ĝiaj dosieroj estas ĝisdatigitaj, kaj la ŝargilo de Rockbox, se ĝi estas tie, startigas ilin. Reinstali ŝargilon… anstataŭigas ĝin per tiu de RockWheel, kiu ankaŭ eniras, se anstataŭe startas la programaro de Apple.",
   "descriptionUnread": {
    "mac": "Finder montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple kaj lanĉu RockWheel.",
    "windows": "iTunes montros ĉi tiun iPod kiel modelon de 120 GB: ĉi-foje RockWheel ne povis legi, kiel la iPod priskribas sin. Por ripari tion, rekonektu ĝin en la diska reĝimo de Apple, lanĉu RockWheel kaj permesu, kiam Windows demandas.",
@@ -950,6 +956,7 @@ I18N.add("eo", {
   "yes": "Ĝi diras {needs}"
  },
  "bootloaderReplace": "La ŝargilo de RockWheel anstataŭas tiun de Rockbox: ĝi startas silente, kaj Hold startigas la programaron de Apple.",
+ "bootloaderReplaceLater": "La ŝargilo de Rockbox, se la iPod havas ĝin, restas ĝis vi elektas Reinstali ŝargilon… post la kopiado de la dosieroj. Tiu de RockWheel startas silente, kaj Hold startigas la programaron de Apple.",
  "reinstall": {
   "button": "Reinstali ŝargilon…"
  },

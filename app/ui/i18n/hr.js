@@ -71,6 +71,11 @@ I18N.add("hr", {
   "windows": "RockWheel nije mogao pročitati pogon iPoda.",
   "linux": "RockWheel nije mogao pročitati pogon iPoda."
  },
+ "classicRemountText": {
+  "mac": "Glazbeni volumen iPoda montiran je tako da ga RockWheel ne može koristiti. RockWheel ga ponovno montira kad započnete.",
+  "windows": "Glazbeni volumen iPoda montiran je tako da ga RockWheel ne može koristiti. RockWheel ga ponovno montira kad započnete.",
+  "linux": "Glazbeni volumen iPoda montiran je tako da ga RockWheel ne može koristiti. RockWheel ga ponovno montira kad započnete; Linux može zatražiti vašu lozinku."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · slobodno {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("hr", {
   },
   "bootloaderOffered": "Program za pokretanje ovog iPoda možda još nije RockWheelov: „Ponovno instaliraj program za pokretanje…” stavlja ga kroz način ažuriranja iPoda.",
   "bootloaderIfApple": "Odspojite iPod. Njegove datoteke su ažurirane. Ako zatim pokrene Appleov softver, „Ponovno instaliraj program za pokretanje…” stavlja program za pokretanje RockWheela.",
+  "rockboxBootloaderStays": "Odspojite iPod. Njegove datoteke su ažurirane, a Rockboxov program za pokretanje, ako postoji, pokreće ih. „Ponovno instaliraj program za pokretanje…” zamjenjuje ga RockWheelovim, koji se stavlja i ako se umjesto toga pokrene Appleov softver.",
   "descriptionUnread": {
    "mac": "Finder će ovaj iPod prikazivati kao model od 120 GB: RockWheel ovaj put nije mogao pročitati kako se iPod sam opisuje. Da to popravite, ponovno ga priključite u Appleovom načinu diska i pokrenite RockWheel.",
    "windows": "iTunes će ovaj iPod prikazivati kao model od 120 GB: RockWheel ovaj put nije mogao pročitati kako se iPod sam opisuje. Da to popravite, ponovno ga priključite u Appleovom načinu diska, pokrenite RockWheel i dopustite to kad Windows pita.",
@@ -950,6 +956,7 @@ I18N.add("hr", {
   "yes": "Piše {needs}"
  },
  "bootloaderReplace": "Program za pokretanje RockWheela zamjenjuje Rockboxov: pokreće se tiho, a Hold pokreće Appleov softver.",
+ "bootloaderReplaceLater": "Rockboxov program za pokretanje, ako ga iPod ima, ostaje dok nakon kopiranja datoteka ne odaberete „Ponovno instaliraj program za pokretanje…”. RockWheelov se pokreće tiho, a Hold pokreće Appleov softver.",
  "reinstall": {
   "button": "Ponovno instaliraj program za pokretanje…"
  },

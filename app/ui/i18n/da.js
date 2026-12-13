@@ -71,6 +71,11 @@ I18N.add("da", {
   "windows": "RockWheel kunne ikke læse iPod'ens drev.",
   "linux": "RockWheel kunne ikke læse iPod'ens drev."
  },
+ "classicRemountText": {
+  "mac": "iPod'ens musikenhed er monteret, så RockWheel ikke kan bruge den. RockWheel monterer den igen, når du starter.",
+  "windows": "iPod'ens musikenhed er monteret, så RockWheel ikke kan bruge den. RockWheel monterer den igen, når du starter.",
+  "linux": "iPod'ens musikenhed er monteret, så RockWheel ikke kan bruge den. RockWheel monterer den igen, når du starter, og Linux kan bede om din adgangskode."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} ledig}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("da", {
   },
   "bootloaderOffered": "Denne iPods bootloader er måske endnu ikke RockWheels egen: Geninstaller bootloader… sætter den ind via iPod'ens opdateringstilstand.",
   "bootloaderIfApple": "Tag iPod'en ud. Dens filer er opdateret. Starter den derefter Apples software, sætter Geninstaller bootloader… RockWheels bootloader ind.",
+  "rockboxBootloaderStays": "Tag iPod'en ud. Dens filer er opdateret, og Rockbox' bootloader starter dem, hvis den er der. Geninstaller bootloader… erstatter den med RockWheels, som også sættes ind, hvis Apples software starter i stedet.",
   "descriptionUnread": {
    "mac": "Finder vil vise denne iPod som en 120 GB-model: RockWheel kunne ikke læse, hvordan iPod'en beskriver sig selv, denne gang. Ret det ved at tilslutte den igen i Apples disktilstand og åbne RockWheel.",
    "windows": "iTunes vil vise denne iPod som en 120 GB-model: RockWheel kunne ikke læse, hvordan iPod'en beskriver sig selv, denne gang. Ret det ved at tilslutte den igen i Apples disktilstand, åbne RockWheel og give tilladelse, når Windows spørger.",
@@ -950,6 +956,7 @@ I18N.add("da", {
   "yes": "Der står {needs}"
  },
  "bootloaderReplace": "RockWheels bootloader erstatter Rockbox' bootloader: den starter stille, og Hold starter Apples software.",
+ "bootloaderReplaceLater": "Rockbox' bootloader bliver på iPod'en, hvis den er der, indtil du vælger Geninstaller bootloader…, når filerne er kopieret. RockWheels starter stille, og Hold starter Apples software.",
  "reinstall": {
   "button": "Geninstaller bootloader…"
  },

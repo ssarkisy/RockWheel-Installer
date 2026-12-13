@@ -71,6 +71,11 @@ I18N.add("fr", {
   "windows": "RockWheel n’a pas pu lire le lecteur de l’iPod.",
   "linux": "RockWheel n’a pas pu lire le lecteur de l’iPod."
  },
+ "classicRemountText": {
+  "mac": "Le volume de musique de l’iPod est monté de sorte que RockWheel ne peut pas l’utiliser. RockWheel le remonte quand vous commencez.",
+  "windows": "Le volume de musique de l’iPod est monté de sorte que RockWheel ne peut pas l’utiliser. RockWheel le remonte quand vous commencez.",
+  "linux": "Le volume de musique de l’iPod est monté de sorte que RockWheel ne peut pas l’utiliser. RockWheel le remonte quand vous commencez ; Linux peut vous demander votre mot de passe."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} disponibles}}",
  "gb": "{n} Go",
@@ -247,6 +252,7 @@ I18N.add("fr", {
   },
   "bootloaderOffered": "Le chargeur d’amorçage de cet iPod n’est peut-être pas encore celui de RockWheel : Réinstaller le chargeur d’amorçage… l’installe par le mode de mise à jour de l’iPod.",
   "bootloaderIfApple": "Débranchez l’iPod. Ses fichiers sont mis à jour. S’il démarre ensuite le logiciel d’Apple, Réinstaller le chargeur d’amorçage… installe le chargeur d’amorçage de RockWheel.",
+  "rockboxBootloaderStays": "Débranchez l’iPod. Ses fichiers sont mis à jour, et le chargeur d’amorçage de Rockbox, s’il est là, les démarre. Réinstaller le chargeur d’amorçage… le remplace par celui de RockWheel, qui s’installe aussi si le logiciel d’Apple démarre à la place.",
   "descriptionUnread": {
    "mac": "Le Finder affichera cet iPod comme un modèle de 120 Go : cette fois, RockWheel n’a pas pu lire la description que l’iPod donne de lui-même. Pour y remédier, reconnectez-le en mode disque d’Apple et lancez RockWheel.",
    "windows": "iTunes affichera cet iPod comme un modèle de 120 Go : cette fois, RockWheel n’a pas pu lire la description que l’iPod donne de lui-même. Pour y remédier, reconnectez-le en mode disque d’Apple, lancez RockWheel et autorisez-le quand Windows le demande.",
@@ -950,6 +956,7 @@ I18N.add("fr", {
   "yes": "Il indique {needs}"
  },
  "bootloaderReplace": "Le chargeur d’amorçage de RockWheel remplace celui de Rockbox : il démarre en silence, et Hold démarre le logiciel d’Apple.",
+ "bootloaderReplaceLater": "Le chargeur d’amorçage de Rockbox, si l’iPod l’a, reste jusqu’à ce que vous choisissiez Réinstaller le chargeur d’amorçage… une fois les fichiers copiés. Celui de RockWheel démarre en silence, et Hold démarre le logiciel d’Apple.",
  "reinstall": {
   "button": "Réinstaller le chargeur d’amorçage…"
  },

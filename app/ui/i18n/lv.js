@@ -71,6 +71,11 @@ I18N.add("lv", {
   "windows": "RockWheel nevarēja nolasīt iPod disku.",
   "linux": "RockWheel nevarēja nolasīt iPod disku."
  },
+ "classicRemountText": {
+  "mac": "iPod mūzikas sējums ir piemontēts tā, ka RockWheel to nevar izmantot. RockWheel to piemontē no jauna, kad sākat.",
+  "windows": "iPod mūzikas sējums ir piemontēts tā, ka RockWheel to nevar izmantot. RockWheel to piemontē no jauna, kad sākat.",
+  "linux": "iPod mūzikas sējums ir piemontēts tā, ka RockWheel to nevar izmantot. RockWheel to piemontē no jauna, kad sākat; Linux var prasīt jūsu paroli."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · brīvi {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("lv", {
   },
   "bootloaderOffered": "Šī iPod sāknēšanas ielādētājs, iespējams, vēl nav RockWheel: “Pārinstalēt sāknēšanas ielādētāju…” to ieliek caur iPod atjaunināšanas režīmu.",
   "bootloaderIfApple": "Atvienojiet iPod. Tā faili ir atjaunināti. Ja pēc tam tas palaiž Apple programmatūru, “Pārinstalēt sāknēšanas ielādētāju…” ieliek RockWheel sāknēšanas ielādētāju.",
+  "rockboxBootloaderStays": "Atvienojiet iPod. Tā faili ir atjaunināti, un Rockbox sāknēšanas ielādētājs, ja tas ir, tos palaiž. “Pārinstalēt sāknēšanas ielādētāju…” to aizstāj ar RockWheel ielādētāju, kas tiek ielikts arī tad, ja tā vietā startējas Apple programmatūra.",
   "descriptionUnread": {
    "mac": "Finder rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā un palaidiet RockWheel.",
    "windows": "iTunes rādīs šo iPod kā 120 GB modeli: šoreiz RockWheel nevarēja nolasīt, kā iPod pats sevi apraksta. Lai to labotu, pievienojiet to vēlreiz Apple diska režīmā, palaidiet RockWheel un atļaujiet, kad Windows jautā.",
@@ -950,6 +956,7 @@ I18N.add("lv", {
   "yes": "Tur rakstīts {needs}"
  },
  "bootloaderReplace": "RockWheel sāknēšanas ielādētājs aizstāj Rockbox ielādētāju: tas startējas klusi, un Hold palaiž Apple programmatūru.",
+ "bootloaderReplaceLater": "Rockbox sāknēšanas ielādētājs, ja tas ir iPod, paliek, līdz pēc failu kopēšanas izvēlaties “Pārinstalēt sāknēšanas ielādētāju…”. RockWheel ielādētājs startējas klusi, un Hold palaiž Apple programmatūru.",
  "reinstall": {
   "button": "Pārinstalēt sāknēšanas ielādētāju…"
  },

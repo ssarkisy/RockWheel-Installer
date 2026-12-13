@@ -71,6 +71,11 @@ I18N.add("ar", {
   "windows": "تعذّر على RockWheel قراءة محرك iPod.",
   "linux": "تعذّر على RockWheel قراءة محرك iPod."
  },
+ "classicRemountText": {
+  "mac": "وحدة الموسيقى في iPod مركّبة بطريقة لا يستطيع RockWheel استخدامها. يعيد RockWheel تركيبها عندما تبدأ.",
+  "windows": "وحدة الموسيقى في iPod مركّبة بطريقة لا يستطيع RockWheel استخدامها. يعيد RockWheel تركيبها عندما تبدأ.",
+  "linux": "وحدة الموسيقى في iPod مركّبة بطريقة لا يستطيع RockWheel استخدامها. يعيد RockWheel تركيبها عندما تبدأ، وقد يطلب Linux كلمة السر."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · المتاح {free}}}",
  "gb": "{n} غيغابايت",
@@ -247,6 +252,7 @@ I18N.add("ar", {
   },
   "bootloaderOffered": "قد لا يكون محمّل الإقلاع في هذا iPod هو محمّل RockWheel بعد: «إعادة تثبيت محمّل الإقلاع…» يضعه عبر وضع التحديث في iPod.",
   "bootloaderIfApple": "افصل iPod. ملفاته محدّثة. إذا شغّل بعد ذلك برنامج Apple، فإن «إعادة تثبيت محمّل الإقلاع…» يضع محمّل الإقلاع من RockWheel.",
+  "rockboxBootloaderStays": "افصل iPod. ملفاته محدّثة، ومحمّل الإقلاع من Rockbox، إن كان عليه، يشغّلها. «إعادة تثبيت محمّل الإقلاع…» يضع محمّل RockWheel مكانه، ويضعه أيضًا إذا شغّل iPod برنامج Apple بدلًا من ذلك.",
   "descriptionUnread": {
    "mac": "سيعرض Finder جهاز iPod هذا كطراز بسعة 120 غيغابايت: لم يتمكن RockWheel هذه المرة من قراءة الوصف الذي يقدّمه iPod عن نفسه. لإصلاح ذلك، وصّله مجددًا في وضع القرص من Apple وشغّل RockWheel.",
    "windows": "سيعرض iTunes جهاز iPod هذا كطراز بسعة 120 غيغابايت: لم يتمكن RockWheel هذه المرة من قراءة الوصف الذي يقدّمه iPod عن نفسه. لإصلاح ذلك، وصّله مجددًا في وضع القرص من Apple وشغّل RockWheel واسمح له حين يطلب Windows الإذن.",
@@ -950,6 +956,7 @@ I18N.add("ar", {
   "yes": "يظهر {needs}"
  },
  "bootloaderReplace": "محمّل الإقلاع من RockWheel يحل محل محمّل Rockbox: يبدأ بهدوء، وHold يشغّل برنامج Apple.",
+ "bootloaderReplaceLater": "يبقى محمّل الإقلاع من Rockbox، إن كان على iPod، حتى تختار «إعادة تثبيت محمّل الإقلاع…» بعد نسخ الملفات. محمّل RockWheel يبدأ بهدوء، وHold يشغّل برنامج Apple.",
  "reinstall": {
   "button": "إعادة تثبيت محمّل الإقلاع…"
  },

@@ -71,6 +71,11 @@ I18N.add("fi", {
   "windows": "RockWheel ei voinut lukea iPodin asemaa.",
   "linux": "RockWheel ei voinut lukea iPodin asemaa."
  },
+ "classicRemountText": {
+  "mac": "iPodin musiikkitaltio on liitetty niin, ettei RockWheel voi käyttää sitä. RockWheel liittää sen uudelleen, kun aloitat.",
+  "windows": "iPodin musiikkitaltio on liitetty niin, ettei RockWheel voi käyttää sitä. RockWheel liittää sen uudelleen, kun aloitat.",
+  "linux": "iPodin musiikkitaltio on liitetty niin, ettei RockWheel voi käyttää sitä. RockWheel liittää sen uudelleen, kun aloitat; Linux saattaa kysyä salasanaasi."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vapaana}}",
  "gb": "{n} Gt",
@@ -247,6 +252,7 @@ I18N.add("fi", {
   },
   "bootloaderOffered": "Tämän iPodin käynnistyslatain ei ehkä ole vielä RockWheelin oma: Asenna käynnistyslatain uudelleen… asentaa sen iPodin päivitystilan kautta.",
   "bootloaderIfApple": "Irrota iPod. Sen tiedostot on päivitetty. Jos se käynnistää sitten Applen ohjelmiston, Asenna käynnistyslatain uudelleen… asentaa RockWheelin käynnistyslataimen.",
+  "rockboxBootloaderStays": "Irrota iPod. Sen tiedostot on päivitetty, ja Rockboxin käynnistyslatain käynnistää ne, jos se on paikalla. Asenna käynnistyslatain uudelleen… korvaa sen RockWheelin lataimella, joka asentuu myös, jos sen sijaan käynnistyy Applen ohjelmisto.",
   "descriptionUnread": {
    "mac": "Finder näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa ja avaamalla RockWheel.",
    "windows": "iTunes näyttää tämän iPodin 120 Gt:n mallina: RockWheel ei tällä kertaa saanut luettua, miten iPod kuvaa itsensä. Korjaa tämä liittämällä iPod uudelleen Applen levytilassa, avaamalla RockWheel ja sallimalla se, kun Windows kysyy.",
@@ -950,6 +956,7 @@ I18N.add("fi", {
   "yes": "Siinä lukee {needs}"
  },
  "bootloaderReplace": "RockWheelin käynnistyslatain korvaa Rockboxin latain: se käynnistyy hiljaa, ja Hold käynnistää Applen ohjelmiston.",
+ "bootloaderReplaceLater": "Rockboxin käynnistyslatain, jos iPodissa on sellainen, jää paikalleen, kunnes valitset Asenna käynnistyslatain uudelleen… tiedostojen kopioinnin jälkeen. RockWheelin latain käynnistyy hiljaa, ja Hold käynnistää Applen ohjelmiston.",
  "reinstall": {
   "button": "Asenna käynnistyslatain uudelleen…"
  },

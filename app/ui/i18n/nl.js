@@ -71,6 +71,11 @@ I18N.add("nl", {
   "windows": "RockWheel kon het station van de iPod niet lezen.",
   "linux": "RockWheel kon het station van de iPod niet lezen."
  },
+ "classicRemountText": {
+  "mac": "Het muziekvolume van de iPod is zo aangekoppeld dat RockWheel het niet kan gebruiken. RockWheel koppelt het opnieuw aan wanneer je begint.",
+  "windows": "Het muziekvolume van de iPod is zo aangekoppeld dat RockWheel het niet kan gebruiken. RockWheel koppelt het opnieuw aan wanneer je begint.",
+  "linux": "Het muziekvolume van de iPod is zo aangekoppeld dat RockWheel het niet kan gebruiken. RockWheel koppelt het opnieuw aan wanneer je begint; Linux kan om je wachtwoord vragen."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vrij}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("nl", {
   },
   "bootloaderOffered": "De bootloader van deze iPod is misschien nog niet die van RockWheel: Installeer bootloader opnieuw… zet hem erin via de updatemodus van de iPod.",
   "bootloaderIfApple": "Koppel de iPod los. Zijn bestanden zijn bijgewerkt. Start hij daarna de software van Apple, dan zet Installeer bootloader opnieuw… de bootloader van RockWheel erop.",
+  "rockboxBootloaderStays": "Koppel de iPod los. Zijn bestanden zijn bijgewerkt, en de bootloader van Rockbox start ze, als hij er is. Installeer bootloader opnieuw… vervangt hem door die van RockWheel, die er ook op komt als in plaats daarvan de software van Apple start.",
   "descriptionUnread": {
    "mac": "De Finder zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit je hem opnieuw aan in de schijfmodus van Apple en open je RockWheel.",
    "windows": "iTunes zal deze iPod tonen als een model van 120 GB: RockWheel kon deze keer niet lezen hoe de iPod zichzelf beschrijft. Om dat te verhelpen, sluit je hem opnieuw aan in de schijfmodus van Apple, open je RockWheel en geef je toestemming wanneer Windows erom vraagt.",
@@ -950,6 +956,7 @@ I18N.add("nl", {
   "yes": "Er staat {needs}"
  },
  "bootloaderReplace": "De bootloader van RockWheel vervangt die van Rockbox: hij start stil, en Hold start de software van Apple.",
+ "bootloaderReplaceLater": "De bootloader van Rockbox blijft, als de iPod hem heeft, tot je na het kopiëren van de bestanden Installeer bootloader opnieuw… kiest. Die van RockWheel start stil, en Hold start de software van Apple.",
  "reinstall": {
   "button": "Installeer bootloader opnieuw…"
  },

@@ -71,6 +71,11 @@ I18N.add("et", {
   "windows": "RockWheel ei saanud iPodi draivi lugeda.",
   "linux": "RockWheel ei saanud iPodi draivi lugeda."
  },
+ "classicRemountText": {
+  "mac": "iPodi muusikaköide on haagitud nii, et RockWheel ei saa seda kasutada. RockWheel haagib selle uuesti, kui alustad.",
+  "windows": "iPodi muusikaköide on haagitud nii, et RockWheel ei saa seda kasutada. RockWheel haagib selle uuesti, kui alustad.",
+  "linux": "iPodi muusikaköide on haagitud nii, et RockWheel ei saa seda kasutada. RockWheel haagib selle uuesti, kui alustad; Linux võib küsida su parooli."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} vaba}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("et", {
   },
   "bootloaderOffered": "Selle iPodi alglaadur ei pruugi veel olla RockWheeli oma: „Paigalda alglaadur uuesti…” paneb selle sinna iPodi uuendusrežiimi kaudu.",
   "bootloaderIfApple": "Ühenda iPod lahti. Selle failid on uuendatud. Kui see käivitab seejärel Apple'i tarkvara, paneb „Paigalda alglaadur uuesti…” RockWheeli alglaaduri sinna.",
+  "rockboxBootloaderStays": "Ühenda iPod lahti. Selle failid on uuendatud ja Rockboxi alglaadur, kui see on olemas, käivitab need. „Paigalda alglaadur uuesti…” asendab selle RockWheeli omaga, mis pannakse sinna ka siis, kui hoopis käivitub Apple'i tarkvara.",
   "descriptionUnread": {
    "mac": "Finder näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis ja käivita RockWheel.",
    "windows": "iTunes näitab seda iPodi 120 GB mudelina: RockWheel ei saanud seekord lugeda, kuidas iPod ennast kirjeldab. Selle parandamiseks ühenda iPod uuesti Apple'i kettarežiimis, käivita RockWheel ja luba see, kui Windows küsib.",
@@ -950,6 +956,7 @@ I18N.add("et", {
   "yes": "Seal on {needs}"
  },
  "bootloaderReplace": "RockWheeli alglaadur asendab Rockboxi oma: see käivitub vaikselt ja Hold käivitab Apple'i tarkvara.",
+ "bootloaderReplaceLater": "Rockboxi alglaadur, kui iPodil see on, jääb alles, kuni valid pärast failide kopeerimist „Paigalda alglaadur uuesti…”. RockWheeli oma käivitub vaikselt ja Hold käivitab Apple'i tarkvara.",
  "reinstall": {
   "button": "Paigalda alglaadur uuesti…"
  },

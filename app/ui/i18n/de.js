@@ -71,6 +71,11 @@ I18N.add("de", {
   "windows": "RockWheel konnte das Laufwerk des iPod nicht lesen.",
   "linux": "RockWheel konnte das Laufwerk des iPod nicht lesen."
  },
+ "classicRemountText": {
+  "mac": "Das Musikvolume des iPod ist so eingebunden, dass RockWheel es nicht nutzen kann. RockWheel bindet es neu ein, wenn Sie beginnen.",
+  "windows": "Das Musikvolume des iPod ist so eingebunden, dass RockWheel es nicht nutzen kann. RockWheel bindet es neu ein, wenn Sie beginnen.",
+  "linux": "Das Musikvolume des iPod ist so eingebunden, dass RockWheel es nicht nutzen kann. RockWheel bindet es neu ein, wenn Sie beginnen; Linux fragt dabei eventuell nach Ihrem Passwort."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} frei}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("de", {
   },
   "bootloaderOffered": "Der Bootloader dieses iPod ist vielleicht noch nicht RockWheels eigener: „Bootloader neu installieren …“ bringt ihn über den Update-Modus des iPod hinein.",
   "bootloaderIfApple": "Trennen Sie den iPod. Seine Dateien sind aktualisiert. Startet er danach Apples Software, bringt „Bootloader neu installieren …“ RockWheels Bootloader hinein.",
+  "rockboxBootloaderStays": "Trennen Sie den iPod. Seine Dateien sind aktualisiert, und der Bootloader von Rockbox startet sie, falls er da ist. „Bootloader neu installieren …“ ersetzt ihn durch RockWheels Bootloader, der auch hineinkommt, wenn stattdessen Apples Software startet.",
   "descriptionUnread": {
    "mac": "Der Finder zeigt diesen iPod als 120-GB-Modell: RockWheel konnte diesmal nicht lesen, wie sich der iPod selbst beschreibt. Um das zu beheben, verbinden Sie ihn erneut in Apples Festplattenmodus und starten Sie RockWheel.",
    "windows": "iTunes zeigt diesen iPod als 120-GB-Modell: RockWheel konnte diesmal nicht lesen, wie sich der iPod selbst beschreibt. Um das zu beheben, verbinden Sie ihn erneut in Apples Festplattenmodus, starten Sie RockWheel und erlauben Sie es, wenn Windows fragt.",
@@ -950,6 +956,7 @@ I18N.add("de", {
   "yes": "Dort steht {needs}"
  },
  "bootloaderReplace": "RockWheels Bootloader ersetzt den von Rockbox: Er startet still, und Hold startet Apples Software.",
+ "bootloaderReplaceLater": "Der Bootloader von Rockbox bleibt, falls der iPod ihn hat, bis Sie nach dem Kopieren der Dateien „Bootloader neu installieren …“ wählen. Der von RockWheel startet still, und Hold startet Apples Software.",
  "reinstall": {
   "button": "Bootloader neu installieren …"
  },

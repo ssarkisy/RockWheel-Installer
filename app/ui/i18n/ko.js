@@ -71,6 +71,11 @@ I18N.add("ko", {
   "windows": "RockWheel이 iPod의 드라이브를 읽지 못했습니다.",
   "linux": "RockWheel이 iPod의 드라이브를 읽지 못했습니다."
  },
+ "classicRemountText": {
+  "mac": "iPod의 음악 볼륨이 RockWheel이 사용할 수 없는 방식으로 마운트되어 있습니다. 시작하면 RockWheel이 다시 마운트합니다.",
+  "windows": "iPod의 음악 볼륨이 RockWheel이 사용할 수 없는 방식으로 마운트되어 있습니다. 시작하면 RockWheel이 다시 마운트합니다.",
+  "linux": "iPod의 음악 볼륨이 RockWheel이 사용할 수 없는 방식으로 마운트되어 있습니다. 시작하면 RockWheel이 다시 마운트합니다. Linux가 암호를 물을 수 있습니다."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · {free} 사용 가능}}",
  "gb": "{n}GB",
@@ -247,6 +252,7 @@ I18N.add("ko", {
   },
   "bootloaderOffered": "이 iPod의 부트로더는 아직 RockWheel 것이 아닐 수 있습니다. ‘부트로더 다시 설치…’가 iPod의 업데이트 모드를 통해 설치합니다.",
   "bootloaderIfApple": "iPod을 분리하세요. 파일은 업데이트되었습니다. 그다음 iPod이 Apple 소프트웨어를 시작하면 ‘부트로더 다시 설치…’로 RockWheel 부트로더를 설치할 수 있습니다.",
+  "rockboxBootloaderStays": "iPod을 분리하세요. 파일은 업데이트되었고, Rockbox 부트로더가 있으면 그것이 파일을 시작합니다. ‘부트로더 다시 설치…’로 이를 RockWheel 부트로더로 바꿀 수 있으며, 대신 Apple 소프트웨어가 시작되는 경우에도 설치할 수 있습니다.",
   "descriptionUnread": {
    "mac": "Finder에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행하세요.",
    "windows": "iTunes에 이 iPod이 120GB 모델로 표시됩니다. 이번에는 RockWheel이 iPod이 스스로를 어떻게 설명하는지 읽지 못했습니다. 바로잡으려면 Apple 디스크 모드로 다시 연결하고 RockWheel을 실행한 다음, Windows가 물으면 허용하세요.",
@@ -950,6 +956,7 @@ I18N.add("ko", {
   "yes": "{needs}(으)로 표시됨"
  },
  "bootloaderReplace": "RockWheel 부트로더는 Rockbox 부트로더를 대신합니다. 조용히 시작되며, Hold를 켜면 Apple 소프트웨어가 시작됩니다.",
+ "bootloaderReplaceLater": "iPod에 Rockbox 부트로더가 있으면, 파일을 복사한 뒤 ‘부트로더 다시 설치…’를 선택할 때까지 그대로 남습니다. RockWheel 부트로더는 조용히 시작되며, Hold를 켜면 Apple 소프트웨어가 시작됩니다.",
  "reinstall": {
   "button": "부트로더 다시 설치…"
  },

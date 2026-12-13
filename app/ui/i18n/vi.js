@@ -71,6 +71,11 @@ I18N.add("vi", {
   "windows": "RockWheel không đọc được ổ đĩa của iPod.",
   "linux": "RockWheel không đọc được ổ đĩa của iPod."
  },
+ "classicRemountText": {
+  "mac": "Ổ nhạc của iPod đang được gắn theo cách RockWheel không dùng được. RockWheel sẽ gắn lại khi bạn bắt đầu.",
+  "windows": "Ổ nhạc của iPod đang được gắn theo cách RockWheel không dùng được. RockWheel sẽ gắn lại khi bạn bắt đầu.",
+  "linux": "Ổ nhạc của iPod đang được gắn theo cách RockWheel không dùng được. RockWheel sẽ gắn lại khi bạn bắt đầu; Linux có thể hỏi mật khẩu của bạn."
+ },
  "deviceName": "iPod",
  "deviceMeta": "{free, select, none {{size}} other {{size} · trống {free}}}",
  "gb": "{n} GB",
@@ -247,6 +252,7 @@ I18N.add("vi", {
   },
   "bootloaderOffered": "Trình khởi động của iPod này có thể chưa phải của RockWheel: “Cài lại trình khởi động…” đưa nó vào qua chế độ cập nhật của iPod.",
   "bootloaderIfApple": "Rút iPod ra. Các tệp của nó đã được cập nhật. Nếu sau đó nó khởi động phần mềm của Apple, “Cài lại trình khởi động…” sẽ đưa trình khởi động của RockWheel vào.",
+  "rockboxBootloaderStays": "Rút iPod ra. Các tệp của nó đã được cập nhật, và trình khởi động của Rockbox, nếu có, sẽ khởi động chúng. “Cài lại trình khởi động…” sẽ thay nó bằng trình của RockWheel, và cũng đưa trình đó vào nếu thay vào đó phần mềm của Apple khởi động.",
   "descriptionUnread": {
    "mac": "Finder sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple và chạy RockWheel.",
    "windows": "iTunes sẽ hiển thị iPod này là một mẫu 120 GB: lần này RockWheel không đọc được cách iPod tự mô tả. Để sửa, hãy kết nối lại nó ở chế độ ổ đĩa của Apple, chạy RockWheel và cho phép khi Windows hỏi.",
@@ -950,6 +956,7 @@ I18N.add("vi", {
   "yes": "Ghi {needs}"
  },
  "bootloaderReplace": "Trình khởi động của RockWheel thay cho trình của Rockbox: nó khởi động yên lặng, và Hold khởi động phần mềm của Apple.",
+ "bootloaderReplaceLater": "Trình khởi động của Rockbox, nếu iPod có, sẽ vẫn ở đó cho đến khi bạn chọn “Cài lại trình khởi động…” sau khi các tệp được chép xong. Trình của RockWheel khởi động yên lặng, và Hold khởi động phần mềm của Apple.",
  "reinstall": {
   "button": "Cài lại trình khởi động…"
  },
