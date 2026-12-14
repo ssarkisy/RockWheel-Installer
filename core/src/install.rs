@@ -2,8 +2,10 @@
 //! 5 and 6; §7.4).
 //!
 //! - **Room first.** The scripts' formula decides before anything is written.
-//! - **Another Rockbox** (a `.rockbox` without RockWheel's marker and without
-//!   this installer's mark) is renamed to `.rockbox-old-<date>`.
+//! - **Another Rockbox** (a `.rockbox` without any of RockWheel's signs,
+//!   [`crate::state::rockwheel_sign`], and without this installer's mark) is
+//!   renamed to `.rockbox-old-<date>`, only when the person agreed
+//!   ([`Job::aside_agreed`]); a run without it writes nothing.
 //! - **The mark** `.rockbox/.install-incomplete` names the target version
 //!   before any file is written, and goes only after the check. While it is
 //!   there the main screen offers "Finish the update".
@@ -22,7 +24,7 @@
 //!   person to reconnect the iPod and press Continue.
 
 use crate::archive::{Archive, Entry, FIRMWARE_FILE, INFO_FILE};
-use crate::state::ROCKWHEEL_MARKER;
+use crate::state::{rockwheel_sign, Sign};
 use crate::version::RockboxInfo;
 use crate::volume::{Meta, Volume};
 use serde::Serialize;
@@ -138,8 +140,11 @@ pub enum GamesAction {
 /// What a run will do, decided before anything is written
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Plan {
-    /// Another Rockbox's `.rockbox` goes aside
+    /// Another Rockbox's `.rockbox` goes aside ([`goes_aside`])
     pub moving_aside: bool,
+    /// How `.rockbox` is known for RockWheel's, if it is: by its own files
+    /// alone ([`Sign::State`]), a RockWheel whose marker is missing
+    pub rockwheel: Option<Sign>,
     /// A mark from an unfinished run is there
     pub unfinished: Option<Mark>,
     /// rockbox-info.txt's version now
@@ -149,11 +154,22 @@ pub struct Plan {
     pub bytes: u64,
 }
 
+/// Whether a run would rename the volume's `.rockbox` to
+/// `.rockbox-old-<date>`: there is one, with none of RockWheel's signs and
+/// no mark of this installer's. The window asks before a run that would
+/// (the person's yes is [`Job::aside_agreed`]).
+pub fn goes_aside(vol: &dyn Volume) -> io::Result<bool> {
+    if !matches!(vol.stat(".rockbox")?, Some(Meta { is_dir: true, .. })) {
+        return Ok(false);
+    }
+    Ok(rockwheel_sign(vol)?.is_none() && read_mark(vol)?.is_none())
+}
+
 pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choice: GamesChoice) -> io::Result<Plan> {
     let rockbox = matches!(vol.stat(".rockbox")?, Some(Meta { is_dir: true, .. }));
-    let marker = matches!(vol.stat(ROCKWHEEL_MARKER)?, Some(Meta { is_dir: false, .. }));
+    let rockwheel = if rockbox { rockwheel_sign(vol)? } else { None };
     let unfinished = if rockbox { read_mark(vol)? } else { None };
-    let moving_aside = rockbox && !marker && unfinished.is_none();
+    let moving_aside = goes_aside(vol)?;
     let current = if rockbox {
         read_small(vol, INFO_FILE)?
             .and_then(|b| RockboxInfo::parse(&String::from_utf8_lossy(&b)).version)
@@ -190,7 +206,7 @@ pub fn plan(vol: &dyn Volume, firmware: &Archive, games: Option<&Archive>, choic
             bytes += g.total_bytes();
         }
     }
-    Ok(Plan { moving_aside, unfinished, current, games: games_action, files, bytes })
+    Ok(Plan { moving_aside, rockwheel, unfinished, current, games: games_action, files, bytes })
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -272,6 +288,9 @@ pub enum EngineError {
     Archive { path: String, error: io::Error },
     /// Stop was pressed: the mark stays, the next run finishes
     Stopped,
+    /// The plan renames another firmware's `.rockbox`, and the person didn't
+    /// agree to it ([`Job::aside_agreed`]); nothing was written
+    NotAgreed,
 }
 
 impl EngineError {
@@ -286,6 +305,7 @@ impl EngineError {
             EngineError::Mismatch { .. } => "mismatch",
             EngineError::Archive { .. } => "archive",
             EngineError::Stopped => "stopped",
+            EngineError::NotAgreed => "not-agreed",
         }
     }
 }
@@ -301,6 +321,7 @@ impl fmt::Display for EngineError {
             EngineError::Mismatch { path } => write!(f, "{path} differs from the release after being written twice"),
             EngineError::Archive { path, error } => write!(f, "reading {path} from the archive failed: {error}"),
             EngineError::Stopped => f.write_str("stopped"),
+            EngineError::NotAgreed => f.write_str("the iPod's .rockbox isn't RockWheel's, and renaming it wasn't agreed to"),
         }
     }
 }
@@ -348,6 +369,10 @@ pub struct Job<'a> {
     /// The version going on, for the mark
     pub to: String,
     pub tag: Option<String>,
+    /// The person agreed that another firmware's `.rockbox` is renamed
+    /// `.rockbox-old-<date>` (the window's question, the test CLI's
+    /// --move-aside). A plan that moves it aside writes nothing without it.
+    pub aside_agreed: bool,
 }
 
 /// The firmware's files in the order they are written: everything else,
@@ -398,6 +423,10 @@ pub fn copy(vol: &dyn Volume, job: &mut Job, stop: &AtomicBool, each: &mut dyn F
     let mut out = Outcome::default();
     if stop.load(Ordering::SeqCst) {
         return Err(EngineError::Stopped);
+    }
+    // another firmware's folder is renamed only with the person's yes
+    if job.plan.moving_aside && !job.aside_agreed {
+        return Err(EngineError::NotAgreed);
     }
     // what an earlier cut left
     sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;

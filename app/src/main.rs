@@ -877,7 +877,7 @@ mod tests {
     use rw_core::version::VersionKind;
 
     fn dev() -> Installed {
-        Installed::RockWheel { version: Some(VersionKind::Development { raw: "cf470a2529-261116".into() }) }
+        Installed::RockWheel { version: Some(VersionKind::Development { raw: "cf470a2529-261116".into() }), by: rw_core::state::Sign::Info }
     }
 
     /// A build without the test feature asks GitHub only, and offers a

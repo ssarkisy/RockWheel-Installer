@@ -17,6 +17,12 @@
 //! the window showed it); the run takes no other. Once the conversion has
 //! begun writing, a failure says the iPod is erased (`erased`), whatever
 //! step it is in.
+//!
+//! Another firmware's `.rockbox` (one with none of RockWheel's signs,
+//! rw_core::install::goes_aside) is renamed `.rockbox-old-<date>` only once
+//! the person agrees in a system dialog ([`agree_to_aside`]), asked once:
+//! before the files are downloaded, or before anything is written if it
+//! couldn't be asked then; Cancel ends the run with nothing changed.
 
 use crate::{cache_dir, dev_volume, find_ipods};
 use rw_core::archive::Archive;
@@ -152,6 +158,47 @@ impl Ctx<'_> {
             self.emit(Event::Progress { step, done, total, files_done: files.0, files_total: files.1 });
         }
     }
+}
+
+/// The question before a run that renames another firmware's `.rockbox`, in
+/// the window's language (texts.rs); the English defaults are the English
+/// (UK) catalog's system texts
+const ASIDE_TITLE: &str = "Rename the .rockbox folder?";
+const ASIDE_TEXT: &str = "The .rockbox folder on this iPod isn’t RockWheel’s. It will be renamed .rockbox-old- followed by today’s date and stay on the iPod. Its settings and database won’t carry over to RockWheel.";
+const ASIDE_RENAME: &str = "Rename and Install";
+const ASIDE_CANCEL: &str = "Cancel";
+
+/// Asks in a system dialog whether the iPod's `.rockbox` may be renamed:
+/// true for Rename, false for Cancel or a closed dialog
+fn agree_to_aside(app: &AppHandle) -> bool {
+    use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
+    app.dialog()
+        .message(crate::texts::text("aside_text", ASIDE_TEXT))
+        .title(crate::texts::text("aside_title", ASIDE_TITLE))
+        .kind(MessageDialogKind::Warning)
+        .buttons(MessageDialogButtons::OkCancelCustom(
+            crate::texts::text("aside_rename", ASIDE_RENAME),
+            crate::texts::text("aside_cancel", ASIDE_CANCEL),
+        ))
+        .blocking_show()
+}
+
+/// The question, if the volume at `mount` would have its `.rockbox` renamed
+/// and nobody agreed yet: Cancel stops the run as the password dialog's
+/// does, nothing changed
+fn ask_aside(cx: &mut Ctx, mount: &std::path::Path, agreed: &mut bool) -> Result<(), Stop> {
+    if *agreed {
+        return Ok(());
+    }
+    let aside = install::goes_aside(&DirVolume::new(mount)).map_err(|e| fail_continue("ipod", "unreadable", e.to_string(), false))?;
+    if aside {
+        if !agree_to_aside(cx.app) {
+            return Err(Stop::Cancelled);
+        }
+        *agreed = true;
+        cx.details.push(("Rename".into(), "the iPod's .rockbox isn't RockWheel's: renaming it was agreed to".into()));
+    }
+    Ok(())
 }
 
 fn home() -> Option<PathBuf> {
@@ -379,6 +426,9 @@ fn engine_stop(step: &'static str, e: EngineError) -> Stop {
         EngineError::Full { .. } => fail_continue(step, "full", detail, false),
         EngineError::Write { .. } => fail_continue(step, "write", detail, false),
         EngineError::Archive { .. } => fail(step, "archive", detail),
+        // the volume came to want a rename after the question: asked again
+        // on Continue
+        EngineError::NotAgreed => fail_continue(step, "ipod_changed", detail, false),
     }
 }
 
@@ -421,6 +471,12 @@ fn flow(
         if let rw_core::model::Said::Other { what } = rw_core::model::usb_says(i.usb_product) {
             return Err(fail("ipod", "not_supported", what));
         }
+    }
+    // another firmware's .rockbox: asked before anything is downloaded (not
+    // on a Mac-formatted iPod, which the conversion erases)
+    let mut aside_agreed = false;
+    if let Some(m) = the_ipod(erase).ok().filter(|i| i.format == DiskFormat::Fat32).and_then(|i| i.mount_point) {
+        ask_aside(cx, &m, &mut aside_agreed)?;
     }
     // the model the volume says, without a password (a Mac-formatted
     // iPod's HFS+ volume too); the Video's otherwise
@@ -476,6 +532,8 @@ fn flow(
     let mut games_missing = asked.is_some() && games.is_none();
     if let (Some(m), false) = (&ipod.mount_point, converting) {
         room_for(m, &fw, games.as_ref(), choice)?;
+        // the question, if this volume wants a rename and nobody was asked
+        ask_aside(cx, m, &mut aside_agreed)?;
     }
 
     // 3. The disk check: a Video or a photo, FAT32, with a bootloader,
@@ -534,10 +592,14 @@ fn flow(
     let mut vol = open_volume(&ipod).map_err(|e| fail_continue("copy", "ipod_changed", e, false))?;
     let plan = install::plan(&*vol, &fw, games.as_ref(), choice).map_err(|e| engine_stop("copy", EngineError::Write { path: String::new(), error: e }))?;
     cx.details.push(("Plan".into(), format!("{plan:?}")));
+    if plan.rockwheel == Some(rw_core::state::Sign::State) {
+        // RockWheel's by its own files alone (rw_core::state::ROCKWHEEL_STATE)
+        cx.details.push(("RockWheel".into(), "known by its own files, its marker missing: updated in place".into()));
+    }
     // Continue after a failed read only checks, when the mark is this run's
     let resume_check = check_only && plan.unfinished.as_ref().is_some_and(|m| m.to == version);
     let games_action = plan.games;
-    let mut job = Job { firmware: &mut fw, games: games.as_mut(), plan, to: version.clone(), tag: files.tag.clone() };
+    let mut job = Job { firmware: &mut fw, games: games.as_mut(), plan, to: version.clone(), tag: files.tag.clone(), aside_agreed };
     let mut outcome = install::Outcome::default();
     let app = cx.app;
     {

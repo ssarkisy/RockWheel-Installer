@@ -225,7 +225,7 @@ impl Drop for Dm {
 fn job_run(vol: &mut dyn Volume, fw: &Path, to: &str, each: &mut dyn FnMut(&install::Progress)) -> Result<install::Outcome, EngineError> {
     let mut f = Archive::open_firmware(fw, crate::model::Model::Video).unwrap();
     let plan = install::plan(&*vol, &f, None, GamesChoice::Keep).unwrap();
-    let mut job = Job { firmware: &mut f, games: None, plan, to: to.into(), tag: Some(format!("v{to}")) };
+    let mut job = Job { firmware: &mut f, games: None, plan, to: to.into(), tag: Some(format!("v{to}")), aside_agreed: false };
     install::install(vol, &mut job, &AtomicBool::new(false), each)
 }
 
@@ -295,7 +295,7 @@ fn linux_root_a_cut_update_finishes() {
         let v211 = crate::version::VersionKind::classify("2.1.1");
         match (&before, written_back) {
             (crate::state::Installed::Unfinished { mark, .. }, true) => assert_eq!(mark.to, "2.2.0"),
-            (crate::state::Installed::RockWheel { version: Some(v) }, false) => assert_eq!(v, &v211),
+            (crate::state::Installed::RockWheel { version: Some(v), .. }, false) => assert_eq!(v, &v211),
             (other, _) => panic!("written back {written_back}: {other:?}"),
         }
         if !written_back {

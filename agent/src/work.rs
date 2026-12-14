@@ -73,7 +73,8 @@ pub fn connected() -> Vec<Ipod> {
         .into_iter()
         .filter_map(|d| {
             let volume = d.mount_point?;
-            if !volume.join(rw_core::state::ROCKWHEEL_MARKER).is_file() {
+            // RockWheel's, by the app's one rule; one that can't be read isn't
+            if !matches!(rw_core::state::rockwheel_sign(&rw_core::volume::DirVolume::new(&volume)), Ok(Some(_))) {
                 return None;
             }
             let name = d.volume_name.unwrap_or_else(|| "iPod".into());

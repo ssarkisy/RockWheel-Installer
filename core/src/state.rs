@@ -5,15 +5,82 @@
 
 use crate::install::{Mark, MARK};
 use crate::version::{RockboxInfo, Version, VersionKind};
+use crate::volume::{DirVolume, Volume};
 use serde::Serialize;
 use std::fs::File;
-use std::io::Read;
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
-/// The file that RockWheel has and plain Rockbox hasn't; install.sh and
-/// install.ps1 use the same one.
-pub const ROCKWHEEL_MARKER: &str = ".rockbox/wps/iClassic-Square/About Backdrop.bmp";
 pub const ROCKBOX_INFO: &str = ".rockbox/rockbox-info.txt";
+
+/// What RockWheel's firmware says of itself in rockbox-info.txt since 3.0,
+/// as `Distribution: RockWheel`: the firmware's tools/mkinfo.pl writes the
+/// line on every build, and its tools/check_rockwheel_zip.pl fails a zip
+/// without it. Plain Rockbox writes no such line.
+pub const DISTRIBUTION: &str = "RockWheel";
+
+/// The file every RockWheel release before 3.0 has and plain Rockbox hasn't,
+/// by which alone the app 1.1.0 and the scripts of 2.2.1 know RockWheel; the
+/// firmware's zips keep it for them (tools/buildzip.pl, and
+/// tools/check_rockwheel_zip.pl fails a zip of the Video, the classic or the
+/// photo without it)
+pub const ROCKWHEEL_MARKER: &str = ".rockbox/wps/iClassic-Square/About Backdrop.bmp";
+
+/// Files RockWheel's firmware writes in `.rockbox` and plain Rockbox never
+/// does (neither name is in Rockbox's own sources), for a RockWheel with
+/// neither sign above: its marker deleted, or a build that had neither.
+/// - health.log, its health log, written at every USB connection and at
+///   power-off since 1.4.0 (the firmware's apps/health_log.c health_flush(),
+///   from apps/misc.c system_flush());
+/// - itunesdb_ids.dat, the ids of the songs of the last sync, written by the
+///   import of every Finder or iTunes sync since 1.3.0 (apps/itunesdb.c,
+///   ITUNESDB_IDS_FILE).
+pub const ROCKWHEEL_STATE: &[&str] = &[".rockbox/health.log", ".rockbox/itunesdb_ids.dat"];
+
+/// How a `.rockbox` is known for RockWheel's
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Sign {
+    /// rockbox-info.txt says `Distribution: RockWheel`
+    Info,
+    /// [`ROCKWHEEL_MARKER`] is there
+    Marker,
+    /// Neither, but RockWheel's own files are ([`ROCKWHEEL_STATE`]): RockWheel
+    /// whose marker is missing, updated in place all the same
+    State,
+}
+
+/// Whether the volume's `.rockbox` is RockWheel's, and by what; none for
+/// another firmware's, or for no `.rockbox`. The one rule of the main screen,
+/// the install (a `.rockbox` without a sign goes aside, once the person
+/// agrees), the games' state and the Last.fm agent; install.sh and
+/// install.ps1 have the same one.
+pub fn rockwheel_sign(vol: &dyn Volume) -> io::Result<Option<Sign>> {
+    let file = |p: &str| -> io::Result<bool> {
+        match vol.stat(p) {
+            Ok(m) => Ok(matches!(m, Some(m) if !m.is_dir)),
+            // a file where a folder of the path would be: nothing there
+            Err(e) if e.kind() == io::ErrorKind::NotADirectory => Ok(false),
+            Err(e) => Err(e),
+        }
+    };
+    if file(ROCKBOX_INFO)? {
+        let mut text = Vec::new();
+        vol.open_read(ROCKBOX_INFO)?.take(64 * 1024).read_to_end(&mut text)?;
+        if RockboxInfo::parse(&String::from_utf8_lossy(&text)).distribution.as_deref() == Some(DISTRIBUTION) {
+            return Ok(Some(Sign::Info));
+        }
+    }
+    if file(ROCKWHEEL_MARKER)? {
+        return Ok(Some(Sign::Marker));
+    }
+    for f in ROCKWHEEL_STATE {
+        if file(f)? {
+            return Ok(Some(Sign::State));
+        }
+    }
+    Ok(None)
+}
 
 /// How the iPod's music partition is formatted, as far as can be seen without
 /// administrator rights
@@ -62,11 +129,12 @@ pub struct IpodDisk {
 pub enum Installed {
     /// No `.rockbox` folder: only the stock firmware. A first install.
     StockOnly,
-    /// RockWheel, by its marker file
+    /// RockWheel, by one of its signs ([`rockwheel_sign`])
     #[serde(rename = "rockwheel")]
-    RockWheel { version: Option<VersionKind> },
-    /// A `.rockbox` folder without the marker: plain Rockbox or another fork.
-    /// Its folder would be kept as `.rockbox-old-<date>`.
+    RockWheel { version: Option<VersionKind>, by: Sign },
+    /// A `.rockbox` folder without any of RockWheel's signs: plain Rockbox or
+    /// another fork. Its folder would be kept as `.rockbox-old-<date>`, once
+    /// the person agrees.
     Rockbox { version: Option<VersionKind> },
     /// rockbox-info.txt names a player RockWheel doesn't run on (neither
     /// `ipodvideo` nor `ipodcolor`). Not a refusal: only the USB product ID
@@ -139,14 +207,14 @@ impl GamesFound {
 /// The games on a volume folder, read as the user; a volume that can't be
 /// read says nothing about them (its state says it can't be read)
 pub fn read_games(root: &Path) -> GamesFound {
-    games_on(&crate::volume::DirVolume::new(root)).unwrap_or(GamesFound::NotChosen)
+    games_on(&DirVolume::new(root)).unwrap_or(GamesFound::NotChosen)
 }
 
 /// The games on a volume. A `.rockbox` that will go aside (plain Rockbox) has
 /// none of RockWheel's, as `install::plan` counts them.
-pub fn games_on(vol: &dyn crate::volume::Volume) -> std::io::Result<GamesFound> {
+pub fn games_on(vol: &dyn Volume) -> std::io::Result<GamesFound> {
     let file = |p: &str| -> std::io::Result<bool> { Ok(matches!(vol.stat(p)?, Some(m) if !m.is_dir)) };
-    if !file(ROCKWHEEL_MARKER)? && !file(crate::install::MARK)? {
+    if rockwheel_sign(vol)?.is_none() && !file(crate::install::MARK)? {
         return Ok(GamesFound::NotChosen);
     }
     for g in EXTRA_GAMES {
@@ -173,9 +241,13 @@ pub fn read_installed(root: &Path) -> Installed {
         Err(e) => return Installed::Unreadable { error: e.to_string() },
     }
     let info = read_small(&root.join(ROCKBOX_INFO)).map(|t| RockboxInfo::parse(&t));
-    let marker = root.join(ROCKWHEEL_MARKER).is_file();
+    // a sign that can't be read isn't taken for none: the folder would go aside
+    let sign = match rockwheel_sign(&DirVolume::new(root)) {
+        Ok(sign) => sign,
+        Err(e) => return Installed::Unreadable { error: e.to_string() },
+    };
     let mark = read_small(&root.join(MARK)).and_then(|t| Mark::parse(&t));
-    with_mark(installed_from(info.as_ref(), marker), mark, info.as_ref())
+    with_mark(installed_from(info.as_ref(), sign), mark, info.as_ref())
 }
 
 /// An unfinished run's mark wins while it still describes the volume
@@ -190,7 +262,7 @@ pub fn with_mark(installed: Installed, mark: Option<Mark>, info: Option<&Rockbox
 }
 
 /// The rules, apart from the file system
-pub fn installed_from(info: Option<&RockboxInfo>, rockwheel_marker: bool) -> Installed {
+pub fn installed_from(info: Option<&RockboxInfo>, sign: Option<Sign>) -> Installed {
     if let Some(target) = info.and_then(|i| i.target.as_deref()) {
         if crate::model::Model::from_target(target).is_none() {
             return Installed::OtherModel { target: target.to_string() };
@@ -199,10 +271,9 @@ pub fn installed_from(info: Option<&RockboxInfo>, rockwheel_marker: bool) -> Ins
     let version = info
         .and_then(|i| i.version.as_deref())
         .map(VersionKind::classify);
-    if rockwheel_marker {
-        Installed::RockWheel { version }
-    } else {
-        Installed::Rockbox { version }
+    match sign {
+        Some(by) => Installed::RockWheel { version, by },
+        None => Installed::Rockbox { version },
     }
 }
 
@@ -259,7 +330,7 @@ pub fn offer(installed: &Installed, latest: Option<&Version>) -> Offer {
         _ => {}
     }
     // A development build is said so even with no release known
-    if let Installed::RockWheel { version: Some(VersionKind::Development { raw }) } = installed {
+    if let Installed::RockWheel { version: Some(VersionKind::Development { raw }), .. } = installed {
         return Offer::DevelopmentBuild { raw: raw.clone() };
     }
     let Some(latest) = latest else { return Offer::NoRelease };
@@ -268,8 +339,8 @@ pub fn offer(installed: &Installed, latest: Option<&Version>) -> Offer {
         // refuses up front (the window's), the disk check decides the rest;
         // its folder goes aside as plain Rockbox's
         Installed::StockOnly | Installed::Rockbox { .. } | Installed::OtherModel { .. } => Offer::Install { to: latest.to_string() },
-        Installed::RockWheel { version: None } => Offer::UnknownVersion,
-        Installed::RockWheel { version: Some(kind) } => match kind.release() {
+        Installed::RockWheel { version: None, .. } => Offer::UnknownVersion,
+        Installed::RockWheel { version: Some(kind), .. } => match kind.release() {
             None => Offer::UnknownVersion,
             Some(v) if v < *latest => Offer::Update { from: v.to_string(), to: latest.to_string() },
             Some(v) if v == *latest => Offer::UpToDate { version: v.to_string() },
@@ -360,7 +431,7 @@ mod tests {
     }
 
     fn info(version: &str, target: &str) -> RockboxInfo {
-        RockboxInfo { version: Some(version.into()), target: Some(target.into()) }
+        RockboxInfo { version: Some(version.into()), target: Some(target.into()), distribution: None }
     }
 
     #[test]
@@ -368,49 +439,49 @@ mod tests {
         let rel = VersionKind::Release { version: "1.4.1".into() };
         let dev = VersionKind::Development { raw: "35cd89d4ffM-261110".into() };
         assert_eq!(
-            installed_from(Some(&info("1.4.1", "ipodvideo")), true),
-            Installed::RockWheel { version: Some(rel.clone()) }
+            installed_from(Some(&info("1.4.1", "ipodvideo")), Some(Sign::Marker)),
+            Installed::RockWheel { version: Some(rel.clone()), by: Sign::Marker }
         );
         assert_eq!(
-            installed_from(Some(&info("35cd89d4ffM-261110", "ipodvideo")), true),
-            Installed::RockWheel { version: Some(dev.clone()) }
+            installed_from(Some(&info("35cd89d4ffM-261110", "ipodvideo")), Some(Sign::Marker)),
+            Installed::RockWheel { version: Some(dev.clone()), by: Sign::Marker }
         );
         assert_eq!(
-            installed_from(Some(&info("1.4.1", "ipodvideo")), false),
+            installed_from(Some(&info("1.4.1", "ipodvideo")), None),
             Installed::Rockbox { version: Some(rel) }
         );
         // upstream Rockbox writes its own version scheme
         assert_eq!(
-            installed_from(Some(&info("4.0", "ipodvideo")), false),
+            installed_from(Some(&info("4.0", "ipodvideo")), None),
             Installed::Rockbox { version: Some(VersionKind::Release { version: "4.0".into() }) }
         );
-        assert_eq!(installed_from(None, true), Installed::RockWheel { version: None });
-        assert_eq!(installed_from(None, false), Installed::Rockbox { version: None });
+        assert_eq!(installed_from(None, Some(Sign::Info)), Installed::RockWheel { version: None, by: Sign::Info });
+        assert_eq!(installed_from(None, None), Installed::Rockbox { version: None });
         assert_eq!(
-            installed_from(Some(&info("1.4.1", "ipodnano2g")), true),
+            installed_from(Some(&info("1.4.1", "ipodnano2g")), Some(Sign::Marker)),
             Installed::OtherModel { target: "ipodnano2g".into() }
         );
         // the photo's, since 2.0: RockWheel or Rockbox like the Video's
         assert_eq!(
-            installed_from(Some(&info("0c02f94422M-261115", "ipodcolor")), true),
-            Installed::RockWheel { version: Some(VersionKind::classify("0c02f94422M-261115")) }
+            installed_from(Some(&info("0c02f94422M-261115", "ipodcolor")), Some(Sign::Marker)),
+            Installed::RockWheel { version: Some(VersionKind::classify("0c02f94422M-261115")), by: Sign::Marker }
         );
         assert_eq!(
-            installed_from(Some(&info("4.0", "ipodcolor")), false),
+            installed_from(Some(&info("4.0", "ipodcolor")), None),
             Installed::Rockbox { version: Some(VersionKind::Release { version: "4.0".into() }) }
         );
         // no Target line: not held against it
-        let no_target = RockboxInfo { version: Some("1.3.0".into()), target: None };
+        let no_target = RockboxInfo { version: Some("1.3.0".into()), target: None, distribution: None };
         assert_eq!(
-            installed_from(Some(&no_target), true),
-            Installed::RockWheel { version: Some(VersionKind::Release { version: "1.3.0".into() }) }
+            installed_from(Some(&no_target), Some(Sign::State)),
+            Installed::RockWheel { version: Some(VersionKind::Release { version: "1.3.0".into() }), by: Sign::State }
         );
     }
 
     #[test]
     fn offers() {
         let latest = Version::new(1, 4, 1);
-        let rw = |v: &str| Installed::RockWheel { version: Some(VersionKind::classify(v)) };
+        let rw = |v: &str| Installed::RockWheel { version: Some(VersionKind::classify(v)), by: Sign::Info };
         assert_eq!(
             offer(&rw("1.4.0"), Some(&latest)),
             Offer::Update { from: "1.4.0".into(), to: "1.4.1".into() }
@@ -433,7 +504,7 @@ mod tests {
             offer(&Installed::Rockbox { version: None }, Some(&latest)),
             Offer::Install { to: "1.4.1".into() }
         );
-        assert_eq!(offer(&Installed::RockWheel { version: None }, Some(&latest)), Offer::UnknownVersion);
+        assert_eq!(offer(&Installed::RockWheel { version: None, by: Sign::Marker }, Some(&latest)), Offer::UnknownVersion);
         assert_eq!(offer(&Installed::StockOnly, None), Offer::NoRelease);
         // another player's firmware on the volume isn't refused up front
         // (only the USB product ID is): the disk check decides
@@ -463,7 +534,7 @@ mod tests {
         fs::write(root.join(ROCKWHEEL_MARKER), b"BM").unwrap();
         assert_eq!(
             read_installed(&root),
-            Installed::RockWheel { version: Some(VersionKind::Release { version: "1.4.0".into() }) }
+            Installed::RockWheel { version: Some(VersionKind::Release { version: "1.4.0".into() }), by: Sign::Marker }
         );
 
         // an unfinished update from 1.4.0 to 1.4.1
@@ -478,6 +549,83 @@ mod tests {
         // another tool installed 1.5 since: the mark no longer applies
         fs::write(root.join(ROCKBOX_INFO), "Target: ipodvideo\nVersion: 1.5\n").unwrap();
         assert!(matches!(read_installed(&root), Installed::RockWheel { .. }));
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    /// Every way a `.rockbox` is told RockWheel's or not: the line, the old
+    /// marker, RockWheel's own state only, plain Rockbox, and no `.rockbox`
+    #[test]
+    fn signs_of_rockwheel() {
+        let root = std::env::temp_dir().join(format!("rw-core-signs-{}", std::process::id()));
+        let case = |name: &str, files: &[(&str, &[u8])]| {
+            let d = root.join(name);
+            fs::create_dir_all(&d).unwrap();
+            for (f, data) in files {
+                let p = d.join(f);
+                fs::create_dir_all(p.parent().unwrap()).unwrap();
+                fs::write(p, data).unwrap();
+            }
+            (rockwheel_sign(&DirVolume::new(&d)).unwrap(), read_installed(&d), games_on(&DirVolume::new(&d)).unwrap())
+        };
+        let _ = fs::remove_dir_all(&root);
+        let v30 = || Some(VersionKind::Release { version: "3.0.0".into() });
+        let info30: &[u8] = b"Target: ipodvideo\nVersion: 3.0.0\nDistribution: RockWheel\nBinary: rockbox.ipod\n";
+        let info30_plain: &[u8] = b"Target: ipodvideo\nVersion: 3.0.0\nBinary: rockbox.ipod\n";
+        let declined: (&str, &[u8]) = (crate::install::GAMES_DECLINED, b"");
+
+        // 3.0 on: the line, with the marker or without it
+        let (sign, installed, games) = case("line-and-marker", &[(ROCKBOX_INFO, info30), (ROCKWHEEL_MARKER, b"BM"), declined]);
+        assert_eq!(sign, Some(Sign::Info));
+        assert_eq!(installed, Installed::RockWheel { version: v30(), by: Sign::Info });
+        assert_eq!(games, GamesFound::Declined);
+        let (sign, installed, games) = case("line", &[(ROCKBOX_INFO, info30), declined]);
+        assert_eq!(sign, Some(Sign::Info));
+        assert_eq!(installed, Installed::RockWheel { version: v30(), by: Sign::Info });
+        assert_eq!(games, GamesFound::Declined);
+        // written on Windows, or by hand: its CR and spaces don't count
+        let (sign, ..) = case("line-crlf", &[(ROCKBOX_INFO, b"Target: ipodvideo\r\nDistribution :  RockWheel \r\n")]);
+        assert_eq!(sign, Some(Sign::Info));
+        // another fork's own name isn't RockWheel's
+        let (sign, installed, _) = case("other-fork", &[(ROCKBOX_INFO, b"Target: ipodvideo\nVersion: 4.0\nDistribution: SomeFork\n")]);
+        assert_eq!(sign, None);
+        assert!(matches!(installed, Installed::Rockbox { .. }), "{installed:?}");
+
+        // before 3.0, or a 3.0 zip without the line: the marker alone
+        let (sign, installed, games) = case("marker", &[(ROCKBOX_INFO, info30_plain), (ROCKWHEEL_MARKER, b"BM"), declined]);
+        assert_eq!(sign, Some(Sign::Marker));
+        assert_eq!(installed, Installed::RockWheel { version: v30(), by: Sign::Marker });
+        assert_eq!(games, GamesFound::Declined);
+
+        // neither: RockWheel's own state, each file alone
+        for f in ROCKWHEEL_STATE {
+            let (sign, installed, games) = case(&format!("state-{}", f.rsplit('/').next().unwrap()), &[(ROCKBOX_INFO, info30_plain), (f, b"x"), declined]);
+            assert_eq!(sign, Some(Sign::State), "{f}");
+            assert_eq!(installed, Installed::RockWheel { version: v30(), by: Sign::State }, "{f}");
+            assert_eq!(games, GamesFound::Declined, "{f}");
+        }
+        // a folder by a state file's name isn't one
+        let d = root.join("state-folder");
+        fs::create_dir_all(d.join(".rockbox/health.log")).unwrap();
+        assert_eq!(rockwheel_sign(&DirVolume::new(&d)).unwrap(), None);
+
+        // plain Rockbox: its own files only, which RockWheel has too
+        let plain: &[(&str, &[u8])] = &[
+            (ROCKBOX_INFO, b"Target: ipodvideo\nVersion: 4.0\nBinary: rockbox.ipod\n"),
+            (".rockbox/config.cfg", b"theme: cabbiev2\n"),
+            (".rockbox/database_0.tcd", b"TCH"),
+            (".rockbox/wps/iClassic-Square/About.bmp", b"BM"),
+            declined,
+        ];
+        let (sign, installed, games) = case("plain", plain);
+        assert_eq!(sign, None);
+        assert_eq!(installed, Installed::Rockbox { version: Some(VersionKind::Release { version: "4.0".into() }) });
+        assert_eq!(games, GamesFound::NotChosen);
+
+        // none: no .rockbox at all
+        let (sign, installed, games) = case("none", &[("iPod_Control/Device/SysInfo", b"")]);
+        assert_eq!(sign, None);
+        assert_eq!(installed, Installed::StockOnly);
+        assert_eq!(games, GamesFound::NotChosen);
         fs::remove_dir_all(&root).unwrap();
     }
 

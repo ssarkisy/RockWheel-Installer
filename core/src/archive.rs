@@ -373,11 +373,22 @@ pub(crate) mod testzip {
     /// A firmware zip like a release's, in a small size: folders, files in
     /// them, rockbox-info.txt and rockbox.ipod, and the RockWheel marker
     pub fn firmware(version: &str, seed: u8) -> Vec<u8> {
-        let info = format!("Target: ipodvideo\nVersion: {version}\nBinary: rockbox.ipod\n");
+        firmware_signed(version, seed, false, true)
+    }
+
+    /// The same, with rockbox-info.txt's `Distribution: RockWheel` line as
+    /// 3.0's firmware writes it, and the marker or not
+    pub fn firmware_signed(version: &str, seed: u8, line: bool, marker: bool) -> Vec<u8> {
+        let info = format!(
+            "Target: ipodvideo\nVersion: {version}\n{}Binary: rockbox.ipod\n",
+            if line { "Distribution: RockWheel\n" } else { "" }
+        );
         let big: Vec<u8> = (0..700_000u32).map(|i| (i as u8).wrapping_mul(31).wrapping_add(seed)).collect();
         let codec: Vec<u8> = (0..40_000u32).map(|i| (i >> 3) as u8 ^ seed).collect();
         let ipod: Vec<u8> = (0..90_000u32).map(|i| (i as u8) ^ seed.wrapping_add(7)).collect();
-        make(&[
+        let theme = format!("theme {seed}\n");
+        let bmp = [b'B', b'M', seed, 1, 2, 3];
+        let mut items = vec![
             Item { name: ".rockbox/", data: b"" },
             Item { name: ".rockbox/database.ignore", data: b"" },
             Item { name: ".rockbox/codecs/", data: b"" },
@@ -386,12 +397,17 @@ pub(crate) mod testzip {
             Item { name: ".rockbox/fonts/", data: b"" },
             Item { name: ".rockbox/fonts/24-Inter-Bold.fnt", data: &big },
             Item { name: ".rockbox/wps/", data: b"" },
-            Item { name: ".rockbox/wps/iClassic-Square/", data: b"" },
-            Item { name: ".rockbox/wps/iClassic-Square/About Backdrop.bmp", data: &[b'B', b'M', seed, 1, 2, 3] },
+        ];
+        if marker {
+            items.push(Item { name: ".rockbox/wps/iClassic-Square/", data: b"" });
+            items.push(Item { name: ".rockbox/wps/iClassic-Square/About Backdrop.bmp", data: &bmp });
+        }
+        items.extend([
             Item { name: ".rockbox/rockbox.ipod", data: &ipod },
             Item { name: ".rockbox/themes/", data: b"" },
-            Item { name: ".rockbox/themes/cabbiev2.cfg", data: format!("theme {seed}\n").as_bytes() },
-        ])
+            Item { name: ".rockbox/themes/cabbiev2.cfg", data: theme.as_bytes() },
+        ]);
+        make(&items)
     }
 
     pub fn games(seed: u8) -> Vec<u8> {

@@ -405,7 +405,7 @@ fn setup_languages_follow_the_catalogs() {
 fn rust_defaults_are_the_catalogs_english() {
     let system = catalogs()[SOURCE]["system"].clone();
     let mut seen = 0;
-    for file in ["main.rs", "elevate.rs", "prepare.rs"] {
+    for file in ["main.rs", "elevate.rs", "prepare.rs", "flow.rs"] {
         let src = app_file(&format!("src/{file}"));
         let consts: BTreeMap<String, String> = src
             .lines()
@@ -431,7 +431,7 @@ fn rust_defaults_are_the_catalogs_english() {
             seen += 1;
         }
     }
-    assert!(seen >= 7, "{seen} defaults found");
+    assert!(seen >= 11, "{seen} defaults found");
 }
 
 /// The window's "system" texts are the ones texts.rs takes (but the two

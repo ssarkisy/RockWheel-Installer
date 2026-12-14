@@ -16,12 +16,16 @@
 //!                                  (the model is the folder's, as the app reads
 //!                                  it: its rockbox-info.txt or SysInfo; else the
 //!                                  Video)
-//!   rw-core-cli install --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove]
+//!   rw-core-cli install --volume <folder> (--tag <tag> | --from <folder or zip>) [--games keep|add|remove] [--move-aside]
 //!   rw-core-cli check   --volume <folder> (--tag <tag> | --from <folder or zip>)
 //!                                  plan shows the plan and the room check;
 //!                                  install copies, checks and finishes;
 //!                                  check only checks and finishes (Continue
-//!                                  after a read error)
+//!                                  after a read error). A .rockbox with none
+//!                                  of RockWheel's signs is renamed only after
+//!                                  a yes, as the window asks: --move-aside,
+//!                                  or y on a terminal; without either,
+//!                                  install refuses and changes nothing
 //!   rw-core-cli mark <folder>      the unfinished-install mark, if any
 //!   rw-core-cli folders <answer file> [--hex] [--volume <folder>]
 //!                                  a saved answer of the playlist-folder script
@@ -50,7 +54,7 @@ use rw_core::model::Model;
 use rw_core::archive::Archive;
 use rw_core::install::{self, GamesChoice, Job};
 use rw_core::source::{self, Files};
-use rw_core::state::{decide, offer, read_installed, DiskFormat, Installed, IpodDisk, IpodState};
+use rw_core::state::{decide, offer, read_installed, DiskFormat, Installed, IpodDisk, IpodState, Sign};
 use rw_core::volume::DirVolume;
 use rw_core::{diskinfo, discover, fwpart, patcher, release, version::Version};
 use std::io::{Read, Seek, SeekFrom};
@@ -62,7 +66,7 @@ fn usage() -> ExitCode {
     eprintln!(
         "usage: rw-core-cli state | volume <folder> | latest [<cache file>] | \
          parse-list <file> | read-image <file> [<sector size>] | fetch <tag> [--cache <dir>] | \
-         (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove] | \
+         (plan|install|check) --volume <folder> (--tag <tag> | --from <path>) [--games keep|add|remove] [--move-aside] | \
          mark <folder> | folders <answer file> [--hex] [--volume <folder>] | \
          covers --volume <folder> [--dry-run] [--free <bytes>] | covers-state --volume <folder> | \
          covers-tags <file>..."
@@ -173,13 +177,22 @@ fn describe(installed: &Installed) -> String {
     };
     match installed {
         Installed::StockOnly => "stock firmware only (no .rockbox)".into(),
-        Installed::RockWheel { version } => format!("RockWheel, {}", v(version)),
+        Installed::RockWheel { version, by } => format!("RockWheel, {} ({})", v(version), sign(*by)),
         Installed::Rockbox { version } => format!("plain Rockbox or another fork, {}", v(version)),
         Installed::OtherModel { target } => format!("firmware for another player: {target}"),
         Installed::Unreadable { error } => format!("the volume can't be read: {error}"),
         Installed::Unfinished { mark, version } => {
             format!("an unfinished install of {} (now {})", mark.to, v(version))
         }
+    }
+}
+
+/// How the iPod's .rockbox was known for RockWheel's
+fn sign(by: Sign) -> &'static str {
+    match by {
+        Sign::Info => "by rockbox-info.txt's Distribution line",
+        Sign::Marker => "by its marker file",
+        Sign::State => "by its own files alone: its marker is missing, and it is updated in place",
     }
 }
 
@@ -211,7 +224,7 @@ fn show_latest(cache: &Path) -> Result<(), String> {
         l.release.download_bytes.map(|b| b.to_string()).unwrap_or("?".into())
     );
     if let Some(v) = l.release.version.as_deref().and_then(Version::parse) {
-        let example = Installed::RockWheel { version: Some(rw_core::version::VersionKind::classify("1.4.0")) };
+        let example = Installed::RockWheel { version: Some(rw_core::version::VersionKind::classify("1.4.0")), by: Sign::Info };
         println!("An iPod with 1.4.0 would be offered: {:?}", offer(&example, Some(&v)));
     }
     print_json(&l);
@@ -275,13 +288,19 @@ struct Opts {
     tag: Option<String>,
     from: Option<PathBuf>,
     games: GamesChoice,
+    /// The yes to renaming another firmware's .rockbox, given up front
+    move_aside: bool,
 }
 
 impl Opts {
     fn parse(rest: &[&str]) -> Option<Opts> {
-        let mut o = Opts { volume: PathBuf::new(), tag: None, from: None, games: GamesChoice::Keep };
+        let mut o = Opts { volume: PathBuf::new(), tag: None, from: None, games: GamesChoice::Keep, move_aside: false };
         let mut it = rest.iter();
         while let Some(flag) = it.next() {
+            if *flag == "--move-aside" {
+                o.move_aside = true;
+                continue;
+            }
             let v = it.next()?;
             match *flag {
                 "--volume" => o.volume = PathBuf::from(v),
@@ -356,13 +375,24 @@ fn run(cmd: &str, o: &Opts) -> Result<(), String> {
     let plan = install::plan(&vol, &fw, games.as_ref(), o.games).map_err(|e| e.to_string())?;
     let room = install::space(&vol, &plan, &fw, games.as_ref()).map_err(|e| e.to_string())?;
     print_json(&serde_json::json!({ "plan": plan, "space": room }));
+    if plan.rockwheel == Some(Sign::State) {
+        println!("RockWheel's own files are in .rockbox, but not its marker: it is updated in place.");
+    }
     if cmd == "plan" {
         if room.short_by() > 0 {
             println!("The iPod needs {} MB more free space.", room.short_mb());
         }
+        if plan.moving_aside {
+            println!("Would ask: {ASIDE_QUESTION}");
+        }
         return Ok(());
     }
-    let mut job = Job { firmware: &mut fw, games: games.as_mut(), plan, to: files.version_text(), tag: files.tag.clone() };
+    // the window's question before a run that renames, on a terminal here
+    let aside_agreed = plan.moving_aside && cmd == "install" && (o.move_aside || agreed());
+    if plan.moving_aside && cmd == "install" && !aside_agreed {
+        return Err("not renamed without a yes: nothing was changed (--move-aside, or y on a terminal)".into());
+    }
+    let mut job = Job { firmware: &mut fw, games: games.as_mut(), plan, to: files.version_text(), tag: files.tag.clone(), aside_agreed };
     let stop = AtomicBool::new(false);
     let mut last = (install::Phase::Copy, usize::MAX);
     let mut each = |p: &install::Progress| {
@@ -380,6 +410,28 @@ fn run(cmd: &str, o: &Opts) -> Result<(), String> {
     res.map_err(|e| format!("{e} [{}]", e.code()))?;
     println!("Done.");
     Ok(())
+}
+
+/// The question the window asks before it renames another firmware's .rockbox
+const ASIDE_QUESTION: &str = "The .rockbox folder on this iPod isn't RockWheel's. It will be renamed \
+    .rockbox-old-<date> and stay on the iPod, and its settings and database won't carry over to RockWheel. \
+    Rename it and install?";
+
+/// The question, answered on a terminal: y or yes. Not a terminal: no.
+fn agreed() -> bool {
+    use std::io::{BufRead, IsTerminal, Write};
+    eprintln!("{ASIDE_QUESTION}");
+    if !std::io::stdin().is_terminal() {
+        eprintln!("(no terminal to answer on: taken as no)");
+        return false;
+    }
+    eprint!("[y/N] ");
+    let _ = std::io::stderr().flush();
+    let mut line = String::new();
+    if std::io::stdin().lock().read_line(&mut line).is_err() {
+        return false;
+    }
+    matches!(line.trim().to_ascii_lowercase().as_str(), "y" | "yes")
 }
 
 /// covers' options: the volume folder, --dry-run, --free <bytes>

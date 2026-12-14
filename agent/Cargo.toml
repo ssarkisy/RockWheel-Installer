@@ -17,8 +17,8 @@ path = "src/bin/rw-lastfm-agent.rs"
 
 [dependencies]
 rw-lastfm = { path = "../lastfm" }
-# find_ipods, the RockWheel marker and the iPod's serial number: no network,
-# no authopen
+# find_ipods, RockWheel's signs (rw_core::state::rockwheel_sign) and the
+# iPod's serial number: no network, no authopen
 rw-core = { path = "../core", default-features = false }
 serde.workspace = true
 serde_json.workspace = true

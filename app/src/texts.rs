@@ -1,6 +1,7 @@
 //! The few texts the app's Rust side shows the person itself, in the
 //! window's language: the password dialog's prompts, the folder picker's
-//! title and the Mac's menu bar. The window sends them with each change of language
+//! title, the question before another firmware's `.rockbox` is renamed
+//! (flow.rs) and the Mac's menu bar. The window sends them with each change of language
 //! (`set_texts`); until it has, or for a key it didn't send, the English
 //! default is used. Errors' details and Copy Report stay English: they are
 //! technical, for an issue.
@@ -20,6 +21,10 @@ pub const KEYS: &[&str] = &[
     "prompt_admin_convert",
     "prompt_admin_prepare",
     "picker_title",
+    "aside_title",
+    "aside_text",
+    "aside_rename",
+    "aside_cancel",
 ];
 
 /// The Mac's menu bar (menu.rs): (key, English)

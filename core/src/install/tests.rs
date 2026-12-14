@@ -4,6 +4,7 @@
 
 use super::*;
 use crate::archive::testzip;
+use crate::state::{ROCKWHEEL_MARKER, ROCKWHEEL_STATE};
 use crate::testvol::{scratch, snapshot, FatVolume, Faulty};
 use crate::volume::DirVolume;
 use std::collections::BTreeMap;
@@ -48,7 +49,9 @@ fn run(vol: &mut dyn Volume, fw: &Path, games: Option<&Path>, choice: GamesChoic
     let mut f = Archive::open_firmware(fw, crate::model::Model::Video).unwrap();
     let mut g = games.map(|p| Archive::open(p).unwrap());
     let plan = plan(&*vol, &f, g.as_ref(), choice).unwrap();
-    let mut job = Job { firmware: &mut f, games: g.as_mut(), plan, to: to.into(), tag: Some(format!("v{to}")) };
+    // the person agreed to a rename, as the window asks before a run that
+    // renames another firmware's .rockbox (not_agreed_writes_nothing)
+    let mut job = Job { firmware: &mut f, games: g.as_mut(), plan, to: to.into(), tag: Some(format!("v{to}")), aside_agreed: true };
     let stop = AtomicBool::new(false);
     install(vol, &mut job, &stop, &mut |_| {})
 }
@@ -113,6 +116,94 @@ fn fresh_install_on_a_folder() {
     assert_eq!(f.borrow().renames[0], out.moved_aside.clone().unwrap());
     assert_eq!(f.borrow().reloads, 1);
     std::fs::remove_dir_all(&k.dir).unwrap();
+}
+
+/// A `.rockbox` with none of RockWheel's signs (plain Rockbox, or another
+/// fork) is renamed only when the person agreed: without it the run writes
+/// nothing at all, not even its mark
+#[test]
+fn not_agreed_writes_nothing() {
+    let k = kit("not-agreed", "3.0.0", 20);
+    let root = volume_dir(&k);
+    std::fs::create_dir_all(root.join(".rockbox")).unwrap();
+    std::fs::write(root.join(".rockbox/config.cfg"), b"theme: cabbiev2\n").unwrap();
+    std::fs::write(root.join(INFO_FILE), b"Target: ipodvideo\nVersion: 4.0\n").unwrap();
+    let mut vol = DirVolume::new(&root);
+    assert!(goes_aside(&vol).unwrap());
+    let before = snapshot(&vol, "");
+    let mut a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
+    let p = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
+    assert!(p.moving_aside);
+    assert_eq!(p.rockwheel, None);
+    let mut job = Job { firmware: &mut a, games: None, plan: p, to: "3.0.0".into(), tag: None, aside_agreed: false };
+    let stop = AtomicBool::new(false);
+    let err = install(&mut vol, &mut job, &stop, &mut |_| {}).unwrap_err();
+    assert!(matches!(err, EngineError::NotAgreed), "{err}");
+    assert_eq!(err.code(), "not-agreed");
+    assert_eq!(snapshot(&vol, ""), before, "nothing written");
+    assert_eq!(vol.list_dir("").unwrap().len(), 1, "no .rockbox-old-<date>");
+    // agreed: the folder goes aside whole, and RockWheel's comes in its place
+    job.aside_agreed = true;
+    let out = install(&mut vol, &mut job, &stop, &mut |_| {}).unwrap();
+    let old = out.moved_aside.expect("moved aside");
+    assert!(old.starts_with(".rockbox-old-"), "{old}");
+    assert_eq!(std::fs::read(root.join(&old).join("config.cfg")).unwrap(), b"theme: cabbiev2\n");
+    assert_eq!(vol.stat(".rockbox/config.cfg").unwrap(), None);
+    assert_has(&vol, &expected(&k.fw, None));
+    assert!(!goes_aside(&vol).unwrap(), "RockWheel's now");
+    std::fs::remove_dir_all(&k.dir).unwrap();
+}
+
+/// RockWheel by any of its signs is updated in place, the settings kept,
+/// with nobody asked: 3.0's line with the marker or without it, the marker
+/// alone (before 3.0), and RockWheel's own state alone (its marker gone, or
+/// a build that had neither). A build with neither that never started has
+/// nothing to tell it by: the window asks.
+#[test]
+fn rockwheel_by_any_sign_is_updated_in_place() {
+    let cases: [(&str, bool, bool, Option<&str>, Sign); 5] = [
+        ("line-marker", true, true, None, Sign::Info),
+        ("line", true, false, None, Sign::Info),
+        ("marker", false, true, None, Sign::Marker),
+        ("health", false, false, Some(ROCKWHEEL_STATE[0]), Sign::State),
+        ("ids", false, false, Some(ROCKWHEEL_STATE[1]), Sign::State),
+    ];
+    for (name, line, marker, state, want) in cases {
+        let dir = scratch(&format!("install-signs-{name}"));
+        let fw = dir.join("rockbox.zip");
+        std::fs::write(&fw, testzip::firmware_signed("3.0.0", 21, line, marker)).unwrap();
+        let root = dir.join("IPOD");
+        std::fs::create_dir_all(root.join("iPod_Control")).unwrap();
+        let mut vol = DirVolume::new(&root);
+        let stop = AtomicBool::new(false);
+        // the fresh install: a stock iPod, nothing to agree to
+        assert!(!goes_aside(&vol).unwrap(), "{name}");
+        let mut a = Archive::open_firmware(&fw, crate::model::Model::Video).unwrap();
+        let p = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
+        assert!(!p.moving_aside, "{name}");
+        let mut job = Job { firmware: &mut a, games: None, plan: p, to: "3.0.0".into(), tag: None, aside_agreed: false };
+        assert_eq!(install(&mut vol, &mut job, &stop, &mut |_| {}).unwrap().moved_aside, None, "{name}");
+        assert_eq!(vol.stat(ROCKWHEEL_MARKER).unwrap().is_some(), marker, "{name}");
+        if state.is_some() {
+            assert!(goes_aside(&vol).unwrap(), "{name}: never started, nothing tells it");
+        }
+        // what the first start leaves: settings, and RockWheel's own files
+        std::fs::write(root.join(".rockbox/config.cfg"), b"theme: classic\n").unwrap();
+        if let Some(f) = state {
+            vol.create(f).unwrap().finish().unwrap();
+        }
+        // the update: in place, by that sign
+        assert!(!goes_aside(&vol).unwrap(), "{name}");
+        let mut a = Archive::open_firmware(&fw, crate::model::Model::Video).unwrap();
+        let p = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
+        assert!(!p.moving_aside, "{name}");
+        assert_eq!(p.rockwheel, Some(want), "{name}");
+        let mut job = Job { firmware: &mut a, games: None, plan: p, to: "3.0.0".into(), tag: None, aside_agreed: false };
+        assert_eq!(install(&mut vol, &mut job, &stop, &mut |_| {}).unwrap().moved_aside, None, "{name}");
+        assert_eq!(std::fs::read(root.join(".rockbox/config.cfg")).unwrap(), b"theme: classic\n", "{name}");
+        assert_eq!(vol.list_dir("").unwrap().len(), 2, "{name}: iPod_Control and .rockbox only");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 }
 
 #[test]
@@ -231,7 +322,7 @@ fn a_read_error_stops_and_continue_finishes() {
     f.borrow_mut().read_error = Some((".rockbox/fonts/24-Inter-Bold.fnt".into(), 1));
     let mut a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
-    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
+    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None, aside_agreed: false };
     let stop = AtomicBool::new(false);
     let err = install(&mut vol, &mut job, &stop, &mut |_| {}).unwrap_err();
     assert!(matches!(&err, EngineError::Read { path, .. } if path.ends_with("24-Inter-Bold.fnt")), "{err}");
@@ -411,7 +502,7 @@ fn stop_after_the_current_file() {
     let before = snapshot(&vol, ".rockbox");
     let mut a = Archive::open_firmware(&new.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
-    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
+    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None, aside_agreed: false };
     let stop = AtomicBool::new(false);
     let err = install(&mut vol, &mut job, &stop, &mut |p| {
         if p.files_done == 2 {
@@ -490,7 +581,7 @@ fn fat32_image_full_then_room_made_and_finished() {
     // "no space" from the file system
     let mut a = Archive::open_firmware(&k.fw, crate::model::Model::Video).unwrap();
     let plan = plan(&vol, &a, None, GamesChoice::Keep).unwrap();
-    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None };
+    let mut job = Job { firmware: &mut a, games: None, plan, to: "1.4.1".into(), tag: None, aside_agreed: false };
     let stop = AtomicBool::new(false);
     let err = copy(&vol, &mut job, &stop, &mut |_| {}).unwrap_err();
     assert!(matches!(err, EngineError::Full { .. }), "{err}");

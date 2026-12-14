@@ -115,6 +115,9 @@ impl VersionKind {
 pub struct RockboxInfo {
     pub version: Option<String>,
     pub target: Option<String>,
+    /// `RockWheel` on RockWheel's firmware since 3.0 (the firmware's
+    /// tools/mkinfo.pl); plain Rockbox writes no such line
+    pub distribution: Option<String>,
 }
 
 impl RockboxInfo {
@@ -130,6 +133,7 @@ impl RockboxInfo {
             match key.trim() {
                 "Version" if info.version.is_none() => info.version = Some(value.to_string()),
                 "Target" if info.target.is_none() => info.target = Some(value.to_string()),
+                "Distribution" if info.distribution.is_none() => info.distribution = Some(value.to_string()),
                 _ => {}
             }
         }
@@ -208,5 +212,10 @@ mod tests {
 
         let empty = RockboxInfo::parse("Version:\nTarget id: 15\n");
         assert_eq!(empty, RockboxInfo::default());
+
+        // as 3.0's has it, whatever the line's place, its first one counting
+        let rw = RockboxInfo::parse("Target: ipodvideo\r\nVersion: 3.0.0\r\nDistribution: RockWheel\r\nDistribution: x\n");
+        assert_eq!(rw.distribution.as_deref(), Some("RockWheel"));
+        assert_eq!(RockboxInfo::parse(text).distribution, None);
     }
 }
