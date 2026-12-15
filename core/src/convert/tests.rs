@@ -566,13 +566,16 @@ struct Faulty {
     fail: Option<usize>,
     garble: Option<usize>,
     cut: Option<usize>,
+    /// writes from this one on are refused, reads still answer
+    refuse_from: Option<usize>,
     short: bool,
     bad_reads: bool,
+    syncs: usize,
 }
 
 impl Faulty {
     fn new(d: Sparse) -> Faulty {
-        Faulty { d, calls: 0, fail: None, garble: None, cut: None, short: false, bad_reads: false }
+        Faulty { d, calls: 0, fail: None, garble: None, cut: None, refuse_from: None, short: false, bad_reads: false, syncs: 0 }
     }
     fn cut_now(&self) -> bool {
         self.cut.is_some_and(|c| self.calls > c)
@@ -595,7 +598,7 @@ impl SectorWrite for Faulty {
         if self.cut.is_some_and(|c| n >= c) {
             return Err(io::Error::other("the cable is out"));
         }
-        if self.fail == Some(n) {
+        if self.fail == Some(n) || self.refuse_from.is_some_and(|k| n >= k) {
             return Err(io::Error::other("I/O error"));
         }
         let take = if self.short && buf.len() > 512 { buf.len() / 2 / 512 * 512 } else { buf.len() };
@@ -607,6 +610,7 @@ impl SectorWrite for Faulty {
         self.d.write_at(offset, &buf[..take])
     }
     fn sync(&mut self) -> io::Result<()> {
+        self.syncs += 1;
         if self.cut_now() {
             return Err(io::Error::other("the cable is out"));
         }
@@ -761,6 +765,25 @@ fn short_writes_still_finish() {
     f.short = true;
     run(&mut f, &p).unwrap();
     check_fat(&mut f.d, &p);
+}
+
+/// The table's write refused outright, and so is putting it back: the map
+/// read again tells whether anything changed
+#[test]
+fn a_refused_table_is_told_by_what_reads_back() {
+    let (mut f, p, before) = faulty(27);
+    f.refuse_from = Some(0);
+    let e = run(&mut f, &p).unwrap_err();
+    assert!(matches!(e, WriteError::TableRestored(_)) && !e.erased(), "{e}");
+    assert!(e.to_string().contains("read back as it was"), "{e}");
+    assert_eq!(f.d.bytes(0, before.len()), before, "untouched");
+    assert_eq!(f.syncs, 1, "flushed before the map is read again");
+    // sector 0 written, then the rest refused: neither format whole
+    let (mut f, p, before) = faulty(27);
+    f.refuse_from = Some(1);
+    let e = run(&mut f, &p).unwrap_err();
+    assert!(matches!(e, WriteError::TableHalf(_)) && e.erased(), "{e}");
+    assert_ne!(f.d.bytes(0, 512), before[..512]);
 }
 
 #[test]

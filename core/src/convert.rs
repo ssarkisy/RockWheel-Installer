@@ -799,8 +799,9 @@ pub enum WriteError {
     /// The disk isn't the one planned for, or no longer as it was: nothing
     /// was written
     NotTheSameDisk(String),
-    /// The new table didn't read back the same; the old one was written back
-    /// and reads back: the iPod is as it was, formatted for Mac
+    /// The new table didn't take; the old one was written back and reads
+    /// back, or reads back as it was when that write failed: the iPod is as
+    /// it was, formatted for Mac
     TableRestored(String),
     /// The new table didn't take, and the old one couldn't be put back
     TableHalf(String),
@@ -812,7 +813,7 @@ impl fmt::Display for WriteError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             WriteError::NotTheSameDisk(e) => write!(f, "the disk isn't the one checked ({e}); nothing was written"),
-            WriteError::TableRestored(e) => write!(f, "the new partition table didn't take ({e}); the old one is back"),
+            WriteError::TableRestored(e) => write!(f, "the new partition table didn't take ({e}); the disk has the old one as it was"),
             WriteError::TableHalf(e) => write!(f, "the new partition table didn't take, and the old one couldn't be put back: {e}"),
             WriteError::Format(e) => write!(f, "formatting failed after the new table: {e}"),
         }
@@ -967,7 +968,14 @@ pub fn write(d: &mut impl SectorWrite, p: &ConvertPlan, disk_bytes: Option<u64>,
         })();
         return Err(match put {
             Ok(()) => WriteError::TableRestored(why),
-            Err(e2) => WriteError::TableHalf(format!("{why}; putting it back: {e2}")),
+            // a write refused outright (the system's, a driver's) changed nothing
+            Err(e2) => {
+                let _ = d.sync();
+                match read(d, 0, p.head.len()) {
+                    Ok(now) if now == p.head => WriteError::TableRestored(format!("{why}; putting it back: {e2}; it read back as it was")),
+                    _ => WriteError::TableHalf(format!("{why}; putting it back: {e2}")),
+                }
+            }
         });
     }
     let mut done = 2 * p.new_head.len() as u64;
