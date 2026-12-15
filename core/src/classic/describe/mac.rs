@@ -97,6 +97,9 @@ extern "C" {
 }
 
 const UTF8: u32 = 0x0800_0100;
+/// kSCSIDataTransfer_FromTargetToInitiator (IOKit/scsi/SCSITask.h): INQUIRY's
+/// data comes from the iPod
+const FROM_TARGET_TO_INITIATOR: u8 = 2;
 /// kIOSCSITaskDeviceUserClientTypeID, kIOCFPlugInInterfaceID, kIOSCSITaskDeviceInterfaceID
 const USER_CLIENT: [u8; 16] = [0x7d, 0x66, 0x67, 0x8e, 0x08, 0xa2, 0x11, 0xd5, 0xa1, 0xb8, 0x00, 0x30, 0x65, 0x7d, 0x05, 0x2a];
 const PLUGIN: [u8; 16] = [0xc2, 0x44, 0xe8, 0x58, 0x10, 0x9c, 0x11, 0xd4, 0x91, 0xd4, 0x00, 0x50, 0xe4, 0xc6, 0x42, 0x6f];
@@ -218,7 +221,7 @@ fn inquiry(dev: *mut *const DeviceVtbl, page: u8, buf: &mut [u8; ALLOC]) -> io::
         let range = Range { address: buf.as_mut_ptr() as u64, length: ALLOC as u64 };
         let (mut sense, mut status, mut count) = ([0u8; 18], 0xffu32, 0u64);
         let ok = (t.set_cdb)(task.cast(), c.as_ptr(), 6) == 0
-            && (t.set_sg)(task.cast(), &range, 1, ALLOC as u64, 1) == 0
+            && (t.set_sg)(task.cast(), &range, 1, ALLOC as u64, FROM_TARGET_TO_INITIATOR) == 0
             && (t.set_timeout)(task.cast(), 10_000) == 0
             && (t.execute_sync)(task.cast(), &mut sense, &mut status, &mut count) == 0
             && status == 0;
@@ -243,6 +246,12 @@ mod tests {
         assert_eq!(std::mem::offset_of!(TaskVtbl, set_cdb), 8 * p);
         assert_eq!(std::mem::offset_of!(TaskVtbl, set_sg), 11 * p);
         assert_eq!(std::mem::offset_of!(TaskVtbl, execute_sync), 16 * p);
+    }
+
+    /// SCSITask.h: NoDataTransfer 0, FromInitiatorToTarget 1, FromTargetToInitiator 2
+    #[test]
+    fn inquiry_reads_from_the_ipod() {
+        assert_eq!(FROM_TARGET_TO_INITIATOR, 2);
     }
 
     /// Reads the registry only: no iPod's SCSI device is opened by a test
