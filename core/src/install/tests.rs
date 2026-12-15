@@ -671,6 +671,56 @@ fn sweep_takes_only_dot_underscore_and_temporaries() {
     std::fs::remove_dir_all(&k.dir).unwrap();
 }
 
+/// The `._` files a Mac leaves at the root for `.rockbox` and the folder
+/// moved aside go once the run has ended; the root's others stay
+#[test]
+fn the_folders_own_dot_underscore_files_go_at_the_end() {
+    let k = kit("root-dot", "1.4.1", 21);
+    let root = volume_dir(&k);
+    std::fs::create_dir_all(root.join(".rockbox")).unwrap();
+    std::fs::write(root.join(".rockbox/config.cfg"), b"theme: old\n").unwrap();
+    std::fs::create_dir_all(root.join("._.rockbox-old-dir")).unwrap();
+    let gone = ["._.rockbox", "._.rockbox-old-20261215-100405", "._.rockbox-old-20261215-100405-2"];
+    let kept = ["._root", "._Music", "._.rockboxen", "._.rockbox-older", "x._.rockbox"];
+    for n in gone.iter().chain(&kept) {
+        std::fs::write(root.join(n), [0u8; 4096]).unwrap();
+    }
+    let (mut vol, f) = Faulty::new(DirVolume::new(&root));
+    // a cut: nothing is taken from the root before the end
+    f.borrow_mut().cut_after = Some(400_000);
+    run(&mut vol, &k.fw, None, GamesChoice::Keep, "1.4.1").unwrap_err();
+    for n in gone.iter().chain(&kept) {
+        assert!(root.join(n).exists(), "{n}");
+    }
+    f.borrow_mut().cut = false;
+    f.borrow_mut().cut_after = None;
+    run(&mut vol, &k.fw, None, GamesChoice::Keep, "1.4.1").unwrap();
+    for n in gone {
+        assert!(!root.join(n).exists(), "{n}");
+    }
+    for n in kept {
+        assert!(root.join(n).exists(), "{n}");
+    }
+    assert!(root.join("._.rockbox-old-dir").is_dir(), "a folder isn't a `._` file");
+    assert_clean(&vol);
+    std::fs::remove_dir_all(&k.dir).unwrap();
+
+    // on a FAT32 image, as a Mac writes them there
+    let k = kit("root-dot-fat", "1.4.1", 22);
+    let img = k.dir.join("ipod.img");
+    let mut vol = FatVolume::format(&img, 48 << 20);
+    for n in ["._.rockbox", "._root"] {
+        let mut w = vol.create(n).unwrap();
+        w.write_all(&[0u8; 4096]).unwrap();
+        w.finish().unwrap();
+    }
+    run(&mut vol, &k.fw, None, GamesChoice::Keep, "1.4.1").unwrap();
+    assert_eq!(vol.stat("._.rockbox").unwrap(), None);
+    assert!(vol.stat("._root").unwrap().is_some());
+    vol.close();
+    std::fs::remove_dir_all(&k.dir).unwrap();
+}
+
 // ---- the extra games one by one (games-choice)
 
 use crate::games::{self, GamesFound, Note};
