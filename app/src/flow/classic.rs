@@ -144,6 +144,7 @@ pub(crate) fn flow(
     };
     let chosen = asked.is_some();
     let choice = found.choice(asked);
+    cx.details.push(("Games".into(), format!("{choice:?}{}", if chosen { ", chosen" } else { "" })));
     let games_missing = chosen && games.is_none();
     if let (Some(m), false) = (c.mount(), converting) {
         room_for(m, &fw, games.as_ref(), &choice)?;
