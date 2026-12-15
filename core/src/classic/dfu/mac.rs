@@ -1,9 +1,13 @@
 //! macOS: the DFU device through IOKit's IOUSBDeviceInterface, as
 //! ipoddfu.c's IOKit backend uses it (USBDeviceOpen, DeviceRequest,
 //! ResetDevice). A user's process may: no password. The system's agent
-//! loads Apple's recovery about 14 s after DFU appears; it is never held
-//! back, so the session sends once the 1223 has been there for
-//! Timers::ready_ms, well before that.
+//! (AMPDevicesAgent, through MobileDevice) loads Apple's recovery into a
+//! 1223 once it has opened it. USBDeviceOpen is exclusive: while this
+//! process holds the device the agent's open fails with
+//! kIOReturnExclusiveAccess, and the agent waits for
+//! kIOMessageServiceWasClosed to try again. The session holds the 1223
+//! from its arrival, once the system's composite driver has set its
+//! configuration, until the send has ended.
 
 use super::{Bus, Control, OpenError, Setup, APPLE_VID, DFU_PID};
 use std::ffi::{c_char, c_void, CStr};
@@ -88,6 +92,8 @@ extern "C" {
     fn CFGetTypeID(cf: CFTypeRef) -> usize;
     fn CFNumberGetTypeID() -> usize;
     fn CFNumberGetValue(n: CFTypeRef, ty: isize, out: *mut c_void) -> u8;
+    fn CFStringGetTypeID() -> usize;
+    fn CFStringGetCString(s: CFTypeRef, buf: *mut c_char, size: isize, enc: u32) -> u8;
     fn CFRelease(cf: CFTypeRef);
     #[allow(clippy::too_many_arguments)]
     fn CFUUIDGetConstantUUIDWithBytes(
@@ -111,22 +117,45 @@ const USER_CLIENT: [u8; 16] = [0x9d, 0xc7, 0xb7, 0x80, 0x9e, 0xc0, 0x11, 0xd4, 0
 const PLUGIN: [u8; 16] = [0xc2, 0x44, 0xe8, 0x58, 0x10, 0x9c, 0x11, 0xd4, 0x91, 0xd4, 0x00, 0x50, 0xe4, 0xc6, 0x42, 0x6f];
 const DEVICE_100: [u8; 16] = [0x5c, 0x81, 0x87, 0xd0, 0x9e, 0xf3, 0x11, 0xd4, 0x8b, 0x45, 0x00, 0x0a, 0x27, 0x05, 0x28, 0x61];
 
-fn number(entry: IoObject, key: &CStr) -> Option<i32> {
-    // SAFETY: a NUL-terminated key; the CF objects are released here
+/// The entry's property `key`, which the caller releases; null if none
+fn property(entry: IoObject, key: &CStr) -> CFTypeRef {
+    // SAFETY: a NUL-terminated key; the key's CF string is released here
     unsafe {
         let k = CFStringCreateWithCString(null(), key.as_ptr(), UTF8);
         if k.is_null() {
-            return None;
+            return null();
         }
         let v = IORegistryEntryCreateCFProperty(entry, k, null(), 0);
         CFRelease(k);
-        if v.is_null() {
-            return None;
-        }
-        let mut out = 0i32;
+        v
+    }
+}
+
+fn number(entry: IoObject, key: &CStr) -> Option<i32> {
+    let v = property(entry, key);
+    if v.is_null() {
+        return None;
+    }
+    let mut out = 0i32;
+    // SAFETY: a CF object from property(), released here
+    unsafe {
         let ok = CFGetTypeID(v) == CFNumberGetTypeID() && CFNumberGetValue(v, SINT32, (&mut out as *mut i32).cast()) != 0;
         CFRelease(v);
         ok.then_some(out)
+    }
+}
+
+fn string(entry: IoObject, key: &CStr) -> Option<String> {
+    let v = property(entry, key);
+    if v.is_null() {
+        return None;
+    }
+    let mut buf = [0 as c_char; 256];
+    // SAFETY: a CF object from property(), released here; the buffer's size is passed
+    unsafe {
+        let ok = CFGetTypeID(v) == CFStringGetTypeID() && CFStringGetCString(v, buf.as_mut_ptr(), buf.len() as isize, UTF8) != 0;
+        CFRelease(v);
+        ok.then(|| CStr::from_ptr(buf.as_ptr()).to_string_lossy().into_owned())
     }
 }
 
@@ -170,8 +199,9 @@ fn release_all(v: &[(u16, u16, IoObject)]) {
 pub fn scan() -> io::Result<Bus> {
     let d = devices()?;
     let apple: Vec<u16> = d.iter().filter(|(v, ..)| *v == APPLE_VID).map(|(_, p, _)| *p).collect();
+    let unconfigured = d.iter().any(|&(v, p, o)| (v, p) == (APPLE_VID, DFU_PID) && number(o, c"kUSBCurrentConfiguration").unwrap_or(0) == 0);
     release_all(&d);
-    Ok(Bus::of_apple(&apple, false))
+    Ok(Bus { dfu_unconfigured: unconfigured, ..Bus::of_apple(&apple, false) })
 }
 
 pub struct Device {
@@ -223,9 +253,10 @@ fn open_entry(o: IoObject) -> Result<Box<dyn Control>, OpenError> {
         let kr = (vt.open)(dev.cast());
         if kr != 0 {
             (vt.release)(dev.cast());
-            // kIOReturnNotPrivileged, kIOReturnNotPermitted
+            // kIOReturnNotPrivileged, kIOReturnNotPermitted; kIOReturnExclusiveAccess
             return Err(match kr as u32 {
                 0xe000_02c1 | 0xe000_02e2 => OpenError::Permission(format!("USBDeviceOpen: {kr:#x}")),
+                0xe000_02c5 => OpenError::Other(format!("USBDeviceOpen: {kr:#x}, held by {}", string(o, c"UsbExclusiveOwner").as_deref().unwrap_or("another program"))),
                 _ => OpenError::Other(format!("USBDeviceOpen: {kr:#x}")),
             });
         }

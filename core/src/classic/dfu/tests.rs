@@ -242,20 +242,22 @@ fn passing_states_decide_nothing() {
     // refused for settle_ms: permission, with nothing sent
     let (e, sent, _) = go(vec![], steps(p()), std::iter::repeat_with(perm).take(1_000).collect());
     assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
-    // the 1223 gone while the open is refused: decided then
-    let gone = 8_000 + SHORT.ready_ms + 200;
-    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (gone, Bus::default())];
-    let (e, sent, _) = go(vec![], tl, std::iter::repeat_with(perm).take(1_000).collect());
-    assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
-    assert!(ms(&e, "couldn't be opened") < gone + 200);
+    // the 1223 gone while the open is refused: waiting again, the refusal
+    // logged once
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (9_000, Bus::default())];
+    let (e, sent, opened) = go(vec![], tl, std::iter::repeat_with(perm).take(1_000).collect());
+    assert_eq!((e.outcome, sent, opened), (Outcome::NoDevice, 0, 20));
+    assert!((8_000..8_100).contains(&ms(&e, "not opened: /dev/bus/usb/001/009: EACCES")));
+    assert_eq!(e.log.iter().filter(|m| m.what.contains("not opened")).count(), 1);
 }
 
-/// The 1223 is opened and sent to only once it has been alone on the bus for
-/// ready_ms: no request reaches it before. While it settles the session
-/// watches as it waits: Apple's recovery, a stop, the 1223 gone or another
-/// one beside it decide as they did before it came.
+/// The 1223 is opened as soon as it is seen, held, and sent to once it has
+/// been alone on the bus for ready_ms: no request reaches it before. It is
+/// let go once the send has ended. While it settles the session watches as
+/// it waits: Apple's recovery, a stop, the 1223 gone or another one beside it
+/// decide as they did before it came, and let go of it.
 #[test]
-fn the_1223_settles_before_the_send() {
+fn the_1223_is_held_while_it_settles() {
     let data = with_trailer(&image(20_000, 4));
     let rec = || Bus { recovery: Some(0x1245), ..Bus::default() };
     let two = || Bus { dfu: 2, ..Bus::default() };
@@ -269,47 +271,128 @@ fn the_1223_settles_before_the_send() {
             }
         });
         let d = usb.device.borrow();
-        (e, d.received.len(), d.at.clone(), usb.opened_at.clone())
+        let closed = usb.closed_at.borrow().clone();
+        (e, d.received.len(), d.at.clone(), usb.opened_at.clone(), closed)
     };
-    // nothing opened, no request (so no DNLOAD) before ready_ms
-    let (e, sent, at, opened) = go(steps(p()), false);
+    // opened at its arrival, no request (so no DNLOAD) before ready_ms, let
+    // go when the send has ended
+    let (e, sent, at, opened, closed) = go(steps(p()), false);
     assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
-    let ready = ms(&e, "arrived") + SHORT.ready_ms;
-    assert!(opened.iter().chain(&at).all(|&t| t >= ready), "{opened:?} {at:?}");
-    assert!(at[0] < ready + 100, "{at:?}");
-    // Apple's recovery while it settles: taken over, nothing opened
-    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_700, rec())], false);
-    assert_eq!((e.outcome, sent, opened.len()), (Outcome::TakenOver, 0, 0));
-    assert!((8_700..8_800).contains(&ms(&e, "recovery 05ac:1245")));
-    // stopped while it settles (at "let go"): cancelled, nothing opened
-    let (e, sent, _, opened) = go(steps(p()), true);
-    assert_eq!((e.outcome, sent, opened.len()), (Outcome::Cancelled, 0, 0));
-    // gone before the send: waiting again, and ready_ms again from its return
+    let arrived = ms(&e, "arrived");
+    assert_eq!((opened, ms(&e, "1223 opened")), (vec![arrived], arrived));
+    let ready = arrived + SHORT.ready_ms;
+    assert!(at.iter().all(|&t| t >= ready) && at[0] < ready + 100, "{at:?}");
+    assert_eq!(closed, vec![ms(&e, "send ended")]);
+    // not configured yet: opened once it is, or at ready_ms if it never shows
+    let unconfigured = || Bus { dfu: 1, dfu_unconfigured: true, ..Bus::default() };
+    let tl = vec![(2_000, Bus::default()), (8_000, unconfigured()), (8_300, dfu()), (19_000, Bus::default()), (23_000, p())];
+    let (e, sent, at, opened, _) = go(tl, false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert!((8_300..8_400).contains(&opened[0]) && opened.len() == 1, "{opened:?}");
+    assert!(at.iter().all(|&t| t >= ms(&e, "arrived") + SHORT.ready_ms), "{at:?}");
+    let tl = vec![(2_000, Bus::default()), (8_000, unconfigured()), (19_000, Bus::default()), (23_000, p())];
+    let (e, sent, at, opened, _) = go(tl, false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert_eq!(opened, vec![ms(&e, "arrived") + SHORT.ready_ms]);
+    assert_eq!(at[0], opened[0]);
+    // Apple's recovery while it settles: taken over, nothing sent, let go then
+    let (e, sent, _, opened, closed) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_700, rec())], false);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::TakenOver, 0, 1));
+    let at = ms(&e, "recovery 05ac:1245");
+    assert!((8_700..8_800).contains(&at) && closed == vec![at], "{closed:?}");
+    // stopped while it settles (at "let go"): cancelled, nothing sent, let go
+    let (e, sent, _, opened, closed) = go(steps(p()), true);
+    assert_eq!((e.outcome, sent, opened.len(), closed.len()), (Outcome::Cancelled, 0, 1, 1));
+    // gone before the send: let go, waiting again, opened and ready_ms again
+    // from its return
     let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_800, Bus::default()), (12_000, dfu()), (25_000, Bus::default()), (29_000, p())];
-    let (e, sent, at, opened) = go(tl, false);
+    let (e, sent, at, opened, closed) = go(tl, false);
     assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
-    assert!((8_800..8_900).contains(&ms(&e, "left before the send")));
+    let left = ms(&e, "left before the send");
+    assert!((8_800..8_900).contains(&left));
     let back = ms(&e, "alone again");
     assert!((12_000..12_100).contains(&back), "{back}");
-    assert!(opened.iter().chain(&at).all(|&t| t >= back + SHORT.ready_ms), "{opened:?} {at:?}");
-    // gone and not back: no device, nothing opened
-    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_800, Bus::default())], false);
-    assert_eq!((e.outcome, sent, opened.len()), (Outcome::NoDevice, 0, 0));
-    // another one beside it: several devices once that has lasted settle_ms
-    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_500, two())], false);
-    assert_eq!((e.outcome, sent, opened.len()), (Outcome::SeveralDevices, 0, 0));
-    assert!((8_500..8_600).contains(&ms(&e, "2 of 05ac:1223 before the send")));
-    // only for a moment: ready_ms again from when it is alone
+    assert_eq!((opened[1], closed[0]), (back, left), "{opened:?} {closed:?}");
+    assert!(at.iter().all(|&t| t >= back + SHORT.ready_ms), "{at:?}");
+    // gone and not back: no device, nothing sent
+    let (e, sent, _, opened, closed) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_800, Bus::default())], false);
+    assert_eq!((e.outcome, sent, opened.len(), closed.len()), (Outcome::NoDevice, 0, 1, 1));
+    // another one beside it: let go; several devices once that has lasted settle_ms
+    let (e, sent, _, opened, closed) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_500, two())], false);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::SeveralDevices, 0, 1));
+    assert_eq!(closed, vec![ms(&e, "2 of 05ac:1223 before the send")]);
+    assert!((8_500..8_600).contains(&closed[0]));
+    // only for a moment: opened and ready_ms again from when it is alone
     let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_500, two()), (8_700, dfu()), (19_000, Bus::default()), (23_000, p())];
-    let (e, sent, at, _) = go(tl, false);
+    let (e, sent, at, opened, _) = go(tl, false);
     assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert!(opened.len() == 2 && (8_700..8_800).contains(&opened[1]), "{opened:?}");
     assert!(at.iter().all(|&t| t >= 8_700 + SHORT.ready_ms), "{at:?}");
     // a 1223 just before the wait's end: it settles, and is sent to
     let end = SHORT.wait_ms;
     let tl = vec![(2_000, Bus::default()), (end - 200, dfu()), (end + 15_000, Bus::default()), (end + 19_000, p())];
-    let (e, sent, at, _) = go(tl, false);
+    let (e, sent, at, _, _) = go(tl, false);
     assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
     assert!(at[0] >= end - 200 + SHORT.ready_ms, "{at:?}");
+}
+
+/// An image that didn't run leaves the ROM answering. Idle again: it is sent
+/// once more, the 1223 still held, and never a third time; asked again while
+/// in its manifest, for settle_ms; any other state, or no answer (the image
+/// running), sends nothing more. The 1223 is let go after the last send.
+#[test]
+fn an_image_that_did_not_run_is_sent_once_more() {
+    let data = with_trailer(&image(20_000, 4));
+    let stays = || vec![(2_000, Bus::default()), (8_000, dfu())];
+    let go = |timeline: Vec<(u64, Bus)>, quirk: Quirk| {
+        let mut clock = TestClock::default();
+        let mut usb = Script::new(&clock, w(), timeline, Device::new(quirk));
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
+        let sent = usb.device.borrow().received.len();
+        let closed = usb.closed_at.borrow().clone();
+        (e, sent / data.len(), usb.opened, closed)
+    };
+    let sends = |e: &Ended| e.log.iter().filter(|m| m.what == "send begins").count();
+    // idle at once, or after three MANIFEST answers: sent again, and it runs
+    for m in [0, 3] {
+        let (e, sent, opened, closed) = go(steps(p()), Quirk::Idle(1, m));
+        assert_eq!((e.outcome, sent, sends(&e), opened), (Outcome::Installed, 2, 2, 1), "{m}");
+        assert!(ms(&e, "idle after the send") < ms(&e, "send ended"));
+        assert_eq!(closed, vec![ms(&e, "send ended")]);
+    }
+    // idle after the second send too: no third
+    let (e, sent, opened, _) = go(stays(), Quirk::Idle(2, 0));
+    assert_eq!((e.outcome, sent, sends(&e), opened), (Outcome::NotRun, 2, 2, 1));
+    // dfuERROR: nothing more, at once
+    let (e, sent, _, closed) = go(stays(), Quirk::Stuck(state::ERROR));
+    assert_eq!((e.outcome, sent, sends(&e)), (Outcome::NotRun, 1, 1));
+    assert_eq!(closed, vec![ms(&e, "after the send: state 10")]);
+    // in its manifest throughout: asked for settle_ms, then let go
+    let (e, sent, _, closed) = go(stays(), Quirk::Stuck(state::MANIFEST));
+    assert_eq!((e.outcome, sent, sends(&e)), (Outcome::NotRun, 1, 1));
+    let asked = ms(&e, "after the send: state 7");
+    assert_eq!(closed, vec![asked]);
+    assert!(e.log.iter().any(|m| m.what == "send ended" && m.ms == asked));
+    // the image runs: one GETSTATE more, unanswered, and nothing sent again
+    let (e, sent, _, closed) = go(steps(p()), Quirk::None);
+    assert_eq!((e.outcome, sent, sends(&e)), (Outcome::Installed, 1, 1));
+    assert_eq!(closed, vec![ms(&e, "send ended")]);
+}
+
+/// Apple's recovery after the send, within leave_ms: the image didn't run
+/// and the system's agent had the 1223 once it was let go
+#[test]
+fn recovery_after_the_send_is_not_run() {
+    let rec = || Bus { recovery: Some(0x1245), ..Bus::default() };
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (11_500, Bus::default()), (11_800, rec())];
+    let (e, _, sent) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!((e.outcome, sent), (Outcome::NotRun, 20_004));
+    assert!((11_800..11_900).contains(&ms(&e, "recovery 05ac:1245")));
+    assert!(ms(&e, "send ended") < 11_500);
+    // later than that it decides nothing
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (17_000, Bus::default()), (40_000, rec())];
+    let (e, ..) = run(w(), tl, Quirk::None, Kind::Install, None);
+    assert_eq!(e.outcome, Outcome::NoReturn);
 }
 
 /// After the send: the sample before stands while the bus can't be read,
@@ -438,11 +521,11 @@ fn open_failures_and_cancel() {
     usb.open_errors = std::iter::repeat_n(OpenError::Other("busy".into()), 1_000).collect();
     let stop = AtomicBool::new(false);
     let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: b"8702" }, Target::default(), &mut Report(None), &stop, &mut |p| {
-        if p == Progress::Sending {
+        if p == Progress::Seen {
             stop.store(true, std::sync::atomic::Ordering::SeqCst);
         }
     });
-    assert_eq!(e.outcome, Outcome::Cancelled);
+    assert_eq!((e.outcome, usb.opened), (Outcome::Cancelled, 1));
     // cancelled while waiting: nothing opened
     let mut clock = TestClock::default();
     let mut usb = Script::new(&clock, w(), vec![], Device::new(Quirk::None));

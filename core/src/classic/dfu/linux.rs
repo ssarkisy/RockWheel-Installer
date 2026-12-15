@@ -142,9 +142,14 @@ pub fn open() -> Result<Box<dyn Control>, OpenError> {
         io::ErrorKind::PermissionDenied => OpenError::Permission(format!("{node}: {e}")),
         _ => OpenError::Other(format!("{node}: {e}")),
     })?;
-    let mut config: libc::c_uint = 1;
-    // already configured, or busy with it: as libusb, carry on
-    let _ = ioctl(&f, USBDEVFS_SETCONFIGURATION, (&mut config as *mut libc::c_uint).cast());
+    // The kernel has normally set configuration 1 already. Setting it again
+    // sends SET_CONFIGURATION to the device (usb_reset_configuration), and
+    // the session opens it at its arrival, before Timers::ready_ms.
+    if dec(dir, "bConfigurationValue") != Some(1) {
+        let mut config: libc::c_uint = 1;
+        // busy with it: as libusb, carry on
+        let _ = ioctl(&f, USBDEVFS_SETCONFIGURATION, (&mut config as *mut libc::c_uint).cast());
+    }
     let mut detach = UsbIoctl { ifno: 0, ioctl_code: USBDEVFS_DISCONNECT as libc::c_int, data: std::ptr::null_mut() };
     // no driver bound is ENODATA: nothing to let go
     let _ = ioctl(&f, USBDEVFS_IOCTL, (&mut detach as *mut UsbIoctl).cast());

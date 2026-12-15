@@ -36,6 +36,12 @@ pub(crate) enum Quirk {
     PwnageSync,
     /// A request fails: the cable is out
     Unplugged(usize),
+    /// (n, m): the first n images don't run: the last GETSTATUS fails, then
+    /// GETSTATE says MANIFEST m times, and the ROM is idle again
+    Idle(usize, usize),
+    /// The image doesn't run: the last GETSTATUS fails, and GETSTATE says
+    /// this state from then on
+    Stuck(u8),
 }
 
 pub(crate) struct Device {
@@ -51,18 +57,47 @@ pub(crate) struct Device {
     busy_pending: bool,
     zlp: bool,
     manifested: bool,
+    /// The ROM runs the image: no request is answered
+    gone: bool,
+    /// Images that didn't run, and MANIFEST answers left before idle
+    not_run: usize,
+    manifest_left: usize,
 }
 
 impl Device {
     pub fn new(quirk: Quirk) -> Device {
         let state = if quirk == Quirk::NotIdle { state::ERROR } else { state::IDLE };
-        Device { state, quirk, stream: vec![], received: vec![], requests: 0, at: vec![], resets: 0, busy_pending: false, zlp: false, manifested: false }
+        Device {
+            state,
+            quirk,
+            stream: vec![],
+            received: vec![],
+            requests: 0,
+            at: vec![],
+            resets: 0,
+            busy_pending: false,
+            zlp: false,
+            manifested: false,
+            gone: false,
+            not_run: 0,
+            manifest_left: 0,
+        }
+    }
+
+    /// The ROM back in its DFU after an image that didn't run
+    fn again(&mut self, s: u8) {
+        self.state = s;
+        self.zlp = false;
+        self.manifested = false;
     }
 }
 
 impl Control for Device {
     fn request(&mut self, s: Setup, data: &mut [u8]) -> io::Result<()> {
         self.requests += 1;
+        if self.gone {
+            return Err(io::Error::other("no such device"));
+        }
         if let Quirk::Unplugged(n) = self.quirk {
             if self.requests > n {
                 return Err(io::Error::other("no such device"));
@@ -75,6 +110,11 @@ impl Control for Device {
         }
         match (s.request_type, s.request) {
             (0xa1, GETSTATE) => {
+                if self.manifest_left > 0 {
+                    self.manifest_left -= 1;
+                    data[0] = state::MANIFEST;
+                    return Ok(());
+                }
                 data[0] = self.state;
                 if self.zlp && self.quirk == Quirk::PwnageSync {
                     data[0] = state::MANIFEST_SYNC;
@@ -99,7 +139,16 @@ impl Control for Device {
                         data.copy_from_slice(&[0, 0, 0, 0, state::MANIFEST_WAIT_RESET, 0]);
                         return Ok(());
                     }
-                    // the ROM jumps into the image: the bus is gone
+                    match self.quirk {
+                        Quirk::Idle(n, m) if self.not_run < n => {
+                            self.not_run += 1;
+                            self.manifest_left = m;
+                            self.again(state::IDLE);
+                        }
+                        Quirk::Stuck(s) => self.again(s),
+                        // the ROM jumps into the image: the bus is gone
+                        _ => self.gone = true,
+                    }
                     return Err(io::Error::other("the device went away"));
                 }
                 if self.zlp && self.quirk == Quirk::PwnageSync {
@@ -173,6 +222,8 @@ pub(crate) struct Script {
     pub opened: usize,
     /// When the session opened, or tried to
     pub opened_at: Vec<u64>,
+    /// When the session let go of what it opened
+    pub closed_at: Rc<RefCell<Vec<u64>>>,
     /// When the session asked for the disk
     pub disk_asks: Vec<u64>,
     disk: Option<Disk>,
@@ -189,6 +240,7 @@ impl Script {
             time: clock.ms.clone(),
             opened: 0,
             opened_at: Vec::new(),
+            closed_at: Rc::default(),
             disk_asks: Vec::new(),
             disk: None,
         }
@@ -226,14 +278,15 @@ impl Usb for Script {
             return Err(OpenError::DriverMissing);
         }
         match self.now.dfu {
-            1 => Ok(Box::new(Shared(self.device.clone(), self.time.clone()))),
+            1 => Ok(Box::new(Shared(self.device.clone(), self.time.clone(), self.closed_at.clone()))),
             n => Err(OpenError::Other(format!("{n} DFU devices"))),
         }
     }
 }
 
-/// The script's device, as the session holds it, and the clock's time
-pub(crate) struct Shared(pub Rc<RefCell<Device>>, pub Rc<Cell<u64>>);
+/// The script's device, as the session holds it, the clock's time, and when
+/// it is let go
+pub(crate) struct Shared(pub Rc<RefCell<Device>>, pub Rc<Cell<u64>>, pub Rc<RefCell<Vec<u64>>>);
 
 impl Control for Shared {
     fn request(&mut self, s: Setup, data: &mut [u8]) -> io::Result<()> {
@@ -243,6 +296,12 @@ impl Control for Shared {
     }
     fn reset(&mut self) -> io::Result<()> {
         self.0.borrow_mut().reset()
+    }
+}
+
+impl Drop for Shared {
+    fn drop(&mut self) {
+        self.2.borrow_mut().push(self.1.get());
     }
 }
 

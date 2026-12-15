@@ -5,10 +5,13 @@
 //! Only Apple's 05ac:1223 is ever sent to, and only when exactly one is
 //! there and its driver can reach it, after the classic's disk was seen to
 //! leave in this session, once that one has been there for
-//! [`Timers::ready_ms`]. The image must start with the IM3 ident and have a
-//! SHA-256 pinned for the run. Apple's recovery (05ac:1245 on the 6.5G)
-//! appearing means the computer took the iPod over first: nothing is sent
-//! to it.
+//! [`Timers::ready_ms`]. It is opened as soon as it is seen and held until
+//! the send has ended: on the Mac the open is exclusive, and the system's
+//! agent, whose own open waits for ours to close, can't load Apple's
+//! recovery into it meanwhile. The image must start with the IM3 ident and
+//! have a SHA-256 pinned for the run. Apple's recovery (05ac:1245 on the
+//! 6.5G) appearing means the computer took the iPod over first: nothing is
+//! sent to it.
 
 #[cfg(target_os = "linux")]
 pub mod linux;
@@ -280,6 +283,11 @@ pub struct Bus {
     pub dfu: usize,
     /// 05ac:1223 there but without the driver that can talk to it (Windows)
     pub dfu_without_driver: bool,
+    /// 05ac:1223 there but not yet configured by the system (the Mac: no
+    /// kUSBCurrentConfiguration yet). Its driver opens it to set the
+    /// configuration, and the session's open is exclusive: it waits for
+    /// that, until ready_ms at most.
+    pub dfu_unconfigured: bool,
     /// Apple's recovery
     pub recovery: Option<u16>,
     /// 05ac:1261 there: a classic's disk, seen by the scan without asking
@@ -294,6 +302,7 @@ impl Bus {
         Bus {
             dfu: products.iter().filter(|&&p| p == DFU_PID).count(),
             dfu_without_driver,
+            dfu_unconfigured: false,
             recovery: products.iter().copied().find(|p| RECOVERY_PIDS.contains(p)),
             classic_usb: products.contains(&super::CLASSIC_PID),
             classic: None,
@@ -417,13 +426,14 @@ pub struct Timers {
     /// How long a state that can pass lasts before it decides: two 1223s,
     /// the bus unread, an open the system refuses (udev's access rule,
     /// IOKit's user client and Windows' interface can follow the device),
-    /// and the wait for recovery after a failed send
+    /// the ROM still in its manifest after a send, and the wait for
+    /// recovery after a failed send
     pub settle_ms: u64,
     /// How long the 1223 is gone after the send before it has left
     pub gone_ms: u64,
-    /// How long a lone 1223 has been on the bus before it is opened and sent
-    /// to: a send begun the moment it appears is answered, and the image
-    /// doesn't run
+    /// How long a lone 1223 has been on the bus before the send begins: a
+    /// send begun the moment it appears is answered, and the image doesn't
+    /// run. It is held open meanwhile, with nothing sent to it.
     pub ready_ms: u64,
 }
 
@@ -525,8 +535,8 @@ impl Since {
 }
 
 /// One attempt: wait for the classic's disk to leave and the DFU device to
-/// come and be there for ready_ms, send, watch it leave and the disk come
-/// back. `stop` cancels until the send begins.
+/// come, hold it for ready_ms, send, watch it leave and the disk come back.
+/// `stop` cancels until the send begins.
 #[allow(clippy::too_many_arguments)]
 pub fn session(
     usb: &mut dyn Usb,
@@ -542,7 +552,7 @@ pub fn session(
     progress(Progress::Waiting);
     log.mark(clock, "waiting");
     let early = wait_for_dfu(usb, clock, t, target, stop, progress, &mut log)
-        .and_then(|()| open_and_send(usb, clock, t, image, stop, progress, &mut log));
+        .and_then(|c| send_held(usb, c, clock, t, image, progress, &mut log));
     if let Err((outcome, detail)) = early {
         return Ended { outcome, returned: None, mount: None, seconds: 0, detail, log: log.0 };
     }
@@ -554,13 +564,17 @@ pub fn session(
 
 /// Step 1, the wait for exactly one 1223 that its driver can reach, after
 /// the classic's disk was seen and left, and alone on the bus for ready_ms
-/// (its driver's interface may come during that time or after it). A state
+/// (its driver's interface may come during that time or after it). It is
+/// opened as soon as the system has configured it (by ready_ms at the
+/// latest) and held; an open the system refuses is tried again while it is
+/// there, for settle_ms (driver_ms without Apple's driver). A state
 /// that can pass decides only once it has lasted, or at the wait's end: a
 /// 1223 without Apple's driver yet, two of them, the bus unread. Apple's
 /// recovery decides at once: the computer has the iPod. So does another
 /// classic's disk: after the disk left, a classic's USB back with no 1223
-/// there is asked about. A 1223 that goes, or has company, starts ready_ms
-/// again when it is alone once more; the wait's end doesn't cut it short.
+/// there is asked about. A 1223 that goes, or has company, is let go, and
+/// ready_ms starts again when it is alone once more; the wait's end doesn't
+/// cut it short.
 fn wait_for_dfu(
     usb: &mut dyn Usb,
     clock: &mut dyn Clock,
@@ -569,9 +583,10 @@ fn wait_for_dfu(
     stop: &AtomicBool,
     progress: &mut dyn FnMut(Progress),
     log: &mut Log,
-) -> Result<(), Early> {
+) -> Result<Box<dyn Control>, Early> {
     let (mut seen, mut disk_gone, mut arrived) = (target.left, false, false);
-    let (mut unread, mut bare, mut several, mut alone) = (Since::default(), Since::default(), Since::default(), Since::default());
+    let (mut unread, mut bare, mut several, mut alone, mut refused) = (Since::default(), Since::default(), Since::default(), Since::default(), Since::default());
+    let mut held: Option<Box<dyn Control>> = None;
     loop {
         if stop.load(Ordering::SeqCst) {
             return Err((Outcome::Cancelled, None));
@@ -617,7 +632,12 @@ fn wait_for_dfu(
             log.mark(clock, "the disk left");
         }
         let was_alone = alone.0.is_some();
-        let ready = alone.held(disk_gone && bus.dfu == 1, now, t.ready_ms);
+        let lone = disk_gone && bus.dfu == 1;
+        let ready = alone.held(lone, now, t.ready_ms);
+        if !lone {
+            held = None;
+            refused.held(false, now, 0);
+        }
         if disk_gone {
             if bus.dfu == 1 && !was_alone {
                 if arrived {
@@ -642,8 +662,13 @@ fn wait_for_dfu(
                 return Err((Outcome::SeveralDevices, Some(format!("{} DFU devices", bus.dfu))));
             }
             if bus.dfu == 1 && !without {
+                if held.is_none() && (ready || !bus.dfu_unconfigured) {
+                    held = open_lone(usb, clock, t, now, &mut refused, log)?;
+                }
                 if ready {
-                    return Ok(());
+                    if let Some(c) = held.take() {
+                        return Ok(c);
+                    }
                 }
                 clock.sleep(t.poll_ms);
                 continue;
@@ -656,6 +681,37 @@ fn wait_for_dfu(
     }
 }
 
+/// An open of the lone 1223: None while the system refuses it, the first
+/// refusal logged; a refusal that has lasted settle_ms (driver_ms without
+/// Apple's driver) ends the attempt
+fn open_lone(usb: &mut dyn Usb, clock: &mut dyn Clock, t: Timers, now: u64, refused: &mut Since, log: &mut Log) -> Result<Option<Box<dyn Control>>, Early> {
+    let e = match usb.open() {
+        Ok(c) => {
+            refused.held(false, now, 0);
+            log.mark(clock, "05ac:1223 opened");
+            return Ok(Some(c));
+        }
+        Err(e) => e,
+    };
+    if refused.0.is_none() {
+        let why = match &e {
+            OpenError::Permission(d) | OpenError::Other(d) => d.as_str(),
+            OpenError::DriverMissing => "no driver",
+        };
+        log.mark(clock, format!("05ac:1223 not opened: {why}"));
+    }
+    let limit = if e == OpenError::DriverMissing { t.driver_ms } else { t.settle_ms };
+    if !refused.held(true, now, limit) {
+        return Ok(None);
+    }
+    log.mark(clock, "the 1223 couldn't be opened");
+    Err(match e {
+        OpenError::Permission(d) => (Outcome::Permission, Some(d)),
+        OpenError::DriverMissing => (Outcome::DriverMissing, None),
+        OpenError::Other(d) => (Outcome::SendFailed, Some(d)),
+    })
+}
+
 /// Whether the bus shows a classic's disk whose serial isn't `ours`
 fn another(bus: &Bus, ours: Option<&str>) -> bool {
     match (ours, bus.classic.as_ref().and_then(|d| d.serial.as_deref())) {
@@ -664,53 +720,33 @@ fn another(bus: &Bus, ours: Option<&str>) -> bool {
     }
 }
 
-/// Step 2, the send, once step 1 has found the 1223 ready. An open the system
-/// refuses is tried again while the 1223 is there, for settle_ms (driver_ms
-/// without Apple's driver).
-/// After a failed send, Apple's recovery taking the iPod shows a moment
-/// later.
-#[allow(clippy::too_many_arguments)]
-fn open_and_send(
+/// Step 2, the send to the 1223 step 1 holds. Once more, and only once, if
+/// after a send that ended as one that runs the ROM answers that it is idle:
+/// the image didn't run, and the 1223 is still held. It is let go once the
+/// send has ended, not held while it leaves: IOKit doesn't tell the system's
+/// agent, waiting to open it, of a close after the device has gone. After a
+/// failed send, Apple's recovery taking the iPod shows a moment later.
+fn send_held(
     usb: &mut dyn Usb,
+    mut c: Box<dyn Control>,
     clock: &mut dyn Clock,
     t: Timers,
     image: Image,
-    stop: &AtomicBool,
     progress: &mut dyn FnMut(Progress),
     log: &mut Log,
 ) -> Result<(), Early> {
     progress(Progress::Sending);
-    let mut refused = Since::default();
-    let mut c = loop {
-        let e = match usb.open() {
-            Ok(c) => break c,
-            Err(e) => e,
-        };
-        let now = clock.now();
-        let bus = usb.bus(false).ok();
-        if let Some(p) = bus.as_ref().and_then(|b| b.recovery) {
-            log.mark(clock, format!("recovery 05ac:{p:04x}"));
-            return Err((Outcome::TakenOver, None));
+    let mut again = true;
+    let e = loop {
+        log.mark(clock, "send begins");
+        match send(&mut *c, image.data, &mut |ms| clock.sleep(ms)) {
+            Err(e) => break e,
+            Ok(()) if again && idle_again(&mut *c, clock, t, log) => {
+                again = false;
+                log.mark(clock, "05ac:1223 idle after the send");
+            }
+            Ok(()) => return Ok(()),
         }
-        if stop.load(Ordering::SeqCst) {
-            return Err((Outcome::Cancelled, None));
-        }
-        let limit = if e == OpenError::DriverMissing { t.driver_ms } else { t.settle_ms };
-        let dfu = bus.as_ref().map(|b| b.dfu);
-        if refused.held(true, now, limit) || dfu == Some(0) {
-            log.mark(clock, "the 1223 couldn't be opened");
-            return Err(match e {
-                _ if dfu.is_some_and(|n| n > 1) => (Outcome::SeveralDevices, Some(format!("{} DFU devices", dfu.unwrap_or(0)))),
-                OpenError::Permission(d) => (Outcome::Permission, Some(d)),
-                OpenError::DriverMissing => (Outcome::DriverMissing, None),
-                OpenError::Other(d) => (Outcome::SendFailed, Some(d)),
-            });
-        }
-        clock.sleep(t.poll_ms);
-    };
-    log.mark(clock, "send begins");
-    let Err(e) = send(&mut *c, image.data, &mut |ms| clock.sleep(ms)) else {
-        return Ok(());
     };
     drop(c);
     let failed_at = clock.now();
@@ -727,9 +763,29 @@ fn open_and_send(
     Err((if taken.is_some() { Outcome::TakenOver } else { Outcome::SendFailed }, Some(e.0)))
 }
 
+/// Whether the ROM, asked after a send, says it is idle. No answer is the
+/// image running; a manifest state is asked again for settle_ms; any other
+/// state is logged.
+fn idle_again(c: &mut dyn Control, clock: &mut dyn Clock, t: Timers, log: &mut Log) -> bool {
+    let from = clock.now();
+    loop {
+        let Ok(s) = get_state(c) else { return false };
+        if s == state::IDLE {
+            return true;
+        }
+        let manifest = matches!(s, state::MANIFEST_SYNC | state::MANIFEST | state::MANIFEST_WAIT_RESET);
+        if !manifest || clock.now().saturating_sub(from) >= t.settle_ms {
+            log.mark(clock, format!("after the send: state {s}"));
+            return false;
+        }
+        clock.sleep(t.poll_ms);
+    }
+}
+
 /// Step 3, its departure, then what comes back. While the bus can't be read the
 /// sample before stands; the 1223 has left once gone for gone_ms; the disk
-/// is asked about only after that; an unusual view decides nothing.
+/// is asked about only after that; an unusual view decides nothing. Apple's
+/// recovery within leave_ms is an image that didn't run.
 #[allow(clippy::too_many_arguments)]
 fn watch_return(
     usb: &mut dyn Usb,
@@ -770,6 +826,12 @@ fn watch_return(
         } else if left && bus.dfu > 0 && since < t.leave_ms {
             log.mark(clock, "05ac:1223 came back");
             return ended(Outcome::Damaged, log, None);
+        }
+        // the image didn't run, and the system's agent had the 1223 once it
+        // was let go
+        if let Some(p) = bus.recovery.filter(|_| since < t.leave_ms) {
+            log.mark(clock, format!("recovery 05ac:{p:04x}"));
+            return ended(Outcome::NotRun, log, None);
         }
         if !left && since >= t.leave_ms {
             log.mark(clock, "05ac:1223 still there");
