@@ -85,7 +85,8 @@ pub fn parse_device_number(b: &[u8]) -> Option<u32> {
 /// DRIVE_LAYOUT_INFORMATION_EX's PartitionStyle (@0)
 pub const PARTITION_STYLE_MBR: u32 = 0;
 pub const PARTITION_STYLE_GPT: u32 = 1;
-/// No partition table Windows knows: an Apple partition map, or a blank disk
+/// No partition table Windows knows, on a fixed disk; a removable one
+/// without such a table is listed as MBR instead (see [`no_known_table`])
 pub const PARTITION_STYLE_RAW: u32 = 2;
 
 /// From a DRIVE_LAYOUT_INFORMATION_EX (IOCTL_DISK_GET_DRIVE_LAYOUT_EX):
@@ -153,25 +154,77 @@ pub fn parse_partition_number(b: &[u8]) -> Option<u32> {
     u32_at(b, 8)
 }
 
+/// A volume of an HFS+ driver of another maker
+pub fn is_hfs(fs: &str) -> bool {
+    fs.to_ascii_uppercase().starts_with("HFS")
+}
+
+/// Whether Windows knows no partition table on a disk, from its layout and
+/// its volumes' file systems: its RAW, or its pseudo-partition. A removable
+/// medium without a table it knows is listed as MBR with one entry at byte 0
+/// (a stock Mac-formatted classic: type 4, the whole disk); a real MBR entry
+/// can't start there, where the MBR itself is. With a file system other
+/// than HFS+ that Windows reads on it, the entry is a medium formatted
+/// whole, not Mac.
+pub fn no_known_table(style: Option<u32>, entries: &[LayoutEntry], file_systems: &[&str]) -> bool {
+    match style {
+        Some(PARTITION_STYLE_RAW) => true,
+        Some(PARTITION_STYLE_MBR) => {
+            matches!(entries, [e] if e.offset == 0) && file_systems.iter().all(|f| f.is_empty() || f.eq_ignore_ascii_case("RAW") || is_hfs(f))
+        }
+        _ => false,
+    }
+}
+
+/// C1's scheme and partitions for a disk Windows lists: a disk with no
+/// table Windows knows has none. `fat32_root(n)`: the root of the FAT32
+/// volume Windows mounted on partition `n`.
+pub fn classic_layout(
+    style: Option<u32>,
+    entries: &[LayoutEntry],
+    file_systems: &[&str],
+    fat32_root: impl Fn(u32) -> Option<String>,
+) -> (crate::classic::Scheme, Vec<crate::classic::Part>) {
+    use crate::classic::{Part, Scheme};
+    if no_known_table(style, entries, file_systems) {
+        return (Scheme::Unread, Vec::new());
+    }
+    let scheme = if style == Some(PARTITION_STYLE_MBR) { Scheme::Mbr } else { Scheme::Other };
+    let parts = entries
+        .iter()
+        .map(|e| {
+            let root = fat32_root(e.number);
+            Part {
+                offset: e.offset,
+                bytes: e.len,
+                mbr_type: e.mbr_type,
+                apm_type: None,
+                fs: root.is_some(),
+                mount: root.as_ref().map(std::path::PathBuf::from),
+                id: root,
+            }
+        })
+        .collect();
+    (scheme, parts)
+}
+
 /// How an iPod disk is formatted, from what Windows shows without
-/// administrator rights: the file systems of its volumes, and its partition
-/// style when it has none.
+/// administrator rights: the file systems of its volumes, and whether it
+/// knows a partition table there ([`no_known_table`]).
 ///
 /// Windows doesn't read an Apple partition map, so a Mac-formatted iPod is a
-/// disk with no partition table it knows and no volume. A blank disk looks the
-/// same; either is restored in iTunes on the PC, which formats it as FAT32.
-/// An HFS+ driver of another maker can mount a Mac-formatted iPod; its volume
-/// says HFS.
-pub fn windows_format(file_systems: &[&str], layout_style: Option<u32>) -> crate::state::DiskFormat {
+/// disk with no partition table it knows and no file system it reads. A
+/// blank disk looks the same; either is restored in iTunes on the PC, which
+/// formats it as FAT32. An HFS+ driver of another maker can mount a
+/// Mac-formatted iPod; its volume says HFS.
+pub fn windows_format(file_systems: &[&str], no_table: bool) -> crate::state::DiskFormat {
     use crate::state::DiskFormat;
     if file_systems.iter().any(|f| f.eq_ignore_ascii_case("FAT32")) {
         DiskFormat::Fat32
-    } else if file_systems.iter().any(|f| f.to_ascii_uppercase().starts_with("HFS")) {
+    } else if file_systems.iter().any(|f| is_hfs(f)) || no_table {
         DiskFormat::MacHfs
     } else if !file_systems.is_empty() {
         DiskFormat::Other
-    } else if layout_style == Some(PARTITION_STYLE_RAW) {
-        DiskFormat::MacHfs
     } else {
         DiskFormat::NoVolume
     }
@@ -240,18 +293,108 @@ mod tests {
         assert_eq!(parse_layout_style(&[2, 0, 0, 0]), None);
 
         // a winpod: its FAT32 volume, whatever else is mounted from it
-        assert_eq!(windows_format(&["FAT32"], Some(PARTITION_STYLE_MBR)), DiskFormat::Fat32);
-        assert_eq!(windows_format(&["NTFS", "fat32"], None), DiskFormat::Fat32);
-        // a macpod: no volume and a raw disk, or an HFS+ driver's volume
-        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_RAW)), DiskFormat::MacHfs);
-        assert_eq!(windows_format(&["HFS+"], None), DiskFormat::MacHfs);
-        assert_eq!(windows_format(&["HFSX"], Some(PARTITION_STYLE_RAW)), DiskFormat::MacHfs);
-        // a partition table but nothing mounted: no drive letter, not Mac
-        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_MBR)), DiskFormat::NoVolume);
-        assert_eq!(windows_format(&[], Some(PARTITION_STYLE_GPT)), DiskFormat::NoVolume);
+        assert_eq!(windows_format(&["FAT32"], false), DiskFormat::Fat32);
+        assert_eq!(windows_format(&["NTFS", "fat32"], false), DiskFormat::Fat32);
+        // a macpod: no table Windows knows, or an HFS+ driver's volume
+        assert_eq!(windows_format(&[], true), DiskFormat::MacHfs);
+        assert_eq!(windows_format(&[""], true), DiskFormat::MacHfs);
+        assert_eq!(windows_format(&["HFS+"], false), DiskFormat::MacHfs);
+        assert_eq!(windows_format(&["HFSX"], true), DiskFormat::MacHfs);
+        // a partition table but nothing mounted: no drive letter, not Mac;
         // the layout refused: unknown, as before
-        assert_eq!(windows_format(&[], None), DiskFormat::NoVolume);
-        assert_eq!(windows_format(&["exFAT"], Some(PARTITION_STYLE_MBR)), DiskFormat::Other);
+        assert_eq!(windows_format(&[], false), DiskFormat::NoVolume);
+        assert_eq!(windows_format(&["exFAT"], false), DiskFormat::Other);
+        assert_eq!(windows_format(&[""], false), DiskFormat::Other);
+    }
+
+    /// A DRIVE_LAYOUT_INFORMATION_EX with these MBR entries
+    fn mbr_layout(style: u32, entries: &[(u64, u64, u32, u8)]) -> Vec<u8> {
+        let mut b = vec![0u8; 48 + entries.len() * 144];
+        b[0..4].copy_from_slice(&style.to_le_bytes());
+        b[4..8].copy_from_slice(&(entries.len() as u32).to_le_bytes());
+        for (i, &(off, len, n, ty)) in entries.iter().enumerate() {
+            let e = &mut b[48 + i * 144..48 + (i + 1) * 144];
+            e[0..4].copy_from_slice(&style.to_le_bytes());
+            e[8..16].copy_from_slice(&off.to_le_bytes());
+            e[16..24].copy_from_slice(&len.to_le_bytes());
+            e[24..28].copy_from_slice(&n.to_le_bytes());
+            e[32] = ty;
+        }
+        b
+    }
+
+    /// A stock classic after a Finder Restore, as Windows lists it: Get-Disk
+    /// MBR, 4096-byte sectors, 125470248960 bytes; Get-Partition one
+    /// partition, offset 0, the whole disk, MbrType 4
+    #[test]
+    fn a_mac_formatted_classic_on_windows() {
+        use crate::classic::{classify, Facts, Layout, Scheme, CLASSIC_PID};
+        use crate::state::DiskFormat;
+        const BYTES: u64 = 125_470_248_960;
+        let (style, entries) = parse_layout(&mbr_layout(PARTITION_STYLE_MBR, &[(0, BYTES, 1, 4)])).unwrap();
+        assert_eq!(style, PARTITION_STYLE_MBR);
+        assert_eq!(entries, vec![LayoutEntry { offset: 0, len: BYTES, number: 1, mbr_type: Some(4) }]);
+        let facts = |fs: &[&str]| {
+            let (scheme, parts) = classic_layout(Some(style), &entries, fs, |_| None);
+            Facts { block: 4096, bytes: BYTES, scheme, parts, vid: crate::model::APPLE_USB_VENDOR, pid: CLASSIC_PID, serial: None, inquiry: None }
+        };
+        // no drive letter, or one on a volume Windows reads no file system on
+        for fs in [&[][..], &[""], &["RAW"]] {
+            assert!(no_known_table(Some(style), &entries, fs));
+            let f = facts(fs);
+            assert_eq!((f.scheme, f.parts.len()), (Scheme::Unread, 0));
+            assert_eq!(classify(&f).layout, Layout::Mac);
+            assert_eq!(windows_format(fs, true), DiskFormat::MacHfs);
+        }
+        // an HFS+ driver's volume on it
+        assert!(no_known_table(Some(style), &entries, &["HFS+"]));
+        assert_eq!(classify(&facts(&["HFS+"])).layout, Layout::Mac);
+        // the medium formatted whole in Windows: as before, not Mac
+        for fs in ["exFAT", "FAT32", "NTFS"] {
+            assert!(!no_known_table(Some(style), &entries, &[fs]));
+            let f = facts(&[fs]);
+            assert_eq!((f.scheme, f.parts.len()), (Scheme::Mbr, 1));
+            assert_ne!(classify(&f).layout, Layout::Mac);
+        }
+        assert_eq!(windows_format(&["exFAT"], false), DiskFormat::Other);
+        // RAW, as Windows lists a fixed disk without a table it knows
+        assert!(no_known_table(Some(PARTITION_STYLE_RAW), &[], &[]));
+        assert_eq!(classic_layout(Some(PARTITION_STYLE_RAW), &[], &[], |_| None), (Scheme::Unread, vec![]));
+    }
+
+    /// Real MBR entries stay the disk's partitions
+    #[test]
+    fn real_tables_are_kept() {
+        use crate::classic::{classify, Facts, Layout, Scheme, CLASSIC_PID, OFF63};
+        const T: u64 = 30_632_385;
+        let classic = |style, entries: &[LayoutEntry], fs: &[&str], root: Option<&str>| {
+            let (scheme, parts) = classic_layout(Some(style), entries, fs, |n| root.filter(|_| n == 1).map(str::to_string));
+            Facts { block: 4096, bytes: T * 4096, scheme, parts, vid: crate::model::APPLE_USB_VENDOR, pid: CLASSIC_PID, serial: None, inquiry: None }
+        };
+        // Apple's window MBR: one FAT32 at block 63, mounted as E:
+        let (style, fat) = parse_layout(&mbr_layout(PARTITION_STYLE_MBR, &[(OFF63, (T - 64) * 4096, 1, 0x0b)])).unwrap();
+        assert!(!no_known_table(Some(style), &fat, &["FAT32"]));
+        assert!(!no_known_table(Some(style), &fat, &[]));
+        let f = classic(style, &fat, &["FAT32"], Some(r"E:\"));
+        assert_eq!(f.scheme, Scheme::Mbr);
+        assert_eq!(f.parts[0].mount.as_deref(), Some(std::path::Path::new(r"E:\")));
+        assert_eq!(classify(&f).layout, Layout::AppleFat);
+        assert_eq!(windows_format(&["FAT32"], false), crate::state::DiskFormat::Fat32);
+        // one entry of type 4 at a non-zero offset, with nothing mounted: a
+        // table, not Mac
+        let (_, four) = parse_layout(&mbr_layout(PARTITION_STYLE_MBR, &[(4096, (T - 1) * 4096, 1, 4)])).unwrap();
+        assert!(!no_known_table(Some(PARTITION_STYLE_MBR), &four, &[]));
+        let f = classic(PARTITION_STYLE_MBR, &four, &[], None);
+        assert_eq!((f.scheme, f.parts.len()), (Scheme::Mbr, 1));
+        assert_eq!(classify(&f).layout, Layout::Other);
+        assert_eq!(windows_format(&[], false), crate::state::DiskFormat::NoVolume);
+        // an entry at byte 0 beside another: not Windows' pseudo-partition
+        let two = [LayoutEntry { offset: 0, len: 4096, number: 1, mbr_type: Some(4) }, LayoutEntry { offset: OFF63, len: 4096, number: 2, mbr_type: Some(0x0b) }];
+        assert!(!no_known_table(Some(PARTITION_STYLE_MBR), &two, &[]));
+        // GPT, or the layout refused
+        assert!(!no_known_table(Some(PARTITION_STYLE_GPT), &[], &[]));
+        assert!(!no_known_table(None, &[], &[]));
+        assert_eq!(classic_layout(None, &[], &[], |_| None).0, Scheme::Other);
     }
 
     #[test]

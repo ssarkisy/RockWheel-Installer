@@ -9,14 +9,15 @@
 //!   and GetDiskFreeSpaceExW.
 //!
 //! Windows doesn't mount HFS+, so a Mac-formatted iPod is a disk with no
-//! volume here. IOCTL_DISK_GET_DRIVE_LAYOUT_EX, also asked with no access
-//! rights, tells it from a winpod without a drive letter: Windows reads no
-//! partition table on it (`winparse::windows_format`). If Windows refuses that
-//! question, the disk is "no volume", and the helper's `inspect` tells which.
+//! file system here. IOCTL_DISK_GET_DRIVE_LAYOUT_EX, also asked with no
+//! access rights, tells it from a winpod without a drive letter: Windows
+//! knows no partition table on it (`winparse::no_known_table`). If Windows
+//! refuses that question, the disk is "no volume", and the helper's `inspect`
+//! tells which.
 
 use super::winparse::{
-    parse_device_descriptor, parse_device_number, parse_geometry_ex, parse_layout, parse_partition_number, usb_ids, windows_format,
-    LayoutEntry, BUS_TYPE_USB, PARTITION_STYLE_MBR, PARTITION_STYLE_RAW,
+    classic_layout, is_hfs, no_known_table, parse_device_descriptor, parse_device_number, parse_geometry_ex, parse_layout, parse_partition_number,
+    usb_ids, windows_format, LayoutEntry, BUS_TYPE_USB,
 };
 use crate::state::{DiskFormat, IpodDisk};
 use std::ffi::OsStr;
@@ -215,32 +216,15 @@ fn usb_device(number: u32) -> Option<(u16, u16, Option<String>)> {
 /// C1's inputs for a classic candidate: the layout's entries, each FAT32
 /// volume Windows mounted on one of them, the USB IDs and serial
 fn classic_facts(d: &Found, vols: &[&Volume]) -> Option<crate::classic::Facts> {
-    use crate::classic::{Facts, Part, Scheme};
+    use crate::classic::Facts;
     let (vid, pid, serial) = usb_device(d.number)?;
     if !crate::classic::is_candidate(vid, pid, Some((d.inquiry.0.as_str(), d.inquiry.1.as_str()))) {
         return None;
     }
-    let scheme = match d.layout {
-        Some(PARTITION_STYLE_MBR) => Scheme::Mbr,
-        Some(PARTITION_STYLE_RAW) => Scheme::Unread,
-        _ => Scheme::Other,
-    };
-    let parts = d
-        .entries
-        .iter()
-        .map(|e| {
-            let vol = vols.iter().find(|v| v.partition == Some(e.number) && v.fs.eq_ignore_ascii_case("FAT32"));
-            Part {
-                offset: e.offset,
-                bytes: e.len,
-                mbr_type: e.mbr_type,
-                apm_type: None,
-                fs: vol.is_some(),
-                mount: vol.map(|v| PathBuf::from(&v.root)),
-                id: vol.map(|v| v.root.clone()),
-            }
-        })
-        .collect();
+    let systems: Vec<&str> = vols.iter().map(|v| v.fs.as_str()).collect();
+    let (scheme, parts) = classic_layout(d.layout, &d.entries, &systems, |n| {
+        vols.iter().find(|v| v.partition == Some(n) && v.fs.eq_ignore_ascii_case("FAT32")).map(|v| v.root.clone())
+    });
     Some(Facts {
         block: d.sector.unwrap_or(0),
         bytes: d.size.unwrap_or(0),
@@ -278,9 +262,12 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
                 return None;
             }
             let systems: Vec<&str> = mine.iter().map(|v| v.fs.as_str()).collect();
-            let format = windows_format(&systems, d.layout);
+            let no_table = no_known_table(d.layout, &d.entries, &systems);
+            let format = windows_format(&systems, no_table);
             let vol = match format {
                 DiskFormat::Fat32 => mine.iter().find(|v| v.fs.eq_ignore_ascii_case("FAT32")).copied(),
+                // no table Windows knows: an HFS+ driver's volume, or none
+                _ if no_table => mine.iter().find(|v| is_hfs(&v.fs)).copied(),
                 _ => mine.first().copied(),
             };
             let mount = vol.map(|v| PathBuf::from(&v.root));

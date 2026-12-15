@@ -44,8 +44,9 @@ pub const PLAIN_INQUIRY: (&str, &str) = ("Rockbox", "RockWheel Drive");
 pub enum Scheme {
     Apm,
     Mbr,
-    /// The system reads no table there: Windows' RAW, which an Apple
-    /// partition map is to it. G4 reads block 0 before anything is changed.
+    /// The system reads no table there: Windows' RAW or its pseudo-partition
+    /// at byte 0 (`discover::winparse::no_known_table`), which an Apple
+    /// partition map is to it. G4 reads the map before anything is changed.
     Unread,
     Other,
 }

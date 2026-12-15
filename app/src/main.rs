@@ -433,7 +433,7 @@ fn classic_check(ipod: &IpodDisk) -> CheckResult {
     let summary = Summary {
         disk: ipod.disk.clone(),
         model: Some("classic".into()),
-        format: Some(if v.layout == rw_core::classic::Layout::Mac { "macpod" } else { "winpod" }.into()),
+        format: classic_format(v.layout).map(str::to_string),
         supported: Some(true),
         has_bootloader: (seen && matches!(v.boot, rw_core::classic::Boot::Known { .. } | rw_core::classic::Boot::Unknown)).then_some(true),
         bootloader_bytes: known.as_deref().and_then(rw_core::bootloaders::classic_by_name).map(|k| k.size as u64),
@@ -444,6 +444,17 @@ fn classic_check(ipod: &IpodDisk) -> CheckResult {
     // the mount point is the person's, and the serial never shows
     let lines: Vec<&str> = r.lines.iter().map(String::as_str).filter(|l| !l.starts_with("mount=")).collect();
     CheckResult::Done { summary: Box::new(summary), report: lines.join("\n") }
+}
+
+/// The check's Format row for a classic's layout: none for one that is
+/// neither Apple's Mac format nor a FAT32 layout
+fn classic_format(layout: rw_core::classic::Layout) -> Option<&'static str> {
+    use rw_core::classic::Layout;
+    match layout {
+        Layout::Mac => Some("macpod"),
+        Layout::AppleFat | Layout::MisplacedFat | Layout::Unfinished | Layout::Physical => Some("winpod"),
+        Layout::Other => None,
+    }
 }
 
 /// A classic this user can't read is told so, as the main screen tells it,
@@ -1126,6 +1137,16 @@ mod tests {
             std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
         }
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_classics_format_row() {
+        use rw_core::classic::Layout;
+        assert_eq!(classic_format(Layout::Mac), Some("macpod"));
+        for l in [Layout::AppleFat, Layout::MisplacedFat, Layout::Unfinished, Layout::Physical] {
+            assert_eq!(classic_format(l), Some("winpod"), "{l:?}");
+        }
+        assert_eq!(classic_format(Layout::Other), None);
     }
 
     /// The window's games, as it sends them in JSON
