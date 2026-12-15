@@ -14,12 +14,12 @@
 //!   installer's role for it (rw_core::bootloaders::Role), which §1.4's
 //!   action follows.
 //! - `convert`: exit 2 is `state=unchanged`, nothing written. Exit 3 comes
-//!   after the first write, with `state=restored` (the old blocks are back
-//!   and read back: as it was), `unfinished` (erased, our MBR without a
-//!   FAT32), `converted` (converted, but its FAT32 wasn't seen mounted
-//!   within half a minute: unplug it and connect it again) or `other`
-//!   (neither format whole: a restore). Exit 0 is `state=converted` with
-//!   `mount=` its mount point.
+//!   after the first write, with `state=restored` (the old blocks read back
+//!   as they were, put back or never changed: as it was), `unfinished`
+//!   (erased, our MBR without a FAT32), `converted` (converted, but its
+//!   FAT32 wasn't seen mounted within half a minute: unplug it and connect
+//!   it again) or `other` (neither format whole: a restore). Exit 0 is
+//!   `state=converted` with `mount=` its mount point.
 //! - `describe` writes FILE only with what passes C5's checks, the same
 //!   bytes the app writes as SysInfoExtended: the description cut after
 //!   `</plist>`, with one newline while that stays within 15,376 bytes;

@@ -211,7 +211,7 @@ impl fmt::Display for WriteError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             WriteError::NotTheSameDisk(e) => write!(f, "the disk isn't the one planned for ({e}); nothing was written"),
-            WriteError::Restored(e) => write!(f, "the new MBR didn't read back ({e}); the old blocks are back"),
+            WriteError::Restored(e) => write!(f, "the new MBR didn't take ({e}); the disk has the old blocks as they were"),
             WriteError::PutBackFailed(e) => write!(f, "the new MBR didn't read back, and the old blocks couldn't be put back: {e}"),
             WriteError::Format(e) => write!(f, "the format failed after the new MBR: {e}"),
         }
@@ -261,10 +261,13 @@ pub fn write(d: &mut impl SectorWrite, p: &Plan, now: Now, clock: &Clock, progre
         return Err(match put {
             Ok(()) => WriteError::Restored(why),
             // a write refused outright (the system's, a driver's) changed nothing
-            Err(e2) => match read(d, 0, p.kept.len()) {
-                Ok(now) if now == p.kept => WriteError::Restored(format!("{why}; putting them back: {e2}; they read back as they were")),
-                _ => WriteError::PutBackFailed(format!("{why}; putting them back: {e2}")),
-            },
+            Err(e2) => {
+                let _ = d.sync();
+                match read(d, 0, p.kept.len()) {
+                    Ok(now) if now == p.kept => WriteError::Restored(format!("{why}; putting them back: {e2}; they read back as they were")),
+                    _ => WriteError::PutBackFailed(format!("{why}; putting them back: {e2}")),
+                }
+            }
         });
     }
     let mut done = 2 * len as u64;

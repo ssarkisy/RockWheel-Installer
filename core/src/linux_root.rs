@@ -12,6 +12,8 @@
 //! (vendor/bootloader).
 
 use crate::archive::{testzip, Archive};
+use crate::bootwrite::SectorWrite;
+use crate::fwpart::SectorRead;
 use crate::install::{self, EngineError, GamesChoice, Job, MARK, TEMP_SUFFIX};
 use crate::testvol::snapshot;
 use crate::volume::{DirVolume, Volume};
@@ -203,9 +205,12 @@ impl Dm {
     fn dev(&self) -> String {
         format!("/dev/mapper/{}", self.name)
     }
+    /// A table of one or more lines, given to dmsetup on its input
     fn table(&self, t: &str) {
         sh("dmsetup", &["suspend", "--noflush", &self.name]);
-        sh("dmsetup", &["load", &self.name, "--table", t]);
+        let mut c = Command::new("dmsetup").args(["load", &self.name]).stdin(std::process::Stdio::piped()).spawn().unwrap();
+        c.stdin.take().unwrap().write_all(t.as_bytes()).unwrap();
+        assert!(c.wait().unwrap().success(), "dmsetup load {t:?}");
         sh("dmsetup", &["resume", &self.name]);
     }
     fn cut(&self) {
@@ -492,4 +497,112 @@ fn linux_root_a_volume_mounted_at_the_plan_is_written_after_its_unmount() {
         drop(lo);
         std::fs::remove_dir_all(&dir).unwrap();
     }
+}
+
+/// rwclassic's raw reads ask the device: after a write that failed, the
+/// computer's cache holds what was to be written, and a plain read of the
+/// block device would answer from it
+#[test]
+#[ignore = "root in a Linux VM: RW_LINUX_ROOT_TESTS=1"]
+fn linux_root_a_raw_read_after_a_failed_write_asks_the_device() {
+    if !wanted() {
+        return;
+    }
+    let dir = scratch("rawread");
+    let img = dir.join("disk.img");
+    std::fs::File::create(&img).unwrap().set_len(8 << 20).unwrap();
+    let lo = Loop::new(&img, 4096, false);
+    let dm = Dm::new(&lo.0, 16384);
+    // 1 MiB that writes reach, then 1 MiB where every read and write fails
+    dm.table(&format!("0 2048 linear {u} 0\n2048 2048 error\n4096 12288 linear {u} 4096\n", u = lo.0));
+    let mut d = crate::rawdisk::RawDisk::open_rw_through(&dm.dev()).unwrap();
+    let data = vec![0x5a; 1 << 20];
+    assert!(d.write_at(512 << 10, &data).is_err(), "a write into the error segment fails");
+    let mut back = vec![0u8; 512 << 10];
+    d.read_at(512 << 10, &mut back).unwrap();
+    assert_eq!(back, data[..512 << 10], "what reached the disk reads back");
+    assert!(d.read_at(1 << 20, &mut back).is_err(), "what didn't reach the disk was read from the cache");
+    drop(d);
+    drop(dm);
+    drop(lo);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// The disk dying under the classic's conversion: as its first write
+/// begins, writes past the first 128 KiB fail; as the second at block 0
+/// begins (the put-back), everything fails, as with a cable pulled
+struct Dying<'a> {
+    d: crate::rawdisk::RawDisk,
+    dm: &'a Dm,
+    starts: usize,
+}
+
+impl SectorRead for Dying<'_> {
+    fn read_at(&mut self, offset: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        self.d.read_at(offset, buf)
+    }
+}
+
+impl SectorWrite for Dying<'_> {
+    fn write_at(&mut self, offset: u64, buf: &[u8]) -> std::io::Result<usize> {
+        if offset == 0 {
+            self.starts += 1;
+            match self.starts {
+                1 => self.dm.table(&format!("0 256 linear {} 0\n256 {} error\n", self.dm.under, self.dm.sectors - 256)),
+                2 => self.dm.cut(),
+                _ => {}
+            }
+        }
+        self.d.write_at(offset, buf)
+    }
+    fn sync(&mut self) -> std::io::Result<()> {
+        self.d.sync()
+    }
+}
+
+/// The put-back's re-read (O2) on a disk that died during step 2: the cache
+/// holds the put-back's bytes and the disk the window MBR, so the outcome is
+/// "other", never "restored"
+#[test]
+#[ignore = "root in a Linux VM: RW_LINUX_ROOT_TESTS=1"]
+fn linux_root_a_classic_whose_put_back_failed_isnt_told_restored() {
+    if !wanted() {
+        return;
+    }
+    use crate::classic::convert::{self as cc, Now, WriteError};
+    use crate::classic::BLOCK;
+    let t = 7_814_036u64;
+    let b = BLOCK as u64;
+    let dir = scratch("putback");
+    let img = dir.join("classic.img");
+    let mut f = std::fs::File::create(&img).unwrap();
+    f.set_len(t * b).unwrap();
+    f.write_all(&cc::tests::mac_head(t)).unwrap();
+    f.sync_all().unwrap();
+    drop(f);
+    let lo = Loop::new(&img, 4096, false);
+    let dm = Dm::new(&lo.0, t * b / 512);
+    let mut facts = crate::classic::tests::window_mac();
+    facts.bytes = t * b;
+    let mut d = crate::rawdisk::RawDisk::open_rw_through(&dm.dev()).unwrap();
+    let p = cc::plan(&mut d, &facts, &crate::classic::classify(&facts), 1).unwrap();
+    let now = Now { block: BLOCK, bytes: t * b, serial: facts.serial.as_deref().unwrap() };
+    let mut dying = Dying { d, dm: &dm, starts: 0 };
+    let e = cc::write(&mut dying, &p, now, &crate::convert::Clock::utc(1_765_000_000, 0), &mut |_, _| {}).unwrap_err();
+    assert_eq!(dying.starts, 2, "step 2 and the put-back");
+    drop(dying);
+    assert!(matches!(e, WriteError::PutBackFailed(_)) && e.state() == "other", "{e}");
+    // what the disk holds
+    dm.back();
+    let dev = direct(&dm.dev(), false);
+    let mut a = Aligned::new(4096);
+    {
+        use std::os::unix::fs::FileExt;
+        dev.read_exact_at(a.get(4096), 0).unwrap();
+    }
+    assert_eq!(a.get(4096), &crate::classic::layout::window_mbr(t)[..], "block 0 is the window MBR");
+    drop(dev);
+    drop(dm);
+    drop(lo);
+    std::fs::remove_dir_all(&dir).unwrap();
 }

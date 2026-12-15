@@ -159,7 +159,7 @@ fn a_fat32_elsewhere_and_a_cut_conversion() {
     let g = facts(Scheme::Mbr, T * B, vec![sys(2048 * B, (T - 2048) * B, 0x0b, true)]);
     assert!(matches!(plan(&mut d, &g, &classify(&g), 1), Err(PlanError::Raw(_))));
     // a format cut short: our MBR, no boot sector
-    let mut cut = Faulty { d, fail_at: Some(5), writes: 0, garble: false, fail_reads: false };
+    let mut cut = Faulty { d, fail_at: Some(5), writes: 0, garble: false, fail_reads: false, syncs: 0 };
     let e = write(&mut cut, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
     assert!(matches!(e, WriteError::Format(_)) && e.erased() && e.state() == "unfinished", "{e}");
     let mut d = cut.d;
@@ -205,6 +205,7 @@ struct Faulty {
     writes: usize,
     garble: bool,
     fail_reads: bool,
+    syncs: usize,
 }
 
 impl SectorRead for Faulty {
@@ -230,6 +231,7 @@ impl SectorWrite for Faulty {
         self.d.write_at(offset, buf)
     }
     fn sync(&mut self) -> io::Result<()> {
+        self.syncs += 1;
         Ok(())
     }
 }
@@ -239,29 +241,30 @@ fn step_2_reads_back_or_is_put_back() {
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);
     let before = d.bytes(0, KEPT);
-    let mut g = Faulty { d, fail_at: None, writes: 0, garble: true, fail_reads: false };
+    let mut g = Faulty { d, fail_at: None, writes: 0, garble: true, fail_reads: false, syncs: 0 };
     let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
     assert!(matches!(e, WriteError::Restored(_)) && !e.erased() && e.state() == "restored" && e.written(), "{e}");
     assert_eq!(g.d.bytes(0, KEPT), before, "the 4 MiB are back");
     // and when the put-back fails too
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);
-    let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: true, fail_reads: false };
+    let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: true, fail_reads: false, syncs: 0 };
     let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
     assert!(matches!(e, WriteError::PutBackFailed(_)) && e.erased() && e.state() == "other", "{e}");
     // unplugged after the first write: the read-back fails, the put-back too
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);
-    let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: false, fail_reads: true };
+    let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: false, fail_reads: true, syncs: 0 };
     assert!(matches!(write(&mut g, &p, now(), &clock(), &mut |_, _| {}), Err(WriteError::PutBackFailed(_))));
     // every write refused (a volume Windows wouldn't let go of): nothing changed
     let mut d = mac_disk(T);
     let p = plan_mac(&mut d);
-    let mut g = Faulty { d, fail_at: Some(1), writes: 0, garble: false, fail_reads: false };
+    let mut g = Faulty { d, fail_at: Some(1), writes: 0, garble: false, fail_reads: false, syncs: 0 };
     let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
     assert!(matches!(e, WriteError::Restored(_)) && !e.erased() && e.state() == "restored", "{e}");
     assert!(e.to_string().contains("read back as they were"), "{e}");
     assert_eq!(g.d.bytes(0, KEPT), before, "untouched");
+    assert_eq!(g.syncs, 1, "flushed before the blocks are read again");
 }
 
 /// The owner's numbers through the plan, on a sparse disk of his size

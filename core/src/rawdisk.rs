@@ -82,10 +82,25 @@ impl RawDisk {
         let at = v.as_ptr().align_offset(a);
         (v, at)
     }
+
+    /// Linux answers a read of a block device from its cached pages, which a
+    /// failed write leaves holding what was to be written: those of the
+    /// range are dropped first, in whole pages (a partial one is kept)
+    #[cfg(target_os = "linux")]
+    fn drop_cached(&self, offset: u64, len: usize) {
+        // SAFETY: no arguments
+        let page = unsafe { libc::sysconf(libc::_SC_PAGESIZE) }.max(4096) as u64;
+        let start = offset / page * page;
+        let end = (offset + len as u64).div_ceil(page) * page;
+        // SAFETY: a valid descriptor; advice only
+        unsafe { libc::posix_fadvise(self.fd(), start as libc::off_t, (end - start) as libc::off_t, libc::POSIX_FADV_DONTNEED) };
+    }
 }
 
 impl SectorRead for RawDisk {
     fn read_at(&mut self, offset: u64, buf: &mut [u8]) -> io::Result<()> {
+        #[cfg(target_os = "linux")]
+        self.drop_cached(offset, buf.len());
         self.file.seek(SeekFrom::Start(offset))?;
         if !self.aligned {
             return self.file.read_exact(buf);
