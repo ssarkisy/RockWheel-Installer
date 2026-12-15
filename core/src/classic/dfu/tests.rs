@@ -5,7 +5,7 @@ use super::mock::*;
 use super::*;
 use std::sync::atomic::AtomicBool;
 
-const SHORT: Timers = Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50, driver_ms: 8_000, settle_ms: 3_000, gone_ms: 500 };
+const SHORT: Timers = Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50, driver_ms: 8_000, settle_ms: 3_000, gone_ms: 500, ready_ms: 1_500 };
 
 /// The requests ipoddfu.c makes for `data`, in its framing, with the
 /// mock's answers: GETSTATE, then per block DNLOAD and GETSTATUS (twice
@@ -133,11 +133,12 @@ fn every_outcome() {
         assert_eq!(seen, vec![Progress::Waiting, Progress::DiskLeft, Progress::Seen, Progress::Sending, Progress::Sent, Progress::Left]);
         assert!(e.seconds <= 15);
     }
-    // the send within 1 s of 1223: the first request at most one poll after it
+    // the send ready_ms after the 1223 came, at most one poll later
     let (e, ..) = run(w(), steps(p()), Quirk::None, Kind::Install, None);
     let arrived = e.log.iter().find(|m| m.what.contains("arrived")).unwrap().ms;
     let began = e.log.iter().find(|m| m.what.contains("send begins")).unwrap().ms;
-    assert!((8_000..8_000 + 100).contains(&arrived) && began - arrived < 1_000);
+    assert!((8_000..8_000 + 100).contains(&arrived), "{arrived}");
+    assert!((arrived + SHORT.ready_ms..arrived + SHORT.ready_ms + 100).contains(&began), "{began}");
     // refused: the old report, or a W view on an install
     assert_eq!(run(w(), steps(p()), Quirk::None, Kind::Install, Some(false)).0.outcome, Outcome::Refused);
     assert_eq!(run(w(), steps(w()), Quirk::None, Kind::Install, None).0.outcome, Outcome::Refused);
@@ -181,9 +182,9 @@ fn ms(e: &Ended, what: &str) -> u64 {
     e.log.iter().find(|m| m.what.contains(what)).unwrap_or_else(|| panic!("{what}: {:?}", e.log)).ms
 }
 
-/// Windows lists a 1223 before its driver's interface: the send begins the
-/// moment the interface is there, and driver_missing waits for driver_ms or
-/// the wait's end
+/// Windows lists a 1223 before its driver's interface: ready_ms counts from
+/// the device, so the send begins once both it has passed and the interface
+/// is there, and driver_missing waits for driver_ms or the wait's end
 #[test]
 fn the_driver_after_the_device() {
     for late in [300, 2_000, 7_900] {
@@ -192,7 +193,8 @@ fn the_driver_after_the_device() {
         assert_eq!((e.outcome, sent), (Outcome::Installed, 20_004), "{late}");
         assert_eq!(seen, vec![Progress::Waiting, Progress::DiskLeft, Progress::Seen, Progress::Sending, Progress::Sent, Progress::Left]);
         let began = ms(&e, "send begins");
-        assert!((8_000 + late..8_000 + late + 100).contains(&began), "{late}: {began}");
+        let from = 8_000 + late.max(SHORT.ready_ms);
+        assert!((from..from + 100).contains(&began), "{late}: {began}");
         assert!(ms(&e, "arrived") < 8_100, "let go is said when the 1223 comes");
     }
     // the 1223 comes without its driver near the wait's end: decided at the end
@@ -236,15 +238,78 @@ fn passing_states_decide_nothing() {
     let perm = || OpenError::Permission("/dev/bus/usb/001/009: EACCES".into());
     let (e, sent, opened) = go(vec![], steps(p()), vec![perm(), perm(), perm()]);
     assert_eq!((e.outcome, sent, opened), (Outcome::Installed, 20_004, 4));
-    assert!(ms(&e, "send begins") < 8_000 + 1_000);
+    assert!(ms(&e, "send begins") < 8_000 + SHORT.ready_ms + 1_000);
     // refused for settle_ms: permission, with nothing sent
     let (e, sent, _) = go(vec![], steps(p()), std::iter::repeat_with(perm).take(1_000).collect());
     assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
     // the 1223 gone while the open is refused: decided then
-    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_200, Bus::default())];
+    let gone = 8_000 + SHORT.ready_ms + 200;
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (gone, Bus::default())];
     let (e, sent, _) = go(vec![], tl, std::iter::repeat_with(perm).take(1_000).collect());
     assert_eq!((e.outcome, sent), (Outcome::Permission, 0));
-    assert!(ms(&e, "couldn't be opened") < 8_400);
+    assert!(ms(&e, "couldn't be opened") < gone + 200);
+}
+
+/// The 1223 is opened and sent to only once it has been alone on the bus for
+/// ready_ms: no request reaches it before. While it settles the session
+/// watches as it waits: Apple's recovery, a stop, the 1223 gone or another
+/// one beside it decide as they did before it came.
+#[test]
+fn the_1223_settles_before_the_send() {
+    let data = with_trailer(&image(20_000, 4));
+    let rec = || Bus { recovery: Some(0x1245), ..Bus::default() };
+    let two = || Bus { dfu: 2, ..Bus::default() };
+    let go = |timeline: Vec<(u64, Bus)>, stop_on_seen: bool| {
+        let mut clock = TestClock::default();
+        let mut usb = Script::new(&clock, w(), timeline, Device::new(Quirk::None));
+        let stop = AtomicBool::new(false);
+        let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &stop, &mut |p| {
+            if stop_on_seen && p == Progress::Seen {
+                stop.store(true, std::sync::atomic::Ordering::SeqCst);
+            }
+        });
+        let d = usb.device.borrow();
+        (e, d.received.len(), d.at.clone(), usb.opened_at.clone())
+    };
+    // nothing opened, no request (so no DNLOAD) before ready_ms
+    let (e, sent, at, opened) = go(steps(p()), false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    let ready = ms(&e, "arrived") + SHORT.ready_ms;
+    assert!(opened.iter().chain(&at).all(|&t| t >= ready), "{opened:?} {at:?}");
+    assert!(at[0] < ready + 100, "{at:?}");
+    // Apple's recovery while it settles: taken over, nothing opened
+    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_700, rec())], false);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::TakenOver, 0, 0));
+    assert!((8_700..8_800).contains(&ms(&e, "recovery 05ac:1245")));
+    // stopped while it settles (at "let go"): cancelled, nothing opened
+    let (e, sent, _, opened) = go(steps(p()), true);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::Cancelled, 0, 0));
+    // gone before the send: waiting again, and ready_ms again from its return
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_800, Bus::default()), (12_000, dfu()), (25_000, Bus::default()), (29_000, p())];
+    let (e, sent, at, opened) = go(tl, false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert!((8_800..8_900).contains(&ms(&e, "left before the send")));
+    let back = ms(&e, "alone again");
+    assert!((12_000..12_100).contains(&back), "{back}");
+    assert!(opened.iter().chain(&at).all(|&t| t >= back + SHORT.ready_ms), "{opened:?} {at:?}");
+    // gone and not back: no device, nothing opened
+    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_800, Bus::default())], false);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::NoDevice, 0, 0));
+    // another one beside it: several devices once that has lasted settle_ms
+    let (e, sent, _, opened) = go(vec![(2_000, Bus::default()), (8_000, dfu()), (8_500, two())], false);
+    assert_eq!((e.outcome, sent, opened.len()), (Outcome::SeveralDevices, 0, 0));
+    assert!((8_500..8_600).contains(&ms(&e, "2 of 05ac:1223 before the send")));
+    // only for a moment: ready_ms again from when it is alone
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (8_500, two()), (8_700, dfu()), (19_000, Bus::default()), (23_000, p())];
+    let (e, sent, at, _) = go(tl, false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert!(at.iter().all(|&t| t >= 8_700 + SHORT.ready_ms), "{at:?}");
+    // a 1223 just before the wait's end: it settles, and is sent to
+    let end = SHORT.wait_ms;
+    let tl = vec![(2_000, Bus::default()), (end - 200, dfu()), (end + 15_000, Bus::default()), (end + 19_000, p())];
+    let (e, sent, at, _) = go(tl, false);
+    assert_eq!((e.outcome, sent), (Outcome::Installed, data.len()));
+    assert!(at[0] >= end - 200 + SHORT.ready_ms, "{at:?}");
 }
 
 /// After the send: the sample before stands while the bus can't be read,
@@ -253,20 +318,23 @@ fn passing_states_decide_nothing() {
 fn after_the_send_an_unread_bus_is_no_answer() {
     let data = with_trailer(&image(20_000, 4));
     let mut clock = TestClock::default();
-    // the 1223 still there until 19 s, the bus unread from 9 s to 12 s
+    // the 1223 still there until 19 s, the bus unread from 11 s to 14 s (the
+    // send ends at about 10.5 s)
     let mut usb = Script::new(&clock, w(), steps(p()), Device::new(Quirk::None));
-    usb.unread = vec![(9_000, 12_000)];
+    usb.unread = vec![(11_000, 14_000)];
     let e = session(&mut usb, &mut clock, SHORT, Image { kind: Kind::Install, data: &data }, Target::default(), &mut Report(None), &AtomicBool::new(false), &mut |_| {});
     assert_eq!(e.outcome, Outcome::Installed);
+    assert!(ms(&e, "send ended") < 11_000 && ms(&e, "USB devices unread") >= 11_000);
     assert!(ms(&e, "1223 left") >= 19_000);
     // gone for less than gone_ms, then there again: it never left
     let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (12_000, Bus::default()), (12_200, dfu()), (19_000, Bus::default()), (23_000, p())];
     let (e, ..) = run(w(), tl, Quirk::None, Kind::Install, None);
     assert_eq!(e.outcome, Outcome::Installed);
     // a failed send, Apple's recovery a moment later: taken over
-    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (9_500, Bus { recovery: Some(0x1245), ..Bus::default() })];
+    let tl = vec![(2_000, Bus::default()), (8_000, dfu()), (11_000, Bus { recovery: Some(0x1245), ..Bus::default() })];
     let (e, ..) = run(w(), tl, Quirk::Error(1), Kind::Install, None);
     assert_eq!(e.outcome, Outcome::TakenOver);
+    assert!(ms(&e, "send begins") < 11_000 && ms(&e, "send failed, recovery") >= 11_000);
     // the disk back in an unusual view first (its table not read yet): no
     // decision until it reads
     let unusual = disk(View::Unusual, None);

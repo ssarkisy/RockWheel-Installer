@@ -2,7 +2,8 @@
 //! ipoddfu.c's IOKit backend uses it (USBDeviceOpen, DeviceRequest,
 //! ResetDevice). A user's process may: no password. The system's agent
 //! loads Apple's recovery about 14 s after DFU appears; it is never held
-//! back, so the session sends at once.
+//! back, so the session sends once the 1223 has been there for
+//! Timers::ready_ms, well before that.
 
 use super::{Bus, Control, OpenError, Setup, APPLE_VID, DFU_PID};
 use std::ffi::{c_char, c_void, CStr};

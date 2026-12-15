@@ -45,6 +45,8 @@ pub(crate) struct Device {
     pub stream: Vec<u8>,
     pub received: Vec<u8>,
     pub requests: usize,
+    /// When each request came, by the session's clock (through [`Shared`])
+    pub at: Vec<u64>,
     pub resets: usize,
     busy_pending: bool,
     zlp: bool,
@@ -54,7 +56,7 @@ pub(crate) struct Device {
 impl Device {
     pub fn new(quirk: Quirk) -> Device {
         let state = if quirk == Quirk::NotIdle { state::ERROR } else { state::IDLE };
-        Device { state, quirk, stream: vec![], received: vec![], requests: 0, resets: 0, busy_pending: false, zlp: false, manifested: false }
+        Device { state, quirk, stream: vec![], received: vec![], requests: 0, at: vec![], resets: 0, busy_pending: false, zlp: false, manifested: false }
     }
 }
 
@@ -169,6 +171,8 @@ pub(crate) struct Script {
     pub unread: Vec<(u64, u64)>,
     pub time: Rc<Cell<u64>>,
     pub opened: usize,
+    /// When the session opened, or tried to
+    pub opened_at: Vec<u64>,
     /// When the session asked for the disk
     pub disk_asks: Vec<u64>,
     disk: Option<Disk>,
@@ -184,6 +188,7 @@ impl Script {
             unread: Vec::new(),
             time: clock.ms.clone(),
             opened: 0,
+            opened_at: Vec::new(),
             disk_asks: Vec::new(),
             disk: None,
         }
@@ -212,6 +217,7 @@ impl Usb for Script {
     }
     fn open(&mut self) -> Result<Box<dyn Control>, OpenError> {
         self.opened += 1;
+        self.opened_at.push(self.time.get());
         self.advance();
         if let Some(e) = self.open_errors.pop_front() {
             return Err(e);
@@ -220,18 +226,20 @@ impl Usb for Script {
             return Err(OpenError::DriverMissing);
         }
         match self.now.dfu {
-            1 => Ok(Box::new(Shared(self.device.clone()))),
+            1 => Ok(Box::new(Shared(self.device.clone(), self.time.clone()))),
             n => Err(OpenError::Other(format!("{n} DFU devices"))),
         }
     }
 }
 
-/// The script's device, as the session holds it
-pub(crate) struct Shared(pub Rc<RefCell<Device>>);
+/// The script's device, as the session holds it, and the clock's time
+pub(crate) struct Shared(pub Rc<RefCell<Device>>, pub Rc<Cell<u64>>);
 
 impl Control for Shared {
     fn request(&mut self, s: Setup, data: &mut [u8]) -> io::Result<()> {
-        self.0.borrow_mut().request(s, data)
+        let mut d = self.0.borrow_mut();
+        d.at.push(self.1.get());
+        d.request(s, data)
     }
     fn reset(&mut self) -> io::Result<()> {
         self.0.borrow_mut().reset()

@@ -4,10 +4,11 @@
 //!
 //! Only Apple's 05ac:1223 is ever sent to, and only when exactly one is
 //! there and its driver can reach it, after the classic's disk was seen to
-//! leave in this session. The
-//! image must start with the IM3 ident and have a SHA-256 pinned for the
-//! run. Apple's recovery (05ac:1245 on the 6.5G) appearing means the
-//! computer took the iPod over first: nothing is sent to it.
+//! leave in this session, once that one has been there for
+//! [`Timers::ready_ms`]. The image must start with the IM3 ident and have a
+//! SHA-256 pinned for the run. Apple's recovery (05ac:1245 on the 6.5G)
+//! appearing means the computer took the iPod over first: nothing is sent
+//! to it.
 
 #[cfg(target_os = "linux")]
 pub mod linux;
@@ -420,11 +421,15 @@ pub struct Timers {
     pub settle_ms: u64,
     /// How long the 1223 is gone after the send before it has left
     pub gone_ms: u64,
+    /// How long a lone 1223 has been on the bus before it is opened and sent
+    /// to: a send begun the moment it appears is answered, and the image
+    /// doesn't run
+    pub ready_ms: u64,
 }
 
 impl Default for Timers {
     fn default() -> Self {
-        Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50, driver_ms: 8_000, settle_ms: 3_000, gone_ms: 500 }
+        Timers { wait_ms: 180_000, leave_ms: 20_000, return_ms: 90_000, poll_ms: 50, driver_ms: 8_000, settle_ms: 3_000, gone_ms: 500, ready_ms: 1_500 }
     }
 }
 
@@ -520,8 +525,8 @@ impl Since {
 }
 
 /// One attempt: wait for the classic's disk to leave and the DFU device to
-/// come, send at once, watch it leave and the disk come back. `stop`
-/// cancels until the send begins.
+/// come and be there for ready_ms, send, watch it leave and the disk come
+/// back. `stop` cancels until the send begins.
 #[allow(clippy::too_many_arguments)]
 pub fn session(
     usb: &mut dyn Usb,
@@ -548,11 +553,14 @@ pub fn session(
 }
 
 /// Step 1, the wait for exactly one 1223 that its driver can reach, after
-/// the classic's disk was seen and left. A state that can pass decides only
-/// once it has lasted, or at the wait's end: a 1223 without Apple's driver
-/// yet, two of them, the bus unread. Apple's recovery decides at once: the
-/// computer has the iPod. So does another classic's disk: after the disk
-/// left, a classic's USB back with no 1223 there is asked about.
+/// the classic's disk was seen and left, and alone on the bus for ready_ms
+/// (its driver's interface may come during that time or after it). A state
+/// that can pass decides only once it has lasted, or at the wait's end: a
+/// 1223 without Apple's driver yet, two of them, the bus unread. Apple's
+/// recovery decides at once: the computer has the iPod. So does another
+/// classic's disk: after the disk left, a classic's USB back with no 1223
+/// there is asked about. A 1223 that goes, or has company, starts ready_ms
+/// again when it is alone once more; the wait's end doesn't cut it short.
 fn wait_for_dfu(
     usb: &mut dyn Usb,
     clock: &mut dyn Clock,
@@ -563,7 +571,7 @@ fn wait_for_dfu(
     log: &mut Log,
 ) -> Result<(), Early> {
     let (mut seen, mut disk_gone, mut arrived) = (target.left, false, false);
-    let (mut unread, mut bare, mut several) = (Since::default(), Since::default(), Since::default());
+    let (mut unread, mut bare, mut several, mut alone) = (Since::default(), Since::default(), Since::default(), Since::default());
     loop {
         if stop.load(Ordering::SeqCst) {
             return Err((Outcome::Cancelled, None));
@@ -608,11 +616,21 @@ fn wait_for_dfu(
             progress(Progress::DiskLeft);
             log.mark(clock, "the disk left");
         }
+        let was_alone = alone.0.is_some();
+        let ready = alone.held(disk_gone && bus.dfu == 1, now, t.ready_ms);
         if disk_gone {
-            if bus.dfu == 1 && !arrived {
-                arrived = true;
-                progress(Progress::Seen);
-                log.mark(clock, "05ac:1223 arrived");
+            if bus.dfu == 1 && !was_alone {
+                if arrived {
+                    log.mark(clock, "05ac:1223 alone again");
+                } else {
+                    arrived = true;
+                    progress(Progress::Seen);
+                    log.mark(clock, "05ac:1223 arrived");
+                }
+            } else if was_alone && bus.dfu == 0 {
+                log.mark(clock, "05ac:1223 left before the send");
+            } else if was_alone && bus.dfu > 1 {
+                log.mark(clock, format!("{} of 05ac:1223 before the send", bus.dfu));
             }
             let without = bus.dfu > 0 && bus.dfu_without_driver;
             if bare.held(without, now, t.driver_ms) || (without && last) {
@@ -624,7 +642,11 @@ fn wait_for_dfu(
                 return Err((Outcome::SeveralDevices, Some(format!("{} DFU devices", bus.dfu))));
             }
             if bus.dfu == 1 && !without {
-                return Ok(());
+                if ready {
+                    return Ok(());
+                }
+                clock.sleep(t.poll_ms);
+                continue;
             }
         }
         if last {
@@ -642,8 +664,9 @@ fn another(bus: &Bus, ours: Option<&str>) -> bool {
     }
 }
 
-/// Step 2, the send, at once. An open the system refuses is tried again while
-/// the 1223 is there, for settle_ms (driver_ms without Apple's driver).
+/// Step 2, the send, once step 1 has found the 1223 ready. An open the system
+/// refuses is tried again while the 1223 is there, for settle_ms (driver_ms
+/// without Apple's driver).
 /// After a failed send, Apple's recovery taking the iPod shows a moment
 /// later.
 #[allow(clippy::too_many_arguments)]
