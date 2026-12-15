@@ -237,6 +237,8 @@ fn inquiry(dev: *mut *const DeviceVtbl, page: u8, buf: &mut [u8; ALLOC]) -> io::
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::Ordering::SeqCst;
+    use std::sync::atomic::{AtomicPtr, AtomicU64, AtomicU8};
 
     #[test]
     fn the_vtables() {
@@ -248,10 +250,84 @@ mod tests {
         assert_eq!(std::mem::offset_of!(TaskVtbl, execute_sync), 16 * p);
     }
 
-    /// SCSITask.h: NoDataTransfer 0, FromInitiatorToTarget 1, FromTargetToInitiator 2
+    // the fake task's record of what inquiry() gave it
+    static TASK: AtomicPtr<*const TaskVtbl> = AtomicPtr::new(null_mut());
+    static DIRECTION: AtomicU8 = AtomicU8::new(0xff);
+    static TRANSFER: AtomicU64 = AtomicU64::new(0);
+
+    unsafe extern "C" fn done(_: *mut c_void) -> i32 {
+        0
+    }
+    unsafe extern "C" fn release(_: *mut c_void) -> u32 {
+        0
+    }
+    unsafe extern "C" fn create_task(_: *mut c_void) -> *mut *const TaskVtbl {
+        TASK.load(SeqCst)
+    }
+    unsafe extern "C" fn set_cdb(_: *mut c_void, _: *const u8, _: u8) -> i32 {
+        0
+    }
+    unsafe extern "C" fn set_sg(_: *mut c_void, _: *const Range, _: u8, count: u64, direction: u8) -> i32 {
+        TRANSFER.store(count, SeqCst);
+        DIRECTION.store(direction, SeqCst);
+        0
+    }
+    unsafe extern "C" fn set_timeout(_: *mut c_void, _: u32) -> i32 {
+        0
+    }
+    unsafe extern "C" fn execute_sync(_: *mut c_void, _: *mut [u8; 18], status: *mut u32, count: *mut u64) -> i32 {
+        *status = 0;
+        *count = 36;
+        0
+    }
+
+    /// SCSITask.h: NoDataTransfer 0, FromInitiatorToTarget 1, FromTargetToInitiator 2.
+    /// inquiry() itself, on a fake device and task: the direction it gives
     #[test]
     fn inquiry_reads_from_the_ipod() {
         assert_eq!(FROM_TARGET_TO_INITIATOR, 2);
+        let n = null::<c_void>();
+        let tv = TaskVtbl {
+            _reserved: n,
+            query_interface: n,
+            add_ref: n,
+            release,
+            version: 0,
+            revision: 0,
+            is_active: n,
+            set_attribute: n,
+            get_attribute: n,
+            set_cdb,
+            get_cdb_size: n,
+            get_cdb: n,
+            set_sg,
+            set_timeout,
+            get_timeout: n,
+            set_callback: n,
+            execute_async: n,
+            execute_sync,
+        };
+        let mut task: *const TaskVtbl = &tv;
+        TASK.store(&mut task, SeqCst);
+        let dv = DeviceVtbl {
+            _reserved: n,
+            query_interface: n,
+            add_ref: n,
+            release,
+            version: 0,
+            revision: 0,
+            is_exclusive_available: n,
+            add_dispatcher: n,
+            remove_dispatcher: n,
+            obtain_exclusive: done,
+            release_exclusive: done,
+            create_task,
+        };
+        let mut dev: *const DeviceVtbl = &dv;
+        let mut buf = [0u8; ALLOC];
+        assert_eq!(inquiry(&mut dev, 0xc0, &mut buf).unwrap(), 36);
+        assert_eq!(DIRECTION.load(SeqCst), FROM_TARGET_TO_INITIATOR);
+        assert_eq!(TRANSFER.load(SeqCst), ALLOC as u64);
     }
 
     /// Reads the registry only: no iPod's SCSI device is opened by a test
