@@ -40,6 +40,27 @@ fn device(disk: &IpodDisk, raw: bool) -> io::Result<String> {
 #[cfg(windows)]
 struct Locked(Vec<windows_sys::Win32::Foundation::HANDLE>);
 
+/// The volumes G8 locks and dismounts on Windows, by drive letter: each
+/// partition's, and the disk's own mount when it is another (an HFS+
+/// driver's volume on Windows' pseudo-partition). The own mount counts only
+/// for a FAT32 or Mac-formatted disk, where discovery gives it only to a
+/// volume with a file system: one Windows reads none on stays, as writes
+/// into it aren't refused and a handle Explorer holds would refuse the lock.
+#[cfg(any(windows, test))]
+fn lock_roots(disk: &IpodDisk) -> Vec<String> {
+    let letter = |p: &std::path::Path| p.to_string_lossy().trim_end_matches(['\\', '/']).to_ascii_uppercase();
+    let mut roots: Vec<String> = Vec::new();
+    let parts = disk.classic.iter().flat_map(|f| f.parts.iter()).filter_map(|p| p.mount.as_deref());
+    let own = disk.mount_point.as_deref().filter(|_| matches!(disk.format, crate::state::DiskFormat::Fat32 | crate::state::DiskFormat::MacHfs));
+    for root in parts.chain(own) {
+        let l = letter(root);
+        if !l.is_empty() && !roots.contains(&l) {
+            roots.push(l);
+        }
+    }
+    roots
+}
+
 #[cfg(windows)]
 impl Drop for Locked {
     fn drop(&mut self) {
@@ -89,9 +110,7 @@ impl Env for System {
             const FSCTL_LOCK_VOLUME: u32 = 0x0009_0018;
             const FSCTL_DISMOUNT_VOLUME: u32 = 0x0009_0020;
             let mut held = Locked(Vec::new());
-            let roots = disk.classic.iter().flat_map(|f| f.parts.iter()).filter_map(|p| p.mount.clone());
-            for root in roots {
-                let letter = root.to_string_lossy().trim_end_matches(['\\', '/']).to_string();
+            for letter in lock_roots(disk) {
                 let w: Vec<u16> = format!(r"\\.\{letter}").encode_utf16().chain(std::iter::once(0)).collect();
                 // SAFETY: a NUL-terminated path; no security attributes or template
                 let h = unsafe { CreateFileW(w.as_ptr(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, std::ptr::null(), OPEN_EXISTING, 0, std::ptr::null_mut()) };
@@ -174,5 +193,43 @@ impl Env for System {
 
     fn out(&mut self, line: &str) {
         println!("{line}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::lock_roots;
+    use crate::classic::{Facts, Part, Scheme};
+    use crate::state::{DiskFormat, IpodDisk};
+    use std::path::PathBuf;
+
+    fn disk(format: DiskFormat, mount: Option<&str>, parts: &[Option<&str>]) -> IpodDisk {
+        let part = |m: &Option<&str>| Part { offset: 0, bytes: 0, mbr_type: Some(0x0b), apm_type: None, fs: m.is_some(), mount: m.map(PathBuf::from), id: None };
+        IpodDisk {
+            disk: "PhysicalDrive1".into(),
+            format,
+            volume_name: None,
+            mount_point: mount.map(PathBuf::from),
+            partition: None,
+            volume_serial: None,
+            disk_bytes: None,
+            free_bytes: None,
+            usb_product: None,
+            classic: Some(Facts { block: 4096, bytes: 0, scheme: Scheme::Mbr, parts: parts.iter().map(part).collect(), vid: 0x05ac, pid: 0x1261, serial: None, inquiry: None }),
+        }
+    }
+
+    #[test]
+    fn the_volumes_g8_locks_on_windows() {
+        // Windows' pseudo-partition with an HFS+ driver's volume: no parts, the disk's own mount
+        assert_eq!(lock_roots(&disk(DiskFormat::MacHfs, Some(r"F:\"), &[])), vec!["F:"]);
+        // with none (discovery gives a RAW volume no mount): nothing to lock
+        assert!(lock_roots(&disk(DiskFormat::MacHfs, None, &[])).is_empty());
+        // a winpod: its FAT32 once, however the letter is written
+        assert_eq!(lock_roots(&disk(DiskFormat::Fat32, Some(r"e:\"), &[Some(r"E:\")])), vec!["E:"]);
+        assert_eq!(lock_roots(&disk(DiskFormat::Fat32, Some("E:/"), &[Some("E:"), None])), vec!["E:"]);
+        // another volume of another format isn't the iPod's own: only the parts'
+        assert_eq!(lock_roots(&disk(DiskFormat::Other, Some(r"G:\"), &[Some(r"E:\")])), vec!["E:"]);
+        assert!(lock_roots(&disk(DiskFormat::NoVolume, Some(r"G:\"), &[None])).is_empty());
     }
 }

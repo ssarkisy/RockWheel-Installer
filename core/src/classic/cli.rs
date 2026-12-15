@@ -64,7 +64,8 @@ pub trait Env {
     fn disks(&mut self) -> Result<Vec<IpodDisk>, String>;
     /// The candidate's whole disk
     fn open(&mut self, disk: &IpodDisk, write: bool) -> io::Result<Box<dyn Disk>>;
-    /// Every volume of the disk unmounted (G8); held until the guard drops
+    /// Every volume of the disk with a file system unmounted (G8); held
+    /// until the guard drops
     fn unmount(&mut self, disk: &IpodDisk) -> Result<Box<dyn std::any::Any>, String>;
     /// The system re-reads the disk and mounts what it finds
     fn rescan(&mut self, disk: &IpodDisk) -> Result<(), String>;

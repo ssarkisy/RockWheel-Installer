@@ -266,8 +266,8 @@ pub fn find_ipods() -> Result<Vec<IpodDisk>, String> {
             let format = windows_format(&systems, no_table);
             let vol = match format {
                 DiskFormat::Fat32 => mine.iter().find(|v| v.fs.eq_ignore_ascii_case("FAT32")).copied(),
-                // no table Windows knows: an HFS+ driver's volume, or none
-                _ if no_table => mine.iter().find(|v| is_hfs(&v.fs)).copied(),
+                // an HFS+ driver's volume, or none (G8 locks the disk's own mount)
+                DiskFormat::MacHfs => mine.iter().find(|v| is_hfs(&v.fs)).copied(),
                 _ => mine.first().copied(),
             };
             let mount = vol.map(|v| PathBuf::from(&v.root));

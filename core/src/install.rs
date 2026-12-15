@@ -716,7 +716,7 @@ pub fn finish(vol: &dyn Volume) -> Result<(), EngineError> {
         vol.remove_file(MARK).map_err(|e| write_err(MARK, e))?;
     }
     sweep(vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
-    sweep_root(vol).map_err(|e| write_err("", e))?;
+    sweep_root(vol)?;
     vol.sync().map_err(|e| write_err("", e))
 }
 
@@ -822,8 +822,8 @@ pub fn sweep(vol: &dyn Volume, dir: &str) -> io::Result<()> {
 /// Removes the `._` files at the root that hold the extended attributes of
 /// `.rockbox` and `.rockbox-old-*` themselves, which [`sweep`] inside them
 /// doesn't reach; the root's other `._` files stay
-fn sweep_root(vol: &dyn Volume) -> io::Result<()> {
-    for e in vol.list_dir("")? {
+fn sweep_root(vol: &dyn Volume) -> Result<(), EngineError> {
+    for e in vol.list_dir("").map_err(|x| write_err("", x))? {
         let ours = e.name.strip_prefix("._").is_some_and(|n| n == ".rockbox" || n.starts_with(".rockbox-old-"));
         if e.is_dir || !ours {
             continue;
@@ -831,7 +831,7 @@ fn sweep_root(vol: &dyn Volume) -> io::Result<()> {
         match vol.remove_file(&e.name) {
             Ok(()) => {}
             Err(x) if x.kind() == io::ErrorKind::NotFound => {}
-            Err(x) => return Err(x),
+            Err(x) => return Err(write_err(&e.name, x)),
         }
     }
     Ok(())

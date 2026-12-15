@@ -177,8 +177,8 @@ pub fn plan(d: &mut impl SectorRead, f: &Facts, c: &Classified, candidates: usiz
 pub enum WriteError {
     /// G7 failed: nothing was written
     NotTheSameDisk(String),
-    /// Step 2 didn't read back; the 4 MiB went back and read back: nothing
-    /// was changed
+    /// Step 2 didn't read back; the 4 MiB went back and read back, or read
+    /// back as they were when the put-back failed: nothing was changed
     Restored(String),
     /// Step 2 didn't read back, nor did the put-back
     PutBackFailed(String),
@@ -260,7 +260,11 @@ pub fn write(d: &mut impl SectorWrite, p: &Plan, now: Now, clock: &Clock, progre
         })();
         return Err(match put {
             Ok(()) => WriteError::Restored(why),
-            Err(e2) => WriteError::PutBackFailed(format!("{why}; putting them back: {e2}")),
+            // a write refused outright (the system's, a driver's) changed nothing
+            Err(e2) => match read(d, 0, p.kept.len()) {
+                Ok(now) if now == p.kept => WriteError::Restored(format!("{why}; putting them back: {e2}; they read back as they were")),
+                _ => WriteError::PutBackFailed(format!("{why}; putting them back: {e2}")),
+            },
         });
     }
     let mut done = 2 * len as u64;

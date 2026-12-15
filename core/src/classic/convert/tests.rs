@@ -254,6 +254,14 @@ fn step_2_reads_back_or_is_put_back() {
     let p = plan_mac(&mut d);
     let mut g = Faulty { d, fail_at: Some(2), writes: 0, garble: false, fail_reads: true };
     assert!(matches!(write(&mut g, &p, now(), &clock(), &mut |_, _| {}), Err(WriteError::PutBackFailed(_))));
+    // every write refused (a volume Windows wouldn't let go of): nothing changed
+    let mut d = mac_disk(T);
+    let p = plan_mac(&mut d);
+    let mut g = Faulty { d, fail_at: Some(1), writes: 0, garble: false, fail_reads: false };
+    let e = write(&mut g, &p, now(), &clock(), &mut |_, _| {}).unwrap_err();
+    assert!(matches!(e, WriteError::Restored(_)) && !e.erased() && e.state() == "restored", "{e}");
+    assert!(e.to_string().contains("read back as they were"), "{e}");
+    assert_eq!(g.d.bytes(0, KEPT), before, "untouched");
 }
 
 /// The owner's numbers through the plan, on a sparse disk of his size
