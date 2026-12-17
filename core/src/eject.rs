@@ -6,7 +6,8 @@
 //!   names the process ("dissented by PID n (path)"): the window says which,
 //!   with its process number.
 //! - Windows: `CM_Request_Device_EjectW` on the iPod's USB device, as Safely
-//!   Remove Hardware does; a refusal names the holder in its veto.
+//!   Remove Hardware does; a refusal by an app or a service names it in its
+//!   veto (`veto::holder`).
 //! - Linux: udisks2's `Filesystem.Unmount` of each mounted volume, then
 //!   `Drive.PowerOff` (the iPod sees the computer let go, as after a Mac's
 //!   eject), or `Drive.Eject` where udisks can't power it off. A volume in
@@ -20,8 +21,8 @@ use serde::Serialize;
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum EjectOutcome {
     Ejected,
-    /// Something holds the disk: its name, and on a Mac its process
-    /// number, when the system said
+    /// Something holds the disk: the program's name, and on a Mac its
+    /// process number, when the system said
     Busy { by: Option<String>, pid: Option<u32> },
     Failed { detail: String },
 }
@@ -47,6 +48,35 @@ pub fn dissenter(text: &str) -> Option<(String, Option<u32>)> {
     let path = line[open + 1..close].trim();
     let pid = line[4..open].trim().parse().ok();
     (!path.is_empty()).then(|| (app_name(path), pid))
+}
+
+/// A refused Windows eject's veto, read on every system for the tests
+#[cfg(any(windows, test))]
+mod veto {
+    /// PNP_VETO_TYPE (cfg.h)
+    pub(super) const WINDOWS_APP: i32 = 3;
+    pub(super) const WINDOWS_SERVICE: i32 = 4;
+
+    /// The program to name for a veto: an app's module name without its
+    /// folder and ".exe", or a service's name. The other types' names are
+    /// a device instance path or a driver's (PNP_VETO_TYPE's remarks),
+    /// nothing the person can quit.
+    pub(super) fn holder(veto: i32, name: &str) -> Option<String> {
+        let name = name.trim();
+        let held = match veto {
+            WINDOWS_APP => {
+                let file = name.rsplit(['\\', '/']).next().unwrap_or(name);
+                let cut = file.len().saturating_sub(4);
+                match file.get(cut..) {
+                    Some(ext) if ext.eq_ignore_ascii_case(".exe") => &file[..cut],
+                    _ => file,
+                }
+            }
+            WINDOWS_SERVICE => name,
+            _ => return None,
+        };
+        (!held.is_empty()).then(|| held.to_string())
+    }
 }
 
 #[cfg(target_os = "macos")]
@@ -118,14 +148,15 @@ pub fn eject(_: &str) -> EjectOutcome {
 
 #[cfg(windows)]
 pub(crate) mod windows {
-    use super::EjectOutcome;
+    use super::{veto, EjectOutcome};
     use crate::discover::winparse::parse_device_number;
     use std::ptr::{null, null_mut};
     use windows_sys::core::GUID;
     use windows_sys::Win32::Devices::DeviceAndDriverInstallation::{
         CM_Get_Parent, CM_Request_Device_EjectW, SetupDiDestroyDeviceInfoList, SetupDiEnumDeviceInterfaces,
         SetupDiGetClassDevsW, SetupDiGetDeviceInterfaceDetailW, CR_SUCCESS, DIGCF_DEVICEINTERFACE, DIGCF_PRESENT,
-        SP_DEVICE_INTERFACE_DATA, SP_DEVICE_INTERFACE_DETAIL_DATA_W, SP_DEVINFO_DATA,
+        PNP_VetoWindowsApp, PNP_VetoWindowsService, SP_DEVICE_INTERFACE_DATA, SP_DEVICE_INTERFACE_DETAIL_DATA_W,
+        SP_DEVINFO_DATA,
     };
     use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
     use windows_sys::Win32::Storage::FileSystem::{CreateFileW, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING};
@@ -134,6 +165,7 @@ pub(crate) mod windows {
     const GUID_DEVINTERFACE_DISK: GUID = GUID::from_u128(0x53f56307_b6bf_11d0_94f2_00a0c91efb8b);
     const IOCTL_STORAGE_GET_DEVICE_NUMBER: u32 = 0x002D_1080;
     const PNP_VETO_TYPE_UNKNOWN: i32 = 0;
+    const _: () = assert!(veto::WINDOWS_APP == PNP_VetoWindowsApp && veto::WINDOWS_SERVICE == PNP_VetoWindowsService);
     const MAX_PATH: usize = 260;
     /// A refused eject is asked again a few times: a volume often lets go
     /// a moment after the copy's last flush
@@ -254,16 +286,16 @@ pub(crate) mod windows {
         }
         let mut last = EjectOutcome::Busy { by: None, pid: None };
         for _ in 0..TRIES {
-            let mut veto = PNP_VETO_TYPE_UNKNOWN;
+            let mut veto_type = PNP_VETO_TYPE_UNKNOWN;
             let mut name = [0u16; MAX_PATH];
             // SAFETY: an output veto type and a name buffer of MAX_PATH
-            let r = unsafe { CM_Request_Device_EjectW(parent, &mut veto, name.as_mut_ptr(), MAX_PATH as u32, 0) };
-            if r == CR_SUCCESS && veto == PNP_VETO_TYPE_UNKNOWN {
+            let r = unsafe { CM_Request_Device_EjectW(parent, &mut veto_type, name.as_mut_ptr(), MAX_PATH as u32, 0) };
+            if r == CR_SUCCESS && veto_type == PNP_VETO_TYPE_UNKNOWN {
                 return EjectOutcome::Ejected;
             }
             let end = name.iter().position(|&c| c == 0).unwrap_or(name.len());
-            let by = String::from_utf16_lossy(&name[..end]);
-            last = EjectOutcome::Busy { by: (!by.is_empty()).then_some(by), pid: None };
+            let by = veto::holder(veto_type, &String::from_utf16_lossy(&name[..end]));
+            last = EjectOutcome::Busy { by, pid: None };
             std::thread::sleep(std::time::Duration::from_millis(500));
         }
         last
@@ -295,5 +327,51 @@ mod tests {
         assert_eq!(dissenter(beta), Some(("Foo (Beta)".into(), Some(12))));
         let two = "dissented by PID 13 (/Applications/Bar (2).app/Contents/MacOS/Bar)\nDisk disk4 failed (busy)";
         assert_eq!(dissenter(two), Some(("Bar (2)".into(), Some(13))));
+    }
+
+    #[test]
+    fn a_veto_names_only_a_program() {
+        use veto::holder;
+        // what each PNP_VETO_TYPE's name holds, in cfg.h's order; the serial is made up
+        let volume = r"STORAGE\Volume\_??_USBSTOR#Disk&Ven_Apple&Prod_iPod&Rev_1.62#000A270000000000&0#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}";
+        let usb = r"USB\VID_05AC&PID_1261\000A270000000000";
+        let not_named = [
+            (0, ""),          // PNP_VetoTypeUnknown: none
+            (1, usb),         // PNP_VetoLegacyDevice: a device instance path
+            (2, volume),      // PNP_VetoPendingClose: a device instance path
+            (5, volume),      // PNP_VetoOutstandingOpen: a device instance path
+            (6, usb),         // PNP_VetoDevice: a device instance path
+            (7, "USBSTOR"),   // PNP_VetoDriver: a driver name
+            (8, usb),         // PNP_VetoIllegalDeviceRequest: a device instance path
+            (9, ""),          // PNP_VetoInsufficientPower: none
+            (10, usb),        // PNP_VetoNonDisableable: a device instance path
+            (11, "USBSTOR"),  // PNP_VetoLegacyDriver: a (driver's) Windows service name
+            (12, ""),         // PNP_VetoInsufficientRights: none listed
+            (13, usb),        // PNP_VetoAlreadyRemoved: none listed
+            // outside the enumeration
+            (14, "iTunes.exe"),
+            (-1, "iTunes.exe"),
+        ];
+        for (veto, name) in not_named {
+            assert_eq!(holder(veto, name), None, "veto type {veto}");
+        }
+        // PNP_VetoWindowsApp: an application module name, with or without its folder
+        assert_eq!(holder(3, "iTunes.exe"), Some("iTunes".into()));
+        assert_eq!(holder(3, r"C:\Program Files\iTunes\iTunes.exe"), Some("iTunes".into()));
+        assert_eq!(holder(3, r"\Device\HarddiskVolume3\Windows\explorer.EXE"), Some("explorer".into()));
+        assert_eq!(holder(3, "C:/Tools/Foo (Beta).exe"), Some("Foo (Beta)".into()));
+        assert_eq!(holder(3, "Notepad"), Some("Notepad".into()));
+        assert_eq!(holder(3, "setup.exe.bak"), Some("setup.exe.bak".into()));
+        // its last four bytes cut a character
+        assert_eq!(holder(3, "Player€12"), Some("Player€12".into()));
+        assert_eq!(holder(3, ""), None);
+        assert_eq!(holder(3, ".exe"), None);
+        assert_eq!(holder(3, r"C:\Apps\"), None);
+        // PNP_VetoWindowsService: a Windows service name, as it is
+        assert_eq!(holder(4, "iPod Service"), Some("iPod Service".into()));
+        assert_eq!(holder(4, " "), None);
+        // the window says "Something is using the iPod" when nothing is named
+        let unnamed = serde_json::to_value(EjectOutcome::Busy { by: holder(5, volume), pid: None }).unwrap();
+        assert_eq!(unnamed, serde_json::json!({ "kind": "busy", "by": null, "pid": null }));
     }
 }
