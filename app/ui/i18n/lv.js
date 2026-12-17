@@ -327,7 +327,7 @@ I18N.add("lv", {
   },
   "erase_failed": {
    "head": "iPod nevarēja izdzēst",
-   "text": "Jaunais formāts netika saglabāts, tāpēc RockWheel atjaunoja veco: iPod ir tāds kā iepriekš, formatēts Mac datoram, ar jūsu mūziku. Pievienojiet to vēlreiz un mēģiniet atkal."
+   "text": "Jaunais formāts netika saglabāts: iPod ir tāds kā iepriekš, formatēts Mac datoram, ar jūsu mūziku. Pievienojiet to vēlreiz un mēģiniet atkal."
   },
   "erase_half": {
    "head": "iPod palika pa pusei izdzēsts",
@@ -484,7 +484,7 @@ I18N.add("lv", {
   "cancelledHead": "Paroles logs tika atcelts",
   "classic_erase_failed": {
    "head": "iPod nevarēja izdzēst",
-   "text": "Jaunais formāts neizdevās, tāpēc RockWheel atlika atpakaļ veco: iPod ir kā iepriekš, ar jūsu mūziku. Pievienojiet to vēlreiz un mēģiniet vēlreiz."
+   "text": "Jaunais formāts neizdevās: iPod ir kā iepriekš, ar jūsu mūziku. Pievienojiet to vēlreiz un mēģiniet vēlreiz."
   },
   "classic_unfinished": {
    "head": "iPod pāreja uz Windows formātu netika pabeigta",

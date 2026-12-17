@@ -327,7 +327,7 @@ I18N.add("pt-PT", {
   },
   "erase_failed": {
    "head": "Não foi possível apagar o iPod",
-   "text": "O novo formato não ficou gravado, por isso o RockWheel repôs o antigo: o iPod está como estava, formatado para Mac, com a sua música. Volte a ligá-lo e tente novamente."
+   "text": "O novo formato não ficou gravado: o iPod está como estava, formatado para Mac, com a sua música. Volte a ligá-lo e tente novamente."
   },
   "erase_half": {
    "head": "O iPod ficou meio apagado",
@@ -484,7 +484,7 @@ I18N.add("pt-PT", {
   "cancelledHead": "A janela da palavra-passe foi cancelada",
   "classic_erase_failed": {
    "head": "Não foi possível apagar o iPod",
-   "text": "O novo formato não pegou, por isso o RockWheel repôs o antigo: o iPod está como estava, com a sua música. Volte a ligá-lo e tente novamente."
+   "text": "O novo formato não pegou: o iPod está como estava, com a sua música. Volte a ligá-lo e tente novamente."
   },
   "classic_unfinished": {
    "head": "A mudança do iPod para o formato do Windows não terminou",

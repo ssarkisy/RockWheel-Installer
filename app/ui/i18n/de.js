@@ -327,7 +327,7 @@ I18N.add("de", {
   },
   "erase_failed": {
    "head": "Der iPod konnte nicht gelöscht werden",
-   "text": "Das neue Format wurde nicht übernommen, also hat RockWheel das alte zurückgeschrieben: Der iPod ist wie vorher, für Mac formatiert, mit Ihrer Musik. Schließen Sie ihn neu an und versuchen Sie es erneut."
+   "text": "Das neue Format wurde nicht übernommen: Der iPod ist wie vorher, für Mac formatiert, mit Ihrer Musik. Schließen Sie ihn neu an und versuchen Sie es erneut."
   },
   "erase_half": {
    "head": "Der iPod wurde halb gelöscht",
@@ -484,7 +484,7 @@ I18N.add("de", {
   "cancelledHead": "Die Passwortabfrage wurde abgebrochen",
   "classic_erase_failed": {
    "head": "Der iPod konnte nicht gelöscht werden",
-   "text": "Sein neues Format hat nicht gegriffen, deshalb hat RockWheel das alte zurückgelegt: Der iPod ist wie vorher, mit Ihrer Musik. Verbinden Sie ihn erneut und versuchen Sie es noch einmal."
+   "text": "Sein neues Format hat nicht gegriffen: Der iPod ist wie vorher, mit Ihrer Musik. Verbinden Sie ihn erneut und versuchen Sie es noch einmal."
   },
   "classic_unfinished": {
    "head": "Der Wechsel des iPod zum Windows-Format wurde nicht beendet",

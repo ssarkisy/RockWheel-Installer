@@ -327,7 +327,7 @@ I18N.add("hu", {
   },
   "erase_failed": {
    "head": "Az iPodot nem sikerült törölni",
-   "text": "Az új formátum nem íródott be, ezért a RockWheel visszaállította a régit: az iPod olyan, mint volt, Machez formázva, a zenéjével. Csatlakoztassa újra, és próbálja újra."
+   "text": "Az új formátum nem íródott be: az iPod olyan, mint volt, Machez formázva, a zenéjével. Csatlakoztassa újra, és próbálja újra."
   },
   "erase_half": {
    "head": "Az iPod félig törölve maradt",
@@ -484,7 +484,7 @@ I18N.add("hu", {
   "cancelledHead": "A jelszókérő ablakot megszakították",
   "classic_erase_failed": {
    "head": "Az iPodot nem sikerült törölni",
-   "text": "Az új formátum nem állt be, ezért a RockWheel visszatette a régit: az iPod olyan, amilyen volt, a zenéjével együtt. Csatlakoztassa újra, és próbálja újra."
+   "text": "Az új formátum nem állt be: az iPod olyan, amilyen volt, a zenéjével együtt. Csatlakoztassa újra, és próbálja újra."
   },
   "classic_unfinished": {
    "head": "Az iPod átállása Windows-formátumra nem fejeződött be",

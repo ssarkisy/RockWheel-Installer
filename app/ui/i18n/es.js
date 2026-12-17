@@ -327,7 +327,7 @@ I18N.add("es", {
   },
   "erase_failed": {
    "head": "No se ha podido borrar el iPod",
-   "text": "Su nuevo formato no se ha aplicado, así que RockWheel ha vuelto a poner el anterior: el iPod está como estaba, formateado para Mac y con tu música. Vuelve a conectarlo e inténtalo de nuevo."
+   "text": "Su nuevo formato no se ha aplicado: el iPod está como estaba, formateado para Mac y con tu música. Vuelve a conectarlo e inténtalo de nuevo."
   },
   "erase_half": {
    "head": "El iPod ha quedado medio borrado",
@@ -484,7 +484,7 @@ I18N.add("es", {
   "cancelledHead": "Se ha cancelado el cuadro de la contraseña",
   "classic_erase_failed": {
    "head": "No se ha podido borrar el iPod",
-   "text": "Su nuevo formato no se aplicó, así que RockWheel ha vuelto a poner el anterior: el iPod está como estaba, con tu música. Vuelve a conectarlo e inténtalo de nuevo."
+   "text": "Su nuevo formato no se aplicó: el iPod está como estaba, con tu música. Vuelve a conectarlo e inténtalo de nuevo."
   },
   "classic_unfinished": {
    "head": "El cambio del iPod al formato de Windows no terminó",

@@ -327,7 +327,7 @@ I18N.add("ro", {
   },
   "erase_failed": {
    "head": "iPodul nu a putut fi șters",
-   "text": "Noul format nu s-a scris, așa că RockWheel l-a pus înapoi pe cel vechi: iPodul este ca înainte, formatat pentru Mac, cu muzica ta. Reconectează-l și încearcă din nou."
+   "text": "Noul format nu s-a scris: iPodul este ca înainte, formatat pentru Mac, cu muzica ta. Reconectează-l și încearcă din nou."
   },
   "erase_half": {
    "head": "iPodul a rămas șters pe jumătate",
@@ -484,7 +484,7 @@ I18N.add("ro", {
   "cancelledHead": "Fereastra parolei a fost anulată",
   "classic_erase_failed": {
    "head": "iPodul nu a putut fi șters",
-   "text": "Noul format nu a prins, așa că RockWheel l-a pus la loc pe cel vechi: iPodul este ca înainte, cu muzica ta. Reconectează-l și încearcă din nou."
+   "text": "Noul format nu a prins: iPodul este ca înainte, cu muzica ta. Reconectează-l și încearcă din nou."
   },
   "classic_unfinished": {
    "head": "Trecerea iPodului la formatul Windows nu s-a terminat",

@@ -327,7 +327,7 @@ I18N.add("nb", {
   },
   "erase_failed": {
    "head": "iPod-en kunne ikke slettes",
-   "text": "Det nye formatet ble ikke lagret, så RockWheel satte det gamle tilbake: iPod-en er som før, formatert for Mac, med musikken din. Koble den til på nytt og prøv igjen."
+   "text": "Det nye formatet ble ikke lagret: iPod-en er som før, formatert for Mac, med musikken din. Koble den til på nytt og prøv igjen."
   },
   "erase_half": {
    "head": "iPod-en ble halvveis slettet",
@@ -484,7 +484,7 @@ I18N.add("nb", {
   "cancelledHead": "Passordvinduet ble avbrutt",
   "classic_erase_failed": {
    "head": "iPod-en kunne ikke slettes",
-   "text": "Det nye formatet tok ikke, så RockWheel satte det gamle tilbake: iPod-en er som før, med musikken din. Koble den til igjen og prøv på nytt."
+   "text": "Det nye formatet tok ikke: iPod-en er som før, med musikken din. Koble den til igjen og prøv på nytt."
   },
   "classic_unfinished": {
    "head": "Byttet av iPod-en til Windows-formatet ble ikke fullført",

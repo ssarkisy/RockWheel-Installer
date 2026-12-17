@@ -327,7 +327,7 @@ I18N.add("it", {
   },
   "erase_failed": {
    "head": "Impossibile inizializzare l’iPod",
-   "text": "Il nuovo formato non è stato applicato, quindi RockWheel ha rimesso quello vecchio: l’iPod è come prima, formattato per Mac, con la tua musica. Ricollegalo e riprova."
+   "text": "Il nuovo formato non è stato applicato: l’iPod è come prima, formattato per Mac, con la tua musica. Ricollegalo e riprova."
   },
   "erase_half": {
    "head": "L’iPod è rimasto inizializzato a metà",
@@ -484,7 +484,7 @@ I18N.add("it", {
   "cancelledHead": "La finestra della password è stata annullata",
   "classic_erase_failed": {
    "head": "Non è stato possibile cancellare l’iPod",
-   "text": "Il suo nuovo formato non ha preso, quindi RockWheel ha rimesso quello vecchio: l’iPod è com’era, con la tua musica. Ricollegalo e riprova."
+   "text": "Il suo nuovo formato non ha preso: l’iPod è com’era, con la tua musica. Ricollegalo e riprova."
   },
   "classic_unfinished": {
    "head": "Il passaggio dell’iPod al formato Windows non è finito",

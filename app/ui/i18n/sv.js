@@ -327,7 +327,7 @@ I18N.add("sv", {
   },
   "erase_failed": {
    "head": "iPoden kunde inte raderas",
-   "text": "Det nya formatet sparades inte, så RockWheel satte tillbaka det gamla: iPoden är som förut, formaterad för Mac, med din musik. Anslut den igen och försök igen."
+   "text": "Det nya formatet sparades inte: iPoden är som förut, formaterad för Mac, med din musik. Anslut den igen och försök igen."
   },
   "erase_half": {
    "head": "iPoden blev halvt raderad",
@@ -484,7 +484,7 @@ I18N.add("sv", {
   "cancelledHead": "Lösenordsrutan avbröts",
   "classic_erase_failed": {
    "head": "iPoden kunde inte raderas",
-   "text": "Det nya formatet tog inte, så RockWheel lade tillbaka det gamla: iPoden är som förut, med din musik. Anslut den igen och försök igen."
+   "text": "Det nya formatet tog inte: iPoden är som förut, med din musik. Anslut den igen och försök igen."
   },
   "classic_unfinished": {
    "head": "iPodens byte till Windows-formatet blev inte klart",

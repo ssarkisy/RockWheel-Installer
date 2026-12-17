@@ -327,7 +327,7 @@ I18N.add("vi", {
   },
   "erase_failed": {
    "head": "Không thể xóa iPod",
-   "text": "Định dạng mới không được ghi, nên RockWheel đã đặt lại định dạng cũ: iPod vẫn như trước, định dạng cho Mac, với nhạc của bạn. Hãy kết nối lại và thử lần nữa."
+   "text": "Định dạng mới không được ghi: iPod vẫn như trước, định dạng cho Mac, với nhạc của bạn. Hãy kết nối lại và thử lần nữa."
   },
   "erase_half": {
    "head": "iPod mới bị xóa một nửa",
@@ -484,7 +484,7 @@ I18N.add("vi", {
   "cancelledHead": "Hộp thoại mật khẩu đã bị hủy",
   "classic_erase_failed": {
    "head": "Không thể xóa iPod",
-   "text": "Định dạng mới không thành công, nên RockWheel đã trả lại định dạng cũ: iPod vẫn như trước, cùng nhạc của bạn. Hãy kết nối lại và thử lại."
+   "text": "Định dạng mới không thành công: iPod vẫn như trước, cùng nhạc của bạn. Hãy kết nối lại và thử lại."
   },
   "classic_unfinished": {
    "head": "Việc chuyển iPod sang định dạng Windows chưa hoàn tất",

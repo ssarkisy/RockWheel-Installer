@@ -327,7 +327,7 @@ I18N.add("tl", {
   },
   "erase_failed": {
    "head": "Hindi nabura ang iPod",
-   "text": "Hindi na-save ang bagong format, kaya ibinalik ng RockWheel ang luma: gaya pa rin ng dati ang iPod, naka-format para sa Mac at nandoon ang musika mo. Ikonekta itong muli at subukan ulit."
+   "text": "Hindi na-save ang bagong format: gaya pa rin ng dati ang iPod, naka-format para sa Mac at nandoon ang musika mo. Ikonekta itong muli at subukan ulit."
   },
   "erase_half": {
    "head": "Kalahati lang ang nabura sa iPod",
@@ -484,7 +484,7 @@ I18N.add("tl", {
   "cancelledHead": "Kinansela ang dialog ng password",
   "classic_erase_failed": {
    "head": "Hindi mabura ang iPod",
-   "text": "Hindi tumalab ang bagong format nito, kaya ibinalik ng RockWheel ang luma: gaya pa rin ng dati ang iPod, kasama ang musika mo. Ikonekta ito ulit at subukan ulit."
+   "text": "Hindi tumalab ang bagong format nito: gaya pa rin ng dati ang iPod, kasama ang musika mo. Ikonekta ito ulit at subukan ulit."
   },
   "classic_unfinished": {
    "head": "Hindi natapos ang paglipat ng iPod sa Windows format",

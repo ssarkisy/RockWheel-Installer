@@ -327,7 +327,7 @@ I18N.add("en-GB", {
   },
   "erase_failed": {
    "head": "The iPod couldn’t be erased",
-   "text": "Its new format didn’t take, so RockWheel put the old one back: the iPod is as it was, formatted for Mac, with your music. Reconnect it and try again."
+   "text": "Its new format didn’t take: the iPod is as it was, formatted for Mac, with your music. Reconnect it and try again."
   },
   "erase_half": {
    "head": "The iPod was left half erased",
@@ -484,7 +484,7 @@ I18N.add("en-GB", {
   "cancelledHead": "The password dialog was cancelled",
   "classic_erase_failed": {
    "head": "The iPod couldn’t be erased",
-   "text": "Its new format didn’t take, so RockWheel put the old one back: the iPod is as it was, with your music. Reconnect it and try again."
+   "text": "Its new format didn’t take: the iPod is as it was, with your music. Reconnect it and try again."
   },
   "classic_unfinished": {
    "head": "The iPod’s change to the Windows format didn’t finish",

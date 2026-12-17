@@ -327,7 +327,7 @@ I18N.add("is", {
   },
   "erase_failed": {
    "head": "Ekki tókst að eyða iPodinum",
-   "text": "Nýja sniðið festist ekki, svo RockWheel setti það gamla aftur: iPodinn er eins og hann var, forsniðinn fyrir Mac, með tónlistinni þinni. Tengdu hann aftur og reyndu aftur."
+   "text": "Nýja sniðið festist ekki: iPodinn er eins og hann var, forsniðinn fyrir Mac, með tónlistinni þinni. Tengdu hann aftur og reyndu aftur."
   },
   "erase_half": {
    "head": "iPodinum var eytt til hálfs",
@@ -484,7 +484,7 @@ I18N.add("is", {
   "cancelledHead": "Hætt var við lykilorðsgluggann",
   "classic_erase_failed": {
    "head": "Ekki tókst að eyða iPodinum",
-   "text": "Nýja sniðið tók ekki, svo RockWheel setti það gamla aftur: iPodinn er eins og hann var, með tónlistinni þinni. Tengdu hann aftur og reyndu aftur."
+   "text": "Nýja sniðið tók ekki: iPodinn er eins og hann var, með tónlistinni þinni. Tengdu hann aftur og reyndu aftur."
   },
   "classic_unfinished": {
    "head": "Skipti iPodsins yfir í Windows-sniðið kláruðust ekki",

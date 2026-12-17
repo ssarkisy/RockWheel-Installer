@@ -327,7 +327,7 @@ I18N.add("da", {
   },
   "erase_failed": {
    "head": "iPod'en kunne ikke slettes",
-   "text": "Det nye format blev ikke gemt, så RockWheel satte det gamle tilbage: iPod'en er som før, formateret til Mac, med din musik. Tilslut den igen, og prøv igen."
+   "text": "Det nye format blev ikke gemt: iPod'en er som før, formateret til Mac, med din musik. Tilslut den igen, og prøv igen."
   },
   "erase_half": {
    "head": "iPod'en blev halvt slettet",
@@ -484,7 +484,7 @@ I18N.add("da", {
   "cancelledHead": "Vinduet til adgangskoden blev annulleret",
   "classic_erase_failed": {
    "head": "iPod'en kunne ikke slettes",
-   "text": "Det nye format slog ikke igennem, så RockWheel satte det gamle tilbage: iPod'en er som før, med din musik. Tilslut den igen, og prøv igen."
+   "text": "Det nye format slog ikke igennem: iPod'en er som før, med din musik. Tilslut den igen, og prøv igen."
   },
   "classic_unfinished": {
    "head": "iPod'ens skift til Windows-formatet blev ikke færdigt",

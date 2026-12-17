@@ -327,7 +327,7 @@ I18N.add("eo", {
   },
   "erase_failed": {
    "head": "La iPod ne povis esti forviŝita",
-   "text": "La nova formato ne estis skribita, do RockWheel remetis la malnovan: la iPod estas kiel antaŭe, formatita por Mac, kun via muziko. Rekonektu ĝin kaj reprovu."
+   "text": "La nova formato ne estis skribita: la iPod estas kiel antaŭe, formatita por Mac, kun via muziko. Rekonektu ĝin kaj reprovu."
   },
   "erase_half": {
    "head": "La iPod restis duone forviŝita",
@@ -484,7 +484,7 @@ I18N.add("eo", {
   "cancelledHead": "La pasvorta dialogo estis nuligita",
   "classic_erase_failed": {
    "head": "La iPod ne povis esti forviŝita",
-   "text": "Ĝia nova formato ne sukcesis, do RockWheel remetis la malnovan: la iPod estas kiel antaŭe, kun via muziko. Rekonektu ĝin kaj reprovu."
+   "text": "Ĝia nova formato ne sukcesis: la iPod estas kiel antaŭe, kun via muziko. Rekonektu ĝin kaj reprovu."
   },
   "classic_unfinished": {
    "head": "La ŝanĝo de la iPod al la formato de Windows ne finiĝis",

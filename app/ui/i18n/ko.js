@@ -327,7 +327,7 @@ I18N.add("ko", {
   },
   "erase_failed": {
    "head": "iPod을 지울 수 없습니다",
-   "text": "새 포맷이 기록되지 않아 RockWheel이 이전 포맷을 되돌렸습니다. iPod은 이전 그대로 Mac용 포맷이며 음악도 그대로입니다. 다시 연결한 후 다시 시도하세요."
+   "text": "새 포맷이 기록되지 않았습니다. iPod은 이전 그대로 Mac용 포맷이며 음악도 그대로입니다. 다시 연결한 후 다시 시도하세요."
   },
   "erase_half": {
    "head": "iPod이 절반만 지워졌습니다",
@@ -484,7 +484,7 @@ I18N.add("ko", {
   "cancelledHead": "암호 대화상자가 취소되었습니다",
   "classic_erase_failed": {
    "head": "iPod을 지울 수 없었습니다",
-   "text": "새 포맷이 적용되지 않아 RockWheel이 이전 포맷을 되돌렸습니다. iPod은 음악과 함께 그대로입니다. 다시 연결하고 다시 시도하세요."
+   "text": "새 포맷이 적용되지 않았습니다. iPod은 음악과 함께 그대로입니다. 다시 연결하고 다시 시도하세요."
   },
   "classic_unfinished": {
    "head": "iPod의 Windows 포맷 전환이 끝나지 않았습니다",

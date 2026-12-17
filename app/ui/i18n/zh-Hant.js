@@ -327,7 +327,7 @@ I18N.add("zh-Hant", {
   },
   "erase_failed": {
    "head": "無法清除 iPod",
-   "text": "新格式沒有寫入，因此 RockWheel 還原了原本的格式：iPod 維持原樣，仍為 Mac 格式，音樂也還在。請重新連接後再試一次。"
+   "text": "新格式沒有寫入：iPod 維持原樣，仍為 Mac 格式，音樂也還在。請重新連接後再試一次。"
   },
   "erase_half": {
    "head": "iPod 只清除了一半",
@@ -484,7 +484,7 @@ I18N.add("zh-Hant", {
   "cancelledHead": "密碼對話框已取消",
   "classic_erase_failed": {
    "head": "無法清除 iPod",
-   "text": "新的格式沒有生效，所以 RockWheel 恢復了舊的格式：iPod 和原來一樣，音樂也在。請重新連接它，然後再試一次。"
+   "text": "新的格式沒有生效：iPod 和原來一樣，音樂也在。請重新連接它，然後再試一次。"
   },
   "classic_unfinished": {
    "head": "iPod 改為 Windows 格式的過程沒有完成",

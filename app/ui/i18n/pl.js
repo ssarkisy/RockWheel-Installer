@@ -327,7 +327,7 @@ I18N.add("pl", {
   },
   "erase_failed": {
    "head": "Nie udało się wymazać iPoda",
-   "text": "Nowy format się nie zapisał, więc RockWheel przywrócił stary: iPod jest taki jak wcześniej, sformatowany dla Maca, z Twoją muzyką. Podłącz go ponownie i spróbuj jeszcze raz."
+   "text": "Nowy format się nie zapisał: iPod jest taki jak wcześniej, sformatowany dla Maca, z Twoją muzyką. Podłącz go ponownie i spróbuj jeszcze raz."
   },
   "erase_half": {
    "head": "iPod został wymazany tylko częściowo",
@@ -484,7 +484,7 @@ I18N.add("pl", {
   "cancelledHead": "Okno hasła zostało anulowane",
   "classic_erase_failed": {
    "head": "Nie udało się wymazać iPoda",
-   "text": "Nowy format się nie przyjął, więc RockWheel przywrócił stary: iPod jest taki jak był, z Twoją muzyką. Podłącz go ponownie i spróbuj jeszcze raz."
+   "text": "Nowy format się nie przyjął: iPod jest taki jak był, z Twoją muzyką. Podłącz go ponownie i spróbuj jeszcze raz."
   },
   "classic_unfinished": {
    "head": "Zmiana iPoda na format Windows nie została dokończona",

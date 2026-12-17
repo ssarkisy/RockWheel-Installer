@@ -327,7 +327,7 @@ I18N.add("sk", {
   },
   "erase_failed": {
    "head": "iPod sa nepodarilo vymazať",
-   "text": "Nový formát sa nezapísal, takže RockWheel vrátil starý: iPod je ako predtým, naformátovaný pre Mac, s vašou hudbou. Znova ho pripojte a skúste to znova."
+   "text": "Nový formát sa nezapísal: iPod je ako predtým, naformátovaný pre Mac, s vašou hudbou. Znova ho pripojte a skúste to znova."
   },
   "erase_half": {
    "head": "iPod zostal napoly vymazaný",
@@ -484,7 +484,7 @@ I18N.add("sk", {
   "cancelledHead": "Okno s heslom bolo zrušené",
   "classic_erase_failed": {
    "head": "iPod sa nepodarilo vymazať",
-   "text": "Nový formát sa neujal, takže RockWheel vrátil starý: iPod je ako predtým, aj s vašou hudbou. Pripojte ho znova a skúste to znova."
+   "text": "Nový formát sa neujal: iPod je ako predtým, aj s vašou hudbou. Pripojte ho znova a skúste to znova."
   },
   "classic_unfinished": {
    "head": "Prechod iPodu na formát Windows sa nedokončil",

@@ -327,7 +327,7 @@ I18N.add("ca", {
   },
   "erase_failed": {
    "head": "No s’ha pogut esborrar l’iPod",
-   "text": "El nou format no s’ha aplicat, així que el RockWheel ha tornat a posar l’anterior: l’iPod és com era, formatat per a Mac i amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
+   "text": "El nou format no s’ha aplicat: l’iPod és com era, formatat per a Mac i amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
   },
   "erase_half": {
    "head": "L’iPod ha quedat mig esborrat",
@@ -484,7 +484,7 @@ I18N.add("ca", {
   "cancelledHead": "S’ha cancel·lat el diàleg de la contrasenya",
   "classic_erase_failed": {
    "head": "No s’ha pogut esborrar l’iPod",
-   "text": "El format nou no ha agafat, així que el RockWheel ha tornat a posar l’antic: l’iPod és com era, amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
+   "text": "El format nou no ha agafat: l’iPod és com era, amb la vostra música. Torneu-lo a connectar i torneu-ho a provar."
   },
   "classic_unfinished": {
    "head": "El canvi de l’iPod al format del Windows no va acabar",

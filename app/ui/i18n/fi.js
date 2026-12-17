@@ -327,7 +327,7 @@ I18N.add("fi", {
   },
   "erase_failed": {
    "head": "iPodia ei voitu tyhjentää",
-   "text": "Uusi muoto ei tallentunut, joten RockWheel palautti vanhan: iPod on ennallaan, Macille alustettu, musiikkisi tallessa. Liitä se uudelleen ja yritä uudestaan."
+   "text": "Uusi muoto ei tallentunut: iPod on ennallaan, Macille alustettu, musiikkisi tallessa. Liitä se uudelleen ja yritä uudestaan."
   },
   "erase_half": {
    "head": "iPod jäi puoliksi tyhjennetyksi",
@@ -484,7 +484,7 @@ I18N.add("fi", {
   "cancelledHead": "Salasanaikkuna kumottiin",
   "classic_erase_failed": {
    "head": "iPodia ei voitu tyhjentää",
-   "text": "Sen uusi muoto ei onnistunut, joten RockWheel palautti vanhan: iPod on ennallaan, musiikkeineen. Liitä se uudelleen ja yritä uudelleen."
+   "text": "Sen uusi muoto ei onnistunut: iPod on ennallaan, musiikkeineen. Liitä se uudelleen ja yritä uudelleen."
   },
   "classic_unfinished": {
    "head": "iPodin muutos Windows-muotoon ei valmistunut",

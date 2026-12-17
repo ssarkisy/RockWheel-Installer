@@ -327,7 +327,7 @@ I18N.add("nl-BE", {
   },
   "erase_failed": {
    "head": "De iPod kon niet worden gewist",
-   "text": "De nieuwe indeling is niet overgenomen, dus heeft RockWheel de oude teruggezet: de iPod is zoals hij was, ingedeeld voor Mac, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
+   "text": "De nieuwe indeling is niet overgenomen: de iPod is zoals hij was, ingedeeld voor Mac, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
   },
   "erase_half": {
    "head": "De iPod is half gewist",
@@ -484,7 +484,7 @@ I18N.add("nl-BE", {
   "cancelledHead": "Het wachtwoordvenster is geannuleerd",
   "classic_erase_failed": {
    "head": "De iPod kon niet gewist worden",
-   "text": "Zijn nieuwe indeling is niet gelukt, dus heeft RockWheel de oude teruggezet: de iPod is zoals hij was, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
+   "text": "Zijn nieuwe indeling is niet gelukt: de iPod is zoals hij was, met uw muziek. Sluit hem opnieuw aan en probeer het nog eens."
   },
   "classic_unfinished": {
    "head": "De overstap van de iPod naar de Windows-indeling is niet afgerond",

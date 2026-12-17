@@ -327,7 +327,7 @@ I18N.add("hr", {
   },
   "erase_failed": {
    "head": "iPod se nije mogao izbrisati",
-   "text": "Novi format nije zapisan, pa je RockWheel vratio stari: iPod je kao prije, formatiran za Mac, s vašom glazbom. Ponovno ga priključite i pokušajte opet."
+   "text": "Novi format nije zapisan: iPod je kao prije, formatiran za Mac, s vašom glazbom. Ponovno ga priključite i pokušajte opet."
   },
   "erase_half": {
    "head": "iPod je ostao napola izbrisan",
@@ -484,7 +484,7 @@ I18N.add("hr", {
   "cancelledHead": "Prozor za lozinku je otkazan",
   "classic_erase_failed": {
    "head": "iPod nije bilo moguće izbrisati",
-   "text": "Novi format nije uspio, pa je RockWheel vratio stari: iPod je kao prije, s vašom glazbom. Ponovno ga priključite i pokušajte ponovno."
+   "text": "Novi format nije uspio: iPod je kao prije, s vašom glazbom. Ponovno ga priključite i pokušajte ponovno."
   },
   "classic_unfinished": {
    "head": "Prelazak iPoda na Windows format nije dovršen",

@@ -327,7 +327,7 @@ I18N.add("eu", {
   },
   "erase_failed": {
    "head": "Ezin izan da iPod-a ezabatu",
-   "text": "Formatu berria ez da idatzi, beraz RockWheel-ek zaharra itzuli du: iPod-a lehen bezala dago, Mac-erako formateatuta eta zure musikarekin. Konektatu berriro eta saiatu berriro."
+   "text": "Formatu berria ez da idatzi: iPod-a lehen bezala dago, Mac-erako formateatuta eta zure musikarekin. Konektatu berriro eta saiatu berriro."
   },
   "erase_half": {
    "head": "iPod-a erdi ezabatuta geratu da",
@@ -484,7 +484,7 @@ I18N.add("eu", {
   "cancelledHead": "Pasahitzaren leihoa bertan behera utzi da",
   "classic_erase_failed": {
    "head": "Ezin izan da iPoda ezabatu",
-   "text": "Formatu berriak ez du funtzionatu, beraz RockWheel-ek zaharra jarri du berriro: iPoda lehen bezala dago, zure musikarekin. Konektatu berriro eta saiatu berriz."
+   "text": "Formatu berriak ez du funtzionatu: iPoda lehen bezala dago, zure musikarekin. Konektatu berriro eta saiatu berriz."
   },
   "classic_unfinished": {
    "head": "iPodaren Windows formaturako aldaketa ez zen amaitu",

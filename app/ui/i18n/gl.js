@@ -327,7 +327,7 @@ I18N.add("gl", {
   },
   "erase_failed": {
    "head": "Non se puido borrar o iPod",
-   "text": "O novo formato non se aplicou, así que RockWheel volveu poñer o anterior: o iPod está como estaba, formatado para Mac e coa túa música. Volve conectalo e téntao de novo."
+   "text": "O novo formato non se aplicou: o iPod está como estaba, formatado para Mac e coa túa música. Volve conectalo e téntao de novo."
   },
   "erase_half": {
    "head": "O iPod quedou medio borrado",
@@ -484,7 +484,7 @@ I18N.add("gl", {
   "cancelledHead": "Cancelouse o diálogo do contrasinal",
   "classic_erase_failed": {
    "head": "Non se puido borrar o iPod",
-   "text": "O seu novo formato non colleu, así que RockWheel volveu poñer o anterior: o iPod está como estaba, coa túa música. Volve conectalo e téntao de novo."
+   "text": "O seu novo formato non colleu: o iPod está como estaba, coa túa música. Volve conectalo e téntao de novo."
   },
   "classic_unfinished": {
    "head": "O cambio do iPod ao formato de Windows non rematou",

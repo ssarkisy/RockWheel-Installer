@@ -327,7 +327,7 @@ I18N.add("et", {
   },
   "erase_failed": {
    "head": "iPodi ei saanud kustutada",
-   "text": "Uus vorming ei jäänud püsima, seega pani RockWheel vana tagasi: iPod on nagu enne, Maci jaoks vormindatud ja sinu muusikaga. Ühenda see uuesti ja proovi uuesti."
+   "text": "Uus vorming ei jäänud püsima: iPod on nagu enne, Maci jaoks vormindatud ja sinu muusikaga. Ühenda see uuesti ja proovi uuesti."
   },
   "erase_half": {
    "head": "iPod jäi pooleldi kustutatuks",
@@ -484,7 +484,7 @@ I18N.add("et", {
   "cancelledHead": "Paroolidialoog tühistati",
   "classic_erase_failed": {
    "head": "iPodi ei saanud kustutada",
-   "text": "Uus vorming ei õnnestunud, seega pani RockWheel vana tagasi: iPod on nagu enne, koos muusikaga. Ühenda see uuesti ja proovi uuesti."
+   "text": "Uus vorming ei õnnestunud: iPod on nagu enne, koos muusikaga. Ühenda see uuesti ja proovi uuesti."
   },
   "classic_unfinished": {
    "head": "iPodi üleminek Windowsi vormingule ei lõppenud",

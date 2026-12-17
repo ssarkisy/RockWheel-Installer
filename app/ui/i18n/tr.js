@@ -327,7 +327,7 @@ I18N.add("tr", {
   },
   "erase_failed": {
    "head": "iPod silinemedi",
-   "text": "Yeni biçim yazılamadı, bu yüzden RockWheel eskisini geri koydu: iPod eskisi gibi, Mac için biçimlendirilmiş ve müziğiniz üzerinde. Yeniden bağlayıp tekrar deneyin."
+   "text": "Yeni biçim yazılamadı: iPod eskisi gibi, Mac için biçimlendirilmiş ve müziğiniz üzerinde. Yeniden bağlayıp tekrar deneyin."
   },
   "erase_half": {
    "head": "iPod yarım silindi",
@@ -484,7 +484,7 @@ I18N.add("tr", {
   "cancelledHead": "Parola penceresi iptal edildi",
   "classic_erase_failed": {
    "head": "iPod silinemedi",
-   "text": "Yeni biçimi tutmadı, bu yüzden RockWheel eskisini geri koydu: iPod müziğinizle birlikte eskisi gibi. Yeniden bağlayıp yeniden deneyin."
+   "text": "Yeni biçimi tutmadı: iPod müziğinizle birlikte eskisi gibi. Yeniden bağlayıp yeniden deneyin."
   },
   "classic_unfinished": {
    "head": "iPod'un Windows biçimine geçişi tamamlanmadı",

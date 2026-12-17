@@ -327,7 +327,7 @@ I18N.add("fr", {
   },
   "erase_failed": {
    "head": "L’iPod n’a pas pu être effacé",
-   "text": "Son nouveau format n’a pas pris, RockWheel a donc remis l’ancien : l’iPod est comme avant, formaté pour Mac, avec votre musique. Reconnectez-le et réessayez."
+   "text": "Son nouveau format n’a pas pris : l’iPod est comme avant, formaté pour Mac, avec votre musique. Reconnectez-le et réessayez."
   },
   "erase_half": {
    "head": "L’iPod est à moitié effacé",
@@ -484,7 +484,7 @@ I18N.add("fr", {
   "cancelledHead": "La fenêtre du mot de passe a été annulée",
   "classic_erase_failed": {
    "head": "L’iPod n’a pas pu être effacé",
-   "text": "Son nouveau format n’a pas pris, alors RockWheel a remis l’ancien : l’iPod est comme avant, avec votre musique. Reconnectez-le et réessayez."
+   "text": "Son nouveau format n’a pas pris : l’iPod est comme avant, avec votre musique. Reconnectez-le et réessayez."
   },
   "classic_unfinished": {
    "head": "Le passage de l’iPod au format Windows n’a pas abouti",

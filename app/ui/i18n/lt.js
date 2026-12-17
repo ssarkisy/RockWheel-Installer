@@ -327,7 +327,7 @@ I18N.add("lt", {
   },
   "erase_failed": {
    "head": "Nepavyko ištrinti iPod",
-   "text": "Naujas formatas neįsirašė, tad RockWheel grąžino senąjį: iPod toks, koks buvo, suformatuotas Mac, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
+   "text": "Naujas formatas neįsirašė: iPod toks, koks buvo, suformatuotas Mac, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
   },
   "erase_half": {
    "head": "iPod liko ištrintas tik iš dalies",
@@ -484,7 +484,7 @@ I18N.add("lt", {
   "cancelledHead": "Slaptažodžio langas atšauktas",
   "classic_erase_failed": {
    "head": "iPod nepavyko ištrinti",
-   "text": "Naujas formatas nepavyko, todėl RockWheel grąžino senąjį: iPod toks, koks buvo, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
+   "text": "Naujas formatas nepavyko: iPod toks, koks buvo, su jūsų muzika. Prijunkite jį iš naujo ir bandykite dar kartą."
   },
   "classic_unfinished": {
    "head": "iPod perėjimas į Windows formatą nebaigtas",
