@@ -167,14 +167,14 @@ const CLASSIC_UNINSTALL: &str = "203e836412b71d3a16b3b57a5bf7ef034a0f5dcae1ca193
 /// The release's images go in as Writes, pinned from the release's own
 /// SHA256SUMS: its version string is in the bootloader's bytes.
 pub const CLASSIC: &[KnownNor] = &[
-    // main's 3.0 bootloader (neutral logo), as B built it on 2026-12-12;
-    // re-pinned from the release itself when it is built
+    // main's 3.0 bootloader (neutral logo), the 3.0.0 release's own: built
+    // from carry-3.0 ec6a150ad5 with VERSION 3.0.0
     KnownNor {
         name: "RockWheel bootloader 3.0",
-        file_sha256: "351e353c593a43eaaedd92aea734096ffab853c25155641b79181e881bccfd2e",
-        size: 103_168,
-        crc32: 0x4f49_f544,
-        install_dfu_sha256: Some("4608f18862babc3ceb21d7b490bda6f66cc8a6fae6d7bf29461d7f76e490a852"),
+        file_sha256: "8979c8c0084954dd2275141bb717010bbefa126248d37c1293c5b909e058e1f3",
+        size: 102_432,
+        crc32: 0x9ea7_38e0,
+        install_dfu_sha256: Some("3846fa79500b7bf97c494988cb7c1e5b5f1d1968b126c3d8bed69f8f18211bb2"),
         uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
         role: if cfg!(feature = "test-release-source") { Role::Kept } else { Role::Writes },
     },
@@ -375,7 +375,7 @@ mod tests {
         assert_eq!((rc1.name, rc1.role), ("RockWheel bootloader 3.0 RC1 (ipod-native)", Role::Kept));
         assert!(classic_dfu(DfuKind::Install, rc1.install_dfu_sha256.unwrap()).is_none());
         let native = classic_by_report(104_320, 0xb593_e28b).unwrap();
-        let main = classic_by_report(103_168, 0x4f49_f544).unwrap();
+        let main = classic_by_report(102_432, 0x9ea7_38e0).unwrap();
         assert_eq!(native.role == Role::Writes, cfg!(feature = "test-release-source"));
         assert_eq!(main.role == Role::Writes, !cfg!(feature = "test-release-source"));
         assert_eq!(native.uninstall_dfu_sha256, main.uninstall_dfu_sha256);
