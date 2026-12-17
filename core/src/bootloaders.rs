@@ -189,6 +189,18 @@ pub const CLASSIC: &[KnownNor] = &[
         uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
         role: if cfg!(feature = "test-release-source") { Role::Writes } else { Role::Kept },
     },
+    // ipod-native's 3.0 bootloader as release candidate RC1 built it
+    // (38d8d251a4-RC1), on the owner's classic since the device sessions
+    // of 2026-12-14
+    KnownNor {
+        name: "RockWheel bootloader 3.0 RC1 (ipod-native)",
+        file_sha256: "78a8d97ec35ece1a9cffb262e00ed7c6dcd667f3b9463457b06b32c4a33849f8",
+        size: 103_616,
+        crc32: 0xc24a_5f58,
+        install_dfu_sha256: Some("bf164f54c5131ed35233ced92b9a620923626dec6c642d9dfd1b6816a944e8d7"),
+        uninstall_dfu_sha256: Some(CLASSIC_UNINSTALL),
+        role: Role::Kept,
+    },
     // ipod-native's bootloader A′ (install-boot-fit), on the owner's classic
     // since 2026-12-03
     KnownNor {
@@ -357,8 +369,11 @@ mod tests {
         assert!(!writes_file(Model::Classic, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_UNINSTALL));
         assert!(!writes_file(Model::Classic, "bootloader-ipod6g.ipod", TEST_CLASSIC_INSTALL));
         assert!(!writes_file(Model::Video, "bootloader-ipod6g-install.dfu", TEST_CLASSIC_INSTALL));
-        // A′ is kept; a test build writes ipod-native's 3.0, a real one main's
+        // A′ and RC1's are kept; a test build writes ipod-native's 3.0, a real one main's
         assert_eq!(classic_by_report(100_352, 0xc85b_b05c).unwrap().role, Role::Kept);
+        let rc1 = classic_by_report(103_616, 0xc24a_5f58).unwrap();
+        assert_eq!((rc1.name, rc1.role), ("RockWheel bootloader 3.0 RC1 (ipod-native)", Role::Kept));
+        assert!(classic_dfu(DfuKind::Install, rc1.install_dfu_sha256.unwrap()).is_none());
         let native = classic_by_report(104_320, 0xb593_e28b).unwrap();
         let main = classic_by_report(103_168, 0x4f49_f544).unwrap();
         assert_eq!(native.role == Role::Writes, cfg!(feature = "test-release-source"));
