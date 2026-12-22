@@ -468,7 +468,10 @@ I18N.add("lt", {
   },
   "remount": {
    "head": "Kopijos nepavyko patikrinti",
-   "text": "{by, select, none {Uždarykite visus iPod atidarytus Finder langus ir paspauskite Tęsti.} other {iPod naudoja {by}. Uždarykite jį ir paspauskite Tęsti.}}"
+   "text": "{by, select, none {Uždarykite visus iPod atidarytus Finder langus ir paspauskite Tęsti.} other {iPod naudoja {by}. Uždarykite jį ir paspauskite Tęsti.}}",
+   "lost": "iPod muzikos tomas nebuvo prijungtas iš naujo po to, kai RockWheel jį atjungė patikrai. Prijunkite iPod iš naujo ir paspauskite Tęsti, kad kopiją patikrintumėte dar kartą.",
+   "otherDisk": "iPod tomas grįžo diske, apie kurį RockWheel negali patvirtinti, kad tai šis iPod, todėl iš jo nieko neperskaityta. Prijunkite tik tą iPod, su kuriuo pradėjote, ir paspauskite Tęsti.",
+   "busy": "iPod tomas liko naudojamas, todėl jo nepavyko atjungti patikrai, o macOS nenurodė, kas jį naudoja. Uždarykite visas programas, kurios gali naudoti iPod, ir paspauskite Tęsti."
   },
   "mismatch": {
    "head": "Kopija du kartus nesutapo",

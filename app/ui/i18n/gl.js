@@ -468,7 +468,10 @@ I18N.add("gl", {
   },
   "remount": {
    "head": "Non se puido comprobar a copia",
-   "text": "{by, select, none {Pecha calquera xanela do Finder aberta no iPod e preme Continuar.} other {{by} está a usar o iPod. Péchao e preme Continuar.}}"
+   "text": "{by, select, none {Pecha calquera xanela do Finder aberta no iPod e preme Continuar.} other {{by} está a usar o iPod. Péchao e preme Continuar.}}",
+   "lost": "O volume de música do iPod non se volveu montar despois de que RockWheel o desmontase para a comprobación. Volve conectar o iPod e preme Continuar para comprobar a copia de novo.",
+   "otherDisk": "O volume do iPod volveu nun disco que RockWheel non pode confirmar que sexa este iPod, así que non se leu nada del. Conecta só o iPod co que comezaches e preme Continuar.",
+   "busy": "O volume do iPod seguiu en uso, así que non se puido desmontar para a comprobación, e macOS non dixo que o estaba a usar. Pecha calquera app que poida estar a usar o iPod e preme Continuar."
   },
   "mismatch": {
    "head": "A copia non coincidiu, dúas veces",

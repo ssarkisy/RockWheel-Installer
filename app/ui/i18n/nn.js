@@ -468,7 +468,10 @@ I18N.add("nn", {
   },
   "remount": {
    "head": "Kopien kunne ikkje sjekkast",
-   "text": "{by, select, none {Lukk alle Finder-vindauge på iPod-en, og trykk på Hald fram.} other {{by} brukar iPod-en. Avslutt programmet, og trykk på Hald fram.}}"
+   "text": "{by, select, none {Lukk alle Finder-vindauge på iPod-en, og trykk på Hald fram.} other {{by} brukar iPod-en. Avslutt programmet, og trykk på Hald fram.}}",
+   "lost": "Musikkvolumet på iPod-en vart ikkje montert att etter at RockWheel avmonterte det for sjekken. Kople til iPod-en att, og trykk på Hald fram for å sjekke kopien på nytt.",
+   "otherDisk": "Volumet på iPod-en kom tilbake på ein disk som RockWheel ikkje kan stadfeste at er denne iPod-en, så ingenting vart lese frå han. Kople berre til den iPod-en du byrja med, og trykk på Hald fram.",
+   "busy": "Volumet på iPod-en heldt fram med å vere i bruk, så det kunne ikkje avmonterast for sjekken, og macOS sa ikkje kva som brukte det. Avslutt alle program som kan bruke iPod-en, og trykk på Hald fram."
   },
   "mismatch": {
    "head": "Kopien stemte ikkje, to gonger",

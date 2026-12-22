@@ -468,7 +468,10 @@ I18N.add("fr", {
   },
   "remount": {
    "head": "La copie n’a pas pu être vérifiée",
-   "text": "{by, select, none {Fermez toute fenêtre du Finder ouverte sur l’iPod et appuyez sur Continuer.} other {{by} utilise l’iPod. Quittez cette app et appuyez sur Continuer.}}"
+   "text": "{by, select, none {Fermez toute fenêtre du Finder ouverte sur l’iPod et appuyez sur Continuer.} other {{by} utilise l’iPod. Quittez cette app et appuyez sur Continuer.}}",
+   "lost": "Le volume de musique de l’iPod n’a pas pu être remonté après que RockWheel l’a démonté pour la vérification. Reconnectez l’iPod et appuyez sur Continuer pour vérifier à nouveau la copie.",
+   "otherDisk": "Le volume de l’iPod est revenu sur un disque dont RockWheel ne peut pas confirmer qu’il s’agit de cet iPod, donc rien n’y a été lu. Ne connectez que l’iPod avec lequel vous avez commencé, puis appuyez sur Continuer.",
+   "busy": "Le volume de l’iPod est resté utilisé, il n’a donc pas pu être démonté pour la vérification, et macOS n’a pas indiqué ce qui l’utilisait. Quittez toute app qui pourrait utiliser l’iPod et appuyez sur Continuer."
   },
   "mismatch": {
    "head": "La copie ne correspondait pas, deux fois",

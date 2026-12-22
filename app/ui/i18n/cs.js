@@ -468,7 +468,10 @@ I18N.add("cs", {
   },
   "remount": {
    "head": "Kopii se nepodařilo zkontrolovat",
-   "text": "{by, select, none {Zavřete všechna okna Finderu na iPodu a stiskněte Pokračovat.} other {iPod používá {by}. Ukončete ho a stiskněte Pokračovat.}}"
+   "text": "{by, select, none {Zavřete všechna okna Finderu na iPodu a stiskněte Pokračovat.} other {iPod používá {by}. Ukončete ho a stiskněte Pokračovat.}}",
+   "lost": "Hudební svazek iPodu se znovu nepřipojil poté, co ho RockWheel kvůli kontrole odpojil. Znovu připojte iPod a stiskněte Pokračovat, aby se kopie zkontrolovala znovu.",
+   "otherDisk": "Svazek iPodu se vrátil na disku, o kterém RockWheel nemůže potvrdit, že je to tento iPod, a tak se z něj nic nečetlo. Připojte jen iPod, se kterým jste začali, a stiskněte Pokračovat.",
+   "busy": "Svazek iPodu zůstal používaný, takže ho nešlo kvůli kontrole odpojit, a macOS neuvedl, co ho používá. Ukončete každou aplikaci, která může iPod používat, a stiskněte Pokračovat."
   },
   "mismatch": {
    "head": "Kopie dvakrát nesouhlasila",

@@ -468,7 +468,10 @@ I18N.add("hr", {
   },
   "remount": {
    "head": "Kopija se nije mogla provjeriti",
-   "text": "{by, select, none {Zatvorite sve prozore Findera na iPodu i pritisnite Nastavi.} other {{by} koristi iPod. Zatvorite ga i pritisnite Nastavi.}}"
+   "text": "{by, select, none {Zatvorite sve prozore Findera na iPodu i pritisnite Nastavi.} other {{by} koristi iPod. Zatvorite ga i pritisnite Nastavi.}}",
+   "lost": "Glazbeni volumen iPoda nije se ponovno montirao nakon što ga je RockWheel demontirao za provjeru. Ponovno spojite iPod i pritisnite Nastavi da biste ponovno provjerili kopiju.",
+   "otherDisk": "Volumen iPoda vratio se na disku za koji RockWheel ne može potvrditi da je ovaj iPod, pa s njega ništa nije pročitano. Spojite samo iPod s kojim ste počeli i pritisnite Nastavi.",
+   "busy": "Volumen iPoda ostao je u upotrebi, pa se nije mogao demontirati za provjeru, a macOS nije rekao što ga koristi. Zatvorite svaku aplikaciju koja bi mogla koristiti iPod i pritisnite Nastavi."
   },
   "mismatch": {
    "head": "Kopija se dvaput nije podudarala",

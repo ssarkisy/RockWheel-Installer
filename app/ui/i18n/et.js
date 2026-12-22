@@ -468,7 +468,10 @@ I18N.add("et", {
   },
   "remount": {
    "head": "Koopiat ei saanud kontrollida",
-   "text": "{by, select, none {Sulge kõik iPodis avatud Finderi aknad ja vajuta Jätka.} other {iPodi kasutab {by}. Sulge see ja vajuta Jätka.}}"
+   "text": "{by, select, none {Sulge kõik iPodis avatud Finderi aknad ja vajuta Jätka.} other {iPodi kasutab {by}. Sulge see ja vajuta Jätka.}}",
+   "lost": "iPodi muusikaköide ei haakunud uuesti pärast seda, kui RockWheel selle kontrolliks lahti haakis. Ühenda iPod uuesti ja vajuta Jätka, et koopiat uuesti kontrollida.",
+   "otherDisk": "iPodi köide tuli tagasi kettal, mille kohta RockWheel ei saa kinnitada, et see on see iPod, seega sellelt ei loetud midagi. Ühenda ainult see iPod, millega alustasid, ja vajuta Jätka.",
+   "busy": "iPodi köide jäi kasutusse, nii et seda ei saanud kontrolliks lahti haakida, ja macOS ei öelnud, mis seda kasutas. Sulge kõik rakendused, mis võivad iPodi kasutada, ja vajuta Jätka."
   },
   "mismatch": {
    "head": "Koopia ei klappinud kaks korda",

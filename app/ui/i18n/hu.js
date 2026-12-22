@@ -468,7 +468,10 @@ I18N.add("hu", {
   },
   "remount": {
    "head": "A másolatot nem sikerült ellenőrizni",
-   "text": "{by, select, none {Zárja be az iPodon megnyitott Finder-ablakokat, és nyomja meg a Folytatás gombot.} other {A(z) {by} használja az iPodot. Lépjen ki belőle, és nyomja meg a Folytatás gombot.}}"
+   "text": "{by, select, none {Zárja be az iPodon megnyitott Finder-ablakokat, és nyomja meg a Folytatás gombot.} other {A(z) {by} használja az iPodot. Lépjen ki belőle, és nyomja meg a Folytatás gombot.}}",
+   "lost": "Az iPod zenei kötete nem csatolódott újra, miután a RockWheel leválasztotta az ellenőrzéshez. Csatlakoztassa újra az iPodot, és nyomja meg a Folytatás gombot a másolat újraellenőrzéséhez.",
+   "otherDisk": "Az iPod kötete olyan lemezen jelent meg újra, amelyről a RockWheel nem tudja megerősíteni, hogy ez az iPod, ezért semmit sem olvasott róla. Csak azt az iPodot csatlakoztassa, amellyel kezdte, majd nyomja meg a Folytatás gombot.",
+   "busy": "Az iPod kötete használatban maradt, ezért nem lehetett leválasztani az ellenőrzéshez, és a macOS nem árulta el, mi használja. Lépjen ki minden appból, amely használhatja az iPodot, és nyomja meg a Folytatás gombot."
   },
   "mismatch": {
    "head": "A másolat kétszer sem egyezett",

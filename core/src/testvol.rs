@@ -8,6 +8,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::atomic::AtomicBool;
 
 type Fs = fatfs::FileSystem<File>;
 
@@ -206,7 +207,7 @@ impl Volume for FatVolume {
     }
 
     /// Unmount and mount again: what is read next comes from the image
-    fn reload(&mut self) -> io::Result<()> {
+    fn reload(&mut self, _stop: &AtomicBool) -> io::Result<()> {
         self.fs.take().unwrap().unmount()?;
         let f = OpenOptions::new().read(true).write(true).open(&self.path)?;
         self.fs = Some(Fs::new(f, fatfs::FsOptions::new())?);
@@ -425,10 +426,10 @@ impl<V: Volume> Volume for Faulty<V> {
         self.alive()?;
         self.inner.sync()
     }
-    fn reload(&mut self) -> io::Result<()> {
+    fn reload(&mut self, stop: &AtomicBool) -> io::Result<()> {
         self.alive()?;
         self.f.borrow_mut().reloads += 1;
-        self.inner.reload()
+        self.inner.reload(stop)
     }
 }
 

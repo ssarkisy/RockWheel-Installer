@@ -468,7 +468,10 @@ I18N.add("da", {
   },
   "remount": {
    "head": "Kopien kunne ikke tjekkes",
-   "text": "{by, select, none {Luk alle Finder-vinduer på iPod'en, og tryk på Fortsæt.} other {{by} bruger iPod'en. Afslut programmet, og tryk på Fortsæt.}}"
+   "text": "{by, select, none {Luk alle Finder-vinduer på iPod'en, og tryk på Fortsæt.} other {{by} bruger iPod'en. Afslut programmet, og tryk på Fortsæt.}}",
+   "lost": "iPod'ens musikenhed blev ikke monteret igen, efter at RockWheel afmonterede den til tjekket. Tilslut iPod'en igen, og tryk på Fortsæt for at tjekke kopien igen.",
+   "otherDisk": "iPod'ens enhed kom tilbage på en disk, som RockWheel ikke kan bekræfte er denne iPod, så intet blev læst fra den. Tilslut kun den iPod, du startede med, og tryk på Fortsæt.",
+   "busy": "iPod'ens enhed blev ved med at være i brug, så den kunne ikke afmonteres til tjekket, og macOS sagde ikke, hvad der brugte den. Afslut alle programmer, der kan bruge iPod'en, og tryk på Fortsæt."
   },
   "mismatch": {
    "head": "Kopien passede ikke, to gange",

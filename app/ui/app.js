@@ -1685,6 +1685,10 @@ function erasedText(e, text) {
 function failTexts(code) {
   if (code === "version_unknown") return S.versionAsk;
   if (code === "disk_mode") return { head: S.diskModeHead, text: S.diskModeText };
+  // the check's remount: what failed (flow.rs remount_failure)
+  if (code === "remount_lost") return { head: S.errors.remount.head, text: S.errors.remount.lost };
+  if (code === "remount_other") return { head: S.errors.remount.head, text: S.errors.remount.otherDisk };
+  if (code === "remount_busy") return { head: S.errors.remount.head, text: S.errors.remount.busy };
   return S.errors[code] || S.errors.generic;
 }
 

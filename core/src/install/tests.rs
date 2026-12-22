@@ -1274,3 +1274,13 @@ fn fat32_image_a_choice_of_some_across_updates() {
         std::fs::remove_dir_all(d).unwrap();
     }
 }
+
+/// Stop pressed while the check's remount waits is the run's stop, not a
+/// failed remount
+#[test]
+fn a_remount_ended_by_stop_is_a_stop() {
+    use crate::volume::ReloadError;
+    assert!(matches!(reload_failed(ReloadError::Stopped.into()), EngineError::Stopped));
+    assert!(matches!(reload_failed(ReloadError::NotMounted("disk4s2 isn't there".into()).into()), EngineError::Reload(_)));
+    assert!(matches!(reload_failed(io::Error::other("untyped")), EngineError::Reload(_)));
+}

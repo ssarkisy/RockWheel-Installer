@@ -468,7 +468,10 @@ I18N.add("eo", {
   },
   "remount": {
    "head": "Ne eblis kontroli la kopion",
-   "text": "{by, select, none {Fermu ĉiun fenestron de Finder sur la iPod kaj premu Daŭrigi.} other {{by} uzas la iPod-on. Ĉesigu ĝin kaj premu Daŭrigi.}}"
+   "text": "{by, select, none {Fermu ĉiun fenestron de Finder sur la iPod kaj premu Daŭrigi.} other {{by} uzas la iPod-on. Ĉesigu ĝin kaj premu Daŭrigi.}}",
+   "lost": "La muzika volumo de la iPod ne resurmetiĝis post kiam RockWheel demetis ĝin por la kontrolo. Rekonektu la iPod-on kaj premu Daŭrigi por denove kontroli la kopion.",
+   "otherDisk": "La volumo de la iPod revenis sur disko, pri kiu RockWheel ne povas konfirmi, ke ĝi estas ĉi tiu iPod, do nenio estis legita el ĝi. Konektu nur la iPod-on, per kiu vi komencis, kaj premu Daŭrigi.",
+   "busy": "La volumo de la iPod restis uzata, do ĝi ne povis esti demetita por la kontrolo, kaj macOS ne diris, kio uzis ĝin. Ĉesigu ĉiun aplikaĵon, kiu eble uzas la iPod-on, kaj premu Daŭrigi."
   },
   "mismatch": {
    "head": "La kopio ne kongruis, dufoje",

@@ -468,7 +468,10 @@ I18N.add("pl", {
   },
   "remount": {
    "head": "Nie udało się sprawdzić kopii",
-   "text": "{by, select, none {Zamknij wszystkie okna Findera na iPodzie i naciśnij Dalej.} other {{by} używa iPoda. Zakończ tę aplikację i naciśnij Dalej.}}"
+   "text": "{by, select, none {Zamknij wszystkie okna Findera na iPodzie i naciśnij Dalej.} other {{by} używa iPoda. Zakończ tę aplikację i naciśnij Dalej.}}",
+   "lost": "Wolumin iPoda z muzyką nie zamontował się ponownie po tym, jak RockWheel odmontował go do sprawdzenia. Podłącz iPoda ponownie i naciśnij Dalej, aby sprawdzić kopię jeszcze raz.",
+   "otherDisk": "Wolumin iPoda wrócił na dysku, o którym RockWheel nie może potwierdzić, że to ten iPod, więc nic z niego nie odczytano. Podłącz tylko tego iPoda, od którego zacząłeś, i naciśnij Dalej.",
+   "busy": "Wolumin iPoda pozostał w użyciu, więc nie udało się go odmontować do sprawdzenia, a macOS nie podał, co go używa. Zakończ każdą aplikację, która może używać iPoda, i naciśnij Dalej."
   },
   "mismatch": {
    "head": "Kopia dwa razy się nie zgadzała",

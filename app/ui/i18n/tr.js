@@ -468,7 +468,10 @@ I18N.add("tr", {
   },
   "remount": {
    "head": "Kopya denetlenemedi",
-   "text": "{by, select, none {iPod'da açık olan Finder pencerelerini kapatın ve Devam'a basın.} other {{by} iPod'u kullanıyor. Ondan çıkın ve Devam'a basın.}}"
+   "text": "{by, select, none {iPod'da açık olan Finder pencerelerini kapatın ve Devam'a basın.} other {{by} iPod'u kullanıyor. Ondan çıkın ve Devam'a basın.}}",
+   "lost": "RockWheel denetim için ayırdıktan sonra iPod'un müzik birimi yeniden bağlanmadı. iPod'u yeniden bağlayın ve kopyayı yeniden denetlemek için Devam'a basın.",
+   "otherDisk": "iPod'un birimi, RockWheel'in bu iPod olduğunu doğrulayamadığı bir diskte yeniden göründü, bu yüzden ondan hiçbir şey okunmadı. Yalnızca başladığınız iPod'u bağlayın, sonra Devam'a basın.",
+   "busy": "iPod'un birimi kullanımda kaldı, bu yüzden denetim için ayrılamadı ve macOS onu neyin kullandığını söylemedi. iPod'u kullanıyor olabilecek uygulamalardan çıkın ve Devam'a basın."
   },
   "mismatch": {
    "head": "Kopya iki kez de uyuşmadı",

@@ -468,7 +468,10 @@ I18N.add("eu", {
   },
   "remount": {
    "head": "Ezin izan da kopia egiaztatu",
-   "text": "{by, select, none {Itxi iPodean irekita dagoen Finder-en edozein leiho eta sakatu Jarraitu.} other {{by} iPoda erabiltzen ari da. Itxi eta sakatu Jarraitu.}}"
+   "text": "{by, select, none {Itxi iPodean irekita dagoen Finder-en edozein leiho eta sakatu Jarraitu.} other {{by} iPoda erabiltzen ari da. Itxi eta sakatu Jarraitu.}}",
+   "lost": "iPodaren musika-bolumena ez da berriro muntatu RockWheel-ek egiaztapenerako desmuntatu ondoren. Konektatu berriro iPoda eta sakatu Jarraitu kopia berriro egiaztatzeko.",
+   "otherDisk": "iPodaren bolumena RockWheel-ek iPod hau dela berretsi ezin duen disko batean itzuli da, beraz ez da ezer irakurri bertatik. Konektatu hasieran zenuen iPoda bakarrik, eta sakatu Jarraitu.",
+   "busy": "iPodaren bolumenak erabiltzen jarraitu du, eta ezin izan da desmuntatu egiaztapenerako; macOS-ek ez du esan zerk erabiltzen zuen. Itxi iPoda erabil dezakeen edozein aplikazio eta sakatu Jarraitu."
   },
   "mismatch": {
    "head": "Kopia ez dator bat, bi aldiz",

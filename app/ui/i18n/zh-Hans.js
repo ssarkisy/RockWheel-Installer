@@ -468,7 +468,10 @@ I18N.add("zh-Hans", {
   },
   "remount": {
    "head": "无法检查拷贝",
-   "text": "{by, select, none {请关闭 iPod 上打开的所有“访达”窗口，然后按“继续”。} other {{by} 正在使用 iPod。请退出它，然后按“继续”。}}"
+   "text": "{by, select, none {请关闭 iPod 上打开的所有“访达”窗口，然后按“继续”。} other {{by} 正在使用 iPod。请退出它，然后按“继续”。}}",
+   "lost": "RockWheel 为检查而卸载 iPod 的音乐宗卷后，该宗卷没有再次装载。请重新连接 iPod，然后按“继续”再次检查拷贝。",
+   "otherDisk": "iPod 的宗卷出现在一个 RockWheel 无法确认是这台 iPod 的磁盘上，因此没有从中读取任何内容。请只连接你开始时使用的那台 iPod，然后按“继续”。",
+   "busy": "iPod 的宗卷仍在使用中，因此无法为检查而卸载，macOS 也没有说明是什么在使用它。请退出可能正在使用 iPod 的应用，然后按“继续”。"
   },
   "mismatch": {
    "head": "拷贝两次都不一致",

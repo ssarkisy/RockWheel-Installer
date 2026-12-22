@@ -468,7 +468,10 @@ I18N.add("sl", {
   },
   "remount": {
    "head": "Kopije ni bilo mogoče preveriti",
-   "text": "{by, select, none {Zaprite vsa okna Finderja na iPodu in pritisnite Nadaljuj.} other {iPod uporablja {by}. Zaprite ga in pritisnite Nadaljuj.}}"
+   "text": "{by, select, none {Zaprite vsa okna Finderja na iPodu in pritisnite Nadaljuj.} other {iPod uporablja {by}. Zaprite ga in pritisnite Nadaljuj.}}",
+   "lost": "Glasbeni nosilec iPoda se ni znova priklopil, potem ko ga je RockWheel za preverjanje odklopil. Znova priključite iPod in pritisnite Nadaljuj, da znova preverite kopijo.",
+   "otherDisk": "Nosilec iPoda se je vrnil na disku, za katerega RockWheel ne more potrditi, da je ta iPod, zato z njega ni bilo nič prebrano. Priključite samo iPod, s katerim ste začeli, in pritisnite Nadaljuj.",
+   "busy": "Nosilec iPoda je ostal v uporabi, zato ga za preverjanje ni bilo mogoče odklopiti, macOS pa ni povedal, kaj ga uporablja. Zaprite vse aplikacije, ki bi lahko uporabljale iPod, in pritisnite Nadaljuj."
   },
   "mismatch": {
    "head": "Kopija se dvakrat ni ujemala",

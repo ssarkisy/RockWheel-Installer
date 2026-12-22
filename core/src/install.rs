@@ -340,7 +340,8 @@ pub enum EngineError {
     Full { path: String },
     /// Reading back failed: the person reconnects and presses Continue
     Read { path: String, error: io::Error },
-    /// The volume couldn't be remounted for the check
+    /// The volume couldn't be remounted for the check: on a Mac its error
+    /// carries why ([`crate::volume::ReloadError`])
     Reload(io::Error),
     /// A file still differs after it was written again
     Mismatch { path: String },
@@ -377,7 +378,7 @@ impl fmt::Display for EngineError {
             EngineError::Write { path, error } => write!(f, "writing {path} failed: {error}"),
             EngineError::Full { path } => write!(f, "the iPod became full while writing {path}"),
             EngineError::Read { path, error } => write!(f, "reading {path} back failed: {error}"),
-            EngineError::Reload(e) => write!(f, "the iPod's volume couldn't be mounted again: {e}"),
+            EngineError::Reload(e) => write!(f, "the check's remount failed: {e}"),
             EngineError::Mismatch { path } => write!(f, "{path} differs from the release after being written twice"),
             EngineError::Archive { path, error } => write!(f, "reading {path} from the archive failed: {error}"),
             EngineError::Stopped => f.write_str("stopped"),
@@ -607,6 +608,14 @@ fn written(job: &Job) -> Vec<(bool, Entry)> {
     v
 }
 
+/// A remount the run's Stop ended is a stop, not a failure
+fn reload_failed(e: io::Error) -> EngineError {
+    match crate::volume::ReloadError::of(&e) {
+        Some(crate::volume::ReloadError::Stopped) => EngineError::Stopped,
+        _ => EngineError::Reload(e),
+    }
+}
+
 /// Step 6: the check. Returns the files written a second time.
 pub fn check(
     vol: &mut dyn Volume,
@@ -615,7 +624,7 @@ pub fn check(
     each: &mut dyn FnMut(&Progress),
 ) -> Result<Vec<String>, EngineError> {
     let all = written(job);
-    vol.reload().map_err(EngineError::Reload)?;
+    vol.reload(stop).map_err(reload_failed)?;
     let bad = check_files(&*vol, &all, stop, each)?;
     if bad.is_empty() {
         return Ok(Vec::new());
@@ -644,7 +653,7 @@ pub fn check(
         sweep(&*vol, ".rockbox").map_err(|e| write_err(".rockbox", e))?;
         vol.sync().map_err(|e| write_err("", e))?;
     }
-    vol.reload().map_err(EngineError::Reload)?;
+    vol.reload(stop).map_err(reload_failed)?;
     let still = check_files(&*vol, &bad, stop, each)?;
     if let Some((_, e)) = still.first() {
         return Err(EngineError::Mismatch { path: e.name.clone() });

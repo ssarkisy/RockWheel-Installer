@@ -468,7 +468,10 @@ I18N.add("zh-Hant", {
   },
   "remount": {
    "head": "無法檢查拷貝",
-   "text": "{by, select, none {請關閉 iPod 上開啟的所有 Finder 視窗，然後按「繼續」。} other {{by} 正在使用 iPod。請結束它，然後按「繼續」。}}"
+   "text": "{by, select, none {請關閉 iPod 上開啟的所有 Finder 視窗，然後按「繼續」。} other {{by} 正在使用 iPod。請結束它，然後按「繼續」。}}",
+   "lost": "RockWheel 為檢查而卸載 iPod 的音樂卷宗後，該卷宗沒有再次裝載。請重新連接 iPod，然後按「繼續」再次檢查拷貝。",
+   "otherDisk": "iPod 的卷宗出現在一個 RockWheel 無法確認是這部 iPod 的磁碟上，因此沒有從中讀取任何內容。請只連接你一開始使用的那部 iPod，然後按「繼續」。",
+   "busy": "iPod 的卷宗仍在使用中，因此無法為檢查而卸載，macOS 也沒有說明是什麼在使用它。請結束可能正在使用 iPod 的 App，然後按「繼續」。"
   },
   "mismatch": {
    "head": "拷貝兩次都不一致",

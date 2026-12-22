@@ -8,6 +8,7 @@
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicBool;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Meta {
@@ -46,8 +47,58 @@ pub trait Volume {
     /// Everything written so far reaches the disk
     fn sync(&self) -> io::Result<()>;
     /// Drops what the computer keeps of the volume, so that the next reads
-    /// come from the iPod: a remount on a Mac. Nothing for a folder.
-    fn reload(&mut self) -> io::Result<()>;
+    /// come from the iPod: a remount on a Mac. Nothing for a folder. A Mac's
+    /// failure carries a [`ReloadError`]; `stop` ends its waits.
+    fn reload(&mut self, stop: &AtomicBool) -> io::Result<()>;
+    /// The whole disk the volume is on since a [`Volume::reload`] found it
+    /// under another disk number than it had; None when it hasn't moved
+    fn moved_to(&self) -> Option<&str> {
+        None
+    }
+}
+
+/// Why a Mac's remount for the check failed, inside [`Volume::reload`]'s
+/// error ([`ReloadError::of`])
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ReloadError {
+    /// The unmount was refused, and diskutil named the process holding the
+    /// volume (its name, then diskutil's words)
+    Dissenter { by: String, detail: String },
+    /// The unmount was refused with no process named
+    Busy(String),
+    /// Unmounted, the volume didn't mount again in time, on its disk or
+    /// under the disk number it came back with
+    NotMounted(String),
+    /// A volume with the iPod's UUID on a disk not shown to be the iPod's
+    OtherDisk(String),
+    /// The run's Stop ended the wait
+    Stopped,
+}
+
+impl ReloadError {
+    pub fn of(e: &io::Error) -> Option<&ReloadError> {
+        e.get_ref().and_then(|x| x.downcast_ref::<ReloadError>())
+    }
+}
+
+impl std::fmt::Display for ReloadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            ReloadError::Dissenter { by, detail } => write!(f, "{by} is using the iPod ({detail})"),
+            ReloadError::Busy(d) => write!(f, "the volume stayed in use: {d}"),
+            ReloadError::NotMounted(d) => write!(f, "the volume didn't mount again: {d}"),
+            ReloadError::OtherDisk(d) => write!(f, "another disk answered for the iPod: {d}"),
+            ReloadError::Stopped => f.write_str("stopped"),
+        }
+    }
+}
+
+impl std::error::Error for ReloadError {}
+
+impl From<ReloadError> for io::Error {
+    fn from(e: ReloadError) -> io::Error {
+        io::Error::other(e)
+    }
 }
 
 /// A volume mounted at a folder (or a folder standing for one)
@@ -175,7 +226,7 @@ impl Volume for DirVolume {
         Ok(())
     }
 
-    fn reload(&mut self) -> io::Result<()> {
+    fn reload(&mut self, _stop: &AtomicBool) -> io::Result<()> {
         Ok(())
     }
 }

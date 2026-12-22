@@ -468,7 +468,10 @@ I18N.add("de", {
   },
   "remount": {
    "head": "Die Kopie konnte nicht geprüft werden",
-   "text": "{by, select, none {Schließen Sie alle Finder-Fenster mit dem iPod und klicken Sie auf „Fortfahren“.} other {{by} verwendet den iPod. Beenden Sie es und klicken Sie auf „Fortfahren“.}}"
+   "text": "{by, select, none {Schließen Sie alle Finder-Fenster mit dem iPod und klicken Sie auf „Fortfahren“.} other {{by} verwendet den iPod. Beenden Sie es und klicken Sie auf „Fortfahren“.}}",
+   "lost": "Das Musikvolume des iPod wurde nicht wieder aktiviert, nachdem RockWheel es für die Prüfung deaktiviert hatte. Schließen Sie den iPod neu an und klicken Sie auf „Fortfahren“, um die Kopie erneut zu prüfen.",
+   "otherDisk": "Das Volume des iPod kam auf einem Laufwerk zurück, bei dem RockWheel nicht bestätigen kann, dass es dieser iPod ist, daher wurde nichts davon gelesen. Schließen Sie nur den iPod an, mit dem Sie begonnen haben, und klicken Sie auf „Fortfahren“.",
+   "busy": "Das Volume des iPod blieb in Gebrauch und konnte für die Prüfung nicht deaktiviert werden; macOS hat nicht angegeben, wodurch. Beenden Sie alle Apps, die den iPod verwenden könnten, und klicken Sie auf „Fortfahren“."
   },
   "mismatch": {
    "head": "Die Kopie stimmte zweimal nicht",

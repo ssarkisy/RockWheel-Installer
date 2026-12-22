@@ -468,7 +468,10 @@ I18N.add("is", {
   },
   "remount": {
    "head": "Ekki tókst að athuga afritið",
-   "text": "{by, select, none {Lokaðu öllum Finder-gluggum á iPodnum og ýttu á Halda áfram.} other {{by} er að nota iPodinn. Hættu í því og ýttu á Halda áfram.}}"
+   "text": "{by, select, none {Lokaðu öllum Finder-gluggum á iPodnum og ýttu á Halda áfram.} other {{by} er að nota iPodinn. Hættu í því og ýttu á Halda áfram.}}",
+   "lost": "Tónlistardrif iPodsins tengdist ekki aftur eftir að RockWheel aftengdi það fyrir athugunina. Tengdu iPodinn aftur og ýttu á Halda áfram til að athuga afritið aftur.",
+   "otherDisk": "Drif iPodsins kom aftur fram á diski sem RockWheel getur ekki staðfest að sé þessi iPod, svo ekkert var lesið af honum. Tengdu aðeins iPodinn sem þú byrjaðir með og ýttu á Halda áfram.",
+   "busy": "Drif iPodsins var áfram í notkun, svo ekki var hægt að aftengja það fyrir athugunina, og macOS sagði ekki hvað notaði það. Hættu í öllum forritum sem gætu verið að nota iPodinn og ýttu á Halda áfram."
   },
   "mismatch": {
    "head": "Afritið passaði ekki, tvisvar",

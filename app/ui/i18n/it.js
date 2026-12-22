@@ -468,7 +468,10 @@ I18N.add("it", {
   },
   "remount": {
    "head": "Non è stato possibile controllare la copia",
-   "text": "{by, select, none {Chiudi ogni finestra del Finder aperta sull’iPod e premi Continua.} other {{by} sta usando l’iPod. Chiudilo e premi Continua.}}"
+   "text": "{by, select, none {Chiudi ogni finestra del Finder aperta sull’iPod e premi Continua.} other {{by} sta usando l’iPod. Chiudilo e premi Continua.}}",
+   "lost": "Il volume musicale dell’iPod non è stato montato di nuovo dopo che RockWheel lo ha smontato per il controllo. Ricollega l’iPod e premi Continua per controllare di nuovo la copia.",
+   "otherDisk": "Il volume dell’iPod è tornato su un disco che RockWheel non può confermare sia questo iPod, quindi non è stato letto nulla da lì. Collega solo l’iPod con cui hai iniziato, poi premi Continua.",
+   "busy": "Il volume dell’iPod è rimasto in uso, quindi non è stato possibile smontarlo per il controllo, e macOS non ha detto cosa lo stesse usando. Chiudi ogni app che potrebbe usare l’iPod e premi Continua."
   },
   "mismatch": {
    "head": "La copia non corrispondeva, due volte",

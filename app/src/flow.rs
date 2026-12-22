@@ -464,9 +464,8 @@ fn engine_stop(step: &'static str, e: EngineError) -> Stop {
         },
         EngineError::Read { .. } => fail_continue(step, "read", detail, true),
         EngineError::Reload(ref err) => {
-            let msg = err.to_string();
-            let by = msg.strip_suffix(" is using the iPod").map(str::to_string);
-            Stop::Failed { step, code: "remount".into(), detail, can_continue: true, check_only: true, short_mb: None, by }
+            let (code, by) = remount_failure(err);
+            Stop::Failed { step, code: code.into(), detail, can_continue: true, check_only: true, short_mb: None, by }
         }
         EngineError::Mismatch { .. } => fail_continue(step, "mismatch", detail, false),
         EngineError::Full { .. } => fail_continue(step, "full", detail, false),
@@ -475,6 +474,20 @@ fn engine_stop(step: &'static str, e: EngineError) -> Stop {
         // the volume came to want a rename after the question: asked again
         // on Continue
         EngineError::NotAgreed => fail_continue(step, "ipod_changed", detail, false),
+    }
+}
+
+/// The window's code for a failed remount, and the process to name when
+/// diskutil named the one holding the volume. Finder named takes the Finder
+/// sentence (`by` none).
+fn remount_failure(err: &std::io::Error) -> (&'static str, Option<String>) {
+    use rw_core::volume::ReloadError;
+    match ReloadError::of(err) {
+        Some(ReloadError::Dissenter { by, .. }) if by == "Finder" => ("remount", None),
+        Some(ReloadError::Dissenter { by, .. }) => ("remount", Some(by.clone())),
+        Some(ReloadError::Busy(_)) => ("remount_busy", None),
+        Some(ReloadError::OtherDisk(_)) => ("remount_other", None),
+        Some(ReloadError::NotMounted(_) | ReloadError::Stopped) | None => ("remount_lost", None),
     }
 }
 
@@ -730,13 +743,17 @@ pub(crate) fn copy_and_eject(cx: &mut Ctx, ipod: &IpodDisk, c: Copy, stop: &Atom
     }
     cx.step("check", "done", None);
 
-    // 6. Eject
+    // 6. Eject, the disk the check found the volume on
     cx.step("eject", "now", None);
+    let disk = vol.moved_to().map_or_else(|| ipod.disk.clone(), str::to_string);
+    if disk != ipod.disk {
+        cx.details.push(("Check".into(), format!("the iPod's disk came back as {disk} after the remount")));
+    }
     drop(vol);
     let ejected = if dev_volume().is_some() {
         EjectOutcome::Ejected
     } else {
-        rw_core::eject::eject(&ipod.disk)
+        rw_core::eject::eject(&disk)
     };
     cx.step("eject", "done", None);
     Ok((outcome, games_plan, ejected))
@@ -773,5 +790,26 @@ mod tests {
         assert_eq!(code(&after_erase(Stop::Cancelled, true)), Some(("cancelled", true)));
         // other failures keep their codes (the window adds the erased sentence)
         assert_eq!(code(&after_erase(fail("prepare", "unmount", "Finder"), true)), Some(("unmount", false)));
+    }
+
+    /// Each failed remount says what failed, and only checks again on
+    /// Continue
+    #[test]
+    fn a_failed_remount_says_what_failed() {
+        use rw_core::volume::ReloadError;
+        let stop = |e: ReloadError| match engine_stop("check", EngineError::Reload(e.into())) {
+            Stop::Failed { code, by, can_continue: true, check_only: true, .. } => (code, by),
+            _ => panic!("not a failure to check again"),
+        };
+        let held = ReloadError::Dissenter { by: "Foo".into(), detail: "dissented by PID 515".into() };
+        assert_eq!(stop(held), ("remount".into(), Some("Foo".into())));
+        // Finder holding it: "Close any Finder window on the iPod"
+        let finder = ReloadError::Dissenter { by: "Finder".into(), detail: "dissented by PID 402".into() };
+        assert_eq!(stop(finder), ("remount".into(), None));
+        assert_eq!(stop(ReloadError::Busy("Resource busy".into())), ("remount_busy".into(), None));
+        assert_eq!(stop(ReloadError::NotMounted("disk4s2 isn't there".into())), ("remount_lost".into(), None));
+        assert_eq!(stop(ReloadError::OtherDisk("disk5s2".into())), ("remount_other".into(), None));
+        let plain = engine_stop("check", EngineError::Reload(std::io::Error::other("Foo is using the iPod")));
+        assert!(matches!(plain, Stop::Failed { ref code, by: None, .. } if code == "remount_lost"));
     }
 }

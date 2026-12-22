@@ -468,7 +468,10 @@ I18N.add("fi", {
   },
   "remount": {
    "head": "Kopiota ei voitu tarkistaa",
-   "text": "{by, select, none {Sulje kaikki iPodin Finder-ikkunat ja paina Jatka.} other {{by} käyttää iPodia. Lopeta se ja paina Jatka.}}"
+   "text": "{by, select, none {Sulje kaikki iPodin Finder-ikkunat ja paina Jatka.} other {{by} käyttää iPodia. Lopeta se ja paina Jatka.}}",
+   "lost": "iPodin musiikkitaltio ei liittynyt uudelleen sen jälkeen, kun RockWheel irrotti sen tarkistusta varten. Liitä iPod uudelleen ja paina Jatka tarkistaaksesi kopion uudelleen.",
+   "otherDisk": "iPodin taltio palasi levylle, jonka RockWheel ei voi vahvistaa olevan tämä iPod, joten siltä ei luettu mitään. Liitä vain se iPod, jolla aloitit, ja paina Jatka.",
+   "busy": "iPodin taltio pysyi käytössä, joten sitä ei voitu irrottaa tarkistusta varten, eikä macOS kertonut, mikä sitä käytti. Lopeta kaikki apit, jotka saattavat käyttää iPodia, ja paina Jatka."
   },
   "mismatch": {
    "head": "Kopio ei täsmännyt kahdesti",

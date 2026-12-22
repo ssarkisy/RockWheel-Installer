@@ -468,7 +468,10 @@ I18N.add("nl", {
   },
   "remount": {
    "head": "De kopie kon niet gecontroleerd worden",
-   "text": "{by, select, none {Sluit alle Finder-vensters op de iPod en druk op Ga door.} other {{by} gebruikt de iPod. Stop het en druk op Ga door.}}"
+   "text": "{by, select, none {Sluit alle Finder-vensters op de iPod en druk op Ga door.} other {{by} gebruikt de iPod. Stop het en druk op Ga door.}}",
+   "lost": "Het muziekvolume van de iPod werd niet opnieuw aangekoppeld nadat RockWheel het voor de controle had afgekoppeld. Sluit de iPod opnieuw aan en druk op Ga door om de kopie opnieuw te controleren.",
+   "otherDisk": "Het volume van de iPod kwam terug op een schijf waarvan RockWheel niet kan bevestigen dat het deze iPod is, dus er is niets van gelezen. Sluit alleen de iPod aan waarmee je begon, en druk op Ga door.",
+   "busy": "Het volume van de iPod bleef in gebruik, dus het kon niet voor de controle worden afgekoppeld, en macOS zei niet wat het gebruikte. Stop elke app die de iPod zou kunnen gebruiken en druk op Ga door."
   },
   "mismatch": {
    "head": "De kopie klopte twee keer niet",

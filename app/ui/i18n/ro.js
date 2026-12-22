@@ -468,7 +468,10 @@ I18N.add("ro", {
   },
   "remount": {
    "head": "Copia nu a putut fi verificată",
-   "text": "{by, select, none {Închide orice fereastră Finder deschisă pe iPod și apasă Continuă.} other {{by} folosește iPodul. Închide aplicația și apasă Continuă.}}"
+   "text": "{by, select, none {Închide orice fereastră Finder deschisă pe iPod și apasă Continuă.} other {{by} folosește iPodul. Închide aplicația și apasă Continuă.}}",
+   "lost": "Volumul de muzică al iPodului nu s-a montat din nou după ce RockWheel l-a demontat pentru verificare. Conectează iPodul din nou și apasă Continuă pentru a verifica din nou copia.",
+   "otherDisk": "Volumul iPodului a revenit pe un disc despre care RockWheel nu poate confirma că este acest iPod, așa că nu s-a citit nimic de pe el. Conectează doar iPodul cu care ai început, apoi apasă Continuă.",
+   "busy": "Volumul iPodului a rămas în uz, așa că nu a putut fi demontat pentru verificare, iar macOS nu a spus ce îl folosește. Închide orice aplicație care ar putea folosi iPodul și apasă Continuă."
   },
   "mismatch": {
    "head": "Copia nu s-a potrivit, de două ori",

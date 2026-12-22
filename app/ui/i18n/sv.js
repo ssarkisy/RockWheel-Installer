@@ -468,7 +468,10 @@ I18N.add("sv", {
   },
   "remount": {
    "head": "Kopian kunde inte kontrolleras",
-   "text": "{by, select, none {Stäng alla Finder-fönster på iPoden och tryck på Fortsätt.} other {{by} använder iPoden. Avsluta programmet och tryck på Fortsätt.}}"
+   "text": "{by, select, none {Stäng alla Finder-fönster på iPoden och tryck på Fortsätt.} other {{by} använder iPoden. Avsluta programmet och tryck på Fortsätt.}}",
+   "lost": "iPodens musikvolym monterades inte igen efter att RockWheel avmonterat den för kontrollen. Anslut iPoden igen och tryck på Fortsätt för att kontrollera kopian igen.",
+   "otherDisk": "iPodens volym kom tillbaka på en skiva som RockWheel inte kan bekräfta är den här iPoden, så ingenting lästes från den. Anslut bara den iPod du började med och tryck på Fortsätt.",
+   "busy": "iPodens volym förblev upptagen, så den kunde inte avmonteras för kontrollen, och macOS sa inte vad som använde den. Avsluta alla program som kan använda iPoden och tryck på Fortsätt."
   },
   "mismatch": {
    "head": "Kopian stämde inte, två gånger",

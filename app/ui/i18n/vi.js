@@ -468,7 +468,10 @@ I18N.add("vi", {
   },
   "remount": {
    "head": "Không kiểm tra được bản sao",
-   "text": "{by, select, none {Hãy đóng mọi cửa sổ Finder đang mở trên iPod rồi bấm Tiếp tục.} other {{by} đang dùng iPod. Hãy thoát ứng dụng đó rồi bấm Tiếp tục.}}"
+   "text": "{by, select, none {Hãy đóng mọi cửa sổ Finder đang mở trên iPod rồi bấm Tiếp tục.} other {{by} đang dùng iPod. Hãy thoát ứng dụng đó rồi bấm Tiếp tục.}}",
+   "lost": "Ổ nhạc của iPod không được gắn lại sau khi RockWheel tháo nó ra để kiểm tra. Hãy kết nối lại iPod rồi bấm Tiếp tục để kiểm tra lại bản sao.",
+   "otherDisk": "Ổ của iPod xuất hiện lại trên một đĩa mà RockWheel không xác nhận được là iPod này, nên không đọc gì từ đó. Chỉ kết nối iPod bạn đã dùng lúc đầu, rồi bấm Tiếp tục.",
+   "busy": "Ổ của iPod vẫn đang được dùng nên không thể tháo ra để kiểm tra, và macOS không cho biết thứ gì đang dùng nó. Hãy thoát mọi ứng dụng có thể đang dùng iPod rồi bấm Tiếp tục."
   },
   "mismatch": {
    "head": "Bản sao không khớp, hai lần",

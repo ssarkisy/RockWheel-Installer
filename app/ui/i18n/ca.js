@@ -468,7 +468,10 @@ I18N.add("ca", {
   },
   "remount": {
    "head": "No s’ha pogut comprovar la còpia",
-   "text": "{by, select, none {Tanqueu qualsevol finestra del Finder oberta a l’iPod i premeu Continua.} other {{by} està fent servir l’iPod. Tanqueu-lo i premeu Continua.}}"
+   "text": "{by, select, none {Tanqueu qualsevol finestra del Finder oberta a l’iPod i premeu Continua.} other {{by} està fent servir l’iPod. Tanqueu-lo i premeu Continua.}}",
+   "lost": "El volum de música de l’iPod no s’ha tornat a muntar després que el RockWheel el desmuntés per a la comprovació. Torneu a connectar l’iPod i premeu Continua per tornar a comprovar la còpia.",
+   "otherDisk": "El volum de l’iPod ha tornat en un disc que el RockWheel no pot confirmar que sigui aquest iPod, així que no s’hi ha llegit res. Connecteu només l’iPod amb què heu començat i premeu Continua.",
+   "busy": "El volum de l’iPod ha continuat en ús, així que no s’ha pogut desmuntar per a la comprovació, i el macOS no ha dit què l’estava fent servir. Tanqueu qualsevol app que pugui estar fent servir l’iPod i premeu Continua."
   },
   "mismatch": {
    "head": "La còpia no ha coincidit, dues vegades",

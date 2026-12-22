@@ -468,7 +468,10 @@ I18N.add("pt-BR", {
   },
   "remount": {
    "head": "Não foi possível verificar a cópia",
-   "text": "{by, select, none {Feche qualquer janela do Finder aberta no iPod e clique em Continuar.} other {{by} está usando o iPod. Feche-o e clique em Continuar.}}"
+   "text": "{by, select, none {Feche qualquer janela do Finder aberta no iPod e clique em Continuar.} other {{by} está usando o iPod. Feche-o e clique em Continuar.}}",
+   "lost": "O volume de música do iPod não foi montado de novo depois que o RockWheel o desmontou para a verificação. Conecte o iPod de novo e clique em Continuar para verificar a cópia outra vez.",
+   "otherDisk": "O volume do iPod voltou em um disco que o RockWheel não consegue confirmar que seja este iPod, então nada foi lido dele. Conecte só o iPod com que você começou e clique em Continuar.",
+   "busy": "O volume do iPod continuou em uso, então não foi possível desmontá-lo para a verificação, e o macOS não disse o que o estava usando. Feche qualquer app que possa estar usando o iPod e clique em Continuar."
   },
   "mismatch": {
    "head": "A cópia não conferiu, duas vezes",

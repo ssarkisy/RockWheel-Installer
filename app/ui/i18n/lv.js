@@ -468,7 +468,10 @@ I18N.add("lv", {
   },
   "remount": {
    "head": "Kopiju neizdevās pārbaudīt",
-   "text": "{by, select, none {Aizveriet visus iPod atvērtos Finder logus un nospiediet Turpināt.} other {iPod izmanto {by}. Aizveriet to un nospiediet Turpināt.}}"
+   "text": "{by, select, none {Aizveriet visus iPod atvērtos Finder logus un nospiediet Turpināt.} other {iPod izmanto {by}. Aizveriet to un nospiediet Turpināt.}}",
+   "lost": "iPod mūzikas sējums netika piemontēts no jauna pēc tam, kad RockWheel to atmontēja pārbaudei. Pievienojiet iPod vēlreiz un nospiediet Turpināt, lai kopiju pārbaudītu vēlreiz.",
+   "otherDisk": "iPod sējums atgriezās diskā, par kuru RockWheel nevar apstiprināt, ka tas ir šis iPod, tāpēc no tā nekas netika nolasīts. Pievienojiet tikai to iPod, ar kuru sākāt, un nospiediet Turpināt.",
+   "busy": "iPod sējums palika lietošanā, tāpēc to nevarēja atmontēt pārbaudei, un macOS nenorādīja, kas to izmanto. Aizveriet visas lietotnes, kas varētu izmantot iPod, un nospiediet Turpināt."
   },
   "mismatch": {
    "head": "Kopija divreiz nesakrita",

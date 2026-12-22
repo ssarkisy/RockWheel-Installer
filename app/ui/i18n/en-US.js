@@ -468,7 +468,10 @@ I18N.add("en-US", {
   },
   "remount": {
    "head": "The copy couldn’t be checked",
-   "text": "{by, select, none {Close any Finder window on the iPod and press Continue.} other {{by} is using the iPod. Quit it and press Continue.}}"
+   "text": "{by, select, none {Close any Finder window on the iPod and press Continue.} other {{by} is using the iPod. Quit it and press Continue.}}",
+   "lost": "The iPod’s music volume didn’t mount again after RockWheel unmounted it for the check. Reconnect the iPod and press Continue to check the copy again.",
+   "otherDisk": "The iPod’s volume came back on a disk that RockWheel can’t confirm is this iPod, so nothing was read from it. Connect only the iPod you started with and press Continue.",
+   "busy": "The iPod’s volume stayed in use, so it couldn’t be unmounted for the check, and macOS didn’t say what was using it. Quit any app that might be using the iPod and press Continue."
   },
   "mismatch": {
    "head": "The copy didn’t match, twice",

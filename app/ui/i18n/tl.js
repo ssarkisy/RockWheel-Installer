@@ -468,7 +468,10 @@ I18N.add("tl", {
   },
   "remount": {
    "head": "Hindi masuri ang kopya",
-   "text": "{by, select, none {Isara ang anumang Finder window sa iPod at pindutin ang Magpatuloy.} other {Ginagamit ng {by} ang iPod. Isara ito at pindutin ang Magpatuloy.}}"
+   "text": "{by, select, none {Isara ang anumang Finder window sa iPod at pindutin ang Magpatuloy.} other {Ginagamit ng {by} ang iPod. Isara ito at pindutin ang Magpatuloy.}}",
+   "lost": "Hindi na-mount ulit ang music volume ng iPod matapos itong i-unmount ng RockWheel para sa pagsusuri. Ikonekta ulit ang iPod at pindutin ang Magpatuloy para masuri ulit ang kopya.",
+   "otherDisk": "Bumalik ang volume ng iPod sa isang disk na hindi matiyak ng RockWheel kung ito nga ang iPod, kaya walang binasa mula rito. Ikonekta lang ang iPod na sinimulan mo, saka pindutin ang Magpatuloy.",
+   "busy": "Nanatiling ginagamit ang volume ng iPod, kaya hindi ito ma-unmount para sa pagsusuri, at hindi sinabi ng macOS kung ano ang gumagamit dito. Isara ang anumang app na maaaring gumagamit ng iPod at pindutin ang Magpatuloy."
   },
   "mismatch": {
    "head": "Hindi tumugma ang kopya, nang dalawang beses",
