@@ -23,8 +23,9 @@ use std::time::{Duration, Instant};
 /// began: Spotlight and Finder let go of new files within seconds
 const UNMOUNT_WAIT: Duration = Duration::from_secs(6);
 /// The remount's limit, from its start: a USB reset and the disk's return
-/// take seconds. No diskutil call starts after it; one already running (a
-/// repair at the mount) is waited for.
+/// take seconds. A diskutil call already running then (a repair at the
+/// mount, or the 244 MB table a mount of 1 TB reads) is waited for. None
+/// starts after it but the look at what such a mount mounted.
 const DEADLINE: Duration = Duration::from_secs(40);
 /// `diskutil mount` is sent at most this many times: each send to a volume
 /// marked dirty runs a full repair. The system may still mount it after.
@@ -302,8 +303,8 @@ fn same_volume(i: &PartInfo, id: &Ident) -> bool {
 
 /// One look for the iPod's volume: at its partition, else by its UUID on a
 /// disk that is the iPod's by its size and USB device
-fn locate(p: &mut Pace, at: &At, id: &Ident) -> Result<Seen, ReloadError> {
-    if !p.may(DEADLINE)? {
+fn locate(p: &mut Pace, at: &At, id: &Ident, limit: Duration) -> Result<Seen, ReloadError> {
+    if !p.may(limit)? {
         return Ok(Seen::Late);
     }
     let why = match p.sys.info(&at.partition) {
@@ -313,7 +314,7 @@ fn locate(p: &mut Pace, at: &At, id: &Ident) -> Result<Seen, ReloadError> {
         Err(t) => t,
     };
     let Some(uuid) = id.uuid.as_deref() else { return Ok(Seen::Away(why)) };
-    if !p.may(DEADLINE)? {
+    if !p.may(limit)? {
         return Ok(Seen::Late);
     }
     let i = match p.sys.info(uuid) {
@@ -336,7 +337,7 @@ fn locate(p: &mut Pace, at: &At, id: &Ident) -> Result<Seen, ReloadError> {
     if !is_partition_of(&partition, &disk) || !same_volume(&i, id) {
         return Err(ReloadError::OtherDisk(format!("{partition} has the volume's UUID, at another place or size")));
     }
-    if !p.may(DEADLINE)? {
+    if !p.may(limit)? {
         return Ok(Seen::Late);
     }
     match (p.sys.whole(&disk), &id.whole) {
@@ -355,6 +356,7 @@ fn remount(p: &mut Pace, at: &At, id: &Ident) -> Result<(At, PathBuf), ReloadErr
     let mut last = "not looked for again".to_string();
     let mut sends = 0;
     let mut look_now = true;
+    let mut limit = DEADLINE;
     loop {
         if !look_now {
             if !p.may(DEADLINE)? {
@@ -363,7 +365,7 @@ fn remount(p: &mut Pace, at: &At, id: &Ident) -> Result<(At, PathBuf), ReloadErr
             p.pause();
         }
         look_now = false;
-        match locate(p, at, id)? {
+        match locate(p, at, id, std::mem::replace(&mut limit, DEADLINE))? {
             Seen::Here(place, Some(m)) => return Ok((place, m)),
             Seen::Here(place, None) if sends < MOUNT_SENDS && p.may(DEADLINE)? => {
                 sends += 1;
@@ -371,6 +373,7 @@ fn remount(p: &mut Pace, at: &At, id: &Ident) -> Result<(At, PathBuf), ReloadErr
                     Ok(()) => {
                         last = format!("{} wasn't mounted after diskutil mounted it", place.partition);
                         look_now = true;
+                        limit = Duration::MAX;
                     }
                     Err(t) => last = t,
                 }

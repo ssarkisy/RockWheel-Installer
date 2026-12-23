@@ -97,6 +97,8 @@ struct Fake {
     stop_at: Option<u32>,
     /// How long each diskutil call takes
     cost: Duration,
+    /// How long a mount takes beside that
+    mount_cost: Duration,
     clock: Duration,
     pauses: u32,
     calls: Vec<String>,
@@ -115,6 +117,7 @@ impl Fake {
             at_pause: VecDeque::new(),
             stop_at: None,
             cost: Duration::ZERO,
+            mount_cost: Duration::ZERO,
             clock: Duration::ZERO,
             pauses: 0,
             calls: Vec::new(),
@@ -164,6 +167,7 @@ impl Disks for Fake {
     }
     fn mount(&mut self, partition: &str) -> Result<(), String> {
         self.call(format!("mount {partition}"));
+        self.clock += self.mount_cost;
         if self.mount_refusals > 0 {
             self.mount_refusals -= 1;
             return Err(format!("Volume on {partition} failed to mount"));
@@ -482,6 +486,30 @@ fn slow_diskutil_calls_end_within_the_deadline() {
         assert!(matches!(e, ReloadError::NotMounted(_)), "{e}");
         assert!(sys.clock <= DEADLINE + cost, "{:?}", sys.clock);
     }
+}
+
+/// A mount that takes longer than the deadline and works (a 1 TB volume, a
+/// repair) is a remount, not a failure
+#[test]
+fn a_mount_past_the_deadline_that_works_is_kept() {
+    for cost in [Duration::ZERO, Duration::from_secs(3)] {
+        let mut sys = Fake::new();
+        let mut v = opened(&mut sys);
+        sys.cost = cost;
+        sys.mount_cost = DEADLINE + Duration::from_secs(50);
+        reload(&mut v, &mut sys).unwrap();
+        assert_eq!(v.mount_point(), std::path::Path::new("/Volumes/IPOD 1"));
+        assert_eq!(sys.mounted_by_the_app(), ["disk4s2"]);
+    }
+
+    // refused after as long, it ends there
+    let mut sys = Fake::new();
+    let mut v = opened(&mut sys);
+    sys.mount_cost = DEADLINE + Duration::from_secs(50);
+    sys.mount_refusals = u32::MAX;
+    let e = reload(&mut v, &mut sys).unwrap_err();
+    assert!(matches!(&e, ReloadError::NotMounted(t) if t.contains("failed to mount")), "{e}");
+    assert_eq!(sys.mounted_by_the_app().len(), 1);
 }
 
 #[test]
