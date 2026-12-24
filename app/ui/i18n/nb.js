@@ -94,6 +94,11 @@ I18N.add("nb", {
  "latestUnknown": "—",
  "latestOffline": "Kunne ikke sjekke",
  "latestChecking": "Sjekker …",
+ "noRelease": {
+  "offline": "Denne datamaskinen er ikke koblet til internett, så RockWheel kan ikke lastes ned. Sjekk internettforbindelsen, og prøv igjen.",
+  "unreachable": "GitHub kunne ikke nås, så RockWheel kan ikke lastes ned. Sjekk internettforbindelsen, og prøv igjen.",
+  "answered": "GitHub svarte med en feil (HTTP {status}), så RockWheel kan ikke lastes ned. Prøv igjen senere."
+ },
  "offers": {
   "install": "RockWheel {to} kan installeres. Musikken din blir på iPod-en. Det gjør den originale fastvaren også.",
   "rockbox": "Rockbox. Innstillingene ville blitt tatt vare på i en mappe som heter .rockbox-old.",

@@ -94,6 +94,11 @@ I18N.add("fi", {
  "latestUnknown": "—",
  "latestOffline": "Tarkistus ei onnistunut",
  "latestChecking": "Tarkistetaan…",
+ "noRelease": {
+  "offline": "Tämä tietokone ei ole yhteydessä internetiin, joten RockWheelia ei voi ladata. Tarkista internetyhteys ja yritä uudelleen.",
+  "unreachable": "GitHubiin ei saatu yhteyttä, joten RockWheelia ei voi ladata. Tarkista internetyhteys ja yritä uudelleen.",
+  "answered": "GitHub vastasi virheellä (HTTP {status}), joten RockWheelia ei voi ladata. Yritä myöhemmin uudelleen."
+ },
  "offers": {
   "install": "RockWheel {to} voidaan asentaa. Musiikkisi jää iPodiin, samoin alkuperäinen laiteohjelmisto.",
   "rockbox": "Rockbox. Sen asetukset säilytettäisiin kansiossa .rockbox-old.",

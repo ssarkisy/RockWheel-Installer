@@ -94,6 +94,11 @@ I18N.add("nl", {
  "latestUnknown": "—",
  "latestOffline": "Kon niet controleren",
  "latestChecking": "Controleren…",
+ "noRelease": {
+  "offline": "Deze computer is offline, dus RockWheel kan niet gedownload worden. Controleer de internetverbinding en probeer het opnieuw.",
+  "unreachable": "GitHub was niet bereikbaar, dus RockWheel kan niet gedownload worden. Controleer de internetverbinding en probeer het opnieuw.",
+  "answered": "GitHub antwoordde met een fout (HTTP {status}), dus RockWheel kan niet gedownload worden. Probeer het later opnieuw."
+ },
  "offers": {
   "install": "RockWheel {to} kan geïnstalleerd worden. Je muziek blijft op de iPod, en de originele firmware ook.",
   "rockbox": "Rockbox. De instellingen ervan zouden bewaard worden in een map met de naam .rockbox-old.",

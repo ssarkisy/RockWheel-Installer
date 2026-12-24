@@ -94,6 +94,11 @@ I18N.add("da", {
  "latestUnknown": "—",
  "latestOffline": "Kunne ikke tjekke",
  "latestChecking": "Tjekker…",
+ "noRelease": {
+  "offline": "Denne computer er offline, så RockWheel kan ikke hentes. Tjek internetforbindelsen, og prøv igen.",
+  "unreachable": "GitHub kunne ikke nås, så RockWheel kan ikke hentes. Tjek internetforbindelsen, og prøv igen.",
+  "answered": "GitHub svarede med en fejl (HTTP {status}), så RockWheel kan ikke hentes. Prøv igen senere."
+ },
  "offers": {
   "install": "RockWheel {to} kan installeres. Din musik bliver på iPod'en. Det gør den originale firmware også.",
   "rockbox": "Rockbox. Dens indstillinger ville blive gemt i en mappe ved navn .rockbox-old.",

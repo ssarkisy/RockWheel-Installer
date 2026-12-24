@@ -127,6 +127,8 @@ body { display: flex; height: 100vh; overflow: hidden; }
 
 .keep { color: var(--muted); margin: 10px 0 0; min-height: 1.45em; }
 .keep.warn { color: var(--warn); }
+/* under a message, on its edge */
+.message:not([hidden]) ~ .keep { margin-inline: 2px; }
 .keep.small { margin-top: 4px; font-size: 12px; min-height: 0; }
 
 .result {

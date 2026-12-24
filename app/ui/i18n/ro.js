@@ -94,6 +94,11 @@ I18N.add("ro", {
  "latestUnknown": "—",
  "latestOffline": "Nu s-a putut verifica",
  "latestChecking": "Se verifică…",
+ "noRelease": {
+  "offline": "Acest computer nu este conectat la internet, așa că RockWheel nu poate fi descărcat. Verifică conexiunea la internet și încearcă din nou.",
+  "unreachable": "GitHub nu a putut fi accesat, așa că RockWheel nu poate fi descărcat. Verifică conexiunea la internet și încearcă din nou.",
+  "answered": "GitHub a răspuns cu o eroare (HTTP {status}), așa că RockWheel nu poate fi descărcat. Încearcă din nou mai târziu."
+ },
  "offers": {
   "install": "Se poate instala RockWheel {to}. Muzica ta rămâne pe iPod, la fel și firmware-ul original.",
   "rockbox": "Rockbox. Configurările sale ar fi păstrate într-un dosar numit .rockbox-old.",

@@ -94,6 +94,11 @@ I18N.add("hu", {
  "latestUnknown": "—",
  "latestOffline": "Nem sikerült ellenőrizni",
  "latestChecking": "Ellenőrzés…",
+ "noRelease": {
+  "offline": "Ez a számítógép nem kapcsolódik az internethez, ezért a RockWheel nem tölthető le. Ellenőrizze az internetkapcsolatot, és próbálja újra.",
+  "unreachable": "A GitHub nem érhető el, ezért a RockWheel nem tölthető le. Ellenőrizze az internetkapcsolatot, és próbálja újra.",
+  "answered": "A GitHub hibával válaszolt (HTTP {status}), ezért a RockWheel nem tölthető le. Próbálja újra később."
+ },
  "offers": {
   "install": "A RockWheel {to} telepíthető. A zenéje az iPodon marad, és az eredeti firmware is.",
   "rockbox": "Rockbox. A beállításai egy .rockbox-old nevű mappába kerülnének.",

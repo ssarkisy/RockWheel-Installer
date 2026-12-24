@@ -94,6 +94,11 @@ I18N.add("ca", {
  "latestUnknown": "—",
  "latestOffline": "No s’ha pogut comprovar",
  "latestChecking": "S’està comprovant…",
+ "noRelease": {
+  "offline": "Aquest ordinador no té connexió a internet, així que no es pot baixar RockWheel. Comproveu la connexió a internet i torneu-ho a provar.",
+  "unreachable": "No s’ha pogut contactar amb GitHub, així que no es pot baixar RockWheel. Comproveu la connexió a internet i torneu-ho a provar.",
+  "answered": "GitHub ha respost amb un error (HTTP {status}), així que no es pot baixar RockWheel. Torneu-ho a provar més tard."
+ },
  "offers": {
   "install": "Es pot instal·lar RockWheel {to}. La música es queda a l’iPod, i el microprogramari original també.",
   "rockbox": "Rockbox. La seva configuració es guardaria en una carpeta anomenada .rockbox-old.",

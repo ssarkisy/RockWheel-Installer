@@ -94,6 +94,11 @@ I18N.add("he", {
  "latestUnknown": "—",
  "latestOffline": "לא ניתן היה לבדוק",
  "latestChecking": "בודק…",
+ "noRelease": {
+  "offline": "המחשב הזה אינו מחובר לאינטרנט, ולכן לא ניתן להוריד את RockWheel. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+  "unreachable": "לא ניתן היה להגיע ל-GitHub, ולכן לא ניתן להוריד את RockWheel. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+  "answered": "GitHub השיב בשגיאה (HTTP {status}), ולכן לא ניתן להוריד את RockWheel. יש לנסות שוב מאוחר יותר."
+ },
  "offers": {
   "install": "אפשר להתקין את RockWheel {to}. המוזיקה נשארת ב-iPod, וגם הקושחה המקורית נשארת.",
   "rockbox": "Rockbox. ההגדרות שלו יישמרו בתיקייה בשם ‎.rockbox-old.",

@@ -94,6 +94,11 @@ I18N.add("is", {
  "latestUnknown": "—",
  "latestOffline": "Tókst ekki að athuga",
  "latestChecking": "Athuga…",
+ "noRelease": {
+  "offline": "Þessi tölva er ekki tengd við netið, svo ekki er hægt að sækja RockWheel. Athugaðu nettenginguna og reyndu aftur.",
+  "unreachable": "Ekki náðist í GitHub, svo ekki er hægt að sækja RockWheel. Athugaðu nettenginguna og reyndu aftur.",
+  "answered": "GitHub svaraði með villu (HTTP {status}), svo ekki er hægt að sækja RockWheel. Reyndu aftur síðar."
+ },
  "offers": {
   "install": "Hægt er að setja upp RockWheel {to}. Tónlistin þín verður áfram á iPodnum, og upprunalegi fastbúnaðurinn líka.",
   "rockbox": "Rockbox. Stillingar þess yrðu geymdar í möppu sem heitir .rockbox-old.",

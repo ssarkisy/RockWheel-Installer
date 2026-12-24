@@ -347,13 +347,13 @@ fn offer_for(installed: &rw_core::state::Installed, latest: Option<&Version>) ->
 }
 
 #[tauri::command]
-async fn latest_release(app: AppHandle) -> Result<Latest, String> {
+async fn latest_release(app: AppHandle) -> Result<Latest, release::Failed> {
     let cache = cache_dir(&app)?.join("latest-release.json");
     tauri::async_runtime::spawn_blocking(move || {
         release::latest(&origin(), &cache, release::now(), &release::Http::default())
     })
     .await
-    .map_err(|e| e.to_string())?
+    .map_err(|e| release::Failed::from(e.to_string()))?
 }
 
 #[derive(Serialize)]

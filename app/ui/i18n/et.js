@@ -94,6 +94,11 @@ I18N.add("et", {
  "latestUnknown": "—",
  "latestOffline": "Ei saanud kontrollida",
  "latestChecking": "Kontrollin…",
+ "noRelease": {
+  "offline": "See arvuti pole internetiga ühendatud, seega ei saa RockWheeli alla laadida. Kontrolli internetiühendust ja proovi uuesti.",
+  "unreachable": "GitHubiga ei saanud ühendust, seega ei saa RockWheeli alla laadida. Kontrolli internetiühendust ja proovi uuesti.",
+  "answered": "GitHub vastas veaga (HTTP {status}), seega ei saa RockWheeli alla laadida. Proovi hiljem uuesti."
+ },
  "offers": {
   "install": "RockWheel {to} on võimalik paigaldada. Sinu muusika jääb iPodi, ka originaalpüsivara jääb alles.",
   "rockbox": "Rockbox. Selle seaded säilitataks kaustas nimega .rockbox-old.",

@@ -94,6 +94,11 @@ I18N.add("lv", {
  "latestUnknown": "—",
  "latestOffline": "Neizdevās pārbaudīt",
  "latestChecking": "Pārbauda…",
+ "noRelease": {
+  "offline": "Šis dators nav savienots ar internetu, tāpēc RockWheel nevar lejupielādēt. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+  "unreachable": "GitHub nebija sasniedzams, tāpēc RockWheel nevar lejupielādēt. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+  "answered": "GitHub atbildēja ar kļūdu (HTTP {status}), tāpēc RockWheel nevar lejupielādēt. Mēģiniet vēlreiz vēlāk."
+ },
  "offers": {
   "install": "Var instalēt RockWheel {to}. Jūsu mūzika paliek iPod, oriģinālā programmaparatūra arī.",
   "rockbox": "Rockbox. Tā iestatījumi tiktu saglabāti mapē ar nosaukumu .rockbox-old.",

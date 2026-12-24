@@ -5,6 +5,7 @@
 
 use crate::version::Version;
 use serde::{Deserialize, Serialize};
+use std::fmt;
 use std::fs;
 use std::path::Path;
 #[cfg(feature = "net")]
@@ -99,6 +100,35 @@ pub struct Latest {
     pub checked_at: u64,
     /// Why the request failed, for StaleCache
     pub error: Option<String>,
+}
+
+/// Why there is no latest release to show, and none kept. The window says
+/// each in its language (its noRelease texts).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Failed {
+    /// No answer: no network, no name, no connection, or none in time
+    Unreachable { error: String },
+    /// GitHub answered with an HTTP error
+    Answered { status: u16 },
+    /// Anything else: an answer that isn't a release, no folder for the cache
+    Other { error: String },
+}
+
+impl fmt::Display for Failed {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Failed::Answered { status } => write!(f, "GitHub answered {status}"),
+            Failed::Unreachable { error } | Failed::Other { error } => f.write_str(error),
+        }
+    }
+}
+
+/// A reason in words only (parse_release's)
+impl From<String> for Failed {
+    fn from(error: String) -> Failed {
+        Failed::Other { error }
+    }
 }
 
 #[derive(Deserialize)]
@@ -237,7 +267,7 @@ fn store(cache: &Path, c: &Cached) {
 }
 
 /// The latest release, from the cache when it is under an hour old
-pub fn latest(origin: &Origin, cache: &Path, now: u64, net: &impl Fetch) -> Result<Latest, String> {
+pub fn latest(origin: &Origin, cache: &Path, now: u64, net: &impl Fetch) -> Result<Latest, Failed> {
     let kept = load(cache).filter(|c| parse_release(&c.body).is_ok());
     if let Some(c) = &kept {
         // a clock set back makes the cache look new; it is asked again then
@@ -271,15 +301,15 @@ pub fn latest(origin: &Origin, cache: &Path, now: u64, net: &impl Fetch) -> Resu
                 error: None,
             });
         }
-        Ok(r) => format!("GitHub answered {}", r.status),
-        Err(e) => e,
+        Ok(r) => Failed::Answered { status: r.status },
+        Err(error) => Failed::Unreachable { error },
     };
     match kept {
         Some(c) => Ok(Latest {
             release: parse_release(&c.body)?,
             source: Source::StaleCache,
             checked_at: c.fetched_at,
-            error: Some(failed),
+            error: Some(failed.to_string()),
         }),
         None => Err(failed),
     }
@@ -393,11 +423,48 @@ mod tests {
         let _ = fs::remove_dir_all(cache.parent().unwrap());
     }
 
+    /// What the window tells apart: no answer, GitHub's error, and an answer
+    /// that isn't a release (app.js reads these fields)
     #[test]
-    fn no_cache_and_no_network_is_an_error() {
+    fn nothing_kept_and_no_release_says_why() {
         let cache = cache_path("none");
-        let net = Fake::new(vec![Ok(Reply { status: 403, etag: None, body: String::new() })]);
-        assert_eq!(latest(&O, &cache, 100, &net), Err("GitHub answered 403".to_string()));
+        let net = Fake::new(vec![
+            Ok(Reply { status: 403, etag: None, body: String::new() }),
+            Err("dns error".into()),
+            ok("<html>", "\"a\""),
+            ok(BODY, "\"b\""),
+        ]);
+        let why = || latest(&O, &cache, 100, &net).map_err(|e| (e.to_string(), serde_json::to_value(&e).unwrap()));
+        let (text, json) = why().unwrap_err();
+        assert_eq!((text.as_str(), json), ("GitHub answered 403", serde_json::json!({ "kind": "answered", "status": 403 })));
+        let (text, json) = why().unwrap_err();
+        assert_eq!((text.as_str(), json), ("dns error", serde_json::json!({ "kind": "unreachable", "error": "dns error" })));
+        let (text, json) = why().unwrap_err();
+        assert!(text.starts_with("release JSON: "), "{text}");
+        assert_eq!(json, serde_json::json!({ "kind": "other", "error": text }));
+        // no failure is kept: the next try asks again
+        assert_eq!(why().unwrap().source, Source::Network);
+        let _ = fs::remove_dir_all(cache.parent().unwrap());
+    }
+
+    /// The real client on this computer's own ports: an error page is an
+    /// answer, a closed port is none
+    #[cfg(feature = "net")]
+    #[test]
+    fn the_network_s_error_page_and_its_silence() {
+        use std::io::{Read, Write};
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/", server.local_addr().unwrap());
+        let one = std::thread::spawn(move || {
+            let (mut c, _) = server.accept().unwrap();
+            let _ = c.read(&mut [0; 4096]);
+            c.write_all(b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").unwrap();
+        });
+        let net = Http::default();
+        assert_eq!(net.get(&url, None).map(|r| r.status), Ok(503));
+        // the thread's end closed the port
+        one.join().unwrap();
+        assert!(net.get(&url, None).is_err());
     }
 
     #[test]

@@ -94,6 +94,11 @@ I18N.add("ja", {
  "latestUnknown": "—",
  "latestOffline": "確認できませんでした",
  "latestChecking": "確認中…",
+ "noRelease": {
+  "offline": "このコンピュータはオフラインのため、RockWheelをダウンロードできません。インターネット接続を確認して、もう一度お試しください。",
+  "unreachable": "GitHubに接続できなかったため、RockWheelをダウンロードできません。インターネット接続を確認して、もう一度お試しください。",
+  "answered": "GitHubがエラーを返したため（HTTP {status}）、RockWheelをダウンロードできません。しばらくしてからお試しください。"
+ },
  "offers": {
   "install": "RockWheel {to}をインストールできます。音楽はiPodに残り、純正ファームウェアも残ります。",
   "rockbox": "Rockboxです。その設定は.rockbox-oldというフォルダに保管されます。",

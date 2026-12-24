@@ -94,6 +94,11 @@ I18N.add("tr", {
  "latestUnknown": "—",
  "latestOffline": "Denetlenemedi",
  "latestChecking": "Denetleniyor…",
+ "noRelease": {
+  "offline": "Bu bilgisayar çevrimdışı, bu yüzden RockWheel indirilemiyor. İnternet bağlantısını denetleyin ve yeniden deneyin.",
+  "unreachable": "GitHub'a ulaşılamadı, bu yüzden RockWheel indirilemiyor. İnternet bağlantısını denetleyin ve yeniden deneyin.",
+  "answered": "GitHub bir hatayla yanıt verdi (HTTP {status}), bu yüzden RockWheel indirilemiyor. Daha sonra yeniden deneyin."
+ },
  "offers": {
   "install": "RockWheel {to} yüklenebilir. Müzikleriniz iPod'da kalır, orijinal yazılım da kalır.",
   "rockbox": "Rockbox. Ayarları .rockbox-old adlı bir klasörde saklanır.",

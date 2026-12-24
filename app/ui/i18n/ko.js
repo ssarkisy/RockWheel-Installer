@@ -94,6 +94,11 @@ I18N.add("ko", {
  "latestUnknown": "—",
  "latestOffline": "확인할 수 없음",
  "latestChecking": "확인 중…",
+ "noRelease": {
+  "offline": "이 컴퓨터가 오프라인이어서 RockWheel을 다운로드할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+  "unreachable": "GitHub에 연결할 수 없어 RockWheel을 다운로드할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+  "answered": "GitHub가 오류로 응답하여(HTTP {status}) RockWheel을 다운로드할 수 없습니다. 나중에 다시 시도하세요."
+ },
  "offers": {
   "install": "RockWheel {to}을(를) 설치할 수 있습니다. 음악은 iPod에 그대로 남고, 기본 펌웨어도 남습니다.",
   "rockbox": "Rockbox입니다. 설정은 .rockbox-old라는 폴더에 보관됩니다.",

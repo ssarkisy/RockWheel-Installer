@@ -220,7 +220,7 @@ fn show_state(state: &IpodState) {
 }
 
 fn show_latest(cache: &Path) -> Result<(), String> {
-    let l = release::latest(&release::GITHUB, cache, release::now(), &release::Http::default())?;
+    let l = release::latest(&release::GITHUB, cache, release::now(), &release::Http::default()).map_err(|e| e.to_string())?;
     println!(
         "Latest: {} ({:?}), published {}, rockbox.zip {} bytes",
         l.release.tag,

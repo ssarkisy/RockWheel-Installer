@@ -94,6 +94,11 @@ I18N.add("pl", {
  "latestUnknown": "—",
  "latestOffline": "Nie udało się sprawdzić",
  "latestChecking": "Sprawdzanie…",
+ "noRelease": {
+  "offline": "Ten komputer nie jest połączony z internetem, więc nie można pobrać RockWheel. Sprawdź połączenie z internetem i spróbuj ponownie.",
+  "unreachable": "Nie udało się połączyć z GitHubem, więc nie można pobrać RockWheel. Sprawdź połączenie z internetem i spróbuj ponownie.",
+  "answered": "GitHub odpowiedział błędem (HTTP {status}), więc nie można pobrać RockWheel. Spróbuj ponownie później."
+ },
  "offers": {
   "install": "Można zainstalować RockWheel {to}. Twoja muzyka zostaje na iPodzie, oryginalne oprogramowanie także.",
   "rockbox": "Rockbox. Jego ustawienia zostałyby zachowane w folderze o nazwie .rockbox-old.",

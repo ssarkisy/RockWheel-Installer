@@ -94,6 +94,11 @@ I18N.add("tl", {
  "latestUnknown": "—",
  "latestOffline": "Hindi masuri",
  "latestChecking": "Sinusuri…",
+ "noRelease": {
+  "offline": "Walang koneksyon sa internet ang computer na ito, kaya hindi ma-download ang RockWheel. Suriin ang koneksyon sa internet at subukan ulit.",
+  "unreachable": "Hindi maabot ang GitHub, kaya hindi ma-download ang RockWheel. Suriin ang koneksyon sa internet at subukan ulit.",
+  "answered": "Sumagot ang GitHub nang may error (HTTP {status}), kaya hindi ma-download ang RockWheel. Subukan ulit mamaya."
+ },
  "offers": {
   "install": "Puwedeng i-install ang RockWheel {to}. Mananatili sa iPod ang iyong musika, at pati ang orihinal na firmware.",
   "rockbox": "Rockbox. Itatabi ang mga setting nito sa folder na .rockbox-old.",

@@ -94,6 +94,11 @@ I18N.add("sl", {
  "latestUnknown": "—",
  "latestOffline": "Preverjanje ni uspelo",
  "latestChecking": "Preverjanje …",
+ "noRelease": {
+  "offline": "Ta računalnik ni povezan z internetom, zato RockWheel ni mogoče prenesti. Preverite internetno povezavo in poskusite znova.",
+  "unreachable": "GitHub ni bil dosegljiv, zato RockWheel ni mogoče prenesti. Preverite internetno povezavo in poskusite znova.",
+  "answered": "GitHub je odgovoril z napako (HTTP {status}), zato RockWheel ni mogoče prenesti. Poskusite znova pozneje."
+ },
  "offers": {
   "install": "RockWheel {to} je mogoče namestiti. Vaša glasba ostane na iPodu, prav tako izvirna strojna programska oprema.",
   "rockbox": "Rockbox. Njegove nastavitve bi se ohranile v mapi z imenom .rockbox-old.",

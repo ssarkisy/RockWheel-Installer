@@ -94,6 +94,11 @@ I18N.add("eo", {
  "latestUnknown": "—",
  "latestOffline": "Ne eblis kontroli",
  "latestChecking": "Kontrolante…",
+ "noRelease": {
+  "offline": "Ĉi tiu komputilo estas senkonekta, do ne eblas elŝuti RockWheel. Kontrolu la retkonekton kaj reprovu.",
+  "unreachable": "Ne eblis atingi GitHub, do ne eblas elŝuti RockWheel. Kontrolu la retkonekton kaj reprovu.",
+  "answered": "GitHub respondis per eraro (HTTP {status}), do ne eblas elŝuti RockWheel. Reprovu poste."
+ },
  "offers": {
   "install": "RockWheel {to} instaleblas. Via muziko restas sur la iPod, kaj ankaŭ la originala mikroprogramo.",
   "rockbox": "Rockbox. Ĝiaj agordoj estus konservitaj en dosierujo nomata .rockbox-old.",

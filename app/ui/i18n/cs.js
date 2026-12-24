@@ -94,6 +94,11 @@ I18N.add("cs", {
  "latestUnknown": "—",
  "latestOffline": "Nepodařilo se zjistit",
  "latestChecking": "Kontrola…",
+ "noRelease": {
+  "offline": "Tento počítač není připojen k internetu, takže RockWheel nelze stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.",
+  "unreachable": "GitHub se nepodařilo zastihnout, takže RockWheel nelze stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.",
+  "answered": "GitHub odpověděl chybou (HTTP {status}), takže RockWheel nelze stáhnout. Zkuste to později."
+ },
  "offers": {
   "install": "RockWheel {to} lze nainstalovat. Vaše hudba na iPodu zůstane, původní firmware také.",
   "rockbox": "Rockbox. Jeho nastavení by se uchovalo ve složce .rockbox-old.",

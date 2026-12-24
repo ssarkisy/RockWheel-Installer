@@ -1,6 +1,7 @@
 //! The app's own updates, by Tauri's updater (tauri-plugin-updater).
 //!
-//! When the window opens it asks once, after the latest release: the
+//! When the window opens it asks once, after the latest release, and again
+//! when Try Again asks for that release once more: the
 //! updater reads `latest.json` on RockWheel's latest release
 //! (tauri.conf.json's `plugins.updater.endpoints`), and offers its version
 //! only when it is newer than this app's (the plugin's own comparison:

@@ -421,7 +421,11 @@ The window makes two requests when it opens: `releases/latest` of the firmware
 repository, with `User-Agent: RockWheel-Installer/<version>` and nothing that
 identifies the computer, the iPod or the person, and then that release's
 `latest.json`, the app's own newest version ("Updates"). The first answer is kept for an hour
-with its ETag. An update downloads that release's files by their exact tag
+with its ETag. With no answer and none kept, a screen whose next step needs the
+release (a Mac-formatted iPod's; a classic's to format or mount again) says why
+(offline, GitHub not reached, or its error) and has Try Again, which makes the
+two requests once more (`app/tests/no-release-check.js`, run by
+`app/tests/window.rs` with deno). An update downloads that release's files by their exact tag
 (`releases/download/<tag>/…`) and keeps them in the app's cache folder; the
 app's own update downloads only when the person chooses Update. TLS is
 the system's (Security.framework, SChannel, and OpenSSL on Linux).

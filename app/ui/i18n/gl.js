@@ -94,6 +94,11 @@ I18N.add("gl", {
  "latestUnknown": "—",
  "latestOffline": "Non se puido comprobar",
  "latestChecking": "Comprobando…",
+ "noRelease": {
+  "offline": "Este ordenador non ten conexión a internet, así que non se pode descargar RockWheel. Comproba a conexión a internet e téntao de novo.",
+  "unreachable": "Non se puido contactar con GitHub, así que non se pode descargar RockWheel. Comproba a conexión a internet e téntao de novo.",
+  "answered": "GitHub respondeu cun erro (HTTP {status}), así que non se pode descargar RockWheel. Téntao de novo máis tarde."
+ },
  "offers": {
   "install": "Pódese instalar RockWheel {to}. A túa música queda no iPod, e o firmware orixinal tamén.",
   "rockbox": "Rockbox. Os seus axustes gardaríanse nun cartafol chamado .rockbox-old.",

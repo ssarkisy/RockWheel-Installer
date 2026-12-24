@@ -94,6 +94,11 @@ I18N.add("it", {
  "latestUnknown": "—",
  "latestOffline": "Impossibile controllare",
  "latestChecking": "Controllo in corso…",
+ "noRelease": {
+  "offline": "Questo computer è offline, quindi RockWheel non può essere scaricato. Controlla la connessione a Internet e riprova.",
+  "unreachable": "Impossibile raggiungere GitHub, quindi RockWheel non può essere scaricato. Controlla la connessione a Internet e riprova.",
+  "answered": "GitHub ha risposto con un errore (HTTP {status}), quindi RockWheel non può essere scaricato. Riprova più tardi."
+ },
  "offers": {
   "install": "Puoi installare RockWheel {to}. La tua musica resta sull’iPod, e anche il firmware originale.",
   "rockbox": "Rockbox. Le sue impostazioni verrebbero conservate in una cartella chiamata .rockbox-old.",

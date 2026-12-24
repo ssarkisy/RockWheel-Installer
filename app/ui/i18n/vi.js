@@ -94,6 +94,11 @@ I18N.add("vi", {
  "latestUnknown": "—",
  "latestOffline": "Không kiểm tra được",
  "latestChecking": "Đang kiểm tra…",
+ "noRelease": {
+  "offline": "Máy tính này đang ngoại tuyến nên không tải về được RockWheel. Hãy kiểm tra kết nối Internet rồi thử lại.",
+  "unreachable": "Không kết nối được với GitHub nên không tải về được RockWheel. Hãy kiểm tra kết nối Internet rồi thử lại.",
+  "answered": "GitHub trả về lỗi (HTTP {status}) nên không tải về được RockWheel. Hãy thử lại sau."
+ },
  "offers": {
   "install": "Có thể cài đặt RockWheel {to}. Nhạc của bạn vẫn ở trên iPod, firmware gốc cũng vậy.",
   "rockbox": "Rockbox. Cài đặt của nó sẽ được giữ trong thư mục tên .rockbox-old.",

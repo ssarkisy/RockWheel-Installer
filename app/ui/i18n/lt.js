@@ -94,6 +94,11 @@ I18N.add("lt", {
  "latestUnknown": "—",
  "latestOffline": "Nepavyko patikrinti",
  "latestChecking": "Tikrinama…",
+ "noRelease": {
+  "offline": "Šis kompiuteris neprijungtas prie interneto, todėl RockWheel atsisiųsti negalima. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+  "unreachable": "Nepavyko pasiekti GitHub, todėl RockWheel atsisiųsti negalima. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+  "answered": "GitHub atsakė klaida (HTTP {status}), todėl RockWheel atsisiųsti negalima. Bandykite vėliau."
+ },
  "offers": {
   "install": "Galima įdiegti RockWheel {to}. Jūsų muzika lieka iPod, originali programinė įranga taip pat.",
   "rockbox": "Rockbox. Jo nuostatos būtų išsaugotos aplanke pavadinimu .rockbox-old.",

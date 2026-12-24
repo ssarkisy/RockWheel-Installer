@@ -94,6 +94,11 @@ I18N.add("zh-Hant", {
  "latestUnknown": "—",
  "latestOffline": "無法檢查",
  "latestChecking": "正在檢查⋯",
+ "noRelease": {
+  "offline": "這台電腦未連上網際網路，因此無法下載 RockWheel。請檢查網際網路連線，然後再試一次。",
+  "unreachable": "無法連線到 GitHub，因此無法下載 RockWheel。請檢查網際網路連線，然後再試一次。",
+  "answered": "GitHub 傳回錯誤（HTTP {status}），因此無法下載 RockWheel。請稍後再試一次。"
+ },
  "offers": {
   "install": "可以安裝 RockWheel {to}。你的音樂會留在 iPod 上，原廠韌體也會保留。",
   "rockbox": "Rockbox。它的設定會保存在名為 .rockbox-old 的檔案夾中。",

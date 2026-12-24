@@ -94,6 +94,11 @@ I18N.add("es", {
  "latestUnknown": "—",
  "latestOffline": "No se pudo comprobar",
  "latestChecking": "Comprobando…",
+ "noRelease": {
+  "offline": "Este ordenador no tiene conexión a internet, así que no se puede descargar RockWheel. Comprueba la conexión a internet y vuelve a intentarlo.",
+  "unreachable": "No se pudo contactar con GitHub, así que no se puede descargar RockWheel. Comprueba la conexión a internet y vuelve a intentarlo.",
+  "answered": "GitHub ha respondido con un error (HTTP {status}), así que no se puede descargar RockWheel. Vuelve a intentarlo más tarde."
+ },
  "offers": {
   "install": "Se puede instalar RockWheel {to}. Tu música se queda en el iPod, y el firmware original también.",
   "rockbox": "Rockbox. Sus ajustes se guardarían en una carpeta llamada .rockbox-old.",

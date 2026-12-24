@@ -94,6 +94,11 @@ I18N.add("zh-Hans", {
  "latestUnknown": "—",
  "latestOffline": "无法检查",
  "latestChecking": "正在检查…",
+ "noRelease": {
+  "offline": "这台电脑未连接互联网，因此无法下载 RockWheel。请检查互联网连接，然后重试。",
+  "unreachable": "无法连接 GitHub，因此无法下载 RockWheel。请检查互联网连接，然后重试。",
+  "answered": "GitHub 返回了错误（HTTP {status}），因此无法下载 RockWheel。请稍后重试。"
+ },
  "offers": {
   "install": "可以安装 RockWheel {to}。你的音乐会保留在 iPod 上，原厂固件也会保留。",
   "rockbox": "Rockbox。它的设置会保存在名为 .rockbox-old 的文件夹中。",

@@ -94,6 +94,11 @@ I18N.add("eu", {
  "latestUnknown": "—",
  "latestOffline": "Ezin izan da egiaztatu",
  "latestChecking": "Egiaztatzen…",
+ "noRelease": {
+  "offline": "Ordenagailu hau ez dago internetera konektatuta; beraz, ezin da RockWheel deskargatu. Egiaztatu interneterako konexioa eta saiatu berriro.",
+  "unreachable": "Ezin izan da GitHub-ekin konektatu; beraz, ezin da RockWheel deskargatu. Egiaztatu interneterako konexioa eta saiatu berriro.",
+  "answered": "GitHub-ek errore batekin erantzun du (HTTP {status}); beraz, ezin da RockWheel deskargatu. Saiatu berriro geroago."
+ },
  "offers": {
   "install": "RockWheel {to} instala daiteke. Zure musika iPodean geratzen da, eta jatorrizko firmwarea ere bai.",
   "rockbox": "Rockbox. Haren ezarpenak .rockbox-old izeneko karpeta batean gordeko lirateke.",

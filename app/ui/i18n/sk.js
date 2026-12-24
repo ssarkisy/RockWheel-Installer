@@ -94,6 +94,11 @@ I18N.add("sk", {
  "latestUnknown": "—",
  "latestOffline": "Nepodarilo sa skontrolovať",
  "latestChecking": "Kontroluje sa…",
+ "noRelease": {
+  "offline": "Tento počítač nie je pripojený k internetu, takže RockWheel nemožno stiahnuť. Skontrolujte pripojenie k internetu a skúste to znova.",
+  "unreachable": "GitHub sa nepodarilo zastihnúť, takže RockWheel nemožno stiahnuť. Skontrolujte pripojenie k internetu a skúste to znova.",
+  "answered": "GitHub odpovedal chybou (HTTP {status}), takže RockWheel nemožno stiahnuť. Skúste to neskôr."
+ },
  "offers": {
   "install": "RockWheel {to} sa dá nainštalovať. Vaša hudba zostane na iPode, pôvodný firmvér tiež.",
   "rockbox": "Rockbox. Jeho nastavenia by sa uchovali v priečinku s názvom .rockbox-old.",

@@ -1,6 +1,6 @@
 // The window: the main screen (the iPod's state, polled; the latest release,
-// once when the window opens; Check iPod), the Options column (the extra games
-// for the next run, playlist folders, the iPod's covers and Make Covers for its
+// when the window opens and by Try Again; Check iPod), the Options column (the
+// extra games for the next run, playlist folders, the iPod's covers and Make Covers for its
 // sideloaded songs, Install from a Folder…), and an install or update told by
 // the backend's "install" events:
 // progress, done, an error with its report, or the Full Disk Access screen.
@@ -14,7 +14,8 @@ const listen = (name, f) => window.__TAURI__.event.listen(name, f);
 const POLL_MS = 3000;
 
 let latest = null; // the Latest the backend returned
-let latestState = "checking";
+let latestState = "checking"; // then "ok" or "error"
+let latestError = null; // why there is none: release.rs's Failed, or words
 let platform = "mac";
 let busy = false; // Check iPod is reading
 let lastKey = "";
@@ -440,6 +441,31 @@ function remountGo(v) {
   return [S.go.remount, { tag: rel.tag }, false];
 }
 
+// The iPod's next step starts from the latest release, and none is known: the
+// main button asks for it again, and the line under the message says why
+function awaitsRelease(v) {
+  if (latest && latest.release) return false;
+  const c = v.classic;
+  if (erasable(v)) return platform === "mac" || !!c;
+  return !!c && v.state.kind === "one" && c.action === "unreadable" && !!c.remount;
+}
+
+function noReleaseText() {
+  if (latestState !== "error") return "";
+  const e = latestError || {};
+  if (e.kind === "answered") return S.noRelease.answered(String(e.status));
+  if (e.kind === "unreachable") return navigator.onLine === false ? S.noRelease.offline : S.noRelease.unreachable;
+  return S.failed(e.error || String(latestError));
+}
+
+function askAgain() {
+  if (latestState === "checking") return;
+  latestState = "checking";
+  ejectNote = null; // its line is the answer's now
+  render(view);
+  loadLatest();
+}
+
 // The main button's [label, run, secondary]: the erase's, the offer's, or
 // a classic's whose volume is mounted again first
 function goOf(v) {
@@ -507,6 +533,8 @@ function render(v) {
       break;
     }
   }
+  const waits = awaitsRelease(v);
+  if (waits) text = noReleaseText();
   if (st.kind !== "no_ipod") ejected = null;
   // an eject that was refused, for this iPod: what holds it
   const refused = ejectNote && st.ipod && ejectNote.key === ipodKey(st) ? ejectNote.text : "";
@@ -520,14 +548,15 @@ function render(v) {
 
   const go = goOf(v);
   const goBtn = $("go");
-  show("go", !!go);
-  if (go) {
-    goBtn.textContent = go[0];
-    goBtn.classList.toggle("sec", go[2]);
-    goBtn.disabled = busy || bringing || !!covering || ejecting || !!appUpdating;
+  const asking = waits && latestState === "checking";
+  show("go", !!go || waits);
+  if (go || waits) {
+    goBtn.textContent = go ? go[0] : asking ? S.latestChecking : S.fda.again;
+    goBtn.classList.toggle("sec", !!go && go[2]);
+    goBtn.disabled = asking || busy || bringing || !!covering || ejecting || !!appUpdating;
   }
   // a classic's update and Check iPod ask no password
-  const hint = go ? (erasable(v) ? S.eraseHint : v.classic ? "" : per(S.goNote)) : canCheck && !v.classic ? per(S.passwordNote) : "";
+  const hint = go ? (erasable(v) ? S.eraseHint : v.classic ? "" : per(S.goNote)) : canCheck && !v.classic && !waits ? per(S.passwordNote) : "";
   setText("hint", hint);
   renderLinks(v, classicSays);
   // the download's size, only when the button would download that release:
@@ -583,23 +612,26 @@ async function loadLatest() {
   try {
     latest = await invoke("latest_release");
     latestState = "ok";
-  } catch {
+  } catch (e) {
     latestState = "error";
+    latestError = e;
   }
   renderLatest();
   refresh(false);
-  checkAppUpdate();
+  if (!appUpdate) checkAppUpdate();
 }
 
 // ------------------------------------------------------------- the app's own update
 
-// Once at launch, after the latest release: a newer app, or nothing
+// After the latest release, at launch and by Try Again: a newer app, or nothing
 // (offline and any failure say nothing either)
 async function checkAppUpdate() {
   try {
-    appUpdate = (await invoke("app_update_check")) || null;
+    // Try Again may have a second check beside a slow first one: the one that
+    // finds nothing doesn't take back what the other found
+    appUpdate = (await invoke("app_update_check")) || appUpdate;
   } catch {
-    appUpdate = null;
+    // no newer app known of
   }
   renderAppUpdate();
 }
@@ -2865,6 +2897,7 @@ relabel();
 $("check").addEventListener("click", () => check(false));
 $("from-folder").addEventListener("click", fromFolder);
 $("go").addEventListener("click", () => {
+  if (view && awaitsRelease(view)) return askAgain();
   if (erasable(view)) return showErase(false);
   const go = view && goOf(view);
   if (go && !busy) start(go[1]);

@@ -18,6 +18,9 @@ I18N.args({
  "kindOther": [
   "target"
  ],
+ "noRelease.answered": [
+  "status"
+ ],
  "offers.install": [
   "to"
  ],
