@@ -286,6 +286,13 @@ fn describe_writes_a_new_file_only() {
     assert_eq!((value(&e.out, "family"), value(&e.out, "version"), value(&e.out, "latest"), value(&e.out, "ok")), (Some("33"), Some("2.0"), Some("2.0.1"), Some("old")));
     // the bytes the app writes as SysInfoExtended
     assert_eq!(std::fs::read(&out).unwrap(), [&mine[..], b"\n"].concat());
+    // read while the disk is Mac-formatted, as here: FILE is for the FAT32
+    // the conversion makes, where the scripts put it
+    let mac = String::from_utf8(mine.clone()).unwrap().replace("</dict>", "<key>VolumeFormat</key><string>HFSPLUS</string></dict>");
+    let hfs = root.join("mac.xml");
+    let mut e = Images { disks: vec![disk("image0", Some(f.clone()))], xml: Some(mac.clone().into_bytes()), ..Default::default() };
+    assert_eq!(run(&a(&hfs), &mut e), exit::DONE, "{:?}", e.out);
+    assert_eq!(std::fs::read_to_string(&hfs).unwrap(), mac.replace("HFSPLUS", "FAT32") + "\n");
     // never over an existing file
     let mut e = Images { disks: vec![disk("image0", Some(f.clone()))], xml: Some(xml("FFFF")), ..Default::default() };
     assert_eq!(run(&a(&out), &mut e), exit::REFUSED);

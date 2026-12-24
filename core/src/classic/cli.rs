@@ -22,7 +22,9 @@
 //!   `state=converted` with `mount=` its mount point.
 //! - `describe` writes FILE only with what passes C5's checks, the same
 //!   bytes the app writes as SysInfoExtended: the description cut after
-//!   `</plist>`, with one newline while that stays within 15,376 bytes;
+//!   `</plist>`, with one newline while that stays within 15,376 bytes, and
+//!   naming FAT32, as FILE goes onto one, also when it is read before the
+//!   conversion;
 //!   FamilyID 11 and its FireWireGUID equal to the USB serial; and FILE as
 //!   written is what RockWheel's firmware serves to this iPod
 //!   (describe::served, C7 amendment 18). Then exit 0. A description read

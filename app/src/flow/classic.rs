@@ -196,6 +196,14 @@ pub(crate) fn flow(
         };
         cx.details.push(("Description".into(), said));
     }
+    // an earlier version's, from before its conversion
+    if let Some(m) = &ipod.mount_point {
+        match describe::correct(&DirVolume::new(m)) {
+            Ok(true) => cx.details.push(("Description".into(), "it named the Mac format: FAT32 now".into())),
+            Ok(false) => {}
+            Err(e) => cx.details.push(("Description".into(), format!("the format it names wasn't checked or corrected: {e}"))),
+        }
+    }
     // C7 amendment 18: what RockWheel's firmware will give Finder, the
     // file or its template, by the firmware's own rule. Only Apple's disk
     // mode is sure to show the GUID that rule compares with.

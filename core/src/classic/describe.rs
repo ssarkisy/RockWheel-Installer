@@ -4,7 +4,9 @@
 //! ipod_get_xmlinfo, RB/utils/ipodvpd/vpd.c's vpd_collect). Its
 //! UpdaterFamilyID and VisibleBuildID give Apple's version for the gate;
 //! the whole of it becomes iPod_Control/Device/SysInfoExtended when
-//! RockWheel's firmware wouldn't serve the file there (served).
+//! RockWheel's firmware wouldn't serve the file there (served). It names
+//! the disk's format: read before the conversion that is HFSPLUS, and it is
+//! written for the FAT32 it goes to (for_fat32).
 //!
 //! Only the W view's is Apple's: in the P view RockWheel serves its own.
 
@@ -12,6 +14,7 @@ use crate::sysinfo::{top_level, Build, SYSINFO_EXTENDED};
 use crate::volume::Volume;
 use serde::Serialize;
 use std::io;
+use std::ops::Range;
 
 pub const LIST_PAGE: u8 = 0xc0;
 /// vpd.h's VPD_ALLOC: the allocation length asked for each page
@@ -208,10 +211,71 @@ fn is_whole(file: &[u8]) -> bool {
     i == 0
 }
 
+/// What tells the disk's format in a description, by its keys from the root
+/// dictionary: Apple's words on HFS+, and those on FAT32, as a classic gave
+/// them from each (RB/firmware/usbstack/ipod_sysinfo_6g.h is one from FAT32)
+const FORMAT_WORDS: [(&[&str], &str, &str); 4] = [
+    (&["VolumeFormat"], "<string>HFSPLUS</string>", "<string>FAT32</string>"),
+    (&["VolumeInformation", "HFSPLUS", "ConversionSupported"], "<true/>", "<false/>"),
+    (&["VolumeInformation", "HFSPLUS", "CurrentFormat"], "<true/>", "<false/>"),
+    (&["VolumeInformation", "FAT32", "CurrentFormat"], "<false/>", "<true/>"),
+];
+
+/// The format a description names, unless it is FAT32: RockWheel starts from
+/// no other, so every volume the description is written to is one
+fn other_format(xml: &[u8]) -> Option<String> {
+    top_level(trimmed(xml))?.volume_format.filter(|f| f != "FAT32")
+}
+
+/// The description for a FAT32 disk: one that names HFSPLUS with
+/// FORMAT_WORDS changed and nothing else, never longer than it was. Any
+/// other, and one that would still name HFSPLUS, as it is.
+fn for_fat32(xml: &[u8]) -> Vec<u8> {
+    let mut to = xml.to_vec();
+    if other_format(xml).as_deref() == Some("HFSPLUS") {
+        for (path, hfs, fat) in FORMAT_WORDS {
+            if let Some(at) = value_at(&to, path).filter(|&at| to[at..].starts_with(hfs.as_bytes())) {
+                to.splice(at..at + hfs.len(), fat.bytes());
+            }
+        }
+    }
+    if other_format(&to).is_some() { xml.to_vec() } else { to }
+}
+
+fn find(text: &[u8], what: &[u8]) -> Option<usize> {
+    text.windows(what.len()).position(|w| w == what)
+}
+
+/// Where the value of the last key of `path` begins, each key before it
+/// naming a dictionary inside the one before
+fn value_at(xml: &[u8], path: &[&str]) -> Option<usize> {
+    let (key, outer) = path.split_last()?;
+    let within = if outer.is_empty() { 0..xml.len() } else { dict_at(xml, value_at(xml, outer)?)? };
+    let key = format!("<key>{key}</key>");
+    let at = within.start + find(&xml[within.clone()], key.as_bytes())? + key.len();
+    Some(at + xml[at..within.end].iter().take_while(|b| b.is_ascii_whitespace()).count())
+}
+
+/// What is inside the dictionary at `at`, up to its own `</dict>`
+fn dict_at(xml: &[u8], at: usize) -> Option<Range<usize>> {
+    const OPEN: &[u8] = b"<dict>";
+    const CLOSE: &[u8] = b"</dict>";
+    let start = xml[at..].starts_with(OPEN).then_some(at + OPEN.len())?;
+    let (mut i, mut open) = (start, 1);
+    loop {
+        let close = i + find(&xml[i..], CLOSE)?;
+        match find(&xml[i..close], OPEN) {
+            Some(inner) => (i, open) = (i + inner + OPEN.len(), open + 1),
+            None if open == 1 => return Some(start..close),
+            None => (i, open) = (close + CLOSE.len(), open - 1),
+        }
+    }
+}
+
 /// C5's checks on Apple's description before it is written for
 /// `usb_serial`. The bytes written (file_bytes) must be what the firmware
-/// serves; FamilyID 11 and the GUID's match in the parsed list only decide
-/// whether to write.
+/// serves and name FAT32, where they name a format; FamilyID 11 and the
+/// GUID's match in the parsed list only decide whether to write.
 pub fn writable(xml: &[u8], usb_serial: &str) -> Result<(), String> {
     let file = file_bytes(xml);
     if !trimmed(xml).ends_with(b"</plist>") {
@@ -227,28 +291,53 @@ pub fn writable(xml: &[u8], usb_serial: &str) -> Result<(), String> {
     if !top.firewire_guid.is_some_and(|g| g.eq_ignore_ascii_case(usb_serial)) {
         return Err("the description is another iPod's".into());
     }
+    if let Some(f) = other_format(&file) {
+        return Err(format!("the description names the format {f}, not FAT32"));
+    }
     if !served(&file, usb_serial) {
         return Err("RockWheel's firmware wouldn't serve the description as written".into());
     }
     Ok(())
 }
 
-/// Whether the firmware serves the volume's own file to the iPod whose GUID
-/// is `guid` (served, on the file as stored). None there, an empty one, one
-/// longer than it reads, or a folder: its template.
-pub fn serves(vol: &dyn Volume, guid: &str) -> io::Result<bool> {
+/// The volume's own file, as stored: none there, an empty one, one longer
+/// than the firmware reads, or a folder is None
+fn stored(vol: &dyn Volume) -> io::Result<Option<Vec<u8>>> {
     match vol.stat(SYSINFO_EXTENDED)? {
         Some(m) if !m.is_dir && (1..=WRITE_MAX as u64).contains(&m.len) => {
             let mut b = Vec::new();
             io::Read::read_to_end(&mut io::Read::take(vol.open_read(SYSINFO_EXTENDED)?, WRITE_MAX as u64 + 1), &mut b)?;
-            Ok(served(&b, guid))
+            Ok(Some(b))
         }
-        _ => Ok(false),
+        _ => Ok(None),
     }
 }
 
+/// Whether the firmware serves the volume's own file to the iPod whose GUID
+/// is `guid` (served, on the file as stored), rather than its template
+pub fn serves(vol: &dyn Volume, guid: &str) -> io::Result<bool> {
+    Ok(stored(vol)?.is_some_and(|b| served(&b, guid)))
+}
+
+/// The volume's own file, when it is a classic's whole description that
+/// names the Mac format, as the app wrote it up to 1.2.0, corrected in place
+/// (for_fat32); whether it was. It needs no reading from the iPod, so it
+/// does in RockWheel's USB mode too.
+pub fn correct(vol: &dyn Volume) -> io::Result<bool> {
+    let Some(file) = stored(vol)?.filter(|f| is_whole(f) && top_level(f).is_some_and(|t| t.family == Some(CLASSIC_FAMILY))) else {
+        return Ok(false);
+    };
+    let fat = for_fat32(&file);
+    if fat == file {
+        return Ok(false);
+    }
+    crate::install::write_bytes(vol, SYSINFO_EXTENDED, &fat)?;
+    Ok(true)
+}
+
 /// Whether this iPod's description should be written: the firmware
-/// wouldn't serve the volume's file. A file it serves is never written over.
+/// wouldn't serve the volume's file. A file it serves is never written over
+/// (correct changes the format it names).
 pub fn needed(vol: &dyn Volume, usb_serial: &str) -> io::Result<bool> {
     serves(vol, usb_serial).map(|s| !s)
 }
@@ -265,10 +354,10 @@ pub fn write(vol: &dyn Volume, xml: &[u8], usb_serial: &str) -> io::Result<bool>
     Ok(true)
 }
 
-/// The file's bytes: the description cut after `</plist>`, and a newline
-/// where it stays within what the firmware reads
+/// The file's bytes: the description for a FAT32 disk (for_fat32) cut after
+/// `</plist>`, and a newline where it stays within what the firmware reads
 pub fn file_bytes(xml: &[u8]) -> Vec<u8> {
-    let mut bytes = trimmed(xml).to_vec();
+    let mut bytes = for_fat32(trimmed(xml));
     if bytes.len() < WRITE_MAX {
         bytes.push(b'\n');
     }

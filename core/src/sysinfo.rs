@@ -78,6 +78,8 @@ pub struct Top {
     /// older iPods
     pub visible_build: Option<Build>,
     pub firewire_guid: Option<String>,
+    /// `VolumeFormat`: "FAT32", or "HFSPLUS" for a Mac-formatted disk
+    pub volume_format: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -98,6 +100,7 @@ pub fn top_level(bytes: &[u8]) -> Option<Top> {
         Updater,
         Build,
         Guid,
+        Format,
         Other,
     }
     let mut stack: Vec<Open> = Vec::with_capacity(MAX_DEPTH);
@@ -132,6 +135,7 @@ pub fn top_level(bytes: &[u8]) -> Option<Top> {
                         "UpdaterFamilyID" => Key::Updater,
                         "VisibleBuildID" => Key::Build,
                         "FireWireGUID" => Key::Guid,
+                        "VolumeFormat" => Key::Format,
                         _ => Key::Other,
                     };
                 }
@@ -148,6 +152,7 @@ pub fn top_level(bytes: &[u8]) -> Option<Top> {
                         Key::Updater => top.updater_family = int(),
                         Key::Build => top.visible_build = text().map(Build::Text).or_else(|| int().map(Build::Number)),
                         Key::Guid => top.firewire_guid = text(),
+                        Key::Format => top.volume_format = text(),
                         Key::Other => {}
                     }
                 }
@@ -240,6 +245,14 @@ mod tests {
         }
         assert_eq!(serial_from(&plist("<key>FamilyID</key><integer>6</integer>")), None);
         assert_eq!(serial_from(b"not a plist"), None);
+    }
+
+    #[test]
+    fn the_volume_s_format() {
+        let of = |b: &str| top_level(&plist(b)).unwrap().volume_format;
+        assert_eq!(of("<key>VolumeFormat</key><string>HFSPLUS</string>").as_deref(), Some("HFSPLUS"));
+        assert_eq!(of("<key>VolumeInformation</key><dict><key>VolumeFormat</key><string>FAT32</string></dict>"), None);
+        assert_eq!(of("<key>VolumeFormat</key><true/>"), None);
     }
 
     #[test]

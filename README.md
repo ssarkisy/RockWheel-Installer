@@ -222,7 +222,10 @@ Bootloader…, in the classic's menu). A Mac-formatted classic converts to
 FAT32 in Apple's own layout on every system, after ERASE; the version gate
 asks for Apple's latest software for the generation before a first install.
 In Apple's disk mode the iPod's description goes onto the FAT32 where this
-iPod's own whole one is missing. An update asks for the password or UAC
+iPod's own whole one is missing. The iPod names its disk's format in it, so
+one read before the conversion names HFSPLUS: it is written with FAT32's
+words, and any run of the app corrects one an earlier version (1.2.0) wrote
+without them. An update asks for the password or UAC
 only then, and goes on without it when that is declined: the done screen
 says Finder will show a 120 GB model until a later run reads it. The FAT32
 is written only where this user can write its mount; one a root process

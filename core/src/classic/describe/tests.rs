@@ -143,9 +143,118 @@ fn what_is_written_and_what_never_is() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// A description with the parts that name the volume's format as Apple's
+/// has them (RB/firmware/usbstack/ipod_sysinfo_6g.h), made up for a disk
+/// that is HFS+ or FAT32 while the iPod gives it
+fn formatted(hfs: bool) -> Vec<u8> {
+    let (name, on, off) = if hfs { ("HFSPLUS", "<true/>", "<false/>") } else { ("FAT32", "<false/>", "<true/>") };
+    let volume = format!(
+        "<key>FireWireGUID</key><string>{GUID}</string>\n\
+         <key>VolumeFormat</key>\n<string>{name}</string>\n\
+         <key>VolumeInformation</key>\n<dict>\n\
+         <key>HFSPLUS</key>\n<dict>\n\
+         <key>SupportedFormat</key>\n<true/>\n<key>ConversionSupported</key>\n{on}\n<key>CurrentFormat</key>\n{on}\n\
+         </dict>\n\
+         <key>FAT32</key>\n<dict>\n\
+         <key>SelfFormatSupport</key>\n<true/>\n<key>SupportedFormat</key>\n<true/>\n<key>ConversionSupported</key>\n<false/>\n<key>CurrentFormat</key>\n{off}\n\
+         </dict>\n</dict>\n"
+    );
+    let plain = String::from_utf8(xml(11, 33, "<string>2.0.1</string>", GUID)).unwrap();
+    plain.replace(&format!("<key>FireWireGUID</key><string>{GUID}</string>\n"), &volume).into_bytes()
+}
+
+#[test]
+fn what_is_written_names_the_fat32_it_is_written_to() {
+    let (mac, fat) = (formatted(true), formatted(false));
+    assert_ne!(mac, fat);
+    // read before the conversion, written after it: as Apple's from FAT32
+    let root = crate::testvol::scratch("classic-describe-format");
+    let vol = DirVolume::new(&root);
+    assert!(write(&vol, &mac, GUID).unwrap());
+    assert_eq!(std::fs::read(root.join(SYSINFO_EXTENDED)).unwrap(), fat);
+    assert!(serves(&vol, GUID).unwrap());
+    // Apple's own from a FAT32 disk, and one that names no format: as they are
+    assert_eq!(file_bytes(&fat), fat);
+    let none = xml(11, 33, "<string>2.0.1</string>", GUID);
+    assert_eq!(file_bytes(&none), none);
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn a_file_that_names_the_mac_format_is_corrected() {
+    let (mac, fat) = (formatted(true), formatted(false));
+    let root = crate::testvol::scratch("classic-describe-correct");
+    let vol = DirVolume::new(&root);
+    let file = root.join(SYSINFO_EXTENDED);
+    assert!(!correct(&vol).unwrap(), "no file");
+    assert!(!root.join("iPod_Control").exists());
+    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+    // as an earlier version left it: served, so `write` leaves it
+    std::fs::write(&file, &mac).unwrap();
+    assert!(!write(&vol, &fat, GUID).unwrap());
+    assert!(correct(&vol).unwrap());
+    assert_eq!(std::fs::read(&file).unwrap(), fat);
+    assert!(serves(&vol, GUID).unwrap());
+    assert_eq!(std::fs::read_dir(file.parent().unwrap()).unwrap().count(), 1, "no temporary file left");
+    // once
+    assert!(!correct(&vol).unwrap());
+    // left as they are: one the firmware reads no end of, another family's,
+    // one longer than it reads, a folder
+    let text = String::from_utf8(mac.clone()).unwrap();
+    let mut long = mac.clone();
+    long.resize(WRITE_MAX + 1, b'\n');
+    for (name, bytes) in [
+        ("cut", mac[..mac.len() - 4].to_vec()),
+        ("NULs after it", [&mac[..], b"\0\0"].concat()),
+        ("a Video's", text.replace("<integer>11</integer>", "<integer>6</integer>").into_bytes()),
+        ("too long", long),
+        ("not a list", b"</plist>".to_vec()),
+    ] {
+        std::fs::write(&file, &bytes).unwrap();
+        assert!(!correct(&vol).unwrap(), "{name}");
+        assert_eq!(std::fs::read(&file).unwrap(), bytes, "{name}");
+    }
+    std::fs::remove_file(&file).unwrap();
+    std::fs::create_dir(&file).unwrap();
+    assert!(!correct(&vol).unwrap());
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn only_the_format_s_words_change() {
+    let mac = String::from_utf8(formatted(true)).unwrap();
+    let fat = |x: &str| String::from_utf8(for_fat32(x.as_bytes())).unwrap();
+    // what follows the list stays, and the longest the firmware reads is no
+    // longer after it
+    assert_eq!(fat(&format!("{mac} \r\n")), format!("{} \r\n", fat(&mac)));
+    let full = mac.replace("<key>AlbumArt</key>", &format!("{}<key>AlbumArt</key>", " ".repeat(WRITE_MAX - mac.len())));
+    assert_eq!(full.len(), WRITE_MAX);
+    assert!(fat(&full).len() < WRITE_MAX && served(fat(&full).as_bytes(), GUID));
+    assert!(writable(full.as_bytes(), GUID).is_ok());
+    // the same words elsewhere in the list aren't the volume's
+    let other = "<key>Other</key><dict><key>FAT32</key><dict><key>CurrentFormat</key><false/></dict><key>In</key><dict/></dict>\n";
+    let more = mac.replace("<key>AlbumArt</key>", &format!("{other}<key>AlbumArt</key>"));
+    assert_eq!(fat(&more), fat(&mac).replace("<key>AlbumArt</key>", &format!("{other}<key>AlbumArt</key>")));
+    let no_fat = mac.replace("<key>FAT32</key>", "<key>FAT16</key>").replace("<key>AlbumArt</key>", &format!("{other}<key>AlbumArt</key>"));
+    assert!(fat(&no_fat).contains(other));
+    // the other order of keys, and no VolumeInformation at all
+    let short = |f: &str| format!("<plist version=\"1.0\"><dict><key>VolumeInformation</key><dict><key>FAT32</key><dict><key>CurrentFormat</key>{}</dict></dict><key>VolumeFormat</key> <string>{f}</string></dict></plist>", if f == "FAT32" { "<true/>" } else { "<false/>" });
+    assert_eq!(fat(&short("HFSPLUS")), short("FAT32"));
+    let bare = |f: &str| format!("<plist version=\"1.0\"><dict><key>VolumeFormat</key><string>{f}</string></dict></plist>");
+    assert_eq!(fat(&bare("HFSPLUS")), bare("FAT32"));
+    // a format these words don't cover: nothing is changed, nor written
+    for odd in [mac.replace("<string>HFSPLUS</string>", "<string>HFSX</string>"), mac.replace("<string>HFSPLUS</string>", "<string >HFSPLUS</string>")] {
+        assert_eq!(fat(&odd), odd);
+        let e = writable(odd.as_bytes(), GUID).unwrap_err();
+        assert!(e.contains("not FAT32"), "{e}");
+    }
+}
+
 /// A real description, captured read-only in Apple's disk mode:
 /// `RW_CLASSIC_SYSINFO=<file> cargo test …`; its own GUID stands for the
-/// USB serial unless RW_CLASSIC_GUID gives one. Nothing private is printed.
+/// USB serial unless RW_CLASSIC_GUID gives one. With RW_CLASSIC_SYSINFO_FAT32,
+/// the same iPod's from a FAT32 disk, what is written is that one. Nothing
+/// private is printed.
 #[test]
 #[ignore = "needs RW_CLASSIC_SYSINFO"]
 fn a_real_description() {
@@ -156,6 +265,9 @@ fn a_real_description() {
     assert_eq!(g.ok, Verdict::Yes);
     writable(&x, &guid).unwrap();
     assert!(served(&file_bytes(&x), &guid));
+    if let Some(f) = std::env::var_os("RW_CLASSIC_SYSINFO_FAT32") {
+        assert!(file_bytes(&x) == file_bytes(&std::fs::read(f).unwrap()), "not FAT32's words");
+    }
 }
 
 /// The review's probe rows (A/review/tools/review_probe.rs), for `guid`:
