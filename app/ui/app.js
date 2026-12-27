@@ -103,6 +103,7 @@ function screen(name) {
   for (const s of ["main", "run", "done", "error", "fda", "erase", "dfu", "remove"]) show(`screen-${s}`, s === name);
   // the Options column stays: what waits for a run follows it
   renderOptions();
+  renderListenbrainz();
   if (!$("ahead").hidden) renderAhead();
   markOverflow();
 }
@@ -1032,6 +1033,7 @@ function renderOptions() {
   // not on Linux: no Music or iTunes to read, no Last.fm helper yet
   show("folders-opt", platform !== "linux");
   show("lastfm-opt", platform !== "linux");
+  renderListenbrainz();
 
   const f = o.folders;
   setText("folders-title", f.title);
@@ -2778,15 +2780,22 @@ async function lfAct() {
 
 // ---- plays logged far ahead: each one's time beside the computer's
 
+let aheadService = "lastfm"; // "lastfm" or "listenbrainz"
+
+function aheadSource() {
+  return aheadService === "listenbrainz" ? lb : lf;
+}
+
 function renderAhead() {
   const A = S.lastfm.aheadSheet;
-  const l = lf && lf.last;
+  const src = aheadSource();
+  const l = src && src.last;
   const plays = (l && l.ahead) || [];
   const loc = I18N.current;
   const full = new Intl.DateTimeFormat(loc, { dateStyle: "medium", timeStyle: "short" });
   const zone = (l && l.zone) || Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   setText("ahead-title", A.head);
-  setText("ahead-text", A.text(full.format(new Date((lf ? lf.now : Date.now() / 1000) * 1000)), zone));
+  setText("ahead-text", A.text(full.format(new Date((src ? src.now : Date.now() / 1000) * 1000)), zone));
   setText("ahead-logged", A.logged);
   setText("ahead-song", A.song);
   $("ahead-rows").replaceChildren(
@@ -2810,7 +2819,8 @@ function renderAhead() {
   $("ahead-keep").disabled = lfAside;
 }
 
-function openAhead() {
+function openAhead(service = "lastfm") {
+  aheadService = service;
   setText("ahead-status", "");
   renderAhead();
   show("ahead", true);
@@ -2819,25 +2829,359 @@ function openAhead() {
 
 function closeAhead() {
   show("ahead", false);
-  $("lastfm-act").focus();
+  $(aheadService === "listenbrainz" ? "lb-act" : "lastfm-act").focus();
 }
 
 async function setAside() {
   lfAside = true;
   setText("ahead-status", "");
   renderAhead();
+  const src = aheadSource();
+  const ipodName = (src && src.last && src.last.ipod) || "";
   let res = null;
   try {
-    res = await invoke("lastfm_set_aside", { ipod: (lf && lf.last && lf.last.ipod) || "" });
+    res =
+      aheadService === "listenbrainz"
+        ? await invoke("listenbrainz_send_now", { discardAhead: true, ipod: ipodName })
+        : await invoke("lastfm_set_aside", { ipod: ipodName });
   } catch (e) {
     setText("ahead-status", S.lastfm.failed(String(e)));
   }
   lfAside = false;
-  await refreshLastfm();
+  await Promise.all([refreshLastfm(), refreshListenbrainz()]);
   if (res && res.ipod === false) setText("ahead-status", S.lastfm.aheadSheet.needsIpod);
   else if (res && res.busy) setText("ahead-status", S.lastfm.agent.sending);
   else if (res) closeAhead();
   else renderAhead();
+}
+
+// ------------------------------------------------------------ ListenBrainz
+
+let lb = null;
+let lbFormOpen = false;
+let lbTokenVisible = false;
+let lbBusy = false;
+let lbSendingNow = false;
+let lbImporting = false;
+let lbImportCount = 0;
+let lbImportMsg = "";
+let lbImportOk = false;
+let lbError = "";
+let lbFormError = "";
+
+async function refreshListenbrainz() {
+  try {
+    lb = await invoke("listenbrainz_state");
+  } catch {
+    lb = null;
+  }
+  renderListenbrainz();
+  if (!$("ahead").hidden && aheadService === "listenbrainz") renderAhead();
+}
+
+function lbServerHost(url) {
+  if (!url || url === "https://api.listenbrainz.org") return "";
+  try {
+    return new URL(url).host || url;
+  } catch {
+    return url;
+  }
+}
+
+function lbLastText(l) {
+  const a = S.lastfm.agent;
+  const B = S.listenbrainz;
+  if (l.trouble === "not_signed_in" || l.trouble === "sign_in_again") return B.tokenRequired;
+  if (l.trouble === "network") return a.network.replace("Last.fm", "ListenBrainz");
+  if (l.trouble === "failed") return B.failed(l.detail || "");
+  if (l.nothing_new) return a.allSent({ when: lfWhen(l.at) });
+  return l.accepted > 0 ? a.sent({ n: l.accepted, when: lfWhen(l.at) }) : a.nothing({ when: lfWhen(l.at) });
+}
+
+function renderListenbrainz() {
+  if (!S || !S.listenbrainz) return;
+  const B = S.listenbrainz;
+  const L = S.lastfm;
+  setText("lb-title", B.send);
+  setText("lb-text", per(B.text));
+
+  const sw = $("lb-switch");
+  const usable = !!lb && lb.available;
+  const signedIn = !!lb && !!lb.account;
+  const on = usable && signedIn && (lb.auto_send ? lb.enabled : true);
+  sw.disabled = !usable || lbBusy || lbImporting || (!!lb && lb.auto_send && lb.misplaced && !on);
+  sw.setAttribute("aria-checked", on || lbFormOpen ? "true" : "false");
+
+  const hint = !lb ? "" : lb.auto_send && lb.misplaced ? [L.moveFirst, lbError].filter(Boolean).join(" ") : lbError;
+  setText("lb-hint", hint);
+  show("lb-hint", !!hint);
+
+  show("lb-form", lbFormOpen);
+  if (lbFormOpen) {
+    setText("lb-token-label", B.tokenLabel);
+    setText("lb-token-help", B.tokenHelp);
+    setText("lb-open-settings", B.openSettings);
+    setText("lb-token-toggle", lbTokenVisible ? B.hideToken : B.showToken);
+    $("lb-token-toggle").setAttribute("aria-pressed", lbTokenVisible ? "true" : "false");
+    $("lb-token").type = lbTokenVisible ? "text" : "password";
+    setText("lb-url-label", B.serverLabel);
+    setText("lb-save", lbBusy ? B.saving : B.save);
+    setText("lb-cancel", B.cancel);
+    setText("lb-form-error", lbFormError);
+    for (const id of ["lb-token", "lb-url", "lb-save", "lb-cancel", "lb-token-toggle", "lb-open-settings"]) {
+      $(id).disabled = lbBusy;
+    }
+  }
+
+  show("lb-on", signedIn && !lbFormOpen);
+  if (signedIn && !lbFormOpen) {
+    const host = lbServerHost(lb.api_url);
+    setText("lb-account", host ? B.signedInAt(lb.account, host) : B.signedIn(lb.account));
+    setText("lb-signout", B.signOut);
+    $("lb-signout").disabled = lbBusy || lbImporting;
+    show("lb-login-row", lb.auto_send && lb.enabled);
+    show("lb-notify-row", lb.auto_send && lb.enabled);
+    if (lb.auto_send && lb.enabled) {
+      setText("lb-login-label", L.atLogin);
+      setText("lb-notify-label", L.notify);
+      $("lb-login").setAttribute("aria-checked", lb.at_login ? "true" : "false");
+      $("lb-notify").setAttribute("aria-checked", lb.notify ? "true" : "false");
+      $("lb-login").disabled = lbBusy;
+      $("lb-notify").disabled = lbBusy;
+    }
+  }
+
+  let status = "";
+  let act = null;
+  if (lb && lb.auto_send && lb.misplaced) {
+    act = ["move", L.move];
+  } else if (!lbFormOpen && signedIn && (on || !lb.auto_send)) {
+    const l = lb.last;
+    if (lb.auto_send && lb.enabled && !lb.running && lb.stopped) {
+      status = L.stopped;
+      act = ["start", L.start];
+    } else if (lbSendingNow || (lb.auto_send && lb.sending)) {
+      status = B.sending;
+    } else if (l && l.at) {
+      const lines = [lbLastText(l)];
+      if (l.log_kept) lines.push(L.logKept);
+      if (l.ahead && l.ahead.length) lines.push(L.ahead(l.ahead.length));
+      else if (l.waiting > 0) lines.push(L.waitingPlays(l.waiting));
+      status = lines.join("\n");
+      if (l.trouble === "sign_in_again" || l.trouble === "not_signed_in") act = ["signin", L.signInAgain];
+      else if (l.ahead && l.ahead.length) act = ["review", L.review];
+    } else if (lb.auto_send && lb.enabled) {
+      status = L.agent.waiting;
+    }
+  }
+  setText("lb-status", status);
+  $("lb-status").className = "status";
+
+  const st = optionsIpod();
+  const hasRockWheel = !!st && ["rockwheel", "unfinished"].includes(st.installed.kind);
+  const ipodBusy = busy || bringing || !!run || !!covering || ejecting || !!appUpdating;
+  const showTools = signedIn && !lbFormOpen;
+  show("lb-act", !!act);
+  if (act) {
+    const b = $("lb-act");
+    b.dataset.act = act[0];
+    b.textContent = act[1];
+    b.disabled = lbBusy || (act[0] === "move" && !!run);
+  }
+  show("lb-send-now", showTools);
+  show("lb-import", showTools);
+  show("lb-acts", !!act || showTools);
+  if (showTools) {
+    setText("lb-send-now", B.sendNow);
+    $("lb-send-now").disabled = lbBusy || lbSendingNow || lbImporting || ipodBusy || !hasRockWheel;
+    setText("lb-import", lbImporting ? (lbImportCount > 0 ? B.importingCount(lbImportCount) : B.importing) : B.importButton);
+    $("lb-import").disabled = lbBusy || lbSendingNow || lbImporting || ipodBusy || !hasRockWheel;
+  }
+
+  const impText = lbImporting
+    ? lbImportCount > 0
+      ? B.importingCount(lbImportCount)
+      : B.importing
+    : signedIn && !hasRockWheel && !lbImportMsg
+    ? B.needsIpod
+    : lbImportMsg;
+  setText("lb-import-status", impText);
+  $("lb-import-status").className = lbImportMsg ? (lbImportOk ? "status ok" : "status bad") : "status";
+}
+
+function lbOpenForm() {
+  lbFormOpen = true;
+  lbTokenVisible = false;
+  lbFormError = "";
+  lbError = "";
+  $("lb-token").value = "";
+  $("lb-token").removeAttribute("aria-invalid");
+  $("lb-url").removeAttribute("aria-invalid");
+  $("lb-url").value = lb && lb.api_url && lb.api_url !== "https://api.listenbrainz.org" ? lb.api_url : "";
+  renderListenbrainz();
+  $("lb-token").focus();
+}
+
+function lbCloseForm() {
+  lbFormOpen = false;
+  lbFormError = "";
+  $("lb-token").value = "";
+  $("lb-token").removeAttribute("aria-invalid");
+  $("lb-url").removeAttribute("aria-invalid");
+  renderListenbrainz();
+  $("lb-switch").focus();
+}
+
+function lbValidateUrlField() {
+  const raw = $("lb-url").value.trim();
+  if (!raw) {
+    $("lb-url").removeAttribute("aria-invalid");
+    return true;
+  }
+  const ok = /^https?:\/\/[^\s/?#]+/i.test(raw);
+  if (!ok) {
+    $("lb-url").setAttribute("aria-invalid", "true");
+    lbFormError = S.listenbrainz.serverInvalid;
+    setText("lb-form-error", lbFormError);
+  } else {
+    $("lb-url").removeAttribute("aria-invalid");
+  }
+  return ok;
+}
+
+async function lbSet(args) {
+  lbBusy = true;
+  lbError = "";
+  renderListenbrainz();
+  try {
+    await invoke("listenbrainz_set", args);
+  } catch (e) {
+    lbError = lfFailure(e);
+  }
+  lbBusy = false;
+  await Promise.all([refreshListenbrainz(), refreshLastfm()]);
+}
+
+async function lbToggle() {
+  if (!lb || lbBusy || lbImporting) return;
+  if (lbFormOpen) return lbCloseForm();
+  if (!lb.account) return lbOpenForm();
+  if (!lb.auto_send) {
+    // Linux: no background agent; switch signs out or opens token setup
+    lbBusy = true;
+    renderListenbrainz();
+    try {
+      await invoke("listenbrainz_sign_out");
+    } catch (e) {
+      lbError = S.listenbrainz.failed(String(e));
+    }
+    lbBusy = false;
+    return refreshListenbrainz();
+  }
+  return lbSet({ enabled: !lb.enabled });
+}
+
+async function lbSubmitForm(e) {
+  e.preventDefault();
+  if (lbBusy) return;
+  const token = $("lb-token").value.trim();
+  if (!token) {
+    $("lb-token").setAttribute("aria-invalid", "true");
+    lbFormError = S.listenbrainz.tokenRequired;
+    setText("lb-form-error", lbFormError);
+    $("lb-token").focus();
+    return;
+  }
+  if (!lbValidateUrlField()) {
+    $("lb-url").focus();
+    return;
+  }
+  const apiUrl = $("lb-url").value.trim();
+  lbBusy = true;
+  lbFormError = "";
+  renderListenbrainz();
+  let ok = false;
+  try {
+    await invoke("listenbrainz_sign_in", { token, apiUrl: apiUrl || null });
+    ok = true;
+  } catch (err) {
+    lbFormError = S.listenbrainz.signInFailed(String(err));
+    $("lb-token").setAttribute("aria-invalid", "true");
+  }
+  lbBusy = false;
+  if (ok) {
+    $("lb-token").value = "";
+    lbFormOpen = false;
+    if (lb && lb.auto_send) {
+      await lbSet({ enabled: true });
+    } else {
+      await refreshListenbrainz();
+    }
+  } else {
+    renderListenbrainz();
+    $("lb-token").focus();
+  }
+}
+
+async function lbSendNow() {
+  if (lbBusy || lbSendingNow || lbImporting) return;
+  lbSendingNow = true;
+  lbError = "";
+  renderListenbrainz();
+  try {
+    const res = await invoke("listenbrainz_send_now", {});
+    if (res && res.ipod === false) lbError = S.listenbrainz.needsIpod;
+    else if (res && res.busy) lbError = S.lastfm.agent.busy;
+  } catch (e) {
+    lbError = S.listenbrainz.failed(String(e));
+  }
+  lbSendingNow = false;
+  await refreshListenbrainz();
+}
+
+async function lbImportHistory() {
+  if (lbBusy || lbSendingNow || lbImporting) return;
+  lbImporting = true;
+  lbImportCount = 0;
+  lbImportMsg = "";
+  lbImportOk = false;
+  renderListenbrainz();
+  try {
+    const res = await invoke("listenbrainz_import_history");
+    if (res && res.ipod === false) {
+      lbImportMsg = S.listenbrainz.needsIpod;
+    } else if (res && res.busy) {
+      lbImportMsg = S.lastfm.agent.busy;
+    } else if (res) {
+      lbImportOk = true;
+      lbImportMsg = res.imported > 0 ? S.listenbrainz.imported(res.imported, res.tracks) : S.listenbrainz.importedEmpty;
+    }
+  } catch (e) {
+    lbImportMsg = S.listenbrainz.importFailed(String(e));
+  }
+  lbImporting = false;
+  await refreshListenbrainz();
+}
+
+async function lbAct() {
+  const what = $("lb-act").dataset.act;
+  if (what === "start") {
+    lbBusy = true;
+    renderListenbrainz();
+    try {
+      await invoke("lastfm_start");
+    } catch (e) {
+      lbError = lfFailure(e);
+    }
+    lbBusy = false;
+    await Promise.all([refreshListenbrainz(), refreshLastfm()]);
+  } else if (what === "signin") {
+    lbOpenForm();
+  } else if (what === "review") {
+    openAhead("listenbrainz");
+  } else if (what === "move") {
+    lfAct();
+  }
 }
 
 // The texts that don't depend on a screen's state
@@ -2880,6 +3224,7 @@ async function applyLanguage(choice) {
   if (lastResult && !$("result").hidden && lastResult.kind !== "needs_full_disk_access") showResult(lastResult);
   if (foldersAnswer && $("folders-status").dataset.kept && !bringing) foldersStatus(foldersAnswer);
   renderOptions();
+  renderListenbrainz();
   if (!$("ahead").hidden) renderAhead();
   if (!$("logs").hidden) renderLogs();
   if (!$("sent").hidden) renderSent();
@@ -3012,6 +3357,54 @@ $("lastfm-cancel").addEventListener("click", () => invoke("lastfm_cancel_sign_in
 $("lastfm-notify-open").addEventListener("click", () => invoke("open_notification_settings").catch(() => {}));
 $("lastfm-page").addEventListener("click", () => lfPage && invoke("lastfm_open_page", { url: lfPage }).catch(() => {}));
 $("lastfm-act").addEventListener("click", lfAct);
+$("lb-switch").addEventListener("click", lbToggle);
+$("lb-form").addEventListener("submit", lbSubmitForm);
+$("lb-form").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !e.isComposing) lbCloseForm();
+});
+$("lb-token").addEventListener("input", () => {
+  $("lb-token").removeAttribute("aria-invalid");
+  if (lbFormError) {
+    lbFormError = "";
+    setText("lb-form-error", "");
+  }
+});
+$("lb-url").addEventListener("input", () => {
+  $("lb-url").removeAttribute("aria-invalid");
+  if (lbFormError) {
+    lbFormError = "";
+    setText("lb-form-error", "");
+  }
+});
+$("lb-url").addEventListener("blur", () => {
+  if ($("lb-url").value.trim()) lbValidateUrlField();
+});
+$("lb-token-toggle").addEventListener("click", () => {
+  lbTokenVisible = !lbTokenVisible;
+  renderListenbrainz();
+  $("lb-token").focus();
+});
+$("lb-open-settings").addEventListener("click", () => {
+  invoke("listenbrainz_open_settings", { apiUrl: $("lb-url").value.trim() || null }).catch(() => {});
+});
+$("lb-cancel").addEventListener("click", lbCloseForm);
+$("lb-signout").addEventListener("click", async () => {
+  lbBusy = true;
+  lbImportMsg = "";
+  renderListenbrainz();
+  try {
+    await invoke("listenbrainz_sign_out");
+  } catch (e) {
+    lbError = S.listenbrainz.failed(String(e));
+  }
+  lbBusy = false;
+  await Promise.all([refreshListenbrainz(), refreshLastfm()]);
+});
+$("lb-login").addEventListener("click", () => lb && lbSet({ atLogin: !lb.at_login }));
+$("lb-notify").addEventListener("click", () => lb && lbSet({ notify: !lb.notify }));
+$("lb-act").addEventListener("click", lbAct);
+$("lb-send-now").addEventListener("click", lbSendNow);
+$("lb-import").addEventListener("click", lbImportHistory);
 $("ahead-keep").addEventListener("click", closeAhead);
 $("ahead-aside").addEventListener("click", setAside);
 $("ahead").addEventListener("keydown", (e) => {
@@ -3045,6 +3438,11 @@ listen("send-logs", () => openLogs($("send-logs")));
 listen("lastfm-page", (ev) => {
   lfPage = ev.payload;
   renderLastfm();
+});
+listen("listenbrainz-import", (ev) => {
+  if (!lbImporting) return;
+  lbImportCount = Number(ev.payload) || 0;
+  renderListenbrainz();
 });
 
 listen("install", (ev) => onEvent(ev.payload));
@@ -3091,11 +3489,15 @@ screen("main");
   refresh(false);
   loadLatest();
   refreshLastfm();
+  refreshListenbrainz();
 })();
 setInterval(() => {
   if (!busy && !run && document.visibilityState === "visible") refresh(false);
-  // the column shows Last.fm's state all the time
-  if (document.visibilityState === "visible") refreshLastfm();
+  // the column shows Last.fm's and ListenBrainz's state all the time
+  if (document.visibilityState === "visible") {
+    refreshLastfm();
+    refreshListenbrainz();
+  }
 }, POLL_MS);
 window.addEventListener("focus", () => {
   if (!busy && !run) refresh(false);

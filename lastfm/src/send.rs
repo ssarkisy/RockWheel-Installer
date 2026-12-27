@@ -246,7 +246,7 @@ struct Item<'p> {
 }
 
 /// A play's UTC start; `None` for local times when the zone is unknown
-fn utc_of(p: &Play, zone: Option<&TimeZone>) -> Result<Option<i64>, String> {
+pub(crate) fn utc_of(p: &Play, zone: Option<&TimeZone>) -> Result<Option<i64>, String> {
     match (p.tz, zone) {
         (TzMode::Utc, _) => Ok(Some(p.timestamp)),
         (TzMode::Unknown, Some(z)) => to_utc(p.timestamp, TzMode::Unknown, z).map(Some),
@@ -254,7 +254,7 @@ fn utc_of(p: &Play, zone: Option<&TimeZone>) -> Result<Option<i64>, String> {
     }
 }
 
-fn untagged(p: &Play) -> bool {
+pub(crate) fn untagged(p: &Play) -> bool {
     p.artist == UNTAGGED || p.title == UNTAGGED
 }
 
@@ -262,6 +262,17 @@ fn untagged(p: &Play) -> bool {
 /// couldn't start or was stopped by a hook; problems on the way are in the
 /// report.
 pub fn run(opts: &Options, api: Option<(&Client, &Session)>) -> Result<Report, String> {
+    run_inner(opts, api, false)
+}
+
+/// Like [`run`], leaving `/.scrobbler.log` on the iPod so another enabled
+/// scrobble service (ListenBrainz) can read the same plays before
+/// [`settle_and_empty_log`] archives and empties the file.
+pub fn run_keeping_log(opts: &Options, api: Option<(&Client, &Session)>) -> Result<Report, String> {
+    run_inner(opts, api, true)
+}
+
+fn run_inner(opts: &Options, api: Option<(&Client, &Session)>, keep_log: bool) -> Result<Report, String> {
     let now = (opts.clock)();
     let log_path = opts.volume.join(LOG_NAME);
     let mut r = Report {
@@ -448,6 +459,8 @@ pub fn run(opts: &Options, api: Option<(&Client, &Session)>) -> Result<Report, S
         .count();
     if unsettled > 0 {
         r.log_kept = Some(format!("{unsettled} plays are not settled yet; the log stays as it is"));
+    } else if keep_log {
+        // Another service will inspect the same log before emptying
     } else if !parsed.plays.is_empty() || !parsed.problems.is_empty() {
         opts.hooks.at(Checkpoint::Emptying)?;
         empty_log(opts, &log_path, &bytes, &mut r);
@@ -456,6 +469,68 @@ pub fn run(opts: &Options, api: Option<(&Client, &Session)>) -> Result<Report, S
         r.warnings.push(format!("ledger not tidied: {e}"));
     }
     Ok(r)
+}
+
+/// Archives and empties `/.scrobbler.log` only if every enabled account in
+/// `accounts` (`(ledger_account_key, min_utc, max_age_secs, allow_legacy)`) has
+/// settled every `L` line in the file.
+pub fn settle_and_empty_log(
+    opts: &Options,
+    accounts: &[(&str, i64, Option<i64>, bool)],
+) -> Result<(bool, Option<String>, Option<PathBuf>), String> {
+    if accounts.is_empty() || opts.dry_run {
+        return Ok((false, None, None));
+    }
+    let _lock = RunLock::acquire(opts.data_dir).map_err(|e| format!("{}: {e}", opts.data_dir.display()))?;
+    let log_path = opts.volume.join(LOG_NAME);
+    let bytes = match fs::read(&log_path) {
+        Ok(b) => b,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok((false, None, None)),
+        Err(e) => return Err(format!("{}: {e}", log_path.display())),
+    };
+    let parsed = log::parse(&bytes);
+    if parsed.plays.is_empty() && parsed.problems.is_empty() {
+        return Ok((false, None, None));
+    }
+    let now = (opts.clock)();
+    let ledger = Ledger::open(opts.data_dir).map_err(|e| format!("ledger: {e}"))?;
+    let mut max_unsettled = 0usize;
+    for &(account, min_ts, max_age, allow_legacy) in accounts {
+        let unsettled = parsed
+            .plays
+            .iter()
+            .filter(|p| p.rating == Rating::L && !untagged(p))
+            .filter(|p| {
+                let key = Key::of(account, &p.raw);
+                let entry = if allow_legacy {
+                    ledger.get_or_legacy(&key, &Key::legacy(opts.device, &p.raw))
+                } else {
+                    ledger.get(&key)
+                };
+                match entry.map(|e| &e.state) {
+                    Some(State::Done { .. }) => false,
+                    Some(State::Inflight { .. }) => true,
+                    None => match utc_of(p, opts.zone) {
+                        Err(_) => false,
+                        Ok(None) => true,
+                        Ok(Some(utc)) => utc >= min_ts && max_age.is_none_or(|age| now - utc <= age),
+                    },
+                }
+            })
+            .count();
+        max_unsettled = max_unsettled.max(unsettled);
+    }
+    if max_unsettled > 0 {
+        return Ok((
+            false,
+            Some(format!("{max_unsettled} plays are not settled yet; the log stays as it is")),
+            None,
+        ));
+    }
+    opts.hooks.at(Checkpoint::Emptying)?;
+    let mut r = Report::default();
+    empty_log(opts, &log_path, &bytes, &mut r);
+    Ok((r.log_emptied, r.log_kept, r.archived_to))
 }
 
 struct Run<'a, 'b> {
@@ -494,7 +569,7 @@ fn blocks_sending(e: &CallError) -> bool {
     )
 }
 
-fn preview(p: &Play, utc: i64) -> Preview {
+pub(crate) fn preview(p: &Play, utc: i64) -> Preview {
     Preview { line_no: p.line_no, artist: p.artist.clone(), title: p.title.clone(), utc }
 }
 
@@ -855,7 +930,7 @@ fn settled(p: &Play, code: u32, message: String) -> Settled {
     Settled { line_no: p.line_no, artist: p.artist.clone(), title: p.title.clone(), code, message }
 }
 
-fn scrobble_of(p: &Play, utc: i64) -> Scrobble {
+pub(crate) fn scrobble_of(p: &Play, utc: i64) -> Scrobble {
     Scrobble {
         artist: p.artist.clone(),
         track: p.title.clone(),
@@ -869,7 +944,7 @@ fn scrobble_of(p: &Play, utc: i64) -> Scrobble {
 
 /// Archive the log on the computer, then empty it on the iPod. Any failure
 /// leaves the iPod's log as it was.
-fn empty_log(opts: &Options, log_path: &Path, read: &[u8], r: &mut Report) {
+pub(crate) fn empty_log(opts: &Options, log_path: &Path, read: &[u8], r: &mut Report) {
     match fs::read(log_path) {
         Ok(now) if now == read => {}
         Ok(_) => {

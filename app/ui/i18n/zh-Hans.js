@@ -888,6 +888,39 @@ I18N.add("zh-Hans", {
    "notAllowedOld": "macOS 不允许 RockWheel Last.fm 读取 iPod：请在“系统偏好设置” › “安全性与隐私” › “隐私” › “文件和文件夹” › “RockWheel Last.fm” › “可移除的宗卷”中允许"
   }
  },
+ "listenbrainz": {
+  "send": "将我的播放记录发送到 ListenBrainz",
+  "text": {
+   "mac": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 ListenBrainz 账户。开启期间，RockWheel 会在菜单栏中显示一个图标。",
+   "windows": "连接装有 RockWheel 的 iPod 时，它播放过的歌曲会发送到你的 ListenBrainz 账户。开启期间，RockWheel 会在通知区域中显示一个图标。",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "正在检查…",
+  "cancel": "取消",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "登录失败：{error}",
+  "failed": "发送失败：{error}",
+  "signedIn": "已登录为 {name}",
+  "signedInAt": "已登录为 {name} ({by})",
+  "signOut": "退出 ListenBrainz",
+  "sendNow": "立即发送",
+  "sending": "正在发送播放记录到 ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel App {version} 已推出",
   "button": "更新",

@@ -888,6 +888,39 @@ I18N.add("pt-BR", {
    "notAllowedOld": "O macOS não deixa o RockWheel Last.fm ler o iPod: permita em Preferências do Sistema › Segurança e Privacidade › Privacidade › Arquivos e Pastas › RockWheel Last.fm › Volumes Removíveis"
   }
  },
+ "listenbrainz": {
+  "send": "Enviar minhas reproduções para o ListenBrainz",
+  "text": {
+   "mac": "Quando você conecta um iPod com o RockWheel, as músicas que ele tocou vão para sua conta do ListenBrainz. Enquanto isso estiver ativado, o RockWheel mantém um ícone na barra de menus.",
+   "windows": "Quando você conecta um iPod com o RockWheel, as músicas que ele tocou vão para sua conta do ListenBrainz. Enquanto isso estiver ativado, o RockWheel mantém um ícone na área de notificação.",
+   "linux": "Envie as músicas que seu iPod com RockWheel tocou para o ListenBrainz ou importe suas reproduções anteriores para o Histórico de Audição."
+  },
+  "tokenLabel": "Token de usuário",
+  "tokenHelp": "Copie seu User Token nas configurações do ListenBrainz.",
+  "openSettings": "Abrir configurações do ListenBrainz",
+  "showToken": "Mostrar",
+  "hideToken": "Ocultar",
+  "serverLabel": "URL do servidor (opcional)",
+  "save": "Entrar",
+  "saving": "Verificando…",
+  "cancel": "Cancelar",
+  "tokenRequired": "Digite seu token de usuário do ListenBrainz.",
+  "serverInvalid": "Digite uma URL iniciando com https:// ou http://, ou deixe em branco.",
+  "signInFailed": "Não foi possível entrar: {error}",
+  "failed": "Não foi possível enviar: {error}",
+  "signedIn": "Conectado como {name}",
+  "signedInAt": "Conectado como {name} ({by})",
+  "signOut": "Sair do ListenBrainz",
+  "sendNow": "Enviar Agora",
+  "sending": "Enviando reproduções para o ListenBrainz…",
+  "importButton": "Importar histórico para o iPod",
+  "importing": "Importando reproduções…",
+  "importingCount": "Importando reproduções… {n}",
+  "imported": "{n} reproduções ({total} faixas) importadas para o iPod. Ejete-o para atualizar o Histórico.",
+  "importedEmpty": "Nenhuma reprodução a partir de 2000 foi encontrada nesta conta.",
+  "importFailed": "Não foi possível importar o histórico: {error}",
+  "needsIpod": "Conecte um iPod com RockWheel para enviar ou importar reproduções."
+ },
  "appUpdate": {
   "available": "Saiu o app RockWheel {version}",
   "button": "Atualizar",

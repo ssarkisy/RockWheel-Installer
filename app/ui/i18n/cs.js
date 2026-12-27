@@ -888,6 +888,39 @@ I18N.add("cs", {
    "notAllowedOld": "macOS nedovolí RockWheel Last.fm číst iPod: povolte to v Předvolby systému › Zabezpečení a soukromí › Soukromí › Soubory a složky › RockWheel Last.fm › Vyměnitelné svazky"
   }
  },
+ "listenbrainz": {
+  "send": "Posílat moje přehrávání na ListenBrainz",
+  "text": {
+   "mac": "Když připojíte iPod s RockWheel, skladby, které přehrál, odejdou do vašeho účtu ListenBrainz. Dokud je to zapnuté, má RockWheel ikonu na řádku nabídek.",
+   "windows": "Když připojíte iPod s RockWheel, skladby, které přehrál, odejdou do vašeho účtu ListenBrainz. Dokud je to zapnuté, má RockWheel ikonu v oznamovací oblasti.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Kontrola…",
+  "cancel": "Zrušit",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Přihlášení se nezdařilo: {error}",
+  "failed": "Odeslání se nezdařilo: {error}",
+  "signedIn": "Přihlášeno jako {name}",
+  "signedInAt": "Přihlášeno jako {name} ({by})",
+  "signOut": "Odhlásit se z ListenBrainz",
+  "sendNow": "Odeslat teď",
+  "sending": "Odesílá se přehrávání na ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Vyšla aplikace RockWheel {version}",
   "button": "Aktualizovat",

@@ -888,6 +888,39 @@ I18N.add("lv", {
    "notAllowedOld": "macOS neļauj RockWheel Last.fm lasīt iPod: atļaujiet to Sistēmas preferences › Drošība un privātums › Privātums › Faili un mapes › RockWheel Last.fm › Noņemamie sējumi"
   }
  },
+ "listenbrainz": {
+  "send": "Sūtīt manas klausīšanās uz ListenBrainz",
+  "text": {
+   "mac": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu ListenBrainz kontā. Kamēr tas ir ieslēgts, RockWheel tur ikonu izvēļņu joslā.",
+   "windows": "Kad pievienojat iPod ar RockWheel, tajā atskaņotās dziesmas nonāk jūsu ListenBrainz kontā. Kamēr tas ir ieslēgts, RockWheel tur ikonu paziņojumu apgabalā.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Pārbauda…",
+  "cancel": "Atcelt",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Pieteikties neizdevās: {error}",
+  "failed": "Nosūtīt neizdevās: {error}",
+  "signedIn": "Pieteicies kā {name}",
+  "signedInAt": "Pieteicies kā {name} ({by})",
+  "signOut": "Atteikties no ListenBrainz",
+  "sendNow": "Sūtīt tagad",
+  "sending": "Sūta klausīšanās uz ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Iznākusi lietotne RockWheel {version}",
   "button": "Atjaunināt",

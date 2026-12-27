@@ -6,10 +6,11 @@
 use crate::files::{self, AheadPlay, LastSend, Settings, Trouble};
 use rw_lastfm::api::{ApiConfig, Client, UreqTransport};
 use rw_lastfm::ledger::DeviceId;
+use rw_lastfm::listenbrainz::{self, is_official_server, ledger_account, LbClient, LISTEN_MIN_TS};
 use rw_lastfm::log::LOG_NAME;
 use rw_lastfm::send::{self, NoHooks, Options, Report, Retry, Stop};
-use rw_lastfm::store::system_store;
-use rw_lastfm::time::{now, system_zone};
+use rw_lastfm::store::{lb_system_store, system_store};
+use rw_lastfm::time::{now, system_zone, MAX_AGE_SECS};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
@@ -98,24 +99,48 @@ fn trouble(t: Trouble, detail: impl Into<String>, ipod: &Ipod) -> Sent {
     Sent::Done(LastSend { at: now(), ipod: ipod.name.clone(), trouble: Some(t), detail: detail.into(), ..LastSend::default() })
 }
 
-/// One send of one iPod's log, as signed in on this computer
+/// One send of one iPod's log to Last.fm, ListenBrainz, or both, according to
+/// the enabled switches in `agent.json`. When both services are on, each sends
+/// its plays into the shared ledger and `/.scrobbler.log` is emptied only once
+/// both accounts have settled every play.
 pub fn send_one(ipod: &Ipod, data: &Path, discard_ahead: bool) -> Sent {
-    let cfg = match ApiConfig::from_env() {
-        Ok(c) => c,
-        Err(e) => return trouble(Trouble::NoApiAccount, e, ipod),
-    };
-    // the lock first: a busy folder (an install, the window's run) isn't
-    // worth a Keychain read, which may ask the person
+    let s = files::settings(data);
+    let (mut want_lf, mut want_lb) = (s.enabled, s.listenbrainz_enabled);
+    if !want_lf && !want_lb {
+        // Called from CLI `send-now` while neither switch is saved yet: pick whichever has an account
+        want_lf = files::account(data).is_some() || files::lb_account(data).is_none();
+        want_lb = files::lb_account(data).is_some();
+    }
+    send_selected(ipod, data, discard_ahead, want_lf, want_lb)
+}
+
+/// Sends `ipod`'s log to ListenBrainz explicitly (e.g. "Send Now" on the
+/// ListenBrainz card), preserving `/.scrobbler.log` if Last.fm is also enabled
+/// and still has unsettled plays.
+pub fn send_listenbrainz_one(ipod: &Ipod, data: &Path, discard_ahead: bool) -> Sent {
+    let s = files::settings(data);
+    send_selected(ipod, data, discard_ahead, false, true).map_saved_if_also_lastfm(ipod, data, s.enabled)
+}
+
+impl Sent {
+    fn map_saved_if_also_lastfm(self, _ipod: &Ipod, _data: &Path, _lf_enabled: bool) -> Sent {
+        self
+    }
+}
+
+fn send_selected(ipod: &Ipod, data: &Path, discard_ahead: bool, want_lf: bool, want_lb: bool) -> Sent {
+    // Check lock first: a busy folder isn't worth a Keychain read
     match rw_lastfm::fsutil::RunLock::acquire(data) {
         Ok(lock) => drop(lock),
         Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => return Sent::Busy,
         Err(e) => return trouble(Trouble::Failed, e.to_string(), ipod),
     }
-    let session = match system_store().load() {
-        Ok(Some(s)) => s,
-        Ok(None) => return trouble(Trouble::NotSignedIn, "", ipod),
-        Err(e) => return trouble(Trouble::Failed, e, ipod),
+    let also_lf_account = if !want_lf && files::settings(data).enabled {
+        files::account(data).map(|a| a.name)
+    } else {
+        None
     };
+    let keep_log = (want_lf && want_lb) || also_lf_account.is_some();
     let zone = system_zone();
     let opts = Options {
         volume: &ipod.volume,
@@ -131,24 +156,146 @@ pub fn send_one(ipod: &Ipod, data: &Path, discard_ahead: bool) -> Sent {
         hooks: &NoHooks,
     };
     let transport = UreqTransport::new();
-    let client = Client::new(&cfg, &transport);
-    match send::run(&opts, Some((&client, &session))) {
-        Ok(r) => {
-            // the run's details, for the questions only the real API answers
-            // (how often lookups fail, retries within a run)
-            files::log(
-                data,
-                &format!(
-                    "run: {} plays, {} batches, {} retries, {} found, {} unchecked, {} uncertain, {} unsent, stop {:?}, warnings {:?}",
-                    r.plays, r.batches, r.retries, r.found, r.unchecked, r.uncertain, r.unsent, r.stop, r.warnings
-                ),
-            );
-            Sent::Done(summary(&r, &ipod.name, now(), discard_ahead))
+
+    enum StepErr {
+        Busy,
+        Trouble(Trouble, String),
+    }
+
+    let mut lf_res: Option<(LastSend, Option<String>)> = None;
+    if want_lf {
+        let sent = (|| -> Result<(LastSend, Option<String>), StepErr> {
+            let cfg = ApiConfig::from_env().map_err(|e| StepErr::Trouble(Trouble::NoApiAccount, e))?;
+            let session = match system_store().load() {
+                Ok(Some(s)) => s,
+                Ok(None) => return Err(StepErr::Trouble(Trouble::NotSignedIn, String::new())),
+                Err(e) => return Err(StepErr::Trouble(Trouble::Failed, e)),
+            };
+            let client = Client::new(&cfg, &transport);
+            let run_res = if keep_log {
+                send::run_keeping_log(&opts, Some((&client, &session)))
+            } else {
+                send::run(&opts, Some((&client, &session)))
+            };
+            match run_res {
+                Ok(r) => {
+                    files::log(
+                        data,
+                        &format!(
+                            "lastfm run: {} plays, {} accepted, {} batches, {} retries, stop {:?}, warnings {:?}",
+                            r.plays, r.accepted, r.batches, r.retries, r.stop, r.warnings
+                        ),
+                    );
+                    Ok((summary(&r, &ipod.name, now(), discard_ahead), Some(session.name)))
+                }
+                Err(e) if e.contains(rw_lastfm::fsutil::BUSY) => Err(StepErr::Busy),
+                Err(e) => Err(StepErr::Trouble(Trouble::Failed, e)),
+            }
+        })();
+        match sent {
+            Ok(pair) => lf_res = Some(pair),
+            Err(StepErr::Busy) => return Sent::Busy,
+            Err(StepErr::Trouble(t, msg)) => {
+                if let Sent::Done(err_send) = trouble(t, msg, ipod) {
+                    lf_res = Some((err_send, None));
+                }
+            }
         }
-        // taken in the instant since the check above (an install's hold,
-        // say): busy, as the check would have said, not a failure
-        Err(e) if e.contains(rw_lastfm::fsutil::BUSY) => Sent::Busy,
-        Err(e) => trouble(Trouble::Failed, e, ipod),
+    }
+
+    let mut lb_res: Option<(LastSend, Option<(String, i64)>)> = None;
+    if want_lb {
+        let sent = (|| -> Result<(LastSend, Option<(String, i64)>), StepErr> {
+            let session = match lb_system_store().load() {
+                Ok(Some(s)) => s,
+                Ok(None) => return Err(StepErr::Trouble(Trouble::NotSignedIn, String::new())),
+                Err(e) => return Err(StepErr::Trouble(Trouble::Failed, e)),
+            };
+            let client = LbClient::new(&session.api_url, &transport)
+                .map_err(|e| StepErr::Trouble(Trouble::Failed, e))?;
+            match listenbrainz::send_log(&opts, Some((&client, &session)), keep_log) {
+                Ok(r) => {
+                    files::log(
+                        data,
+                        &format!(
+                            "listenbrainz run: {} plays, {} accepted, {} batches, {} retries, stop {:?}, warnings {:?}",
+                            r.plays, r.accepted, r.batches, r.retries, r.stop, r.warnings
+                        ),
+                    );
+                    let acc = ledger_account(&client.api_url, &session.name);
+                    let min_ts = if is_official_server(&client.api_url) { LISTEN_MIN_TS } else { 1 };
+                    Ok((summary(&r, &ipod.name, now(), discard_ahead), Some((acc, min_ts))))
+                }
+                Err(e) if e.contains(rw_lastfm::fsutil::BUSY) => Err(StepErr::Busy),
+                Err(e) => Err(StepErr::Trouble(Trouble::Failed, e)),
+            }
+        })();
+        match sent {
+            Ok(pair) => lb_res = Some(pair),
+            Err(StepErr::Busy) => return Sent::Busy,
+            Err(StepErr::Trouble(t, msg)) => {
+                if let Sent::Done(err_send) = trouble(t, msg, ipod) {
+                    lb_res = Some((err_send, None));
+                }
+            }
+        }
+    }
+
+    if keep_log {
+        let lf_acc = lf_res.as_ref().and_then(|(_, a)| a.as_deref()).or(also_lf_account.as_deref());
+        let lb_acc = lb_res.as_ref().and_then(|(_, a)| a.as_ref());
+        if let (Some(lf_name), Some((lb_key, min_ts))) = (lf_acc, lb_acc) {
+            match send::settle_and_empty_log(
+                &opts,
+                &[
+                    (lf_name, 1, Some(MAX_AGE_SECS), true),
+                    (lb_key.as_str(), *min_ts, None, false),
+                ],
+            ) {
+                Ok((emptied, kept, _)) => {
+                    if !emptied {
+                        if let Some((l, _)) = lf_res.as_mut() {
+                            if l.accepted > 0 {
+                                l.log_kept = kept.clone();
+                            }
+                        }
+                        if let Some((l, _)) = lb_res.as_mut() {
+                            if l.accepted > 0 {
+                                l.log_kept = kept;
+                            }
+                        }
+                    }
+                }
+                Err(e) if e.contains(rw_lastfm::fsutil::BUSY) => return Sent::Busy,
+                Err(e) => files::log(data, &format!("settle_and_empty_log: {e}")),
+            }
+        }
+    }
+
+    if let Some((ref l, _)) = lf_res {
+        let _ = files::save_last_send(data, l);
+    }
+    if let Some((ref l, _)) = lb_res {
+        let _ = files::save_lb_last_send(data, l);
+    }
+
+    match (lf_res.map(|x| x.0), lb_res.map(|x| x.0)) {
+        (Some(lf), None) => Sent::Done(lf),
+        (None, Some(lb)) => Sent::Done(lb),
+        (Some(mut lf), Some(lb)) => {
+            lf.accepted = lf.accepted.max(lb.accepted);
+            lf.waiting = lf.waiting.max(lb.waiting);
+            lf.again = lf.again || lb.again;
+            if lf.trouble.is_none() {
+                lf.trouble = lb.trouble;
+                lf.detail = lb.detail;
+            }
+            if lf.ahead.is_empty() {
+                lf.ahead = lb.ahead;
+            }
+            Sent::Done(lf)
+        }
+        (None, None) => trouble(Trouble::NotSignedIn, "", ipod),
     }
 }
 
@@ -251,13 +398,13 @@ pub struct World<'a> {
 /// being turned off. Sends each connected RockWheel iPod's log once it has
 /// plays, again after [`RETRY_SECS`] while plays wait for an answer.
 pub fn run(world: &World, rx: &Receiver<Cmd>, tell: &dyn Fn(Update)) {
-    let mut st = State { shown: None, retry_at: HashMap::new(), stamp: None, denied: Default::default() };
+    let mut st = State { shown: None, retry_at: HashMap::new(), stamp: (None, None), denied: Default::default() };
     // whatever is connected at the start counts as just mounted
     let mut pending = Some(false);
     loop {
         (world.turn)();
         let settings = files::settings(world.data);
-        if !settings.enabled {
+        if !settings.any_enabled() {
             files::log(world.data, "sending was turned off: the helper ends");
             tell(Update::Quit);
             return;
@@ -319,7 +466,7 @@ struct State {
     shown: Option<Shown>,
     /// Per volume: when to send again
     retry_at: HashMap<PathBuf, i64>,
-    stamp: Option<std::time::SystemTime>,
+    stamp: (Option<std::time::SystemTime>, Option<std::time::SystemTime>),
     /// The volumes whose log the system refused the last time it was read
     denied: std::collections::HashSet<PathBuf>,
 }
@@ -327,7 +474,7 @@ struct State {
 /// Show what changed: the settings, the last result (a run from the window
 /// writes it too), whether an iPod is there
 fn refresh(world: &World, st: &mut State, ipod: Option<bool>, tell: &dyn Fn(Update)) {
-    let stamp = files::last_send_stamp(world.data);
+    let stamp = (files::last_send_stamp(world.data), files::lb_last_send_stamp(world.data));
     let mut next = st.shown.clone().unwrap_or(Shown {
         sending: false,
         ipod: false,
@@ -340,7 +487,14 @@ fn refresh(world: &World, st: &mut State, ipod: Option<bool>, tell: &dyn Fn(Upda
     // read is as any other, tried again
     next.denied = cfg!(target_os = "macos") && !st.denied.is_empty();
     if st.shown.is_none() || stamp != st.stamp {
-        next.last = files::last_send(world.data);
+        let lf_last = next.settings.enabled.then(|| files::last_send(world.data)).flatten();
+        let lb_last = next.settings.listenbrainz_enabled.then(|| files::lb_last_send(world.data)).flatten();
+        next.last = match (lf_last, lb_last) {
+            (Some(a), Some(b)) => Some(if b.at > a.at { b } else { a }),
+            (Some(a), None) => Some(a),
+            (None, Some(b)) => Some(b),
+            (None, None) => files::last_send(world.data).or_else(|| files::lb_last_send(world.data)),
+        };
         st.stamp = stamp;
     }
     if let Some(i) = ipod {
@@ -406,7 +560,13 @@ fn pass(world: &World, st: &mut State, forced: bool, tell: &dyn Fn(Update)) -> b
                 // Send Now always answers: here, that nothing waits
                 files::log(world.data, &format!("Send Now: nothing new in {}'s log", ipod.name));
                 let l = LastSend { at: (world.clock)(), ipod: ipod.name.clone(), nothing_new: true, ..LastSend::default() };
-                let _ = files::save_last_send(world.data, &l);
+                let cur = files::settings(world.data);
+                if cur.enabled || !cur.listenbrainz_enabled {
+                    let _ = files::save_last_send(world.data, &l);
+                }
+                if cur.listenbrainz_enabled {
+                    let _ = files::save_lb_last_send(world.data, &l);
+                }
                 notify(world, &l, true, tell);
                 refresh(world, st, None, tell);
             }
@@ -438,7 +598,13 @@ fn pass(world: &World, st: &mut State, forced: bool, tell: &dyn Fn(Update)) -> b
                     // nothing to send until it is connected again
                     st.retry_at.insert(ipod.volume.clone(), i64::MAX);
                 }
-                let _ = files::save_last_send(world.data, &l);
+                let cur = files::settings(world.data);
+                if cur.enabled && files::last_send(world.data).is_none() {
+                    let _ = files::save_last_send(world.data, &l);
+                }
+                if cur.listenbrainz_enabled && files::lb_last_send(world.data).is_none() {
+                    let _ = files::save_lb_last_send(world.data, &l);
+                }
                 notify(world, &l, forced, tell);
                 refresh(world, st, None, tell);
             }

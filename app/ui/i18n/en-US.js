@@ -888,6 +888,39 @@ I18N.add("en-US", {
    "notAllowedOld": "macOS doesn’t let RockWheel Last.fm read the iPod: allow it in System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel Last.fm › Removable Volumes"
   }
  },
+ "listenbrainz": {
+  "send": "Send my plays to ListenBrainz",
+  "text": {
+   "mac": "When you connect a RockWheel iPod, the songs it played go to your ListenBrainz account. While this is on, RockWheel keeps an icon in the menu bar.",
+   "windows": "When you connect a RockWheel iPod, the songs it played go to your ListenBrainz account. While this is on, RockWheel keeps an icon in the notification area.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Checking…",
+  "cancel": "Cancel",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Signing in didn’t work: {error}",
+  "failed": "Sending didn’t work: {error}",
+  "signedIn": "Signed in as {name}",
+  "signedInAt": "Signed in as {name} ({by})",
+  "signOut": "Sign Out of ListenBrainz",
+  "sendNow": "Send Now",
+  "sending": "Sending plays to ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel app {version} is out",
   "button": "Update",

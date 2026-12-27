@@ -888,6 +888,39 @@ I18N.add("ru", {
    "notAllowedOld": "macOS не даёт RockWheel Last.fm читать iPod: разрешите это в Системные настройки › Защита и безопасность › Конфиденциальность › Файлы и папки › RockWheel Last.fm › Съёмные тома"
   }
  },
+ "listenbrainz": {
+  "send": "Отправлять мои прослушивания в ListenBrainz",
+  "text": {
+   "mac": "Когда вы подключаете iPod с RockWheel, песни, которые он играл, уходят в ваш аккаунт ListenBrainz. Пока это включено, RockWheel держит значок в строке меню.",
+   "windows": "Когда вы подключаете iPod с RockWheel, песни, которые он играл, уходят в ваш аккаунт ListenBrainz. Пока это включено, RockWheel держит значок в области уведомлений.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Проверка…",
+  "cancel": "Отменить",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Войти не получилось: {error}",
+  "failed": "Отправить не получилось: {error}",
+  "signedIn": "Вход выполнен: {name}",
+  "signedInAt": "Вход выполнен: {name} ({by})",
+  "signOut": "Выйти из ListenBrainz",
+  "sendNow": "Отправить сейчас",
+  "sending": "Отправляем прослушивания в ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Вышло приложение RockWheel {version}",
   "button": "Обновить",

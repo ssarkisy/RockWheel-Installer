@@ -888,6 +888,39 @@ I18N.add("nl", {
    "notAllowedOld": "macOS laat RockWheel Last.fm de iPod niet lezen: sta het toe in Systeemvoorkeuren › Beveiliging en privacy › Privacy › Bestanden en mappen › RockWheel Last.fm › Verwisselbare volumes"
   }
  },
+ "listenbrainz": {
+  "send": "Stuur mijn afspeelbeurten naar ListenBrainz",
+  "text": {
+   "mac": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je ListenBrainz-account. Zolang dit aanstaat, toont RockWheel een symbool in de menubalk.",
+   "windows": "Als je een iPod met RockWheel aansluit, gaan de nummers die hij heeft afgespeeld naar je ListenBrainz-account. Zolang dit aanstaat, toont RockWheel een pictogram in het systeemvak.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Controleren…",
+  "cancel": "Annuleer",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Inloggen is niet gelukt: {error}",
+  "failed": "Versturen is niet gelukt: {error}",
+  "signedIn": "Ingelogd als {name}",
+  "signedInAt": "Ingelogd als {name} ({by})",
+  "signOut": "Log uit bij ListenBrainz",
+  "sendNow": "Verstuur nu",
+  "sending": "Afspeelbeurten naar ListenBrainz sturen…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "De RockWheel-app {version} is uit",
   "button": "Werk bij",

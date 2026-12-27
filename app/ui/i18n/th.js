@@ -888,6 +888,39 @@ I18N.add("th", {
    "notAllowedOld": "macOS ไม่อนุญาตให้ RockWheel Last.fm อ่าน iPod อนุญาตได้ใน การตั้งค่าระบบ › ความปลอดภัยและความเป็นส่วนตัว › ความเป็นส่วนตัว › ไฟล์และโฟลเดอร์ › RockWheel Last.fm › ดิสก์ที่ถอดออกได้"
   }
  },
+ "listenbrainz": {
+  "send": "ส่งเพลงที่ฉันฟังไปยัง ListenBrainz",
+  "text": {
+   "mac": "เมื่อคุณเชื่อมต่อ iPod ที่มี RockWheel เพลงที่เล่นบน iPod จะไปยังบัญชี ListenBrainz ของคุณ ระหว่างที่เปิดอยู่ RockWheel จะแสดงไอคอนในแถบเมนู",
+   "windows": "เมื่อคุณเชื่อมต่อ iPod ที่มี RockWheel เพลงที่เล่นบน iPod จะไปยังบัญชี ListenBrainz ของคุณ ระหว่างที่เปิดอยู่ RockWheel จะแสดงไอคอนในพื้นที่แจ้งเตือน",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "กำลังตรวจสอบ…",
+  "cancel": "ยกเลิก",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "ลงชื่อเข้าไม่สำเร็จ: {error}",
+  "failed": "ส่งไม่สำเร็จ: {error}",
+  "signedIn": "ลงชื่อเข้าเป็น {name}",
+  "signedInAt": "ลงชื่อเข้าเป็น {name} ({by})",
+  "signOut": "ลงชื่อออกจาก ListenBrainz",
+  "sendNow": "ส่งเดี๋ยวนี้",
+  "sending": "กำลังส่งการเล่นไปยัง ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "แอป RockWheel {version} ออกแล้ว",
   "button": "อัปเดต",

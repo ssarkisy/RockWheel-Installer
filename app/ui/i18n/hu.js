@@ -888,6 +888,39 @@ I18N.add("hu", {
    "notAllowedOld": "A macOS nem engedi, hogy a RockWheel Last.fm olvassa az iPodot: engedélyezze itt: Rendszerbeállítások › Biztonság és adatvédelem › Adatvédelem › Fájlok és mappák › RockWheel Last.fm › Cserélhető kötetek"
   }
  },
+ "listenbrainz": {
+  "send": "Hallgatásaim küldése a ListenBrainz-re",
+  "text": {
+   "mac": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a ListenBrainz-fiókjába kerülnek. Amíg ez be van kapcsolva, a RockWheel egy ikont tart a menüsorban.",
+   "windows": "Amikor RockWheeles iPodot csatlakoztat, a rajta lejátszott dalok a ListenBrainz-fiókjába kerülnek. Amíg ez be van kapcsolva, a RockWheel egy ikont tart az értesítési területen.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Ellenőrzés…",
+  "cancel": "Mégse",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "A bejelentkezés nem sikerült: {error}",
+  "failed": "A küldés nem sikerült: {error}",
+  "signedIn": "Bejelentkezve: {name}",
+  "signedInAt": "Bejelentkezve: {name} ({by})",
+  "signOut": "Kijelentkezés a ListenBrainz-ről",
+  "sendNow": "Küldés most",
+  "sending": "Hallgatások küldése a ListenBrainz-re…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Megjelent a RockWheel app {version}",
   "button": "Frissítés",

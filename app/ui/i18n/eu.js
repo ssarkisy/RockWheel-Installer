@@ -888,6 +888,39 @@ I18N.add("eu", {
    "notAllowedOld": "macOS-k ez dio RockWheel Last.fm-i iPoda irakurtzen uzten: baimendu Sistemaren hobespenak › Segurtasuna eta pribatutasuna › Pribatutasuna › Fitxategiak eta karpetak › RockWheel Last.fm › Bolumen aldagarriak atalean"
   }
  },
+ "listenbrainz": {
+  "send": "Bidali nire erreprodukzioak ListenBrainz-ra",
+  "text": {
+   "mac": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure ListenBrainz kontura doaz. Hau aktibatuta dagoen bitartean, RockWheel-ek ikono bat izaten du menu-barran.",
+   "windows": "RockWheel duen iPod bat konektatzean, hark erreproduzitutako abestiak zure ListenBrainz kontura doaz. Hau aktibatuta dagoen bitartean, RockWheel-ek ikono bat izaten du jakinarazpen-eremuan.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Egiaztatzen…",
+  "cancel": "Utzi",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Ezin izan da saioa hasi: {error}",
+  "failed": "Ezin izan da bidali: {error}",
+  "signedIn": "Saioa hasita: {name}",
+  "signedInAt": "Saioa hasita: {name} ({by})",
+  "signOut": "Amaitu ListenBrainz-ko saioa",
+  "sendNow": "Bidali orain",
+  "sending": "Erreprodukzioak ListenBrainz-ra bidaltzen…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel aplikazioaren {version} bertsioa atera da",
   "button": "Eguneratu",

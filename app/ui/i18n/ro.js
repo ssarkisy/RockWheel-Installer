@@ -888,6 +888,39 @@ I18N.add("ro", {
    "notAllowedOld": "macOS nu permite RockWheel Last.fm să citească iPodul: permite-l în Preferințe sistem › Securitate și intimitate › Intimitate › Fișiere și dosare › RockWheel Last.fm › Volume amovibile"
   }
  },
+ "listenbrainz": {
+  "send": "Trimite ascultările mele la ListenBrainz",
+  "text": {
+   "mac": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău ListenBrainz. Cât timp e activat, RockWheel ține o pictogramă în bara de meniuri.",
+   "windows": "Când conectezi un iPod cu RockWheel, melodiile pe care le-a redat ajung în contul tău ListenBrainz. Cât timp e activat, RockWheel ține o pictogramă în zona de notificare.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Se verifică…",
+  "cancel": "Anulează",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Autentificarea nu a reușit: {error}",
+  "failed": "Trimiterea nu a reușit: {error}",
+  "signedIn": "Autentificat ca {name}",
+  "signedInAt": "Autentificat ca {name} ({by})",
+  "signOut": "Deconectează-te de la ListenBrainz",
+  "sendNow": "Trimite acum",
+  "sending": "Se trimit ascultări la ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "A apărut aplicația RockWheel {version}",
   "button": "Actualizează",

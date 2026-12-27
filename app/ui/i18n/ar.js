@@ -888,6 +888,39 @@ I18N.add("ar", {
    "notAllowedOld": "لا يسمح macOS لـ RockWheel Last.fm بقراءة iPod: اسمح له في تفضيلات النظام › الأمن والخصوصية › الخصوصية › الملفات والمجلدات › RockWheel Last.fm › وحدات التخزين القابلة للإزالة"
   }
  },
+ "listenbrainz": {
+  "send": "إرسال ما أستمع إليه إلى ListenBrainz",
+  "text": {
+   "mac": "عندما توصل iPod عليه RockWheel، تذهب الأغاني التي شغّلها إلى حسابك على ListenBrainz. ما دام هذا مُفعّلًا، يُبقي RockWheel أيقونة في شريط القائمة.",
+   "windows": "عندما توصل iPod عليه RockWheel، تذهب الأغاني التي شغّلها إلى حسابك على ListenBrainz. ما دام هذا مُفعّلًا، يُبقي RockWheel أيقونة في منطقة الإعلامات.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "جارٍ الفحص…",
+  "cancel": "إلغاء",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "لم ينجح تسجيل الدخول: {error}",
+  "failed": "لم ينجح الإرسال: {error}",
+  "signedIn": "مسجّل الدخول باسم {name}",
+  "signedInAt": "مسجّل الدخول باسم {name} ({by})",
+  "signOut": "تسجيل الخروج من ListenBrainz",
+  "sendNow": "إرسال الآن",
+  "sending": "جارٍ إرسال التشغيلات إلى ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "صدر تطبيق RockWheel {version}",
   "button": "تحديث",

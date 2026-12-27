@@ -3123,6 +3123,7 @@ dependencies = [
  "objc2-app-kit",
  "objc2-foundation",
  "rw-core",
+ "rw-lastfm",
  "rw-lastfm-agent",
  "serde",
  "serde_json",

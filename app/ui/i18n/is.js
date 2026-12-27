@@ -888,6 +888,39 @@ I18N.add("is", {
    "notAllowedOld": "macOS leyfir RockWheel Last.fm ekki að lesa iPodinn: leyfðu það í Kerfisstillingar › Öryggi og persónuvernd › Persónuvernd › Skrár og möppur › RockWheel Last.fm › Útskiptanleg drif"
   }
  },
+ "listenbrainz": {
+  "send": "Senda hlustunina mína á ListenBrainz",
+  "text": {
+   "mac": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á ListenBrainz-reikninginn þinn. Meðan kveikt er á þessu sýnir RockWheel tákn í valmyndastikunni.",
+   "windows": "Þegar þú tengir iPod með RockWheel fara lögin sem hann spilaði á ListenBrainz-reikninginn þinn. Meðan kveikt er á þessu sýnir RockWheel tákn á tilkynningasvæðinu.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Athuga…",
+  "cancel": "Hætta við",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Innskráning tókst ekki: {error}",
+  "failed": "Sending tókst ekki: {error}",
+  "signedIn": "Innskráð(ur) sem {name}",
+  "signedInAt": "Innskráð(ur) sem {name} ({by})",
+  "signOut": "Skrá út af ListenBrainz",
+  "sendNow": "Senda núna",
+  "sending": "Sendir hlustanir á ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel-forritið {version} er komið út",
   "button": "Uppfæra",

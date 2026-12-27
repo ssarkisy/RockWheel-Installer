@@ -888,6 +888,39 @@ I18N.add("fi", {
    "notAllowedOld": "macOS ei anna RockWheel Last.fm:n lukea iPodia: salli se kohdassa Järjestelmäasetukset › Suojaus ja yksityisyys › Yksityisyys › Tiedostot ja kansiot › RockWheel Last.fm › Irrotettavat taltiot"
   }
  },
+ "listenbrainz": {
+  "send": "Lähetä kuuntelemani kappaleet ListenBrainz:ään",
+  "text": {
+   "mac": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät ListenBrainz-tilillesi. Kun tämä on päällä, RockWheel pitää kuvaketta valikkorivillä.",
+   "windows": "Kun liität iPodin, jossa on RockWheel, sillä soitetut kappaleet menevät ListenBrainz-tilillesi. Kun tämä on päällä, RockWheel pitää kuvaketta ilmaisinalueella.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Tarkistetaan…",
+  "cancel": "Kumoa",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Kirjautuminen ei onnistunut: {error}",
+  "failed": "Lähettäminen ei onnistunut: {error}",
+  "signedIn": "Kirjautuneena: {name}",
+  "signedInAt": "Kirjautuneena: {name} ({by})",
+  "signOut": "Kirjaudu ulos ListenBrainz:stä",
+  "sendNow": "Lähetä nyt",
+  "sending": "Lähetetään kuunteluja ListenBrainz:ään…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel-apin versio {version} on julkaistu",
   "button": "Päivitä",

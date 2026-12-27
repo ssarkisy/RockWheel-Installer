@@ -888,6 +888,39 @@ I18N.add("eo", {
    "notAllowedOld": "macOS ne lasas RockWheel Last.fm legi la iPod: permesu ĝin en Sistemaj preferoj › Sekureco kaj privateco › Privateco › Dosieroj kaj dosierujoj › RockWheel Last.fm › Demeteblaj volumoj"
   }
  },
+ "listenbrainz": {
+  "send": "Sendi miajn aŭskultojn al ListenBrainz",
+  "text": {
+   "mac": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe ListenBrainz. Dum tio estas ŝaltita, RockWheel tenas piktogramon en la menubreto.",
+   "windows": "Kiam vi konektas iPod-on kun RockWheel, la kantoj, kiujn ĝi ludis, iras al via konto ĉe ListenBrainz. Dum tio estas ŝaltita, RockWheel tenas piktogramon en la sciiga areo.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Kontrolante…",
+  "cancel": "Nuligi",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Ensaluti ne sukcesis: {error}",
+  "failed": "Sendi ne sukcesis: {error}",
+  "signedIn": "Ensalutinta kiel {name}",
+  "signedInAt": "Ensalutinta kiel {name} ({by})",
+  "signOut": "Elsaluti el ListenBrainz",
+  "sendNow": "Sendi nun",
+  "sending": "Sendante aŭskultojn al ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Aperis la aplikaĵo RockWheel {version}",
   "button": "Ĝisdatigi",

@@ -9,13 +9,13 @@
 //! (when building or when running). A dry run needs no API account and
 //! changes nothing.
 
-use rw_lastfm::api::{ApiConfig, Client, UreqTransport};
+use rw_lastfm::api::{ApiConfig, Client, Session, UreqTransport};
 use rw_lastfm::ledger::DeviceId;
+use rw_lastfm::listenbrainz::{self, LbClient, LbSession, DEFAULT_API_URL};
 use rw_lastfm::log::TzMode;
 use rw_lastfm::send::{self, NoHooks, Options, Report, Retry, Stop};
-use rw_lastfm::store::system_store;
+use rw_lastfm::store::{lb_system_store, system_store};
 use rw_lastfm::time::{format_utc, now, system_zone};
-use rw_lastfm::api::Session;
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
@@ -36,7 +36,12 @@ const USAGE: &str = "usage:
              set aside plays logged more than a day ahead of this computer's
              clock (the iPod's clock was wrong): not sent, kept in the archive
              copy, so the log can be emptied
-  --json     the report as JSON";
+  --json     the report as JSON
+
+  rw-lastfm lb-login --token <token> [--url <server>]
+  rw-lastfm lb-logout
+  rw-lastfm lb-send <volume> [--dry-run] [--device <id>] [--data-dir <dir>] [--discard-clock-ahead] [--json]
+  rw-lastfm lb-import <volume>";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -47,6 +52,13 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }),
         Some("send") => send_cmd(&args[1..]),
+        Some("lb-login") => lb_login(&args[1..]),
+        Some("lb-logout") if args.len() == 1 => lb_system_store().clear().map(|()| {
+            println!("Signed out: the ListenBrainz token is removed from this computer.");
+            ExitCode::SUCCESS
+        }),
+        Some("lb-send") => lb_send_cmd(&args[1..]),
+        Some("lb-import") => lb_import_cmd(&args[1..]),
         _ => {
             eprintln!("{USAGE}");
             return ExitCode::from(2);
@@ -257,4 +269,126 @@ fn print_report(r: &Report, device: &DeviceId, data_dir: &std::path::Path) {
     for w in &r.warnings {
         println!("Note: {w}");
     }
+}
+
+fn lb_login(args: &[String]) -> Result<ExitCode, String> {
+    let mut token: Option<String> = None;
+    let mut url = DEFAULT_API_URL.to_string();
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--token" => token = Some(it.next().ok_or("--token needs a value")?.clone()),
+            "--url" => url = it.next().ok_or("--url needs a value")?.clone(),
+            _ => return Err(USAGE.to_string()),
+        }
+    }
+    let token = token.ok_or("lb-login needs --token <token>")?;
+    let api_url = listenbrainz::normalize_api_url(&url)?;
+    let transport = UreqTransport::new();
+    let client = LbClient::new(&api_url, &transport)?;
+    let name = client.validate_token(&token).map_err(|e| e.to_string())?;
+    let session = LbSession { name: name.clone(), token: token.trim().to_string(), api_url: api_url.clone() };
+    lb_system_store().save(&session)?;
+    println!("Signed in to ListenBrainz ({api_url}) as {name}.");
+    Ok(ExitCode::SUCCESS)
+}
+
+fn lb_send_cmd(args: &[String]) -> Result<ExitCode, String> {
+    let mut volume: Option<PathBuf> = None;
+    let mut device: Option<String> = None;
+    let mut data_dir: Option<PathBuf> = None;
+    let (mut dry_run, mut json, mut discard_ahead) = (false, false, false);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--dry-run" => dry_run = true,
+            "--json" => json = true,
+            "--discard-clock-ahead" => discard_ahead = true,
+            "--device" => device = Some(it.next().ok_or("--device needs a value")?.clone()),
+            "--data-dir" => data_dir = Some(PathBuf::from(it.next().ok_or("--data-dir needs a value")?)),
+            s if s.starts_with("--") => return Err(format!("unknown option {s}\n{USAGE}")),
+            s if volume.is_none() => volume = Some(PathBuf::from(s)),
+            _ => return Err(USAGE.to_string()),
+        }
+    }
+    let volume = volume.ok_or(USAGE)?;
+    if !volume.is_dir() {
+        return Err(format!("{} is not a folder", volume.display()));
+    }
+    let device = DeviceId(device.unwrap_or_else(|| {
+        let name = volume.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| volume.display().to_string());
+        format!("volume:{name}")
+    }));
+    let data_dir = match data_dir {
+        Some(d) => d,
+        None => rw_lastfm::default_data_dir().ok_or("no data folder for this user")?,
+    };
+    let zone = system_zone();
+    let session = match dry_run {
+        true => lb_system_store().load().ok().flatten(),
+        false => Some(lb_system_store().load()?.ok_or("not signed in: run `rw-lastfm lb-login --token ...` first")?),
+    };
+    let acc = session.as_ref().map(|s| listenbrainz::ledger_account(&s.api_url, &s.name));
+    let opts = Options {
+        volume: &volume,
+        device: &device,
+        data_dir: &data_dir,
+        zone: zone.as_ref().ok(),
+        clock: &now,
+        dry_run,
+        account: acc.as_deref(),
+        discard_ahead,
+        retry: Retry::default(),
+        sleep: &std::thread::sleep,
+        hooks: &NoHooks,
+    };
+    let mut report = if dry_run {
+        listenbrainz::send_log(&opts, None, false)?
+    } else {
+        let s = session.expect("loaded above");
+        let transport = UreqTransport::new();
+        let client = LbClient::new(&s.api_url, &transport)?;
+        listenbrainz::send_log(&opts, Some((&client, &s)), false)?
+    };
+    if let Err(e) = zone {
+        report.warnings.insert(0, e);
+    }
+    if json {
+        println!("{}", serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?);
+    } else {
+        print_report(&report, &device, &data_dir);
+    }
+    let done = report.stop.is_none() && report.log_kept.is_none();
+    Ok(if done || dry_run { ExitCode::SUCCESS } else { ExitCode::from(3) })
+}
+
+fn lb_import_cmd(args: &[String]) -> Result<ExitCode, String> {
+    if args.len() != 1 {
+        return Err(USAGE.to_string());
+    }
+    let volume = PathBuf::from(&args[0]);
+    if !volume.is_dir() {
+        return Err(format!("{} is not a folder", volume.display()));
+    }
+    let session = lb_system_store().load()?.ok_or("not signed in: run `rw-lastfm lb-login --token ...` first")?;
+    let zone = system_zone();
+    let transport = UreqTransport::new();
+    let client = LbClient::new(&session.api_url, &transport)?;
+    let r = listenbrainz::import_history_to_ipod(
+        &client,
+        &session,
+        &volume,
+        zone.as_ref().ok(),
+        Retry::default(),
+        &std::thread::sleep,
+        &|n| eprintln!("Fetched {n} listens…"),
+    )?;
+    println!(
+        "Wrote {} listens ({} tracks, {} pages) to {}.",
+        r.imported,
+        r.tracks,
+        r.pages,
+        r.path.display()
+    );
+    Ok(ExitCode::SUCCESS)
 }

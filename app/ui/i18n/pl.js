@@ -888,6 +888,39 @@ I18N.add("pl", {
    "notAllowedOld": "macOS nie pozwala RockWheel Last.fm odczytać iPoda: zezwól na to w Preferencjach systemowych › Ochrona i prywatność › Prywatność › Pliki i foldery › RockWheel Last.fm › Woluminy wymienne"
   }
  },
+ "listenbrainz": {
+  "send": "Wysyłaj moje odsłuchania do ListenBrainz",
+  "text": {
+   "mac": "Gdy podłączasz iPoda z RockWheel, utwory, które odtworzył, trafiają na Twoje konto ListenBrainz. Dopóki to jest włączone, RockWheel trzyma ikonę na pasku menu.",
+   "windows": "Gdy podłączasz iPoda z RockWheel, utwory, które odtworzył, trafiają na Twoje konto ListenBrainz. Dopóki to jest włączone, RockWheel trzyma ikonę w obszarze powiadomień.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Sprawdzanie…",
+  "cancel": "Anuluj",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Logowanie się nie udało: {error}",
+  "failed": "Wysyłanie się nie udało: {error}",
+  "signedIn": "Zalogowano jako {name}",
+  "signedInAt": "Zalogowano jako {name} ({by})",
+  "signOut": "Wyloguj z ListenBrainz",
+  "sendNow": "Wyślij teraz",
+  "sending": "Wysyłanie odsłuchań do ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Wyszła aplikacja RockWheel {version}",
   "button": "Uaktualnij",

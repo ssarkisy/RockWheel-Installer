@@ -888,6 +888,39 @@ I18N.add("hi", {
    "notAllowedOld": "macOS RockWheel Last.fm को iPod पढ़ने नहीं देता: सिस्टम प्राथमिकताएँ › सुरक्षा और गोपनीयता › गोपनीयता › फ़ाइलें और फ़ोल्डर › RockWheel Last.fm › हटाने योग्य वॉल्यूम में अनुमति दें"
   }
  },
+ "listenbrainz": {
+  "send": "मेरे सुने गाने ListenBrainz पर भेजें",
+  "text": {
+   "mac": "जब आप RockWheel वाला iPod जोड़ते हैं, तो उस पर बजे गाने आपके ListenBrainz खाते में जाते हैं। जब तक यह चालू है, RockWheel मेनू बार में एक आइकन रखता है।",
+   "windows": "जब आप RockWheel वाला iPod जोड़ते हैं, तो उस पर बजे गाने आपके ListenBrainz खाते में जाते हैं। जब तक यह चालू है, RockWheel सूचना क्षेत्र में एक आइकन रखता है।",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "जाँच हो रही है…",
+  "cancel": "रद्द करें",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "साइन इन नहीं हो सका: {error}",
+  "failed": "भेजा नहीं जा सका: {error}",
+  "signedIn": "{name} के रूप में साइन इन",
+  "signedInAt": "{name} के रूप में साइन इन ({by})",
+  "signOut": "ListenBrainz से साइन आउट करें",
+  "sendNow": "अभी भेजें",
+  "sending": "ListenBrainz पर प्ले भेजे जा रहे हैं…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel ऐप {version} आ गया है",
   "button": "अपडेट करें",

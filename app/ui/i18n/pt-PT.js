@@ -888,6 +888,39 @@ I18N.add("pt-PT", {
    "notAllowedOld": "O macOS não deixa o RockWheel Last.fm ler o iPod: permita em Preferências do Sistema › Segurança e privacidade › Privacidade › Ficheiros e pastas › RockWheel Last.fm › Volumes amovíveis"
   }
  },
+ "listenbrainz": {
+  "send": "Enviar as minhas reproduções para o ListenBrainz",
+  "text": {
+   "mac": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta ListenBrainz. Enquanto estiver ativado, o RockWheel mantém um ícone na barra de menus.",
+   "windows": "Quando liga um iPod com o RockWheel, as músicas que reproduziu vão para a sua conta ListenBrainz. Enquanto estiver ativado, o RockWheel mantém um ícone na área de notificação.",
+   "linux": "Envie as músicas que o seu iPod com RockWheel reproduziu para o ListenBrainz ou importe o histórico de audição."
+  },
+  "tokenLabel": "Token de utilizador",
+  "tokenHelp": "Copie o seu User Token nas definições do ListenBrainz.",
+  "openSettings": "Abrir definições do ListenBrainz",
+  "showToken": "Mostrar",
+  "hideToken": "Ocultar",
+  "serverLabel": "URL do servidor (opcional)",
+  "save": "Iniciar sessão",
+  "saving": "A verificar…",
+  "cancel": "Cancelar",
+  "tokenRequired": "Introduza o seu token de utilizador do ListenBrainz.",
+  "serverInvalid": "Introduza um URL a começar por https:// ou http://, ou deixe em branco.",
+  "signInFailed": "Não foi possível iniciar sessão: {error}",
+  "failed": "Não foi possível enviar: {error}",
+  "signedIn": "Sessão iniciada como {name}",
+  "signedInAt": "Sessão iniciada como {name} ({by})",
+  "signOut": "Terminar sessão no ListenBrainz",
+  "sendNow": "Enviar agora",
+  "sending": "A enviar reproduções para o ListenBrainz…",
+  "importButton": "Importar histórico para o iPod",
+  "importing": "A importar reproduções…",
+  "importingCount": "A importar reproduções… {n}",
+  "imported": "{n} reproduções ({total} faixas) importadas para o iPod. Ejete-o para atualizar o histórico.",
+  "importedEmpty": "Não foram encontradas reproduções desde 2000 nesta conta.",
+  "importFailed": "Não foi possível importar o histórico: {error}",
+  "needsIpod": "Ligue um iPod com RockWheel para enviar ou importar reproduções."
+ },
  "appUpdate": {
   "available": "Saiu a aplicação RockWheel {version}",
   "button": "Atualizar",

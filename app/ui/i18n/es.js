@@ -888,6 +888,39 @@ I18N.add("es", {
    "notAllowedOld": "macOS no deja que RockWheel Last.fm lea el iPod: permítelo en Preferencias del Sistema › Seguridad y privacidad › Privacidad › Archivos y carpetas › RockWheel Last.fm › Volúmenes extraíbles"
   }
  },
+ "listenbrainz": {
+  "send": "Enviar mis reproducciones a ListenBrainz",
+  "text": {
+   "mac": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de ListenBrainz. Mientras esté activado, RockWheel muestra un icono en la barra de menús.",
+   "windows": "Al conectar un iPod con RockWheel, las canciones que ha reproducido van a tu cuenta de ListenBrainz. Mientras esté activado, RockWheel muestra un icono en el área de notificación.",
+   "linux": "Envía las canciones que reprodujo tu iPod con RockWheel a ListenBrainz o importa tu historial."
+  },
+  "tokenLabel": "Token de usuario",
+  "tokenHelp": "Copia tu token de usuario desde los ajustes de ListenBrainz.",
+  "openSettings": "Abrir ajustes de ListenBrainz",
+  "showToken": "Mostrar",
+  "hideToken": "Ocultar",
+  "serverLabel": "URL del servidor (opcional)",
+  "save": "Iniciar sesión",
+  "saving": "Comprobando…",
+  "cancel": "Cancelar",
+  "tokenRequired": "Introduce tu token de usuario de ListenBrainz.",
+  "serverInvalid": "Introduce una URL que empiece por https:// o http://, o déjala en blanco.",
+  "signInFailed": "No se pudo iniciar sesión: {error}",
+  "failed": "No se pudo enviar: {error}",
+  "signedIn": "Sesión iniciada como {name}",
+  "signedInAt": "Sesión iniciada como {name} ({by})",
+  "signOut": "Cerrar sesión en ListenBrainz",
+  "sendNow": "Enviar ahora",
+  "sending": "Enviando reproducciones a ListenBrainz…",
+  "importButton": "Importar historial al iPod",
+  "importing": "Importando escuchas…",
+  "importingCount": "Importando escuchas… {n}",
+  "imported": "Se importaron {n} escuchas ({total} pistas) al iPod. Expúlsalo para actualizar el historial.",
+  "importedEmpty": "No se encontraron escuchas desde el año 2000 en esta cuenta.",
+  "importFailed": "No se pudo importar el historial: {error}",
+  "needsIpod": "Conecta un iPod con RockWheel para enviar o importar escuchas."
+ },
  "appUpdate": {
   "available": "Ya está la app RockWheel {version}",
   "button": "Actualizar",

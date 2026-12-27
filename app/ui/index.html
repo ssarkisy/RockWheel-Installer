@@ -299,6 +299,55 @@
       </div>
       <button class="sw" type="button" role="switch" aria-checked="false" id="lastfm-switch" aria-labelledby="lastfm-title" aria-describedby="lastfm-text"></button>
     </div>
+    <div class="opt" id="listenbrainz-opt">
+      <div class="txt">
+        <div class="t" id="lb-title"></div>
+        <div class="s" id="lb-text"></div>
+        <div class="hint" id="lb-hint" hidden></div>
+        <form class="lb-form" id="lb-form" aria-labelledby="lb-title" novalidate hidden>
+          <div class="lb-field">
+            <div class="lb-label-row">
+              <label for="lb-token" id="lb-token-label"></label>
+              <button class="link small" type="button" id="lb-token-toggle" aria-pressed="false"></button>
+            </div>
+            <div class="s" id="lb-token-help"></div>
+            <button class="link small lb-open-link" type="button" id="lb-open-settings"></button>
+            <input id="lb-token" name="token" type="password" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="lb-token-help lb-form-error">
+          </div>
+          <div class="lb-field">
+            <label for="lb-url" id="lb-url-label"></label>
+            <input id="lb-url" name="url" type="url" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="https://api.listenbrainz.org" aria-describedby="lb-form-error">
+          </div>
+          <div class="status bad" id="lb-form-error" role="status" aria-live="polite"></div>
+          <div class="opt-act">
+            <button class="small-btn" type="submit" id="lb-save"></button>
+            <button class="ghost" type="button" id="lb-cancel"></button>
+          </div>
+        </form>
+        <div id="lb-on" hidden>
+          <div class="lf-account">
+            <span class="s" id="lb-account"></span>
+            <button class="link small" type="button" id="lb-signout"></button>
+          </div>
+          <div class="lf-row" id="lb-login-row">
+            <span id="lb-login-label"></span>
+            <button class="sw" type="button" role="switch" aria-checked="false" id="lb-login" aria-labelledby="lb-login-label"></button>
+          </div>
+          <div class="lf-row" id="lb-notify-row">
+            <span id="lb-notify-label"></span>
+            <button class="sw" type="button" role="switch" aria-checked="false" id="lb-notify" aria-labelledby="lb-notify-label"></button>
+          </div>
+        </div>
+        <div class="status" id="lb-status" role="status" aria-live="polite"></div>
+        <div class="opt-act" id="lb-acts" hidden>
+          <button class="ghost" type="button" id="lb-act" hidden></button>
+          <button class="ghost" type="button" id="lb-send-now" hidden></button>
+          <button class="ghost" type="button" id="lb-import" hidden></button>
+        </div>
+        <div class="status" id="lb-import-status" role="status" aria-live="polite"></div>
+      </div>
+      <button class="sw" type="button" role="switch" aria-checked="false" id="lb-switch" aria-labelledby="lb-title" aria-describedby="lb-text"></button>
+    </div>
     <div class="opt">
       <div class="txt">
         <label class="t" id="lang-title" for="lang-select"></label>

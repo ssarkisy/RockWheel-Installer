@@ -888,6 +888,39 @@ I18N.add("et", {
    "notAllowedOld": "macOS ei lase RockWheel Last.fm-il iPodi lugeda: luba see menüüs Süsteemieelistused › Turvalisus ja privaatsus › Privaatsus › Failid ja kaustad › RockWheel Last.fm › Eemaldatavad köited"
   }
  },
+ "listenbrainz": {
+  "send": "Saada minu kuulamised ListenBrainz-i",
+  "text": {
+   "mac": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu ListenBrainz-i kontole. Kuni see on sees, hoiab RockWheel ikooni menüüribal.",
+   "windows": "Kui ühendad iPodi, millel on RockWheel, lähevad sellel mängitud lood sinu ListenBrainz-i kontole. Kuni see on sees, hoiab RockWheel ikooni teavitusalal.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Kontrollin…",
+  "cancel": "Tühista",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Sisselogimine ei õnnestunud: {error}",
+  "failed": "Saatmine ei õnnestunud: {error}",
+  "signedIn": "Sisse logitud: {name}",
+  "signedInAt": "Sisse logitud: {name} ({by})",
+  "signOut": "Logi ListenBrainz-ist välja",
+  "sendNow": "Saada kohe",
+  "sending": "Saadan kuulamisi ListenBrainz-i…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Rakendus RockWheel {version} on väljas",
   "button": "Uuenda",

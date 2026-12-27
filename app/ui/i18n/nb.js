@@ -888,6 +888,39 @@ I18N.add("nb", {
    "notAllowedOld": "macOS lar ikke RockWheel Last.fm lese iPod-en: tillat det i Systemvalg › Sikkerhet og personvern › Personvern › Filer og mapper › RockWheel Last.fm › Flyttbare volumer"
   }
  },
+ "listenbrainz": {
+  "send": "Send avspillingene mine til ListenBrainz",
+  "text": {
+   "mac": "Når du kobler til en iPod med RockWheel, går sangene den har spilt, til ListenBrainz-kontoen din. Mens dette er på, viser RockWheel et symbol i menylinjen.",
+   "windows": "Når du kobler til en iPod med RockWheel, går sangene den har spilt, til ListenBrainz-kontoen din. Mens dette er på, viser RockWheel et ikon i systemstatusfeltet.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Sjekker …",
+  "cancel": "Avbryt",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Påloggingen lyktes ikke: {error}",
+  "failed": "Sendingen lyktes ikke: {error}",
+  "signedIn": "Logget på som {name}",
+  "signedInAt": "Logget på som {name} ({by})",
+  "signOut": "Logg av ListenBrainz",
+  "sendNow": "Send nå",
+  "sending": "Sender avspillinger til ListenBrainz …",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel-appen {version} er kommet",
   "button": "Oppdater",

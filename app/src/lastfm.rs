@@ -4,11 +4,11 @@
 //! share (rw_agent::files). The helper itself, with its icon, runs while
 //! "Send my plays to Last.fm" is on.
 
-use rw_agent::files::{self, LastSend, Settings};
+use rw_agent::files::{self, LastSend, LbAccount, Settings};
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
@@ -303,7 +303,7 @@ pub fn start_agent() -> Result<(), String> {
 /// running though nobody quit it (an update replaced it, it crashed)
 pub fn start_if_due() {
     let Ok(dir) = data() else { return };
-    if files::settings(&dir).enabled && !files::stopped(&dir) && !misplaced() {
+    if files::settings(&dir).any_enabled() && !files::stopped(&dir) && !misplaced() {
         let _ = start_agent();
     }
 }
@@ -455,9 +455,14 @@ pub async fn lastfm_set(enabled: Option<bool>, notify: Option<bool>, at_login: O
                 return Err("misplaced".into());
             }
             update(|s| s.enabled = on)?;
+            let any_on = data().map(|d| files::settings(&d).any_enabled()).unwrap_or(on);
             // turned on with sending; quietly: no System Settings opening
             // unasked where the person turned it off there
-            let _ = agent(if on { &["login-item", "on", "--quiet"][..] } else { &["login-item", "off"][..] });
+            if on {
+                let _ = agent(&["login-item", "on", "--quiet"]);
+            } else if !any_on {
+                let _ = agent(&["login-item", "off"]);
+            }
             if on {
                 let dir = data()?;
                 let _ = files::set_stopped(&dir, false);
@@ -569,7 +574,10 @@ pub async fn lastfm_sign_out() -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(|| {
         agent(&["sign-out"])?;
         update(|s| s.enabled = false)?;
-        let _ = agent(&["login-item", "off"]);
+        let still_on = data().map(|d| files::settings(&d).any_enabled()).unwrap_or(false);
+        if !still_on {
+            let _ = agent(&["login-item", "off"]);
+        }
         Ok(())
     })
     .await
@@ -590,6 +598,312 @@ pub fn lastfm_open_page(url: String) -> Result<(), String> {
     if !url.starts_with("https://www.last.fm/") {
         return Err("not Last.fm's page".into());
     }
+    crate::open_url(&url)
+}
+
+// ------------------------------------------------------------ ListenBrainz
+
+#[derive(Serialize)]
+pub struct ListenbrainzView {
+    /// ListenBrainz is supported on macOS, Windows (helper) and Linux (in-window)
+    available: bool,
+    /// Background auto-send helper is available (macOS & Windows)
+    auto_send: bool,
+    enabled: bool,
+    notify: bool,
+    at_login: bool,
+    account: Option<String>,
+    api_url: String,
+    running: bool,
+    stopped: bool,
+    sending: bool,
+    misplaced: bool,
+    last: Option<LastSend>,
+    now: i64,
+}
+
+#[tauri::command]
+pub async fn listenbrainz_state() -> Result<ListenbrainzView, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let dir = data()?;
+        let s = files::settings(&dir);
+        let auto_send = agent_exe().is_some();
+        let available = auto_send || cfg!(target_os = "linux");
+        let at_login = auto_send
+            && agent(&["login-item", "status"]).ok().and_then(|v| v.get("on").and_then(Value::as_bool)).unwrap_or(false);
+        let acc = files::lb_account(&dir);
+        let api_url = acc
+            .as_ref()
+            .map(|a| a.api_url.as_str())
+            .filter(|u| !u.is_empty())
+            .or_else(|| (!s.listenbrainz_url.is_empty()).then_some(s.listenbrainz_url.as_str()))
+            .unwrap_or(rw_lastfm::listenbrainz::DEFAULT_API_URL)
+            .to_string();
+        Ok(ListenbrainzView {
+            available,
+            auto_send,
+            enabled: s.listenbrainz_enabled,
+            notify: s.notify,
+            at_login,
+            account: acc.map(|a| a.name),
+            api_url,
+            running: auto_send && files::running(&dir),
+            stopped: auto_send && files::stopped(&dir),
+            sending: auto_send && files::running(&dir) && files::sending(&dir),
+            misplaced: misplaced(),
+            last: files::lb_last_send(&dir),
+            now: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0),
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn listenbrainz_set(
+    enabled: Option<bool>,
+    api_url: Option<String>,
+    notify: Option<bool>,
+    at_login: Option<bool>,
+) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        if let Some(raw) = api_url {
+            let norm = rw_lastfm::listenbrainz::normalize_api_url(&raw)?;
+            update(|s| {
+                s.listenbrainz_url = if rw_lastfm::listenbrainz::is_official_server(&norm) {
+                    String::new()
+                } else {
+                    norm
+                };
+            })?;
+        }
+        if let Some(n) = notify {
+            update(|s| s.notify = n)?;
+        }
+        if let Some(on) = enabled {
+            if on && misplaced() {
+                return Err("misplaced".into());
+            }
+            update(|s| s.listenbrainz_enabled = on)?;
+            if agent_exe().is_some() {
+                let any_on = data().map(|d| files::settings(&d).any_enabled()).unwrap_or(on);
+                if on {
+                    let _ = agent(&["login-item", "on", "--quiet"]);
+                } else if !any_on {
+                    let _ = agent(&["login-item", "off"]);
+                }
+                if on {
+                    let dir = data()?;
+                    let _ = files::set_stopped(&dir, false);
+                    start_agent()?;
+                    std::thread::spawn(|| {
+                        std::thread::sleep(std::time::Duration::from_secs(3));
+                        start_if_due();
+                    });
+                }
+            }
+        }
+        if let Some(on) = at_login {
+            if agent_exe().is_some() {
+                agent(&["login-item", if on { "on" } else { "off" }]).map_err(|e| format!("login: {e}"))?;
+            }
+        }
+        Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn listenbrainz_sign_in(token: String, api_url: Option<String>) -> Result<LbAccount, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let token = token.trim().to_string();
+        if token.is_empty() {
+            return Err("enter your ListenBrainz user token".into());
+        }
+        let norm_url = rw_lastfm::listenbrainz::normalize_api_url(api_url.as_deref().unwrap_or(""))?;
+        if let Some(exe) = agent_exe() {
+            let mut child = command(&exe)
+                .args(["lb-sign-in", "--url", &norm_url])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::null())
+                .spawn()
+                .map_err(|e| e.to_string())?;
+            if let Some(mut stdin) = child.stdin.take() {
+                stdin.write_all(token.as_bytes()).map_err(|e| e.to_string())?;
+            }
+            let out = child.wait_with_output().map_err(|e| e.to_string())?;
+            let text = String::from_utf8_lossy(&out.stdout);
+            let last = text.lines().rev().find(|l| !l.trim().is_empty()).ok_or("the helper said nothing")?;
+            let v: Value = serde_json::from_str(last).map_err(|e| format!("{e}: {last}"))?;
+            if let Some(e) = v.get("error").and_then(Value::as_str) {
+                return Err(e.to_string());
+            }
+            let name = v.get("name").and_then(Value::as_str).ok_or("no account name")?.to_string();
+            update(|s| {
+                s.listenbrainz_url = if rw_lastfm::listenbrainz::is_official_server(&norm_url) {
+                    String::new()
+                } else {
+                    norm_url.clone()
+                };
+            })?;
+            Ok(LbAccount { name, api_url: norm_url })
+        } else {
+            let dir = data()?;
+            let transport = rw_lastfm::api::UreqTransport::new();
+            let client = rw_lastfm::listenbrainz::LbClient::new(&norm_url, &transport)?;
+            let name = client.validate_token(&token).map_err(|e| e.to_string())?;
+            let session = rw_lastfm::listenbrainz::LbSession {
+                name: name.clone(),
+                token,
+                api_url: norm_url.clone(),
+            };
+            rw_lastfm::store::lb_system_store().save(&session)?;
+            let acc = LbAccount { name, api_url: norm_url.clone() };
+            files::save_lb_account(&dir, Some(&acc)).map_err(|e| e.to_string())?;
+            update(|s| {
+                s.listenbrainz_url = if rw_lastfm::listenbrainz::is_official_server(&norm_url) {
+                    String::new()
+                } else {
+                    norm_url
+                };
+            })?;
+            Ok(acc)
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn listenbrainz_sign_out() -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        if agent_exe().is_some() {
+            agent(&["lb-sign-out"])?;
+        } else {
+            let dir = data()?;
+            rw_lastfm::store::lb_system_store().clear()?;
+            files::save_lb_account(&dir, None).map_err(|e| e.to_string())?;
+        }
+        update(|s| s.listenbrainz_enabled = false)?;
+        if agent_exe().is_some() {
+            let still_on = data().map(|d| files::settings(&d).any_enabled()).unwrap_or(false);
+            if !still_on {
+                let _ = agent(&["login-item", "off"]);
+            }
+        }
+        Ok(())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn listenbrainz_send_now(discard_ahead: Option<bool>, ipod: Option<String>) -> Result<Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let discard = discard_ahead.unwrap_or(false);
+        if agent_exe().is_some() {
+            match (discard, ipod.as_deref()) {
+                (true, Some(name)) => agent(&["lb-send-now", "--discard-ahead", "--ipod", name]),
+                _ => agent(&["lb-send-now"]),
+            }
+        } else {
+            let dir = data()?;
+            let ipods: Vec<_> = rw_agent::work::connected()
+                .into_iter()
+                .filter(|i| ipod.as_deref().is_none_or(|n| i.name == n))
+                .collect();
+            if ipods.is_empty() {
+                return Ok(json!({ "ipod": false }));
+            }
+            let mut out = Vec::new();
+            for target in &ipods {
+                match rw_agent::work::send_listenbrainz_one(target, &dir, discard) {
+                    rw_agent::work::Sent::Busy => return Ok(json!({ "busy": true })),
+                    rw_agent::work::Sent::Done(l) => {
+                        files::save_lb_last_send(&dir, &l).map_err(|e| e.to_string())?;
+                        out.push(l);
+                    }
+                }
+            }
+            Ok(json!({ "ipod": true, "sent": out }))
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn listenbrainz_import_history(app: AppHandle) -> Result<Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        if let Some(exe) = agent_exe() {
+            let mut child = command(&exe)
+                .arg("lb-import")
+                .stdin(Stdio::null())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::null())
+                .spawn()
+                .map_err(|e| e.to_string())?;
+            let out = child.stdout.take().ok_or("no output")?;
+            let mut last = None;
+            for line in BufReader::new(out).lines().map_while(Result::ok) {
+                if let Ok(v) = serde_json::from_str::<Value>(&line) {
+                    if let Some(n) = v.get("fetched").and_then(Value::as_u64) {
+                        let _ = app.emit("listenbrainz-import", n);
+                    } else {
+                        last = Some(v);
+                    }
+                }
+            }
+            let _ = child.wait();
+            let v = last.ok_or("the helper said nothing")?;
+            if let Some(e) = v.get("error").and_then(Value::as_str) {
+                return Err(e.to_string());
+            }
+            Ok(v)
+        } else {
+            let dir = data()?;
+            let _lock = match rw_lastfm::fsutil::RunLock::acquire(&dir) {
+                Ok(l) => l,
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => return Ok(json!({ "busy": true })),
+                Err(e) => return Err(format!("{}: {e}", dir.display())),
+            };
+            let ipods = rw_agent::work::connected();
+            let Some(ipod) = ipods.first() else {
+                return Ok(json!({ "ipod": false }));
+            };
+            let session = rw_lastfm::store::lb_system_store().load()?.ok_or("not signed in to ListenBrainz")?;
+            let transport = rw_lastfm::api::UreqTransport::new();
+            let client = rw_lastfm::listenbrainz::LbClient::new(&session.api_url, &transport)?;
+            let zone = rw_lastfm::time::system_zone();
+            let r = rw_lastfm::listenbrainz::import_history_to_ipod(
+                &client,
+                &session,
+                &ipod.volume,
+                zone.as_ref().ok(),
+                rw_lastfm::send::Retry::default(),
+                &std::thread::sleep,
+                &|n| {
+                    let _ = app.emit("listenbrainz-import", n as u64);
+                },
+            )?;
+            Ok(json!({
+                "ipod": true,
+                "name": ipod.name,
+                "imported": r.imported,
+                "tracks": r.tracks,
+                "before_2000": r.before_2000,
+            }))
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub fn listenbrainz_open_settings(api_url: Option<String>) -> Result<(), String> {
+    let url = rw_lastfm::listenbrainz::settings_page_url(api_url.as_deref().unwrap_or(""));
     crate::open_url(&url)
 }
 

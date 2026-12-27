@@ -36,6 +36,8 @@ use std::path::{Path, PathBuf};
 const SETTINGS: &str = "agent.json";
 const ACCOUNT: &str = "account.json";
 const LAST: &str = "last.json";
+const LB_ACCOUNT: &str = "listenbrainz-account.json";
+const LB_LAST: &str = "listenbrainz-last.json";
 const STOPPED: &str = "stopped";
 const HELPER: &str = "helper.json";
 const QUIT_REQUEST: &str = "quit-request";
@@ -55,8 +57,12 @@ pub fn data_dir() -> Option<PathBuf> {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
-    /// "Send my plays to Last.fm": the helper runs only while it is on
+    /// "Send my plays to Last.fm": the helper runs while this or ListenBrainz is on
     pub enabled: bool,
+    /// "Send my plays to ListenBrainz"
+    pub listenbrainz_enabled: bool,
+    /// Custom ListenBrainz server URL (empty: https://api.listenbrainz.org)
+    pub listenbrainz_url: String,
     /// A notification after a send
     pub notify: bool,
     /// The window's language (a catalog's tag), for the times the helper shows
@@ -66,10 +72,30 @@ pub struct Settings {
     pub texts: BTreeMap<String, String>,
 }
 
+impl Settings {
+    pub fn any_enabled(&self) -> bool {
+        self.enabled || self.listenbrainz_enabled
+    }
+}
+
 impl Default for Settings {
     fn default() -> Self {
-        Settings { enabled: false, notify: true, language: String::new(), texts: BTreeMap::new() }
+        Settings {
+            enabled: false,
+            listenbrainz_enabled: false,
+            listenbrainz_url: String::new(),
+            notify: true,
+            language: String::new(),
+            texts: BTreeMap::new(),
+        }
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LbAccount {
+    pub name: String,
+    #[serde(default)]
+    pub api_url: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -197,6 +223,29 @@ pub fn save_last_send(dir: &Path, l: &LastSend) -> io::Result<()> {
 
 pub fn last_send_stamp(dir: &Path) -> Option<std::time::SystemTime> {
     fs::metadata(dir.join(LAST)).and_then(|m| m.modified()).ok()
+}
+
+pub fn lb_account(dir: &Path) -> Option<LbAccount> {
+    read_json(&dir.join(LB_ACCOUNT))
+}
+
+pub fn save_lb_account(dir: &Path, a: Option<&LbAccount>) -> io::Result<()> {
+    match a {
+        Some(a) => write_json(dir, LB_ACCOUNT, a),
+        None => remove(&dir.join(LB_ACCOUNT)),
+    }
+}
+
+pub fn lb_last_send(dir: &Path) -> Option<LastSend> {
+    read_json(&dir.join(LB_LAST))
+}
+
+pub fn save_lb_last_send(dir: &Path, l: &LastSend) -> io::Result<()> {
+    write_json(dir, LB_LAST, l)
+}
+
+pub fn lb_last_send_stamp(dir: &Path) -> Option<std::time::SystemTime> {
+    fs::metadata(dir.join(LB_LAST)).and_then(|m| m.modified()).ok()
 }
 
 /// What macOS says of the helper's notifications (getNotificationSettings)

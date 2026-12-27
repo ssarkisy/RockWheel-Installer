@@ -1043,7 +1043,14 @@ fn main() {
             lastfm::lastfm_sign_out,
             lastfm::lastfm_set_aside,
             lastfm::lastfm_open_page,
-            lastfm::lastfm_move_to_applications
+            lastfm::lastfm_move_to_applications,
+            lastfm::listenbrainz_state,
+            lastfm::listenbrainz_set,
+            lastfm::listenbrainz_sign_in,
+            lastfm::listenbrainz_sign_out,
+            lastfm::listenbrainz_send_now,
+            lastfm::listenbrainz_import_history,
+            lastfm::listenbrainz_open_settings
         ])
         .run(tauri::generate_context!())
         .expect("error while running the app");

@@ -888,6 +888,39 @@ I18N.add("ca", {
    "notAllowedOld": "El macOS no deixa que RockWheel Last.fm llegeixi l’iPod: permeteu-ho a Preferències del Sistema › Seguretat i privacitat › Privacitat › Fitxers i carpetes › RockWheel Last.fm › Volums extraïbles"
   }
  },
+ "listenbrainz": {
+  "send": "Envia les meves reproduccions a ListenBrainz",
+  "text": {
+   "mac": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de ListenBrainz. Mentre estigui activat, el RockWheel té una icona a la barra de menús.",
+   "windows": "Quan connecteu un iPod amb RockWheel, les cançons que ha reproduït van al vostre compte de ListenBrainz. Mentre estigui activat, el RockWheel té una icona a l’àrea de notificació.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "S’està comprovant…",
+  "cancel": "Cancel·la",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "No s’ha pogut iniciar la sessió: {error}",
+  "failed": "No s’ha pogut enviar: {error}",
+  "signedIn": "Sessió iniciada com a {name}",
+  "signedInAt": "Sessió iniciada com a {name} ({by})",
+  "signOut": "Tanca la sessió de ListenBrainz",
+  "sendNow": "Envia ara",
+  "sending": "S’estan enviant reproduccions a ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Ha sortit l’aplicació RockWheel {version}",
   "button": "Actualitza",

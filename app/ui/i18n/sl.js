@@ -888,6 +888,39 @@ I18N.add("sl", {
    "notAllowedOld": "macOS ne dovoli, da RockWheel Last.fm bere iPod: dovolite to v Sistemske nastavitve › Varnost in zasebnost › Zasebnost › Datoteke in mape › RockWheel Last.fm › Izmenljivi nosilci"
   }
  },
+ "listenbrainz": {
+  "send": "Pošiljaj moja poslušanja na ListenBrainz",
+  "text": {
+   "mac": "Ko priključite iPod z RockWheelom, skladbe, ki jih je predvajal, gredo v vaš račun ListenBrainz. Dokler je to vklopljeno, ima RockWheel ikono v menijski vrstici.",
+   "windows": "Ko priključite iPod z RockWheelom, skladbe, ki jih je predvajal, gredo v vaš račun ListenBrainz. Dokler je to vklopljeno, ima RockWheel ikono v področju za obvestila.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Preverjanje …",
+  "cancel": "Prekliči",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Prijava ni uspela: {error}",
+  "failed": "Pošiljanje ni uspelo: {error}",
+  "signedIn": "Prijavljeni kot {name}",
+  "signedInAt": "Prijavljeni kot {name} ({by})",
+  "signOut": "Odjava iz ListenBrainz",
+  "sendNow": "Pošlji zdaj",
+  "sending": "Pošiljanje poslušanj na ListenBrainz …",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Izšla je aplikacija RockWheel {version}",
   "button": "Posodobi",

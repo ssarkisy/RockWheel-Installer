@@ -17,12 +17,16 @@
 // their output through pipes all the same
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
-use rw_agent::files::{self, Account, Alive};
+use rw_agent::files::{self, Account, Alive, LbAccount};
 use rw_agent::texts::{Day, When};
 use rw_agent::{login, work};
 use rw_lastfm::api::{ApiConfig, Client, UreqTransport};
-use rw_lastfm::store::system_store;
+use rw_lastfm::listenbrainz::{self, LbClient, LbSession, DEFAULT_API_URL};
+use rw_lastfm::send::Retry;
+use rw_lastfm::store::{lb_system_store, system_store};
+use rw_lastfm::time::system_zone;
 use serde_json::json;
+use std::io::Read;
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
@@ -49,10 +53,17 @@ fn main() -> ExitCode {
         ["login-item", "off"] => login::set(false, false).and_then(|()| login::status()).map(|on| json!({ "on": on })),
         ["send-now"] => send_now(false, None),
         ["send-now", "--discard-ahead", "--ipod", name] => send_now(true, Some(name)),
+        ["lb-sign-in"] => lb_sign_in(DEFAULT_API_URL),
+        ["lb-sign-in", "--url", url] => lb_sign_in(url),
+        ["lb-sign-out"] => lb_sign_out(),
+        ["lb-send-now"] => lb_send_now(false, None),
+        ["lb-send-now", "--discard-ahead", "--ipod", name] => lb_send_now(true, Some(name)),
+        ["lb-import"] => lb_import(None),
+        ["lb-import", "--ipod", name] => lb_import(Some(name)),
         ["info"] => Ok(json!({ "api": ApiConfig::from_env().is_ok(), "version": env!("CARGO_PKG_VERSION") })),
         _ => {
             eprintln!(
-                "usage: rw-lastfm-agent [sign-in | sign-out | login-item on [--quiet]|off|status | send-now [--discard-ahead --ipod <name>] | info]"
+                "usage: rw-lastfm-agent [sign-in | sign-out | lb-sign-in [--url <server>] | lb-sign-out | lb-send-now | lb-import [--ipod <name>] | login-item on [--quiet]|off|status | send-now [--discard-ahead --ipod <name>] | info]"
             );
             return ExitCode::from(2);
         }
@@ -96,6 +107,100 @@ fn sign_out() -> Result<serde_json::Value, String> {
     Ok(json!({ "signed_out": true }))
 }
 
+/// Reads the ListenBrainz user token from stdin (so it never appears in process
+/// argument lists), validates it against `/1/validate-token`, and stores it in
+/// Keychain / Credential Manager.
+fn lb_sign_in(raw_url: &str) -> Result<serde_json::Value, String> {
+    let dir = data()?;
+    let mut token = String::new();
+    std::io::stdin()
+        .take(4096)
+        .read_to_string(&mut token)
+        .map_err(|e| format!("reading token: {e}"))?;
+    let token = token.trim();
+    if token.is_empty() {
+        return Err("enter your ListenBrainz user token".into());
+    }
+    let api_url = listenbrainz::normalize_api_url(raw_url)?;
+    let transport = UreqTransport::new();
+    let client = LbClient::new(&api_url, &transport)?;
+    let name = client.validate_token(token).map_err(|e| e.to_string())?;
+    let session = LbSession { name: name.clone(), token: token.to_string(), api_url: api_url.clone() };
+    lb_system_store().save(&session)?;
+    files::save_lb_account(&dir, Some(&LbAccount { name: name.clone(), api_url: api_url.clone() }))
+        .map_err(|e| e.to_string())?;
+    Ok(json!({ "name": name, "api_url": api_url }))
+}
+
+fn lb_sign_out() -> Result<serde_json::Value, String> {
+    let dir = data()?;
+    lb_system_store().clear()?;
+    files::save_lb_account(&dir, None).map_err(|e| e.to_string())?;
+    Ok(json!({ "signed_out": true }))
+}
+
+fn lb_send_now(discard_ahead: bool, only: Option<&str>) -> Result<serde_json::Value, String> {
+    let dir = data()?;
+    let ipods: Vec<work::Ipod> = work::connected().into_iter().filter(|i| only.is_none_or(|n| i.name == n)).collect();
+    if ipods.is_empty() {
+        return Ok(json!({ "ipod": false }));
+    }
+    let mut out = Vec::new();
+    for ipod in &ipods {
+        match work::send_listenbrainz_one(ipod, &dir, discard_ahead) {
+            work::Sent::Busy => return Ok(json!({ "busy": true })),
+            work::Sent::Done(l) => {
+                files::save_lb_last_send(&dir, &l).map_err(|e| e.to_string())?;
+                out.push(l);
+            }
+        }
+    }
+    Ok(json!({ "ipod": true, "sent": out }))
+}
+
+fn lb_import(only: Option<&str>) -> Result<serde_json::Value, String> {
+    let dir = data()?;
+    let _lock = match rw_lastfm::fsutil::RunLock::acquire(&dir) {
+        Ok(l) => l,
+        Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => return Ok(json!({ "busy": true })),
+        Err(e) => return Err(format!("{}: {e}", dir.display())),
+    };
+    let ipods: Vec<work::Ipod> = work::connected().into_iter().filter(|i| only.is_none_or(|n| i.name == n)).collect();
+    if ipods.is_empty() {
+        return Ok(json!({ "ipod": false }));
+    }
+    let session = lb_system_store().load()?.ok_or("not signed in to ListenBrainz")?;
+    let transport = UreqTransport::new();
+    let client = LbClient::new(&session.api_url, &transport)?;
+    let zone = system_zone();
+    let ipod = &ipods[0];
+    let r = listenbrainz::import_history_to_ipod(
+        &client,
+        &session,
+        &ipod.volume,
+        zone.as_ref().ok(),
+        Retry::default(),
+        &std::thread::sleep,
+        &|fetched| {
+            println!("{}", json!({ "fetched": fetched }));
+        },
+    )?;
+    files::log(
+        &dir,
+        &format!(
+            "listenbrainz import -> {}: {} listens, {} tracks ({} before 2000)",
+            ipod.name, r.imported, r.tracks, r.before_2000
+        ),
+    );
+    Ok(json!({
+        "ipod": true,
+        "name": ipod.name,
+        "imported": r.imported,
+        "tracks": r.tracks,
+        "before_2000": r.before_2000,
+    }))
+}
+
 /// The connected RockWheel iPods' logs, now. The window's "Set Them Aside"
 /// names the iPod whose plays it showed: only that one is sent, so no
 /// other iPod's plays are set aside unseen.
@@ -110,7 +215,10 @@ fn send_now(discard_ahead: bool, only: Option<&str>) -> Result<serde_json::Value
         match work::send_one(ipod, &dir, discard_ahead) {
             work::Sent::Busy => return Ok(json!({ "busy": true })),
             work::Sent::Done(l) => {
-                files::save_last_send(&dir, &l).map_err(|e| e.to_string())?;
+                let s = files::settings(&dir);
+                if s.enabled || !s.listenbrainz_enabled {
+                    files::save_last_send(&dir, &l).map_err(|e| e.to_string())?;
+                }
                 out.push(l);
             }
         }
@@ -150,7 +258,7 @@ fn helper() -> ExitCode {
     }
     // another helper runs: nothing to do
     let Some(alive) = alive else { return ExitCode::SUCCESS };
-    if !files::settings(&dir).enabled {
+    if !files::settings(&dir).any_enabled() {
         return ExitCode::SUCCESS;
     }
     let _ = files::set_stopped(&dir, false);

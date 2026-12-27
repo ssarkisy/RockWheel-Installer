@@ -888,6 +888,39 @@ I18N.add("el", {
    "notAllowedOld": "Το macOS δεν αφήνει το RockWheel Last.fm να διαβάσει το iPod: επιτρέψτε το στις Προτιμήσεις συστήματος › Ασφάλεια και απόρρητο › Απόρρητο › Αρχεία και φάκελοι › RockWheel Last.fm › Αφαιρούμενοι τόμοι"
   }
  },
+ "listenbrainz": {
+  "send": "Αποστολή των ακροάσεών μου στο ListenBrainz",
+  "text": {
+   "mac": "Όταν συνδέετε ένα iPod με RockWheel, τα τραγούδια που έπαιξε πηγαίνουν στον λογαριασμό σας στο ListenBrainz. Όσο είναι ενεργό, το RockWheel κρατά ένα εικονίδιο στη γραμμή μενού.",
+   "windows": "Όταν συνδέετε ένα iPod με RockWheel, τα τραγούδια που έπαιξε πηγαίνουν στον λογαριασμό σας στο ListenBrainz. Όσο είναι ενεργό, το RockWheel κρατά ένα εικονίδιο στην περιοχή ειδοποιήσεων.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Έλεγχος…",
+  "cancel": "Ακύρωση",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Η σύνδεση δεν πέτυχε: {error}",
+  "failed": "Η αποστολή δεν πέτυχε: {error}",
+  "signedIn": "Συνδεδεμένος ως {name}",
+  "signedInAt": "Συνδεδεμένος ως {name} ({by})",
+  "signOut": "Αποσύνδεση από το ListenBrainz",
+  "sendNow": "Αποστολή τώρα",
+  "sending": "Αποστολή ακροάσεων στο ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Κυκλοφόρησε η εφαρμογή RockWheel {version}",
   "button": "Ενημέρωση",

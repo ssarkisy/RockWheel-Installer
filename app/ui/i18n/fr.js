@@ -888,6 +888,39 @@ I18N.add("fr", {
    "notAllowedOld": "macOS ne laisse pas RockWheel Last.fm lire l’iPod : autorisez-le dans Préférences Système › Sécurité et confidentialité › Confidentialité › Fichiers et dossiers › RockWheel Last.fm › Volumes amovibles"
   }
  },
+ "listenbrainz": {
+  "send": "Envoyer mes écoutes à ListenBrainz",
+  "text": {
+   "mac": "Quand vous connectez un iPod avec RockWheel, les morceaux qu’il a lus vont sur votre compte ListenBrainz. Tant que c’est activé, RockWheel garde une icône dans la barre des menus.",
+   "windows": "Quand vous connectez un iPod avec RockWheel, les morceaux qu’il a lus vont sur votre compte ListenBrainz. Tant que c’est activé, RockWheel garde une icône dans la zone de notification.",
+   "linux": "Envoyez les morceaux écoutés sur votre iPod RockWheel vers ListenBrainz ou importez votre historique d’écoute."
+  },
+  "tokenLabel": "Jeton utilisateur",
+  "tokenHelp": "Copiez votre jeton utilisateur depuis les paramètres de ListenBrainz.",
+  "openSettings": "Ouvrir les paramètres ListenBrainz",
+  "showToken": "Afficher",
+  "hideToken": "Masquer",
+  "serverLabel": "URL du serveur (facultatif)",
+  "save": "Se connecter",
+  "saving": "Vérification…",
+  "cancel": "Annuler",
+  "tokenRequired": "Saisissez votre jeton utilisateur ListenBrainz.",
+  "serverInvalid": "Saisissez une URL commençant par https:// ou http://, ou laissez vide.",
+  "signInFailed": "La connexion n’a pas abouti : {error}",
+  "failed": "L’envoi n’a pas abouti : {error}",
+  "signedIn": "Connecté en tant que {name}",
+  "signedInAt": "Connecté en tant que {name} ({by})",
+  "signOut": "Se déconnecter de ListenBrainz",
+  "sendNow": "Envoyer maintenant",
+  "sending": "Envoi des écoutes à ListenBrainz…",
+  "importButton": "Importer l’historique sur l’iPod",
+  "importing": "Importation des écoutes…",
+  "importingCount": "Importation des écoutes… {n}",
+  "imported": "{n} écoutes ({total} titres) importées sur l’iPod. Éjectez-le pour mettre à jour l’historique.",
+  "importedEmpty": "Aucune écoute depuis 2000 trouvée sur ce compte.",
+  "importFailed": "L’importation a échoué : {error}",
+  "needsIpod": "Connectez un iPod RockWheel pour envoyer ou importer des écoutes."
+ },
  "appUpdate": {
   "available": "L’app RockWheel {version} est disponible",
   "button": "Mettre à jour",
