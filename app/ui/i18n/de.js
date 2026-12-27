@@ -888,6 +888,39 @@ I18N.add("de", {
    "notAllowedOld": "macOS lässt RockWheel Last.fm den iPod nicht lesen: Erlauben Sie es in Systemeinstellungen › Sicherheit › Datenschutz › Dateien und Ordner › RockWheel Last.fm › Wechselmedien"
   }
  },
+ "listenbrainz": {
+  "send": "Meine Wiedergaben an ListenBrainz senden",
+  "text": {
+   "mac": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr ListenBrainz-Konto. Solange das aktiv ist, zeigt RockWheel ein Symbol in der Menüleiste.",
+   "windows": "Wenn Sie einen iPod mit RockWheel verbinden, gehen die darauf gespielten Titel an Ihr ListenBrainz-Konto. Solange das aktiv ist, zeigt RockWheel ein Symbol im Infobereich.",
+   "linux": "Sende gehörte Titel deines RockWheel-iPods an ListenBrainz oder importiere deinen Hörverlauf."
+  },
+  "tokenLabel": "Benutzer-Token",
+  "tokenHelp": "Kopiere dein Benutzer-Token aus den ListenBrainz-Einstellungen.",
+  "openSettings": "ListenBrainz-Einstellungen öffnen",
+  "showToken": "Anzeigen",
+  "hideToken": "Ausblenden",
+  "serverLabel": "Server-URL (optional)",
+  "save": "Anmelden",
+  "saving": "Wird geprüft…",
+  "cancel": "Abbrechen",
+  "tokenRequired": "Gib dein ListenBrainz-Benutzer-Token ein.",
+  "serverInvalid": "Gib eine URL mit https:// oder http:// ein oder lasse das Feld leer.",
+  "signInFailed": "Die Anmeldung hat nicht geklappt: {error}",
+  "failed": "Das Senden hat nicht geklappt: {error}",
+  "signedIn": "Angemeldet als {name}",
+  "signedInAt": "Angemeldet als {name} ({by})",
+  "signOut": "Von ListenBrainz abmelden",
+  "sendNow": "Jetzt senden",
+  "sending": "Wiedergaben werden an ListenBrainz gesendet …",
+  "importButton": "Verlauf auf iPod importieren",
+  "importing": "Wiedergaben werden importiert…",
+  "importingCount": "Wiedergaben werden importiert… {n}",
+  "imported": "{n} Wiedergaben ({total} Titel) auf den iPod importiert. Wirf ihn aus, um den Hörverlauf zu aktualisieren.",
+  "importedEmpty": "Keine Wiedergaben ab dem Jahr 2000 in diesem Konto gefunden.",
+  "importFailed": "Import fehlgeschlagen: {error}",
+  "needsIpod": "Schließe einen RockWheel-iPod an, um Wiedergaben zu senden oder zu importieren."
+ },
  "appUpdate": {
   "available": "Die RockWheel-App {version} ist da",
   "button": "Aktualisieren",

@@ -888,6 +888,39 @@ I18N.add("lt", {
    "notAllowedOld": "macOS neleidžia RockWheel Last.fm skaityti iPod: leiskite tai Sistemos nuostatos › Sauga ir privatumas › Privatumas › Failai ir aplankai › RockWheel Last.fm › Keičiamieji tomai"
   }
  },
+ "listenbrainz": {
+  "send": "Siųsti mano klausymus į ListenBrainz",
+  "text": {
+   "mac": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų ListenBrainz paskyrą. Kol tai įjungta, RockWheel laiko piktogramą meniu juostoje.",
+   "windows": "Kai prijungiate iPod su RockWheel, jame grotos dainos keliauja į jūsų ListenBrainz paskyrą. Kol tai įjungta, RockWheel laiko piktogramą pranešimų srityje.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Tikrinama…",
+  "cancel": "Atšaukti",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Prisijungti nepavyko: {error}",
+  "failed": "Išsiųsti nepavyko: {error}",
+  "signedIn": "Prisijungta kaip {name}",
+  "signedInAt": "Prisijungta kaip {name} ({by})",
+  "signOut": "Atsijungti nuo ListenBrainz",
+  "sendNow": "Siųsti dabar",
+  "sending": "Klausymai siunčiami į ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Išleista RockWheel programa {version}",
   "button": "Atnaujinti",

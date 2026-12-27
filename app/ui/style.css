@@ -324,7 +324,20 @@ ol.erase-steps { padding-inline-start: 34px; margin-top: 14px; }
 .lf-note { display: flex; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; margin-top: 4px; font-size: 12px; }
 .lf-note span { color: var(--warn); }
 /* the last send, then what waits, each on its own line */
-#lastfm-status { white-space: pre-line; }
+#lastfm-status, #lb-status { white-space: pre-line; }
+/* Options › ListenBrainz: accessible token and server URL form */
+.lb-form { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.lb-field { display: flex; flex-direction: column; gap: 3px; }
+.lb-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lb-field label { font-weight: 600; font-size: 12.5px; }
+.lb-open-link { align-self: flex-start; }
+.lb-field input {
+  font: inherit; width: 100%; padding: 6px 8px; border-radius: 7px;
+  border: 1px solid var(--card-rule); background: var(--card); color: var(--fg);
+  -webkit-user-select: text; user-select: text;
+}
+.lb-field input:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; }
+.lb-field input[aria-invalid="true"] { border-color: var(--danger); }
 /* The plays logged far ahead */
 .ahead-list { max-height: 240px; overflow: auto; margin-top: 10px; border: 1px solid var(--card-rule); border-radius: 7px; }
 .ahead-list table { width: 100%; border-collapse: collapse; font-size: 12px; }

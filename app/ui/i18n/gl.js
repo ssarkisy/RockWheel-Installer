@@ -888,6 +888,39 @@ I18N.add("gl", {
    "notAllowedOld": "O macOS non deixa que RockWheel Last.fm lea o iPod: permíteo en Preferencias do Sistema › Seguranza e privacidade › Privacidade › Ficheiros e cartafoles › RockWheel Last.fm › Volumes extraíbles"
   }
  },
+ "listenbrainz": {
+  "send": "Enviar as miñas reproducións a ListenBrainz",
+  "text": {
+   "mac": "Ao conectar un iPod con RockWheel, as cancións que reproduciu van á túa conta de ListenBrainz. Mentres estea activado, RockWheel mantén unha icona na barra de menús.",
+   "windows": "Ao conectar un iPod con RockWheel, as cancións que reproduciu van á túa conta de ListenBrainz. Mentres estea activado, RockWheel mantén unha icona na área de notificación.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Comprobando…",
+  "cancel": "Cancelar",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Non se puido iniciar sesión: {error}",
+  "failed": "Non se puido enviar: {error}",
+  "signedIn": "Sesión iniciada como {name}",
+  "signedInAt": "Sesión iniciada como {name} ({by})",
+  "signOut": "Pechar a sesión de ListenBrainz",
+  "sendNow": "Enviar agora",
+  "sending": "Enviando reproducións a ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Xa está a app RockWheel {version}",
   "button": "Actualizar",

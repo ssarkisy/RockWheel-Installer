@@ -11,6 +11,7 @@
 pub mod api;
 pub mod fsutil;
 pub mod ledger;
+pub mod listenbrainz;
 pub mod log;
 pub mod send;
 pub mod store;

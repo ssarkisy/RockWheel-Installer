@@ -162,6 +162,14 @@ pub enum TransportError {
 
 pub trait Transport {
     fn post_form(&self, url: &str, body: &str) -> Result<HttpReply, TransportError>;
+
+    fn get_json(&self, _url: &str, _token: Option<&str>) -> Result<HttpReply, TransportError> {
+        Err(TransportError::NotSent("GET not implemented".into()))
+    }
+
+    fn post_json(&self, _url: &str, _token: Option<&str>, _body: &str) -> Result<HttpReply, TransportError> {
+        Err(TransportError::NotSent("POST JSON not implemented".into()))
+    }
 }
 
 /// ureq over the system's TLS, as rw-core's release check
@@ -204,6 +212,27 @@ impl Default for UreqTransport {
     }
 }
 
+impl UreqTransport {
+    fn finish_reply(res: Result<ureq::http::Response<ureq::Body>, ureq::Error>) -> Result<HttpReply, TransportError> {
+        let mut resp = res.map_err(|e| classify_ureq(&e))?;
+        let status = resp.status().as_u16();
+        let header_secs = |name: &str| {
+            resp.headers()
+                .get(name)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|s| s.trim().parse::<u64>().ok())
+        };
+        let retry_after = header_secs("retry-after").or_else(|| header_secs("x-ratelimit-reset-in"));
+        let body = resp
+            .body_mut()
+            .with_config()
+            .limit(8 * 1024 * 1024)
+            .read_to_string()
+            .map_err(|e| TransportError::Uncertain(e.to_string()))?;
+        Ok(HttpReply { status, retry_after, body })
+    }
+}
+
 impl Transport for UreqTransport {
     fn post_form(&self, url: &str, body: &str) -> Result<HttpReply, TransportError> {
         let res = self
@@ -211,20 +240,27 @@ impl Transport for UreqTransport {
             .post(url)
             .header("Content-Type", "application/x-www-form-urlencoded")
             .send(body);
-        let mut resp = res.map_err(|e| classify_ureq(&e))?;
-        let status = resp.status().as_u16();
-        let retry_after = resp
-            .headers()
-            .get("retry-after")
-            .and_then(|v| v.to_str().ok())
-            .and_then(|s| s.trim().parse().ok());
-        let body = resp
-            .body_mut()
-            .with_config()
-            .limit(4 * 1024 * 1024)
-            .read_to_string()
-            .map_err(|e| TransportError::Uncertain(e.to_string()))?;
-        Ok(HttpReply { status, retry_after, body })
+        Self::finish_reply(res)
+    }
+
+    fn get_json(&self, url: &str, token: Option<&str>) -> Result<HttpReply, TransportError> {
+        let mut req = self.agent.get(url).header("Accept", "application/json");
+        if let Some(t) = token {
+            req = req.header("Authorization", &format!("Token {t}"));
+        }
+        Self::finish_reply(req.call())
+    }
+
+    fn post_json(&self, url: &str, token: Option<&str>, body: &str) -> Result<HttpReply, TransportError> {
+        let mut req = self
+            .agent
+            .post(url)
+            .header("Content-Type", "application/json")
+            .header("Accept", "application/json");
+        if let Some(t) = token {
+            req = req.header("Authorization", &format!("Token {t}"));
+        }
+        Self::finish_reply(req.send(body))
     }
 }
 
@@ -584,7 +620,7 @@ fn one_or_many(v: Option<&Value>) -> Vec<&Value> {
 }
 
 /// Last.fm writes numbers as numbers or as strings
-fn as_u32(v: &Value) -> Option<u32> {
+pub(crate) fn as_u32(v: &Value) -> Option<u32> {
     match v {
         Value::Number(n) => n.as_u64().and_then(|n| u32::try_from(n).ok()),
         Value::String(s) => s.trim().parse().ok(),
@@ -592,7 +628,7 @@ fn as_u32(v: &Value) -> Option<u32> {
     }
 }
 
-fn as_i64(v: &Value) -> Option<i64> {
+pub(crate) fn as_i64(v: &Value) -> Option<i64> {
     match v {
         Value::Number(n) => n.as_i64(),
         Value::String(s) => s.trim().parse().ok(),

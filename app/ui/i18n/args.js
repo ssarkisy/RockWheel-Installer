@@ -219,6 +219,29 @@ I18N.args({
  "lastfm.moveFailed": [
   "error"
  ],
+ "listenbrainz.signInFailed": [
+  "error"
+ ],
+ "listenbrainz.failed": [
+  "error"
+ ],
+ "listenbrainz.signedIn": [
+  "name"
+ ],
+ "listenbrainz.signedInAt": [
+  "name",
+  "by"
+ ],
+ "listenbrainz.importingCount": [
+  "n"
+ ],
+ "listenbrainz.imported": [
+  "n",
+  "total"
+ ],
+ "listenbrainz.importFailed": [
+  "error"
+ ],
  "eject.busy": [
   "by",
   "pid"

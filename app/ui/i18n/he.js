@@ -888,6 +888,39 @@ I18N.add("he", {
    "notAllowedOld": "macOS לא מאפשר ל-RockWheel Last.fm לקרוא את ה-iPod: יש לאשר זאת בהעדפות המערכת › אבטחה ופרטיות › פרטיות › קבצים ותיקיות › RockWheel Last.fm › כרכים נשלפים"
   }
  },
+ "listenbrainz": {
+  "send": "לשלוח את ההשמעות שלי ל-ListenBrainz",
+  "text": {
+   "mac": "כשמחברים iPod עם RockWheel, השירים שהושמעו בו נשלחים לחשבון ה-ListenBrainz שלך. כל עוד זה פועל, RockWheel מציג צלמית בשורת התפריטים.",
+   "windows": "כשמחברים iPod עם RockWheel, השירים שהושמעו בו נשלחים לחשבון ה-ListenBrainz שלך. כל עוד זה פועל, RockWheel מציג צלמית באזור ההודעות.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "בודק…",
+  "cancel": "ביטול",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "ההתחברות לא הצליחה: {error}",
+  "failed": "השליחה לא הצליחה: {error}",
+  "signedIn": "מחובר בתור {name}",
+  "signedInAt": "מחובר בתור {name} ({by})",
+  "signOut": "התנתקות מ-ListenBrainz",
+  "sendNow": "שליחה עכשיו",
+  "sending": "שולח השמעות ל-ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "יצא היישום RockWheel {version}",
   "button": "עדכון",

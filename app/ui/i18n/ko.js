@@ -888,6 +888,39 @@ I18N.add("ko", {
    "notAllowedOld": "macOS가 RockWheel Last.fm의 iPod 읽기를 허용하지 않습니다: 시스템 환경설정 › 보안 및 개인 정보 보호 › 개인 정보 보호 › 파일 및 폴더 › RockWheel Last.fm › 이동식 볼륨에서 허용하세요"
   }
  },
+ "listenbrainz": {
+  "send": "내 재생 기록을 ListenBrainz으로 보내기",
+  "text": {
+   "mac": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 ListenBrainz 계정으로 갑니다. 켜져 있는 동안 RockWheel이 메뉴 막대에 아이콘을 표시합니다.",
+   "windows": "RockWheel이 있는 iPod을 연결하면 iPod에서 재생한 노래가 ListenBrainz 계정으로 갑니다. 켜져 있는 동안 RockWheel이 알림 영역에 아이콘을 표시합니다.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "확인 중…",
+  "cancel": "취소",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "로그인하지 못했습니다: {error}",
+  "failed": "보내지 못했습니다: {error}",
+  "signedIn": "{name}(으)로 로그인됨",
+  "signedInAt": "{name}(으)로 로그인됨 ({by})",
+  "signOut": "ListenBrainz에서 로그아웃",
+  "sendNow": "지금 보내기",
+  "sending": "ListenBrainz으로 재생 기록을 보내는 중…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "RockWheel 앱 {version}이(가) 나왔습니다",
   "button": "업데이트",

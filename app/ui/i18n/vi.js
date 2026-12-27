@@ -888,6 +888,39 @@ I18N.add("vi", {
    "notAllowedOld": "macOS không cho RockWheel Last.fm đọc iPod: hãy cho phép trong Tùy chọn Hệ thống › Bảo mật & Quyền riêng tư › Quyền riêng tư › Tệp và thư mục › RockWheel Last.fm › Ổ đĩa di động"
   }
  },
+ "listenbrainz": {
+  "send": "Gửi các bài tôi đã nghe lên ListenBrainz",
+  "text": {
+   "mac": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản ListenBrainz của bạn. Khi tùy chọn này bật, RockWheel giữ một biểu tượng trên thanh menu.",
+   "windows": "Khi bạn kết nối iPod có RockWheel, các bài hát nó đã phát sẽ được gửi vào tài khoản ListenBrainz của bạn. Khi tùy chọn này bật, RockWheel giữ một biểu tượng trong vùng thông báo.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Đang kiểm tra…",
+  "cancel": "Hủy",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Không đăng nhập được: {error}",
+  "failed": "Không gửi được: {error}",
+  "signedIn": "Đã đăng nhập là {name}",
+  "signedInAt": "Đã đăng nhập là {name} ({by})",
+  "signOut": "Đăng xuất khỏi ListenBrainz",
+  "sendNow": "Gửi ngay",
+  "sending": "Đang gửi lượt phát lên ListenBrainz…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Đã có ứng dụng RockWheel {version}",
   "button": "Cập nhật",

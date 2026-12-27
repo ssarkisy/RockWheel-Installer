@@ -888,6 +888,39 @@ I18N.add("tl", {
    "notAllowedOld": "Hindi pinapayagan ng macOS ang RockWheel Last.fm na basahin ang iPod: payagan ito sa System Preferences › Security & Privacy › Privacy › Files and Folders › RockWheel Last.fm › Removable Volumes"
   }
  },
+ "listenbrainz": {
+  "send": "Ipadala sa ListenBrainz ang mga pinatugtog ko",
+  "text": {
+   "mac": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong ListenBrainz account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon ang RockWheel sa menu bar.",
+   "windows": "Kapag ikinonekta mo ang iPod na may RockWheel, mapupunta sa iyong ListenBrainz account ang mga kantang pinatugtog nito. Habang naka-on ito, may icon ang RockWheel sa notification area.",
+   "linux": "Send the songs your RockWheel iPod played to ListenBrainz, or import your past listens for Listening History."
+  },
+  "tokenLabel": "User token",
+  "tokenHelp": "Copy your User Token from ListenBrainz Settings.",
+  "openSettings": "Open ListenBrainz Settings",
+  "showToken": "Show",
+  "hideToken": "Hide",
+  "serverLabel": "Server URL (optional)",
+  "save": "Sign In",
+  "saving": "Sinusuri…",
+  "cancel": "Kanselahin",
+  "tokenRequired": "Enter your ListenBrainz user token.",
+  "serverInvalid": "Enter a server URL starting with https:// or http://, or leave it blank.",
+  "signInFailed": "Hindi nakapag-sign in: {error}",
+  "failed": "Hindi naipadala: {error}",
+  "signedIn": "Naka-sign in bilang {name}",
+  "signedInAt": "Naka-sign in bilang {name} ({by})",
+  "signOut": "Mag-sign Out sa ListenBrainz",
+  "sendNow": "Ipadala Ngayon",
+  "sending": "Ipinapadala sa ListenBrainz ang mga pinatugtog…",
+  "importButton": "Import History to iPod",
+  "importing": "Importing listens…",
+  "importingCount": "Importing listens… {n}",
+  "imported": "Imported {n} listens ({total} tracks) to the iPod. Eject it to update Listening History.",
+  "importedEmpty": "No listens from 2000 or later were found on this account.",
+  "importFailed": "Importing history didn’t work: {error}",
+  "needsIpod": "Connect a RockWheel iPod to send or import listens."
+ },
  "appUpdate": {
   "available": "Lumabas na ang RockWheel app {version}",
   "button": "I-update",

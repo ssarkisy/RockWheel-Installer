@@ -3,10 +3,13 @@
 //! file of ours, a log or a report.
 
 use crate::api::Session;
+use crate::listenbrainz::LbSession;
 use std::sync::Mutex;
 
 /// The Keychain service and the Credential Manager target
 pub const SERVICE: &str = "io.github.ssarkisy.rockwheel-installer.lastfm";
+/// ListenBrainz's Keychain service and Credential Manager target
+pub const LB_SERVICE: &str = "io.github.ssarkisy.rockwheel-installer.listenbrainz";
 
 pub trait SessionStore {
     fn load(&self) -> Result<Option<Session>, String>;
@@ -50,6 +53,86 @@ pub fn system_store() -> Box<dyn SessionStore> {
     return Box::new(credman::CredentialManager);
     #[cfg(not(any(target_os = "macos", windows)))]
     return Box::new(Unsupported);
+}
+
+pub trait LbSessionStore {
+    fn load(&self) -> Result<Option<LbSession>, String>;
+    fn save(&self, s: &LbSession) -> Result<(), String>;
+    fn clear(&self) -> Result<(), String>;
+}
+
+#[derive(Default)]
+pub struct MemoryLbStore(Mutex<Option<LbSession>>);
+
+impl LbSessionStore for MemoryLbStore {
+    fn load(&self) -> Result<Option<LbSession>, String> {
+        Ok(self.0.lock().unwrap().clone())
+    }
+    fn save(&self, s: &LbSession) -> Result<(), String> {
+        *self.0.lock().unwrap() = Some(s.clone());
+        Ok(())
+    }
+    fn clear(&self) -> Result<(), String> {
+        *self.0.lock().unwrap() = None;
+        Ok(())
+    }
+}
+
+pub fn lb_system_store() -> Box<dyn LbSessionStore> {
+    #[cfg(target_os = "macos")]
+    return Box::new(keychain::LbKeychain);
+    #[cfg(windows)]
+    return Box::new(credman::LbCredentialManager);
+    #[cfg(not(any(target_os = "macos", windows)))]
+    return Box::new(LinuxFileLbStore);
+}
+
+#[cfg(not(any(target_os = "macos", windows)))]
+struct LinuxFileLbStore;
+
+#[cfg(not(any(target_os = "macos", windows)))]
+impl LinuxFileLbStore {
+    fn path() -> Result<std::path::PathBuf, String> {
+        crate::default_data_dir()
+            .map(|d| d.join("listenbrainz-credentials.json"))
+            .ok_or_else(|| "no data folder for this user".into())
+    }
+}
+
+#[cfg(not(any(target_os = "macos", windows)))]
+impl LbSessionStore for LinuxFileLbStore {
+    fn load(&self) -> Result<Option<LbSession>, String> {
+        let p = Self::path()?;
+        match std::fs::read(&p) {
+            Ok(b) => serde_json::from_slice(&b)
+                .map(Some)
+                .map_err(|_| "the stored ListenBrainz token is unreadable".into()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(format!("{}: {e}", p.display())),
+        }
+    }
+    fn save(&self, s: &LbSession) -> Result<(), String> {
+        let p = Self::path()?;
+        if let Some(dir) = p.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        }
+        let bytes = serde_json::to_vec(s).expect("a ListenBrainz session serialises");
+        crate::fsutil::replace_file(&p, &bytes).map_err(|e| format!("{}: {e}", p.display()))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
+    }
+    fn clear(&self) -> Result<(), String> {
+        let p = Self::path()?;
+        match std::fs::remove_file(&p) {
+            Ok(()) => Ok(()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(format!("{}: {e}", p.display())),
+        }
+    }
 }
 
 #[cfg(not(any(target_os = "macos", windows)))]
@@ -98,6 +181,31 @@ pub mod keychain {
         }
         fn clear(&self) -> Result<(), String> {
             match delete_generic_password(SERVICE, ACCOUNT) {
+                Ok(()) => Ok(()),
+                Err(e) if e.code() == NOT_FOUND => Ok(()),
+                Err(e) => Err(format!("Keychain: {e}")),
+            }
+        }
+    }
+
+    pub struct LbKeychain;
+
+    impl LbSessionStore for LbKeychain {
+        fn load(&self) -> Result<Option<LbSession>, String> {
+            match get_generic_password(LB_SERVICE, ACCOUNT) {
+                Ok(b) => serde_json::from_slice(&b)
+                    .map(Some)
+                    .map_err(|_| "the stored ListenBrainz token is unreadable".into()),
+                Err(e) if e.code() == NOT_FOUND => Ok(None),
+                Err(e) => Err(format!("Keychain: {e}")),
+            }
+        }
+        fn save(&self, s: &LbSession) -> Result<(), String> {
+            let blob = serde_json::to_vec(s).expect("a ListenBrainz session serialises");
+            set_generic_password(LB_SERVICE, ACCOUNT, &blob).map_err(|e| format!("Keychain: {e}"))
+        }
+        fn clear(&self) -> Result<(), String> {
+            match delete_generic_password(LB_SERVICE, ACCOUNT) {
                 Ok(()) => Ok(()),
                 Err(e) if e.code() == NOT_FOUND => Ok(()),
                 Err(e) => Err(format!("Keychain: {e}")),
@@ -172,16 +280,81 @@ pub mod credman {
         }
 
         fn clear(&self) -> Result<(), String> {
-            let target = wide(SERVICE);
-            // SAFETY: target is NUL-terminated
-            if unsafe { CredDeleteW(target.as_ptr(), CRED_TYPE_GENERIC, 0) } == 0 {
-                let err = unsafe { GetLastError() };
-                if err != ERROR_NOT_FOUND {
-                    return Err(format!("Credential Manager: error {err}"));
-                }
-            }
-            Ok(())
+            clear_target(SERVICE)
         }
+    }
+
+    pub struct LbCredentialManager;
+
+    impl LbSessionStore for LbCredentialManager {
+        fn load(&self) -> Result<Option<LbSession>, String> {
+            match read_target(LB_SERVICE)? {
+                Some(b) => serde_json::from_slice(&b)
+                    .map(Some)
+                    .map_err(|_| "the stored ListenBrainz token is unreadable".into()),
+                None => Ok(None),
+            }
+        }
+        fn save(&self, s: &LbSession) -> Result<(), String> {
+            let blob = serde_json::to_vec(s).expect("a ListenBrainz session serialises");
+            write_target(LB_SERVICE, &s.name, &blob)
+        }
+        fn clear(&self) -> Result<(), String> {
+            clear_target(LB_SERVICE)
+        }
+    }
+
+    fn read_target(service: &str) -> Result<Option<Vec<u8>>, String> {
+        let target = wide(service);
+        let mut cred: *mut CREDENTIALW = std::ptr::null_mut();
+        unsafe {
+            if CredReadW(target.as_ptr(), CRED_TYPE_GENERIC, 0, &mut cred) == 0 {
+                let err = GetLastError();
+                return if err == ERROR_NOT_FOUND {
+                    Ok(None)
+                } else {
+                    Err(format!("Credential Manager: error {err}"))
+                };
+            }
+            let c = &*cred;
+            let blob = if c.CredentialBlob.is_null() {
+                Vec::new()
+            } else {
+                std::slice::from_raw_parts(c.CredentialBlob, c.CredentialBlobSize as usize).to_vec()
+            };
+            CredFree(cred as *const _);
+            Ok(Some(blob))
+        }
+    }
+
+    fn write_target(service: &str, user_name: &str, blob: &[u8]) -> Result<(), String> {
+        let mut target = wide(service);
+        let mut user = wide(user_name);
+        let mut blob = blob.to_vec();
+        let cred = CREDENTIALW {
+            Type: CRED_TYPE_GENERIC,
+            TargetName: target.as_mut_ptr(),
+            CredentialBlobSize: blob.len() as u32,
+            CredentialBlob: blob.as_mut_ptr(),
+            Persist: CRED_PERSIST_LOCAL_MACHINE,
+            UserName: user.as_mut_ptr(),
+            ..Default::default()
+        };
+        if unsafe { CredWriteW(&cred, 0) } == 0 {
+            return Err(format!("Credential Manager: error {}", unsafe { GetLastError() }));
+        }
+        Ok(())
+    }
+
+    fn clear_target(service: &str) -> Result<(), String> {
+        let target = wide(service);
+        if unsafe { CredDeleteW(target.as_ptr(), CRED_TYPE_GENERIC, 0) } == 0 {
+            let err = unsafe { GetLastError() };
+            if err != ERROR_NOT_FOUND {
+                return Err(format!("Credential Manager: error {err}"));
+            }
+        }
+        Ok(())
     }
 }
 
